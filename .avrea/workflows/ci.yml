@@ -1,6 +1,7 @@
 # Avrea CI (https://docs.avrea.com/avrea-ci/) runs this workflow and reports it as one
-# check named `CI`, which fails when any job fails. The jobs are sized to use at most 64
-# vCPUs at once, the organization's limit.
+# check named `CI`, which fails when any job fails. .avrea/workflows/server-tests.yml holds
+# the server tests. Avrea runs at most 10 jobs of one run at once, and at most 64 vCPUs for
+# the organization, so the jobs of both workflows are sized to fit in 64 together.
 #
 # Each timeout is two to three times the job's normal duration. Only a maintainer may
 # raise one: a job that reaches it is stuck or has become too slow.
@@ -30,7 +31,6 @@ jobs:
     outputs:
       build: ${{ steps.detect.outputs.build }}
       rust: ${{ steps.detect.outputs.rust }}
-      server: ${{ steps.detect.outputs.test_server }}
       web: ${{ steps.detect.outputs.test_web }}
       client: ${{ steps.select.outputs.client }}
       mobile: ${{ steps.select.outputs.mobile }}
@@ -144,35 +144,43 @@ jobs:
         run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
 
   # src/reactCompilerCoverage.test.ts compiles every source file one after another, which
-  # takes longer than all the other mobile tests together. Three processes share its cases:
+  # takes as long as all the other mobile tests together. Three processes share its cases:
   # the last pattern matches every case that the first two do not.
   mobile:
-    name: Test Mobile and Client
+    name: Test Mobile ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.mobile == 'true' || needs.changes.outputs.client == 'true'
-    runs-on: avrea-ubuntu-24.04-8-vcpu
-    timeout-minutes: 3
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Test step names the number of shards too.
+        shard: [1, 2]
     env:
+      MOBILE: vp test run --project unit --project react --exclude src/reactCompilerCoverage.test.ts
       COVERAGE: vp test run --project unit src/reactCompilerCoverage.test.ts
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
+        with:
+          install-args: --filter=@t3tools/mobile... --filter=@t3tools/client... --filter=@t3tools/monorepo --filter=@t3tools/scripts
       - name: Test
-        env:
-          CLIENT: ${{ needs.changes.outputs.client }}
-          MOBILE: ${{ needs.changes.outputs.mobile }}
+        working-directory: apps/mobile
         run: |
           suites=()
-          if [[ $MOBILE == true ]]; then
-            cd apps/mobile
-            suites+=(
-              "Mobile" "vp test run --project unit --project react --exclude src/reactCompilerCoverage.test.ts"
-              "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'"
-              "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'"
-              "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
-            )
+          if [[ ${{ needs.changes.outputs.mobile }} == true ]]; then
+            suites+=("Mobile" "$MOBILE --shard ${{ matrix.shard }}/2")
+            if [[ ${{ matrix.shard }} == 1 ]]; then
+              suites+=("React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'")
+            else
+              suites+=(
+                "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'"
+                "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
+              )
+            fi
           fi
-          if [[ $CLIENT == true ]]; then
+          if [[ ${{ needs.changes.outputs.client }} == true && ${{ matrix.shard }} == 1 ]]; then
             suites+=("Client" "vp run --filter @t3tools/client test")
           fi
           "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" "${suites[@]}"
@@ -215,74 +223,27 @@ jobs:
       fail-fast: false
       matrix:
         # The Test step names the number of shards too.
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
         with:
           chromium: "true"
+          install-args: --filter=@t3tools/web... --filter=@t3tools/monorepo --filter=@t3tools/scripts
       - name: Test
         env:
           # Chromium crbug.com/530892387 (Vitest #12024): on Linux, 304 module responses leak
           # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
           # default. This threshold makes Vitest collect garbage after each file.
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
-        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/3
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/4
 
-  # apps/server sets `fileParallelism: false`: its test files must not share a machine with
-  # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
-  # apps/server/src/testUtils/shardWeights.json holds the durations that balance the shards.
-  #
-  # Each file is a cached task. A pull request replays a file's earlier result when nothing
-  # that the file read has changed, and runs one replayed file again to check the cache.
-  # main never restores the cache, so it runs every file and saves the results.
-  server:
-    name: Test Server ${{ matrix.shard }}
-    needs: changes
-    if: needs.changes.outputs.server == 'true'
-    runs-on: avrea-ubuntu-24.04-1-vcpu
-    timeout-minutes: 6
-    strategy:
-      fail-fast: false
-      matrix:
-        # The cache key and the Test step name the number of shards too.
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.avrea/actions/setup
-        with:
-          chromium: "true"
-          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
-
-      # The cache does not track the Node.js version or the browser, so the key names the
-      # files that pin them.
-      - name: Resolve cache key
-        id: key
-        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of18-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
-
-      - name: Restore test results
-        if: github.event_name == 'pull_request'
-        uses: avrea-com/cache/restore@v1
-        with:
-          path: node_modules/.vite/task-cache
-          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: ${{ steps.key.outputs.prefix }}
-
-      - name: Test
-        run: vp run test:cached -- --shard ${{ matrix.shard }}/18 --verify-hits 1 apps/server
-
-      - name: Save test results
-        if: ${{ !cancelled() }}
-        uses: avrea-com/cache/save@v1
-        with:
-          path: node_modules/.vite/task-cache
-          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
-
-  # To cover another crate, add its directory to `crates`.
+  # To cover another crate, add its directory to `crates`. This job waits for `checks`
+  # because the jobs before it already fill the run's 10 places.
   rust:
     name: Rust
-    needs: changes
-    if: needs.changes.outputs.rust == 'true'
+    needs: [changes, checks]
+    if: ${{ !cancelled() && needs.changes.outputs.rust == 'true' }}
     runs-on: avrea-ubuntu-24.04-2-vcpu
     timeout-minutes: 3
     env:
