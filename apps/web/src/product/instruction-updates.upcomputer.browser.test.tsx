@@ -258,7 +258,7 @@ describe("Settings → Instructions updates", () => {
     await userEvent.click(screen.getByRole("button", { name: "Reopen" }));
     await expect.element(screen.getByRole("button", { name: "Keep mine" })).toHaveFocus();
     expect(row).toHaveAttribute("data-instruction-update", "pending");
-    expect(editor).not.toHaveFocus();
+    await expect.element(editor).not.toHaveFocus();
   });
 
   it("says an update that touches edited text waits in auto mode, and marks only real changes", async () => {

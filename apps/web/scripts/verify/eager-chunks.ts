@@ -78,7 +78,7 @@ export const verifyEagerChunks = Effect.fn("verifyEagerChunks")(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const manifestPath = yield* path.fromFileUrl(
-    new URL("../dist/.vite/manifest.json", import.meta.url),
+    new URL("../../dist/.vite/manifest.json", import.meta.url),
   );
   const raw = yield* fs
     .readFileString(manifestPath)
