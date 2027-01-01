@@ -146,6 +146,10 @@ jobs:
   # src/reactCompilerCoverage.test.ts compiles every source file one after another, which
   # takes as long as all the other mobile tests together. Three processes share its cases:
   # the last pattern matches every case that the first two do not.
+  #
+  # Vitest keeps every module that it transforms and every dependency that it bundles, under
+  # a hash of their contents. The mobile and web jobs start from the newest copy, so they
+  # repeat only the work for what changed.
   mobile:
     name: Test Mobile ${{ matrix.shard }}
     needs: changes
@@ -156,7 +160,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The Test step names the number of shards too.
+        # The cache keys and the Test step name the number of shards too.
         shard: [1, 2]
     env:
       MOBILE: vp test run --project unit --project react --exclude src/reactCompilerCoverage.test.ts
@@ -166,6 +170,12 @@ jobs:
       - uses: ./.avrea/actions/setup
         with:
           install-args: --filter=@t3tools/mobile... --filter=@t3tools/client... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Restore transformed modules
+        uses: avrea-com/cache/restore@v1
+        with:
+          path: node_modules/.vitest-cache
+          key: mobile-modules-v1-${{ matrix.shard }}of2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mobile-modules-v1-${{ matrix.shard }}of2-
       - name: Test
         working-directory: apps/mobile
         run: |
@@ -185,6 +195,11 @@ jobs:
             suites+=("Client" "vp run --filter @t3tools/client test")
           fi
           "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" "${suites[@]}"
+      - name: Save transformed modules
+        uses: avrea-com/cache/save@v1
+        with:
+          path: node_modules/.vitest-cache
+          key: mobile-modules-v1-${{ matrix.shard }}of2-${{ github.run_id }}-${{ github.run_attempt }}
 
   # The cases in TaskAgentService.v2.integration.test.ts wait for live timers one after
   # another. Four processes share them: the last pattern matches every case that the
@@ -214,9 +229,6 @@ jobs:
             "Live agents, delegation and stops" "$LIVE -t '^(a dele|Stop a|a held|after )'" \
             "Live agents, everything else" "$LIVE -t '^(?!a wait|a turn|a release|a run |a dele|Stop a|a held|after )'"
 
-  # Vitest keeps every module that it transforms and every dependency that it bundles, under
-  # a hash of their contents. A run starts from the newest copy, so it repeats only the work
-  # for what changed.
   web:
     name: Test Web ${{ matrix.shard }}
     needs: changes
