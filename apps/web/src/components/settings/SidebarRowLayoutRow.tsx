@@ -54,10 +54,7 @@ import { sidebarProviderEntriesAtom } from "../Sidebar";
 import { SidebarPointerSensor } from "../Sidebar.pointer";
 import { SidebarThreadRow } from "../sidebar/SidebarThreadRow";
 import { SidebarCompactThreadRow } from "../../sidebarThreadRow/SidebarCompactThreadRow";
-import {
-  previewThreads,
-  seededPreviewRandom,
-} from "@t3tools/client-runtime/thread-row-preview-threads";
+import { previewThreads, seededPreviewRandom } from "@t3tools/client/thread-row-preview-threads";
 
 import { cn } from "~/lib/utils";
 import { localSidebarRowLayoutSetAt } from "../../hooks/useDefaultTheme";

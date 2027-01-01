@@ -1,11 +1,11 @@
 import { foldSearchText } from "@t3tools/shared/path";
-import type { ArchivedSnapshotEntry } from "@t3tools/client-runtime/state/threads";
+import type { ArchivedSnapshotEntry } from "@t3tools/client/state/threads";
 import {
   scopeProject,
   scopeThreadShell,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   foldSearchQuery,

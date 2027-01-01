@@ -58,7 +58,7 @@ vi.mock(import("../markdown/wordsHast"), async (original) => {
 });
 
 const modelMentionScans = vi.hoisted(() => ({ count: 0 }));
-vi.mock(import("@t3tools/client-runtime/composer-model-mentions"), async (original) => {
+vi.mock(import("@t3tools/client/composer-model-mentions"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -216,7 +216,7 @@ const readAloudMath = vi.hoisted(() => ({
   words: undefined as ((tex: string) => string | undefined) | undefined,
 }));
 vi.mock(import("../speech/readAloud"), async () => {
-  const { createReadAloudController } = await import("@t3tools/client-runtime/read-aloud");
+  const { createReadAloudController } = await import("@t3tools/client/read-aloud");
   return {
     warmReadAloud: () => {},
     readAloudController: createReadAloudController(

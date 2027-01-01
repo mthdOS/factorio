@@ -1,6 +1,6 @@
 import { msg } from "gt-react";
-import { MarkedText, translatableMessage } from "@t3tools/client-runtime/errors";
-import { DpopProof } from "@t3tools/client-runtime/relay";
+import { MarkedText, translatableMessage } from "@t3tools/client/errors";
+import { DpopProof } from "@t3tools/client/relay";
 import { computeDpopJwkThumbprint, DpopPublicJwk } from "@t3tools/shared/dpop";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";

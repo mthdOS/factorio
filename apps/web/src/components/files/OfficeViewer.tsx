@@ -1,6 +1,6 @@
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
 /* oxlint-disable react/no-array-index-key -- Spreadsheet rows and columns retain their source positions. */
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachments";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import type { OfficePreviewKind } from "@t3tools/shared/filePreview";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";

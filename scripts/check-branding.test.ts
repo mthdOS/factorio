@@ -220,8 +220,7 @@ describe("check-branding strict scan", () => {
           "const home = env.T3CODE_HOME; // T3 owns it",
           "const id = resolveT3Home(T3_HOME);",
         ].join("\n"),
-        "packages/client-runtime/src/work-log/rows.ts":
-          'const key = "List\\nListed\\nT3 threads";\n',
+        "packages/client/src/work-log/rows.ts": 'const key = "List\\nListed\\nT3 threads";\n',
         "apps/server/src/workflows/WorkflowRuntime.ts":
           'const hint = "Call T3.workflow at the top of the file.";\n',
         "apps/web/src/lib/themes.ts": 'const example = "Sort by T3 score";\n',
@@ -229,14 +228,14 @@ describe("check-branding strict scan", () => {
     ).toEqual([
       'apps/server/src/provider/signInPage.ts:2: T3 text "T3 Code"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
       'apps/server/src/provider/signInPage.ts:3: T3 text "T3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
-      'packages/client-runtime/src/work-log/rows.ts:1: T3 text "T3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
+      'packages/client/src/work-log/rows.ts:1: T3 text "T3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
     ]);
   });
 
   it("reports upstream's npm package as a command in shipped source", () => {
     expect(
       scan({
-        "packages/client-runtime/src/preview/setup.ts": [
+        "packages/client/src/preview/setup.ts": [
           "// Upstream runs npx t3 here.",
           'const command = "sudo npx t3 browser setup";',
           "const pair = `npx -y t3@${version} pair`;",
@@ -244,8 +243,8 @@ describe("check-branding strict scan", () => {
         "scripts/try-upstream.ts": 'const command = "npx t3 serve";\n',
       }),
     ).toEqual([
-      'packages/client-runtime/src/preview/setup.ts:2: T3 text "npx t3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
-      'packages/client-runtime/src/preview/setup.ts:3: T3 text "npx -y t3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
+      'packages/client/src/preview/setup.ts:2: T3 text "npx t3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
+      'packages/client/src/preview/setup.ts:3: T3 text "npx -y t3"; fix it or add an exception to scripts/lib/branding-exceptions.ts',
     ]);
   });
 

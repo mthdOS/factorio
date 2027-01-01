@@ -1,4 +1,4 @@
-import { projectEntryPath, projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
 import { contextMenuSourceOf } from "../../contextMenuSource";
 
 import { RefreshIcon } from "~/components/ui/refresh-icon";
@@ -10,7 +10,7 @@ import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
 import type { ProjectEntry } from "@t3tools/contracts/project";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise } from "@t3tools/client/state/runtime";
 import { serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
 import { resolveEventKeys } from "@t3tools/shared/keybindingMatching";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

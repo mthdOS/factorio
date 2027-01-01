@@ -41,7 +41,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpServer from "effect/http/HttpServer";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { applyOrchestrationV2ProjectionEvent } from "../../../../packages/client-runtime/src/state/orchestrationV2Projection.ts";
+import { applyOrchestrationV2ProjectionEvent } from "../../../../packages/client/src/state/orchestrationV2Projection.ts";
 import { ProviderWorkspaceMissingError } from "../provider/Errors.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";

@@ -1,6 +1,6 @@
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
+import { toServerClock } from "@t3tools/client/clock";
+import { deriveThreadTitleSeed } from "@t3tools/client/operations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
 import { mSource, getMessages, msg, plural, part } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
@@ -42,16 +42,16 @@ import {
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
 import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktreeSetup";
-import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { turnChanges } from "@t3tools/client-runtime/state/thread-repositories";
-import { COMPACT_COMMAND_PATTERN } from "@t3tools/client-runtime/state/context-window";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
+import { turnChanges } from "@t3tools/client/state/thread-repositories";
+import { COMPACT_COMMAND_PATTERN } from "@t3tools/client/state/context-window";
 import * as Option from "effect/Option";
 import {
   describeError,
   plainErrorSentence,
   sanitizeThreadErrorMessage,
   translatableError,
-} from "@t3tools/client-runtime/errors";
+} from "@t3tools/client/errors";
 import type { SetStateAction } from "react";
 import {
   applyClaudePromptEffortPrefix,
@@ -65,14 +65,11 @@ import type {
   ThreadRunSummary,
   ThreadStructure,
   ThreadStructureRuntime,
-} from "@t3tools/client-runtime/state/shell";
-import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
+} from "@t3tools/client/state/shell";
+import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import {
-  squashAtomCommandFailure,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { squashAtomCommandFailure, type AtomCommandResult } from "@t3tools/client/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
 import { videoMimeType } from "@t3tools/shared/video";
 import {
@@ -80,7 +77,7 @@ import {
   codexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
 } from "@t3tools/shared/codexArtifactTemplates";
-import { presentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { presentThreadShell } from "@t3tools/client/state/shell";
 import {
   type ChatMessage,
   isFileAttachment,
@@ -111,13 +108,13 @@ import {
   formatInlineContextReference,
   removeInlineContextReference,
   stripInlineContextReferences,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/inline-context-references";
 import {
   previewAnnotationContextLabel,
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@t3tools/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@t3tools/client/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -395,7 +392,7 @@ export {
   holdWorktreeSetupSnapshot,
   resolveVisibleWorktreeSetup,
   type HeldWorktreeSetup,
-} from "@t3tools/client-runtime/worktree-setup";
+} from "@t3tools/client/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -1391,7 +1388,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@t3tools/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@t3tools/client/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

@@ -1,4 +1,4 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { canBecomeBotChat } from "@t3tools/tasks-client/bots/bots";
 import { msg } from "gt-react";
 import { readThreadShell } from "../../../../apps/web/src/state/entities.ts";

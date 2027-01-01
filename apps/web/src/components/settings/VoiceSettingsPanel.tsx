@@ -1,6 +1,6 @@
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
 import { ReadAloudSettingsSection } from "./ReadAloudSettingsSection";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -15,8 +15,8 @@ import {
   unloadEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/voice-input";
+import type { PreparedConnection } from "@t3tools/client/connection";
 import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { VoiceShortcutMode } from "@t3tools/contracts/settings";

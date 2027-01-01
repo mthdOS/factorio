@@ -111,7 +111,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   applyShellStreamEvents,
   mergeShellSnapshotProjects,
-} from "../../../packages/client-runtime/src/state/shellReducer.ts";
+} from "../../../packages/client/src/state/shellReducer.ts";
 import * as Statement from "effect/sql/Statement";
 
 import { layerTestAnalytics, makeTestAnalytics } from "../testkit/AnalyticsFixtures.ts";
@@ -119,7 +119,7 @@ import { AnalyticsService } from "./telemetry/AnalyticsService.ts";
 import {
   applyThreadStreamItem,
   initialThreadStreamState,
-} from "../../../packages/client-runtime/src/state/threadStream.ts";
+} from "../../../packages/client/src/state/threadStream.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
 import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";

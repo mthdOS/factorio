@@ -1,13 +1,13 @@
-import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { pastedSecretReferenceFiles } from "@t3tools/client/secret-request";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@t3tools/client/environment";
 import {
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryPath,
   projectSubdirectory,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@t3tools/client/operations/projects";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";

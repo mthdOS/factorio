@@ -1,17 +1,17 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import {
   editHeldPullRequestListEntries,
   pullRequestHostAnswer,
   pullRequestPendingEditsAtom,
   pullRequestPendingEditsFor,
-} from "@t3tools/client-runtime/state/pull-requests";
+} from "@t3tools/client/state/pull-requests";
 import { RegistryContext, useAtomMount, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
 import {
   executeAtomQuery,
   isAwaitingAnswer,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PullRequestDiffStat, PullRequestListInput } from "@t3tools/contracts/pullRequest";
 import * as Cause from "effect/Cause";

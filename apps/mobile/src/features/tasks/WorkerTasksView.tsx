@@ -1,6 +1,6 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { useNavigation } from "@react-navigation/native";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { WHOLE_LIST } from "@t3tools/tasks-client/state/taskListStore";
 import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/taskPages";

@@ -1,11 +1,11 @@
 /* oxlint-disable t3code/no-native-title-tooltip -- ported V1 Tasks UI; moves to Tooltip with the product UI phase. */
 import { useMemo } from "react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { TaskAgentRun } from "@t3tools/tasks-contracts/v1";
 import { useGT, useMessages } from "gt-react";
 
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { cn } from "../../../../apps/web/src/lib/utils.ts";
 import { taskRunPresentation } from "./taskRunPresentation.ts";
 import { useOmittedThreadShell } from "./useOmittedThreadShell.ts";

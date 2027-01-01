@@ -5,7 +5,7 @@ import {
   savedProviderInstanceRow,
   startProviderInstanceSave,
   trackProviderInstance,
-} from "@t3tools/client-runtime/provider-instance-saves";
+} from "@t3tools/client/provider-instance-saves";
 import {
   buildProviderInstanceOverridePatch,
   canWriteProviderOverride,
@@ -14,7 +14,7 @@ import {
   providerInstanceFailureText,
   removedInstanceManagedAgent,
   settleProviderInstanceSave,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@t3tools/client/provider-instance-settings";
 import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {

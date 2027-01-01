@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { MULTIPLE_ACCOUNTS_FAQ_URL } from "@t3tools/client-runtime/new-provider";
+import { MULTIPLE_ACCOUNTS_FAQ_URL } from "@t3tools/client/new-provider";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { T, Var } from "gt-react";

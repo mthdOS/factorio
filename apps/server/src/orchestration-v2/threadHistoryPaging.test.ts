@@ -1266,7 +1266,7 @@ describe("threadHistoryPaging", () => {
       ...Array.from({ length: 155 }, (_, offset) => workItem(169 + offset)),
       assistantMsg(
         324,
-        "Final summary with full verification details across server, contracts, client-runtime, web, and mobile surfaces after verifying edge case B and checking all backward compatibility paths.",
+        "Final summary with full verification details across server, contracts, client, web, and mobile surfaces after verifying edge case B and checking all backward compatibility paths.",
       ),
     ];
 
@@ -1447,7 +1447,7 @@ describe("threadHistoryPaging", () => {
       assistantRow(
         156,
         "msg-pre-steer",
-        "Finished the full implementation across server, contracts, and client-runtime layers and verified that legacy wire behavior remains completely unchanged.",
+        "Finished the full implementation across server, contracts, and client layers and verified that legacy wire behavior remains completely unchanged.",
       ),
       typedRow(157, "system_notice"),
       typedRow(158, "todo_list"),

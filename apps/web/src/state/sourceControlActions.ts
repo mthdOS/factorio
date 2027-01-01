@@ -4,12 +4,12 @@ import type {
   AtomCommandFailure,
   AtomCommandResult,
   AtomCommandSuccess,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import {
   VcsActionUnavailableError,
   type VcsActionOperation,
   type RunVcsStackedActionInput,
-} from "@t3tools/client-runtime/state/vcs";
+} from "@t3tools/client/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,

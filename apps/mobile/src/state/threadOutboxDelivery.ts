@@ -1,21 +1,18 @@
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import { trimMessageText } from "@t3tools/shared/model";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Dialog from "../components/ui/Dialog";
-import {
-  type EnvironmentProject,
-  type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+import { type EnvironmentProject, type EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   awaitAtomResult,
   reportAtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client-runtime/state/threads";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
+} from "@t3tools/client/state/runtime";
+import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client/state/threads";
+import { deriveThreadTitleSeed } from "@t3tools/client/operations";
+import { managedRuntimeModeDenial } from "@t3tools/client/contract-labels";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import { CommandId, MessageId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";

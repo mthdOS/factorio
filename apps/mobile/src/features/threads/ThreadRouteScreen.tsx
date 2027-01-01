@@ -1,18 +1,18 @@
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import * as Dialog from "../../components/ui/Dialog";
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import { type EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { type EnvironmentConnectionPhase } from "@t3tools/client/connection";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { useRememberThreadProject } from "./useRememberThreadProject";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";
 import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
 import { buildProjectThreadStartTurnInput } from "../../lib/projectThreadStartTurn";
 import { armAgentAwarenessLiveActivityForLocalWork } from "../agent-awareness/remoteRegistration";
 import { useWorktreeSetup } from "./use-worktree-setup";
-import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import { AppBar, type AppBarMenuItem } from "../../components/ui/AppBar";
-import { resolveThreadRequest } from "@t3tools/client-runtime/state/thread-status";
-import { threadHandoffClosesComposer } from "@t3tools/client-runtime/state/peerLinks";
+import { resolveThreadRequest } from "@t3tools/client/state/thread-status";
+import { threadHandoffClosesComposer } from "@t3tools/client/state/peerLinks";
 import {
   StackActions,
   useIsFocused,
@@ -69,7 +69,7 @@ import { scopedThreadKey } from "../../lib/scopedEntities";
 import { useDelayedStatus } from "../../lib/useDelayedStatus";
 import { useStableCallback } from "../../lib/useStableCallback";
 import { connectionRetryLabel } from "./floating-working-status";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { useQuietThreadShell } from "../../state/entities";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
 import { connectionTone } from "../connection/connectionTone";
@@ -79,10 +79,7 @@ import { useEnvironmentPresentation } from "../../state/presentation";
 import { useRemoteEnvironmentRuntime } from "../../state/use-remote-environment-registry";
 import { useKnownTerminalSessions } from "../../state/use-terminal-session";
 import { uuidv4 } from "../../lib/uuid";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import {
   useQuietVisibleTurnItemsValue,
@@ -117,21 +114,15 @@ import { useSelectedThreadRequests } from "../../state/use-selected-thread-reque
 import { useSelectedThreadWorktree } from "../../state/use-selected-thread-worktree";
 import { useMissingWorkspace } from "./useThreadWorkspace";
 import { useThreadComposerState } from "../../state/use-thread-composer-state";
-import type {
-  ThreadStructure,
-  ThreadStructureVisibleTurnItem,
-} from "@t3tools/client-runtime/state/models";
-import { resolveMergeBackTargetThreadId } from "@t3tools/client-runtime/state/thread-relationships";
-import { resolveProjectDisplayTitle } from "@t3tools/client-runtime/state/project-grouping";
-import { scratchProjectDefaultLabel } from "@t3tools/client-runtime/state/scratch-project-title";
-import {
-  type EnvironmentProject,
-  SYNCING_SHOW_DELAY_MS,
-} from "@t3tools/client-runtime/state/shell";
-import { resolveLatestMergeBackRun } from "@t3tools/client-runtime/state/thread-workflows";
+import type { ThreadStructure, ThreadStructureVisibleTurnItem } from "@t3tools/client/state/models";
+import { resolveMergeBackTargetThreadId } from "@t3tools/client/state/thread-relationships";
+import { resolveProjectDisplayTitle } from "@t3tools/client/state/project-grouping";
+import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-project-title";
+import { type EnvironmentProject, SYNCING_SHOW_DELAY_MS } from "@t3tools/client/state/shell";
+import { resolveLatestMergeBackRun } from "@t3tools/client/state/thread-workflows";
 import { threadEnvironment, unconfirmedEnvironmentAtom } from "../../state/threads";
-import { threadErrorText, type ThreadSyncError } from "@t3tools/client-runtime/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+import { threadErrorText, type ThreadSyncError } from "@t3tools/client/state/threads";
+import { workspacePreparationRetryRunIds } from "@t3tools/client/state/turn-item-presentation";
 import { useProjects, useSideChats } from "../../state/entities";
 import { useMobileProjectGroupingSettings } from "../../state/project-grouping";
 import {
@@ -157,7 +148,7 @@ import {
   threadUnavailableReason,
   type ThreadUnavailableReason,
 } from "./thread-route-hydration";
-import { resumeThread } from "@t3tools/client-runtime/state/resume-thread";
+import { resumeThread } from "@t3tools/client/state/resume-thread";
 import { ArtifactPrefetcher } from "../artifacts/ArtifactPrefetcher";
 import { ChatThreadHeader } from "../side-panel/ChatThreadHeader";
 import { BotChatPanelSource } from "../bots/chat/BotChatPanelLayer";

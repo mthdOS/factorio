@@ -25,7 +25,7 @@ import { ALL_PROJECTS_ROW_KEY } from "./sidebarProjects.logic";
 // The whole app on the in-process environment of test/fakeEnvironment.ts, as in
 // test/appScenarios.renders.tsx: the Projects section filters upstream's thread list,
 // whose route reveal can widen the scope again, so only the real Sidebar shows a pick stick.
-vi.mock("../../../../packages/client-runtime/src/connection/driver.ts", async (importOriginal) => {
+vi.mock("../../../../packages/client/src/connection/driver.ts", async (importOriginal) => {
   const [actual, { fakeDriver }, Layer] = await Promise.all([
     importOriginal<{ readonly ConnectionDriver: Context.Key<unknown, FakeDriver> }>(),
     import("../../test/fakeEnvironment"),

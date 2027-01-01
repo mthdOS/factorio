@@ -1,6 +1,6 @@
-import { resolveThreadProviderStack } from "@t3tools/client-runtime/state/models";
-import { resolveThreadCurrentPullRequestLink } from "@t3tools/client-runtime/thread-pull-requests";
-import type { SidebarRowToken } from "@t3tools/client-runtime/thread-row-layout";
+import { resolveThreadProviderStack } from "@t3tools/client/state/models";
+import { resolveThreadCurrentPullRequestLink } from "@t3tools/client/thread-pull-requests";
+import type { SidebarRowToken } from "@t3tools/client/thread-row-layout";
 import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
 import { n, part, plural, useGT, useMessages } from "gt-react";
 import { BotIcon, GitBranchIcon } from "lucide-react";

@@ -1,4 +1,4 @@
-import { isUsageSourceUrl, usageSourceId } from "@t3tools/client-runtime/usage-sources";
+import { isUsageSourceUrl, usageSourceId } from "@t3tools/client/usage-sources";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SecretReference } from "@t3tools/contracts/secretReference";
 import type { UnifiedSettings } from "@t3tools/contracts/settings";

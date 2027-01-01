@@ -1,26 +1,23 @@
-import { createListedThreadGroupsCache } from "@t3tools/client-runtime/state/thread-groups";
+import { createListedThreadGroupsCache } from "@t3tools/client/state/thread-groups";
 import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadGroupHeadingPermissions,
   threadListRowsAreEqual,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 import { useGT, useMessages } from "gt-react-native";
 import { useActiveNewTask } from "../../state/active-new-task";
 import { ThreadUndoNotice } from "../home/ThreadUndoNotice";
 import { useAndroidControlSizing } from "../../components/ui/useAndroidControlSizing";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
+import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
 import { useAndroidFloatingTabs } from "../settings/appearance/AppearancePreferencesProvider";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { threadSearchMatchKey } from "@t3tools/client/state/thread-search";
 import {
   exitThreadSelection,
   IDLE_THREAD_SELECTION,
   type ThreadSelectionState,
-} from "@t3tools/client-runtime/state/thread-selection";
+} from "@t3tools/client/state/thread-selection";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/productFlags";
 import type { OpenThread } from "../home/HostPressurePill";
 import type { LegendListRef } from "@legendapp/list/react-native";

@@ -3,11 +3,8 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { VcsStatusResult } from "@t3tools/contracts/git";
 import type { ThreadLinkedPullRequest } from "@t3tools/contracts/threadPullRequest";
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { scopedThreadKey } from "@t3tools/client/environment";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { useMessages, msg } from "gt-react";
 import { useEffectEvent, useEffect, useRef } from "react";
 

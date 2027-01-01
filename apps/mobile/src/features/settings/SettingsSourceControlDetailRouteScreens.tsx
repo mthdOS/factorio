@@ -4,11 +4,11 @@ import {
   hasIssueTrackerTeams,
   issueTrackerBindings,
   issueTrackerSummary,
-} from "@t3tools/client-runtime/state/issue-trackers";
+} from "@t3tools/client/state/issue-trackers";
 import {
   sourceControlClients,
   sourceControlProviderSummary,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";

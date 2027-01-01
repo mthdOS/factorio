@@ -14,18 +14,15 @@ import {
   type SecretRequestItem,
   type SecretRequestReply,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/secret-request";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
 import type { SecretProviderId } from "@t3tools/contracts/secretReference";
 import type { ServerSettings } from "@t3tools/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
 import { T, useGT, useMessages } from "gt-react";
 import {
   ArrowUpRightIcon,

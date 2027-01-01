@@ -23,11 +23,8 @@ import { CSS } from "@dnd-kit/utilities";
 import { useLocation, useNavigate, useParams } from "@tanstack/react-router";
 import { ArchiveIcon, PlusIcon, SettingsIcon } from "lucide-react";
 import { useGT, useMessages } from "gt-react";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { BOTS_RPC_METHODS, type Bot } from "@t3tools/tasks-contracts/v1";

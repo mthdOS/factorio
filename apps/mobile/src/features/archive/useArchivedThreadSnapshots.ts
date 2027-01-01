@@ -3,7 +3,7 @@ import {
   type ArchivedSnapshotEntry,
   createArchivedThreadSnapshotsAtomFamily,
   makeArchivedThreadsEnvironmentKey,
-} from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/threads";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useMemo } from "react";
 

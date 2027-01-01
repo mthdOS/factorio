@@ -1,6 +1,6 @@
 import { PermissionChecklist, PermissionContinueButton } from "../permissions/PermissionChecklist";
 import { usePermissionStatus } from "../permissions/usePermissionStatus";
-import { browserImportFailureMessage } from "@t3tools/client-runtime/contract-labels";
+import { browserImportFailureMessage } from "@t3tools/client/contract-labels";
 import type {
   BROWSER_IMPORT_FAILURE_COPY,
   BrowserImportSource,

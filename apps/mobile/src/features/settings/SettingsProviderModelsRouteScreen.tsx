@@ -3,12 +3,12 @@ import {
   type CustomModelMode,
   supportsCustomModels,
   withCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
+} from "@t3tools/client/custom-model-editor";
 import {
   classifyProviderEnvironmentAccess,
   providerEnvironmentUnavailableText,
   resolveRemoteOperateAccess,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@t3tools/client/provider-instance-settings";
 import {
   favoriteModelPatch,
   forgetModelPatch,
@@ -19,7 +19,7 @@ import {
   orderModelsPatch,
   providerModelCounts,
   providerModelsNote,
-} from "@t3tools/client-runtime/provider-models";
+} from "@t3tools/client/provider-models";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { StaticScreenProps } from "@react-navigation/native";

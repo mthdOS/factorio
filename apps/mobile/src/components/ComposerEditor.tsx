@@ -1,15 +1,15 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { providerSkillHasFile } from "@t3tools/client-runtime/providerSkills";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { providerSkillHasFile } from "@t3tools/client/providerSkills";
 import {
   pastedSecretReferenceFiles,
   secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+} from "@t3tools/client/secret-request";
 import * as Dialog from "./ui/Dialog";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ComposerContextId } from "@t3tools/contracts/composerContext";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { useMessages, T, useGT, plural, part } from "gt-react-native";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import { Platform } from "react-native";

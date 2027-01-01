@@ -1,9 +1,6 @@
-import {
-  configuredSecretSources,
-  secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import { getCloudSpeechKeys, setCloudSpeechKey } from "@t3tools/client-runtime/voice-input";
+import { configuredSecretSources, secretRequestReference } from "@t3tools/client/secret-request";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
+import { getCloudSpeechKeys, setCloudSpeechKey } from "@t3tools/client/voice-input";
 import { AuthOrchestrationOperateScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import { READ_ALOUD_LABELS, type CloudSpeechSynthesisProvider } from "@t3tools/contracts/readAloud";
 import type { SecretProviderId } from "@t3tools/contracts/secretReference";

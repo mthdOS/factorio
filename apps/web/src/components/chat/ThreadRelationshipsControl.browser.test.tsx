@@ -114,7 +114,7 @@ vi.mock(import("../../state/use-atom-command"), () => ({
       : AsyncResult.failure(Cause.fail(new Error("Connection lost")))) as never,
 }));
 
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 
 import { render } from "../../../test/render";
 import { isMacPlatform } from "../../lib/utils";

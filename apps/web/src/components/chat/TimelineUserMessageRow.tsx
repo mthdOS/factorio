@@ -1,4 +1,4 @@
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
+import type { ProviderMentionSkill } from "@t3tools/client/providerSkills";
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
 import { filePreviewKind } from "@t3tools/shared/filePreview";
@@ -15,12 +15,12 @@ import {
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import type { OrchestrationV2LinkedSender } from "@t3tools/contracts/orchestrationV2";
 import { isThreadMoveMessage } from "@t3tools/contracts/orchestratorMcp";
-import { messageSenderReference, threadReferenceRef } from "@t3tools/client-runtime/thread-origin";
+import { messageSenderReference, threadReferenceRef } from "@t3tools/client/thread-origin";
 import {
   resolveUserMessageDelivery,
   resolveUserMessagePresentation,
   splitUserMessageFileQuotes,
-} from "@t3tools/client-runtime/user-message";
+} from "@t3tools/client/user-message";
 import { Link } from "@tanstack/react-router";
 import { SideThreadsOpenContext } from "../../hooks/useSideThreadTrigger";
 import { useThreadTitle } from "../../state/threadTitles";
@@ -105,7 +105,7 @@ import {
   OwnerMessageAuthorContext,
   TimelineRowTimestamp,
 } from "./TimelineRowParts";
-import { linkPastedSecretReferences } from "@t3tools/client-runtime/secret-request";
+import { linkPastedSecretReferences } from "@t3tools/client/secret-request";
 import { SavedSecretChip } from "./SavedSecretChip";
 import { UserMessageContextReferenceChip } from "./UserMessageContextChips";
 import {

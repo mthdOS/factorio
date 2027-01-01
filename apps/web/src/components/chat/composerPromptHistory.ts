@@ -1,5 +1,5 @@
 import "../../composer-markdown-math";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+import { resolveUserMessagePresentation } from "@t3tools/client/user-message";
 import {
   EnvironmentContextRecord,
   ThreadContextRecord,
@@ -17,7 +17,7 @@ import {
 import { restoreTrailingTokenSpace } from "@t3tools/shared/composerInlineTokens";
 import { trimMessageText } from "@t3tools/shared/model";
 import * as Schema from "effect/Schema";
-import { collectComposerPromptInlineTokens } from "@t3tools/client-runtime/composer-editor/mentions";
+import { collectComposerPromptInlineTokens } from "@t3tools/client/composer-editor/mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 
 const CLAUDE_ULTRATHINK_PREFIX = "Ultrathink:\n";

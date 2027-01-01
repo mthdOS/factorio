@@ -1,5 +1,5 @@
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { providerStatusText } from "@t3tools/client-runtime/provider-status-text";
+import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
+import { providerStatusText } from "@t3tools/client/provider-status-text";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { isManagedDriverAllowed } from "@t3tools/contracts/managedPolicy";

@@ -89,8 +89,8 @@ test("the rendered table preserves global order and exposes accessible isolated 
         // gt-react 12 serves Node its server entry, which has no setLocale or getLocale.
         "gt-react": "gt-react/testing",
         "~": NodeURL.fileURLToPath(new URL("../../../../apps/web/src", import.meta.url)),
-        "@t3tools/client-runtime/environment": NodeURL.fileURLToPath(
-          new URL("../../../../packages/client-runtime/src/environment/index.ts", import.meta.url),
+        "@t3tools/client/environment": NodeURL.fileURLToPath(
+          new URL("../../../../packages/client/src/environment/index.ts", import.meta.url),
         ),
         "@pierre/words/core": NodeURL.fileURLToPath(
           new URL("../../../../apps/web/node_modules/@pierre/words/dist/core.js", import.meta.url),

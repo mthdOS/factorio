@@ -1,10 +1,7 @@
 import { StackActions, useFocusEffect, useRoute } from "@react-navigation/native";
 import { useAtomValue } from "@effect/atom-react";
 import { useCallback, useEffect, useRef } from "react";
-import {
-  voiceInputBlocksSubmission,
-  type VoiceInputState,
-} from "@t3tools/client-runtime/voice-input";
+import { voiceInputBlocksSubmission, type VoiceInputState } from "@t3tools/client/voice-input";
 
 import type { ComposerEditorSelection } from "../../components/ComposerEditor";
 import { rootNavigationRef } from "../../lib/rootNavigation";

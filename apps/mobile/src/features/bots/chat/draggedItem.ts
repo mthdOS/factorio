@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
 import { taskTitleCitation } from "@t3tools/shared/taskTitleCitation";
 import { artifactMarkdownLink } from "@t3tools/tasks-contracts/v1";

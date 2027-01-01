@@ -14,7 +14,7 @@ import type { ReviewCommentContext } from "../../reviewCommentContext";
 import {
   getOrCreateComposerDraftPayloads,
   markComposerDraftMounted,
-} from "@t3tools/client-runtime/composer-editor/draft-history-cache";
+} from "@t3tools/client/composer-editor/draft-history-cache";
 import { isQueuedFileAttachment, isQueuedImageAttachment } from "./queuedMessageEdit";
 
 interface RetainedPreviewAnnotation {

@@ -13,8 +13,8 @@ import {
   resolveModifiedTerminalInput,
   type HostPlatform,
   type PendingModifier,
-} from "@t3tools/client-runtime/mobile-terminal-input";
-import { type KnownTerminalSession } from "@t3tools/client-runtime/state/terminal";
+} from "@t3tools/client/mobile-terminal-input";
+import { type KnownTerminalSession } from "@t3tools/client/state/terminal";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";

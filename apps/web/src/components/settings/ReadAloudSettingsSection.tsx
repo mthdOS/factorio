@@ -1,6 +1,6 @@
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { plural, part, T, useGT, useLocale, Var } from "gt-react";
 import * as Option from "effect/Option";
@@ -14,8 +14,8 @@ import {
   linkSpeechSynthesisModels,
   removeSpeechSynthesisModel,
   speechModelDownloadErrorDetail,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/voice-input";
+import type { PreparedConnection } from "@t3tools/client/connection";
 import { AuthFilesystemReadScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {

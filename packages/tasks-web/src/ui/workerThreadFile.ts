@@ -1,4 +1,4 @@
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+import { mediaFileReference } from "@t3tools/client/media-reference";
 
 /**
  * The path a worker thread's right panel opens. Inside the thread's workspace it is relative, as

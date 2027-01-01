@@ -1,20 +1,20 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import {
   threadGroupPinnable,
   threadGroupPullRequestCount,
   threadGroups,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@t3tools/client/state/thread-groups";
 import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@t3tools/client-runtime/state/thread-settled";
+} from "@t3tools/client/state/thread-settled";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   type ThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-status";
+} from "@t3tools/client/state/thread-status";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";

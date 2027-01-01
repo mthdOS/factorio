@@ -1,6 +1,6 @@
 import { ProjectId } from "@t3tools/contracts/baseSchemas";
 import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestrationV2";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef } from "@t3tools/client/environment";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import { expect, it, vi } from "vite-plus/test";
@@ -22,7 +22,7 @@ import {
 import { openApp } from "../../test/openApp";
 
 // oxlint-disable-next-line t3code/no-mock-soup-in-tests -- the socket is the only fake layer; the app has no other seam for it
-vi.mock("../../../../packages/client-runtime/src/connection/driver.ts", async (importOriginal) => {
+vi.mock("../../../../packages/client/src/connection/driver.ts", async (importOriginal) => {
   const [actual, { fakeDriver }, Layer] = await Promise.all([
     importOriginal<{ readonly ConnectionDriver: Context.Key<unknown, FakeDriver> }>(),
     import("../../test/fakeEnvironment"),

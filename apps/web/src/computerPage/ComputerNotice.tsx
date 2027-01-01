@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText } from "@t3tools/client-runtime/connection";
-import { hostPressureExplanation } from "@t3tools/client-runtime/host-pressure-dismissals";
+import { connectionErrorText } from "@t3tools/client/connection";
+import { hostPressureExplanation } from "@t3tools/client/host-pressure-dismissals";
 import {
   hostPressureWarningKinds,
   type HostPressure,

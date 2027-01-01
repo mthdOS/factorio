@@ -1,9 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  parseScopedThreadKey,
-  scopeThreadRef,
-  scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey, scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
 import { type EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { PreviewEvent, PreviewListResult } from "@t3tools/contracts/preview";

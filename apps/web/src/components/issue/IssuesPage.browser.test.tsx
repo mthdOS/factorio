@@ -6,7 +6,7 @@ import {
   type IssueListInput,
   type IssueListResult,
 } from "@t3tools/contracts/issue";
-import type { WorkspaceEnvironment } from "@t3tools/client-runtime/state/workspace";
+import type { WorkspaceEnvironment } from "@t3tools/client/state/workspace";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

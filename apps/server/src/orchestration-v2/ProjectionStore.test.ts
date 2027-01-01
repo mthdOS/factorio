@@ -13343,7 +13343,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
           const preSteerItem = yield* emitMessage(
             preSteerMsgId,
             "assistant",
-            "Completed the first pass across server and client-runtime projections, and verified that all existing wire invariants remain intact before handling follow-ups.",
+            "Completed the first pass across server and client projections, and verified that all existing wire invariants remain intact before handling follow-ups.",
           );
           yield* emitMessage(steerMsgId, "user", "Also check the follow-up case", "steer");
           const finalItem = yield* emitMessage(

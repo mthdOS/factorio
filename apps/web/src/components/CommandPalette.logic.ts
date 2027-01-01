@@ -1,5 +1,5 @@
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
-import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
+import { plainErrorSentence } from "@t3tools/client/errors";
+import { resolveThreadActivityTimestamp } from "@t3tools/client/state/thread-sort";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,
@@ -18,7 +18,7 @@ import {
   filterSearchableThreads,
   insertLead,
   threadSearchSubject,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@t3tools/client/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import type { DraftId } from "../composerDraftStore";
 import type { ShortcutMatchContext } from "../keybindings";
@@ -28,7 +28,7 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@t3tools/client/operations/projects";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef, EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import type { FilesystemBrowseEntry } from "@t3tools/contracts/filesystem";
@@ -40,12 +40,12 @@ import type {
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
 } from "@t3tools/contracts/sourceControl";
-import { filterFilesystemBrowseEntries } from "@t3tools/client-runtime/state/filesystem";
+import { filterFilesystemBrowseEntries } from "@t3tools/client/state/filesystem";
 import { type ReactNode } from "react";
 import { isProductFeatureShown } from "../product/productFlags";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import type { Project, SidebarThreadSummary, Thread } from "../types";
 
 export const RECENT_THREAD_LIMIT = 12;

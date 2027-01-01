@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useMessages, msg } from "gt-react";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
@@ -18,9 +18,9 @@ import type { MessageResolver } from "~/i18n/messages";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { useFilesystemReadAccess } from "~/state/filesystem";
 import { projectEnvironment } from "~/state/projects";
-import type { OptimisticProjectFile } from "@t3tools/client-runtime/state/projects";
+import type { OptimisticProjectFile } from "@t3tools/client/state/projects";
 import { useProjectPathSearch } from "~/state/queries";
-import { revisionedQuery } from "@t3tools/client-runtime/state/revisionedQuery";
+import { revisionedQuery } from "@t3tools/client/state/revisionedQuery";
 import { fileContentRevision } from "@t3tools/shared/fileContentRevision";
 
 const EMPTY_PROJECT_FILE_PATH = "";

@@ -1,4 +1,4 @@
-import { deadlineAfter } from "@t3tools/client-runtime/clock";
+import { deadlineAfter } from "@t3tools/client/clock";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useState } from "react";
 

@@ -6,14 +6,14 @@ import {
   connectionRouteLabelText,
   connectionRoutes,
   routeHttpBaseUrl,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import {
   ANOTHER_ADDRESS,
   linkableMachines,
   offersLinkedEnvironments,
-} from "@t3tools/client-runtime/link-request";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import type { PeerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+} from "@t3tools/client/link-request";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import type { PeerLinkHealth } from "@t3tools/client/state/peerLinks";
 import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
@@ -123,7 +123,7 @@ import {
   worseLinkHealth,
   zoomFleetView,
   nextFleetNode,
-} from "@t3tools/client-runtime/environments-map";
+} from "@t3tools/client/environments-map";
 import {
   AccessMeter,
   accessLevel,

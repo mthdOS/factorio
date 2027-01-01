@@ -1,5 +1,5 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { safeErrorLogAttributes } from "@t3tools/client-runtime/errors";
+import { safeErrorLogAttributes } from "@t3tools/client/errors";
 import * as Effect from "effect/Effect";
 import * as Atom from "effect/reactivity/Atom";
 

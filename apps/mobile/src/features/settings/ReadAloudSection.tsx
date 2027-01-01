@@ -26,7 +26,7 @@ import {
   removeSpeechSynthesisModel,
   setCloudSpeechKey,
   speechModelDownloadErrorDetail,
-} from "@t3tools/client-runtime/voice-input";
+} from "@t3tools/client/voice-input";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { saveMobilePreferences } from "../../state/preferences";
 import { useAtomCommand } from "../../state/use-atom-command";

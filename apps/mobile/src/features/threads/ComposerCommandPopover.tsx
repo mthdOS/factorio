@@ -1,7 +1,7 @@
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@t3tools/client/providerSkills";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PullRequestContextMetadata } from "@t3tools/contracts/composerContext";
 import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";

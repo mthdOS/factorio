@@ -10,9 +10,9 @@ import { find, html as htmlSchema, svg as svgSchema } from "property-information
 import { resolveCodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";
 import { resolveCodexFileCitationLink } from "@t3tools/shared/codexFileCitations";
 import { blankCodexQuestionFences } from "@t3tools/shared/codexQuestionBlocks";
-import type { ReferenceAutolink } from "@t3tools/client-runtime/source-control-clients";
-import { expandGithubEmojiAliases } from "@t3tools/client-runtime/pull-request-markdown";
-import { resolveChangeRequestMediaUrl } from "@t3tools/client-runtime/pull-request-references";
+import type { ReferenceAutolink } from "@t3tools/client/source-control-clients";
+import { expandGithubEmojiAliases } from "@t3tools/client/pull-request-markdown";
+import { resolveChangeRequestMediaUrl } from "@t3tools/client/pull-request-references";
 import { expandIndentedCodeTabs } from "@t3tools/shared/markdownListIndentation";
 import { ascendingRangeLookup, type MarkdownRange } from "@t3tools/shared/markdownRanges";
 import { taskListMarkerOffset } from "@t3tools/shared/markdownTaskEdits";

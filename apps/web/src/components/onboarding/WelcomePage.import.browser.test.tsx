@@ -53,7 +53,7 @@ const state = vi.hoisted(() => ({
   getTelemetryPreference: vi.fn(),
 }));
 
-vi.mock(import("@t3tools/client-runtime/state/session"), async (original) => {
+vi.mock(import("@t3tools/client/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,

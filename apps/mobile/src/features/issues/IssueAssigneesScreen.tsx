@@ -8,8 +8,8 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@t3tools/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client-runtime/pull-request-selection";
+} from "@t3tools/client/issue-selection";
+import { isSelected, toggleSelection } from "@t3tools/client/pull-request-selection";
 import type { IssueAssigneeCandidate } from "@t3tools/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";

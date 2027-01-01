@@ -15,8 +15,8 @@ import {
   type McpServerDraftProblem,
   type McpServerFormMode,
   type McpVariableDraft,
-} from "@t3tools/client-runtime/mcp-server-form";
-import { canSetMcpStartup } from "@t3tools/client-runtime/tools-settings";
+} from "@t3tools/client/mcp-server-form";
+import { canSetMcpStartup } from "@t3tools/client/tools-settings";
 import type { AgentMcpServer, McpServerConfig } from "@t3tools/contracts/agentTools";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";

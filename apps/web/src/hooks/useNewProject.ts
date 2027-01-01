@@ -1,14 +1,11 @@
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import { plainErrorSentence } from "@t3tools/client/errors";
 import {
   getNewProjectRepository,
   type NewProjectPublishTarget,
-} from "@t3tools/client-runtime/operations/projects";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/operations/projects";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import { type M, msg, useMessages } from "gt-react";

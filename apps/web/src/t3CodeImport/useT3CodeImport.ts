@@ -7,7 +7,7 @@ import {
   T3CodeImportRpcGroup,
 } from "@t3tools/contracts/t3CodeImport";
 import { useNavigate } from "@tanstack/react-router";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import { useGT } from "gt-react";

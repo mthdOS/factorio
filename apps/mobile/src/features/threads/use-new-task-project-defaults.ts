@@ -1,6 +1,6 @@
-import { resolveFilesystemReadAccess } from "@t3tools/client-runtime/state/filesystem";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
+import { isScratchProject } from "@t3tools/client/state/projects";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { ProjectReadFileResult } from "@t3tools/contracts/project";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";

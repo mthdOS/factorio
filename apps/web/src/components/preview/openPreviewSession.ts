@@ -8,7 +8,7 @@ import type {
   PreviewViewportSetting,
   PreviewZoomFactor,
 } from "@t3tools/contracts/preview";
-import type { AtomCommandResult } from "@t3tools/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@t3tools/client/state/runtime";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 

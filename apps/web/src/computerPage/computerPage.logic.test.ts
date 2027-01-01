@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPresentation } from "@t3tools/client-runtime/connection";
+import type { EnvironmentConnectionPresentation } from "@t3tools/client/connection";
 import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   CALM_HOST_PRESSURE,

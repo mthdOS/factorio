@@ -11,8 +11,8 @@ import {
   isWaitingForServerSettings,
   starPromptServersToStamp,
   type StarPromptServer,
-} from "@t3tools/client-runtime/github-star-prompt";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/github-star-prompt";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

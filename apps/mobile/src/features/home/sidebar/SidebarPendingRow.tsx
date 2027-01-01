@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { SidebarRowLayout } from "@t3tools/client-runtime/thread-row-layout";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
+import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { T, useGT } from "gt-react-native";
 import { memo, type ComponentProps } from "react";

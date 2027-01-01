@@ -1,4 +1,4 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey } from "@t3tools/client/environment";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type {
   PreviewEvent,
@@ -56,7 +56,7 @@ vi.mock("./session", () => ({
   environmentSession: { preparedConnectionValueAtom: () => Atom.make(null) },
   usePreparedConnection: () => null,
 }));
-vi.mock("@t3tools/client-runtime/state/preview", async () => {
+vi.mock("@t3tools/client/state/preview", async () => {
   const { AsyncResult: AR, Atom: A } = await import("effect/reactivity");
   const eventsAtom = A.make<AsyncResult.AsyncResult<PreviewEvent, never>>(AR.initial()).pipe(
     A.keepAlive,

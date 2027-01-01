@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import { selectProjectGroupingSettings } from "@t3tools/client/state/project-grouping";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ThreadContextRecord } from "@t3tools/contracts/composerContext";
 import { Link, useNavigate } from "@tanstack/react-router";

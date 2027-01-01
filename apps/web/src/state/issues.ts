@@ -5,7 +5,7 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@t3tools/client-runtime/state/issues";
+} from "@t3tools/client/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";

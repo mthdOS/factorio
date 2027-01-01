@@ -7,7 +7,7 @@ import {
   type TaskPromptSettings,
   type TaskWorkflowVersion,
 } from "@t3tools/tasks-contracts/v1";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   CUSTOM_INSTRUCTIONS_MAX_CHARS,

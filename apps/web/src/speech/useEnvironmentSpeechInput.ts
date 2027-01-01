@@ -10,11 +10,11 @@ import {
   speechModelDownloadErrorDetail,
   VoiceTranscriptionError,
   voiceInputBlocksSubmission,
-} from "@t3tools/client-runtime/voice-input";
+} from "@t3tools/client/voice-input";
 import type {
   EnvironmentPresentation as BaseEnvironmentPresentation,
   PreparedConnection,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
@@ -28,7 +28,7 @@ import { chooseSetupSpeechModel, encodeSpeechWav } from "@t3tools/shared/speech"
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
-import { translatableMessage } from "@t3tools/client-runtime/errors";
+import { translatableMessage } from "@t3tools/client/errors";
 import { useMessages, msg, useGT } from "gt-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 

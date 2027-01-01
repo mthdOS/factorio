@@ -22,7 +22,7 @@ import type {
   OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestrationV2";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ThreadRuntimeSummary } from "@t3tools/client-runtime/state/shell";
+import type { ThreadRuntimeSummary } from "@t3tools/client/state/shell";
 import { deriveMessagesTimelineRows } from "./components/chat/MessagesTimeline.logic";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
@@ -40,7 +40,7 @@ import {
   workEntryDisplayIndicatesToolFailure,
   workEntryIndicatesToolSuccess,
 } from "./session-logic";
-import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
 import {
   makeStreamingTimelineFixture,
   makeStreamingWorkTimelineFixture,

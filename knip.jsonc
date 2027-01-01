@@ -95,10 +95,6 @@
         "onnxruntime-node",
       ],
     },
-    "apps/marketing": {
-      // Astro loads these through `<script src>` tags, which knip does not follow.
-      "entry": ["src/scripts/*.ts", "public/scripts/*.js"],
-    },
     "apps/desktop": {
       // Electron loads these bundles by filename rather than importing them.
       "entry": [
@@ -140,20 +136,6 @@
       // named subcomponents even before they have callers; the file audit still
       // reports an entire component module when nothing imports it.
       "ignoreIssues": { "src/components/ui/*.tsx": ["exports", "nsExports", "duplicates"] },
-    },
-    "apps/docs": {
-      // The blume CLI loads its config and component overrides by file name.
-      "entry": ["blume.config.ts!", "components.ts!"],
-    },
-    "apps/marketing": {
-      // `astro check` runs from the typecheck task in vite.config.ts, which knip does not read.
-      "ignoreDependencies": ["@astrojs/check"],
-      // Up.computer's site loads these by path from <script> tags, which knip does not trace.
-      "entry": ["src/scripts/*.ts", "public/scripts/*.js"],
-    },
-    "apps/mobile-nitro": {
-      // Nitro UI loads the bundler plugin by its path in app.json.
-      "ignore": ["bundler/stripImportMetaEnv.ts"],
     },
     "apps/mobile": {
       // Expo loads plugins and the fingerprint config by string; Metro embeds the browser entry in the native WebView.

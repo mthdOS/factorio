@@ -4,7 +4,7 @@ import {
   type TextGeneratorPreset,
   textGeneratorBrand,
   textGeneratorDisplayName,
-} from "@t3tools/client-runtime/text-generators";
+} from "@t3tools/client/text-generators";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { SecretReference } from "@t3tools/contracts/secretReference";

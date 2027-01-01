@@ -1,4 +1,4 @@
-import { MACHINE_SYMBOLS } from "@t3tools/client-runtime/machine-symbols";
+import { MACHINE_SYMBOLS } from "@t3tools/client/machine-symbols";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { msg, useMessages, type Msg } from "gt-react-native";
 

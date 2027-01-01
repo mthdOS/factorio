@@ -4,7 +4,7 @@ import type { ReadAloudSettings } from "@t3tools/contracts/readAloud";
 import { Pressable } from "react-native";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import * as Dialog from "../../components/ui/Dialog";
-import { readAloudButtonAction, type ReadAloudHighlight } from "@t3tools/client-runtime/read-aloud";
+import { readAloudButtonAction, type ReadAloudHighlight } from "@t3tools/client/read-aloud";
 import { readAloudController, warmReadAloud } from "./playback";
 import { useReadAloudSettings } from "./useReadAloudSettings";
 

@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { useMessages, T, useGT, plural, part } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
@@ -7,19 +7,10 @@ import { ProjectFavicon } from "../../components/ProjectFavicon";
 import * as Dialog from "../../components/ui/Dialog";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
-import { planProjectRemoval } from "@t3tools/client-runtime/state/projects";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import {
-  deriveProjectGroupLabel,
-  type ProjectGroup,
-} from "@t3tools/client-runtime/state/project-grouping";
-import {
-  type EnvironmentProject,
-  shellSnapshotSequence,
-} from "@t3tools/client-runtime/state/shell";
+import { planProjectRemoval } from "@t3tools/client/state/projects";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { deriveProjectGroupLabel, type ProjectGroup } from "@t3tools/client/state/project-grouping";
+import { type EnvironmentProject, shellSnapshotSequence } from "@t3tools/client/state/shell";
 import { CommonActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";

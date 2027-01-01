@@ -1,9 +1,9 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolvePullRequestDetailChecks } from "@t3tools/client-runtime/pull-request-checks";
+import { resolvePullRequestDetailChecks } from "@t3tools/client/pull-request-checks";
 import {
   pullRequestInMergeQueue,
   pullRequestPendingEditsFor,
-} from "@t3tools/client-runtime/state/pull-requests";
+} from "@t3tools/client/state/pull-requests";
 import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {

@@ -19,7 +19,7 @@ import { useContentBottomInset, useContentTopInset } from "../../components/ui/u
 import { UpIcon } from "../../components/up-icons/UpIcon";
 import { useNowMinuteMs } from "../../lib/clock";
 import { cn } from "../../lib/cn";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { useProjects } from "../../state/entities";
 import { useWorkspaceState } from "../../state/workspace";

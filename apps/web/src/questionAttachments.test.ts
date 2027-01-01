@@ -1,8 +1,8 @@
 import {
   makeThreadRequestsResolvedAnnouncer,
   userInputDraftKey,
-} from "@t3tools/client-runtime/state/thread-requests";
-import { scopedThreadKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/state/thread-requests";
+import { scopedThreadKey, scopeProjectRef } from "@t3tools/client/environment";
 import {
   ApprovalRequestId,
   EnvironmentId,
@@ -19,7 +19,7 @@ import {
   countPreparingComposerImages,
 } from "./components/chat/preparingComposerImages";
 import { DraftId, queuedRunEditDraftId, useComposerDraftStore } from "./composerDraftStore";
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
 import { threadContextReference } from "./lib/composerContextRecords";
 import {
   createPendingUserInputVoicePersistentDraft,

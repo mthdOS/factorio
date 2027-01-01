@@ -6,15 +6,11 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
-import { sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
+import * as ThreadUndo from "@t3tools/client/state/thread-undo";
+import { sortSettledThreads } from "@t3tools/client/state/thread-sort";
 import * as shelfHooks from "../state/olderSettledShelf";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { IssueTrackerKind } from "@t3tools/contracts/issue";
@@ -67,7 +63,7 @@ vi.mock(import("../state/olderSettledShelf"), async (original) => {
   return { ...actual, useOlderSettledShelf: vi.fn(actual.useOlderSettledShelf) };
 });
 vi.mock("../state/assets", { spy: true });
-vi.mock("@t3tools/client-runtime/state/thread-sort", { spy: true });
+vi.mock("@t3tools/client/state/thread-sort", { spy: true });
 vi.mock("../state/entities", { spy: true });
 vi.mock("../state/environments", { spy: true });
 vi.mock("../hooks/useHandleNewThread", { spy: true });

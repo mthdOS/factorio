@@ -1,8 +1,5 @@
-import type {
-  EnvironmentPresentation,
-  PreparedConnection,
-} from "@t3tools/client-runtime/connection";
-import { PrimaryConnectionTarget } from "@t3tools/client-runtime/connection";
+import type { EnvironmentPresentation, PreparedConnection } from "@t3tools/client/connection";
+import { PrimaryConnectionTarget } from "@t3tools/client/connection";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import { describe, expect, it } from "@effect/vitest";

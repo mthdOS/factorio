@@ -3,7 +3,7 @@ import {
   COMPACT_THREAD_CACHE_SCHEMA_VERSION,
   type ConnectionPersistenceError,
   StoredOrchestrationThreadSnapshot,
-} from "@t3tools/client-runtime/platform";
+} from "@t3tools/client/platform";
 import {
   CommandId,
   EnvironmentId,

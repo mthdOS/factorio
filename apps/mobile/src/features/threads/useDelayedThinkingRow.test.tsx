@@ -1,7 +1,7 @@
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { ThreadFeedEntry } from "@t3tools/client-runtime/work-log/thread-feed";
+import type { ThreadFeedEntry } from "@t3tools/client/work-log/thread-feed";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
 import { FINISHED_REPLY_THINKING_DELAY_MS, useDelayedThinkingRow } from "./useDelayedThinkingRow";

@@ -2,7 +2,7 @@ import {
   resolveSidebarRowLines,
   type SidebarRowLayout,
   type SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 import { useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

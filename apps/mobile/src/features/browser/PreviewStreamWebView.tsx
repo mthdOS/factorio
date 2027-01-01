@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { Button } from "../../components/ui/Button";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import * as Dialog from "../../components/ui/Dialog";
@@ -11,7 +11,7 @@ import {
   type PreviewStreamFileChooser,
   type PreviewStreamInput,
   type PreviewStreamSelectMenu,
-} from "@t3tools/client-runtime/preview/server-browser-stream";
+} from "@t3tools/client/preview/server-browser-stream";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PreviewStreamHostSetup } from "@t3tools/contracts/preview";
 import {

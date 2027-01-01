@@ -1,12 +1,12 @@
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   resolveThreadReferenceCopyTarget,
   threadChipCopyTarget,
   type ThreadReferenceCopyTarget,
-} from "@t3tools/client-runtime/thread-reference";
+} from "@t3tools/client/thread-reference";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ComposerContextClipboardFragment } from "@t3tools/contracts/composerContextClipboard";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";

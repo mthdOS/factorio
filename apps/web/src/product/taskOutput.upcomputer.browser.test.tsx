@@ -1,4 +1,4 @@
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+import type { PreparedConnection } from "@t3tools/client/connection";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { collectAssistantCitations } from "@t3tools/shared/assistantCitations";
@@ -64,7 +64,7 @@ vi.mock(import("~/state/server"), async (original) => {
 });
 vi.mock(import("~/state/session"), async (original) => {
   const { Option } = await import("effect");
-  const { PrimaryConnectionTarget } = await import("@t3tools/client-runtime/connection");
+  const { PrimaryConnectionTarget } = await import("@t3tools/client/connection");
   const { AuthStandardClientScopes } = await import("@t3tools/contracts/auth");
   const { EnvironmentId } = await import("@t3tools/contracts/baseSchemas");
   const target = new PrimaryConnectionTarget({

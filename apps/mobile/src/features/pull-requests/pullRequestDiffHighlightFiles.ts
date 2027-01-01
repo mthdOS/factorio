@@ -1,7 +1,4 @@
-import {
-  squashAtomCommandFailure,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure, type AtomCommandResult } from "@t3tools/client/state/runtime";
 import type {
   PullRequestDiffFileContentsInput,
   PullRequestDiffFileContentsResult,

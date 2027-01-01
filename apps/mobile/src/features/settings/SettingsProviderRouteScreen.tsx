@@ -13,7 +13,7 @@ import {
   withCodexSetupMode,
   withProviderAccentColor,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@t3tools/client/provider-instance-settings";
 import {
   applyProviderDraft,
   clearedProviderDraft,
@@ -26,18 +26,15 @@ import {
   withoutProviderDraftText,
   withProviderDraftArguments,
   withProviderDraftText,
-} from "@t3tools/client-runtime/provider-instance-draft";
-import {
-  getProviderRestartNotice,
-  isProviderUpdateActive,
-} from "@t3tools/client-runtime/provider-update";
-import { providerPageStatus } from "@t3tools/client-runtime/provider-page-text";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import { groupIconColorLabels } from "@t3tools/client-runtime/thread-group-editor";
+} from "@t3tools/client/provider-instance-draft";
+import { getProviderRestartNotice, isProviderUpdateActive } from "@t3tools/client/provider-update";
+import { providerPageStatus } from "@t3tools/client/provider-page-text";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { groupIconColorLabels } from "@t3tools/client/thread-group-editor";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ProjectIconColor } from "@t3tools/contracts/project";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { providerSecretSettings } from "@t3tools/client-runtime/provider-secret-forms";
+import { providerSecretSettings } from "@t3tools/client/provider-secret-forms";
 import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobileTheme";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages } from "gt-react-native";

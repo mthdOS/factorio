@@ -1,7 +1,7 @@
 import {
   type AccessSettingsEnvironment,
   accessSettingTarget,
-} from "@t3tools/client-runtime/access-settings";
+} from "@t3tools/client/access-settings";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useGT } from "gt-react";
 

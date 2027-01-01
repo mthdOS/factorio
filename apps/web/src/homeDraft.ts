@@ -1,12 +1,9 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/project-grouping";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { AnyRouter } from "@tanstack/react-router";
 

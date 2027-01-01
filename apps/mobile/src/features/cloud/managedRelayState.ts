@@ -4,12 +4,12 @@ import {
   deregisterManagedRelayEnvironment,
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
-} from "@t3tools/client-runtime/relay";
+} from "@t3tools/client/relay";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
   runAtomCommand,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { RelayClientEnvironmentRecord, RelayHostRequest } from "@t3tools/contracts/relay";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

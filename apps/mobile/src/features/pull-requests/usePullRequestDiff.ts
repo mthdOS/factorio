@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@t3tools/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@t3tools/client/source-control-clients";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { PullRequestListEntry, PullRequestSummary } from "@t3tools/contracts/pullRequest";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";

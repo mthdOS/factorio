@@ -1,4 +1,4 @@
-import { filePreviewResponseSize } from "@t3tools/client-runtime/file-preview";
+import { filePreviewResponseSize } from "@t3tools/client/file-preview";
 import { createCsvPreviewDetector, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import {
   createLegacyTextEncodingDetector,

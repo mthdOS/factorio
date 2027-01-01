@@ -2,7 +2,7 @@ import {
   workflowReferenceIssue,
   workflowReferenceLabel,
   workflowReferencePullRequest,
-} from "@t3tools/client-runtime/workflows";
+} from "@t3tools/client/workflows";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { WorkflowRunReference, WorkflowRunSubject } from "@t3tools/contracts/workflow";
 import { useNavigate } from "@tanstack/react-router";

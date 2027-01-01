@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { DesktopCopyFileInput } from "@t3tools/contracts/ipc";
 import { fileBasename, resolveWorkspaceFilePath } from "@t3tools/shared/path";

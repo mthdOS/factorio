@@ -2,10 +2,7 @@ import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
 import { RegistryContext, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   allWorkflowRunNodes,
   groupWorkflowRuns,
@@ -16,8 +13,8 @@ import {
   type WorkflowQuestionChoice,
   type WorkflowRunNode,
   withWorkflowRun,
-} from "@t3tools/client-runtime/workflows";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/workflows";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   type WorkflowRunReference,
@@ -44,7 +41,7 @@ import { useStableCallback } from "../../hooks/useStableCallback";
 import { resolveShortcutCommand } from "../../keybindings";
 import { latinLetterKey } from "../../lib/surfaceShortcutKey";
 import { cn, isMacPlatform } from "../../lib/utils";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/server";

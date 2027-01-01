@@ -41,13 +41,13 @@ import type {
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@t3tools/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@t3tools/client-runtime/rpc";
+} from "@t3tools/client/connection";
+import type { WsRpcProtocolClient } from "@t3tools/client/rpc";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
 import { TASKS_RPC_METHODS } from "@t3tools/tasks-contracts/v1";
 import { APP_VERSION } from "~/branding";
 // Not from the package entry: it loads the driver, whose mock is waiting for this file.
-import { ConnectionTransientError } from "../../../packages/client-runtime/src/connection/model.ts";
+import { ConnectionTransientError } from "../../../packages/client/src/connection/model.ts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -601,7 +601,7 @@ const offline = () =>
 let connectionDown = false;
 let connectionLost = Deferred.makeUnsafe<never, ConnectionAttemptError>();
 
-/** Stands in for client-runtime's ConnectionDriver: every connection opens the session above. */
+/** Stands in for client's ConnectionDriver: every connection opens the session above. */
 export const fakeDriver = {
   connect: (
     entry: ConnectionCatalogEntry,

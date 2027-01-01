@@ -1,11 +1,11 @@
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import {
   createTextGeneratorModelAtoms,
   textGeneratorBrand,
   textGeneratorDisplayName,
   textGeneratorModelsKey,
-} from "@t3tools/client-runtime/text-generators";
+} from "@t3tools/client/text-generators";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";

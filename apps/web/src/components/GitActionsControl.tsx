@@ -1,4 +1,4 @@
-import { sourceControlInstallHintText } from "@t3tools/client-runtime/contract-labels";
+import { sourceControlInstallHintText } from "@t3tools/client/contract-labels";
 import { mSource, msg, T, useGT, useMessages, Var, select } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
@@ -19,10 +19,7 @@ import {
   type SourceControlPublishRepositoryResult,
   type SourceControlRepositoryVisibility,
 } from "@t3tools/contracts/sourceControl";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { memo, useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -109,7 +106,7 @@ import { reviewEnvironment } from "~/state/review";
 import {
   branchChangesStatusRevision,
   revisionedQuery,
-} from "@t3tools/client-runtime/state/revisionedQuery";
+} from "@t3tools/client/state/revisionedQuery";
 import {
   selectThreadBranchBaseRef,
   useDiffPanelSessionStore,
@@ -135,14 +132,14 @@ import { getSourceControlPresentation, sourceControlIcon } from "~/sourceControl
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
-} from "@t3tools/client-runtime/operations/projects";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/operations/projects";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { scopeProjectRef } from "@t3tools/client/environment";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
-import { gitCommandErrorDetail, plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { gitCommandErrorDetail, plainErrorSentence } from "@t3tools/client/errors";
 
 /** The folder a Git actions control acts on: a thread's own folder or a tracked repository. */
 export interface GitActionsTarget {

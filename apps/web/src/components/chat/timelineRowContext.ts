@@ -1,7 +1,7 @@
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
+import type { ProviderMentionSkill } from "@t3tools/client/providerSkills";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@t3tools/client-runtime/state/models";
+import type { SideThreadOpenIntent } from "@t3tools/client/side-thread";
+import type { ThreadRunSummary } from "@t3tools/client/state/models";
 import {
   type RuntimeRequestId,
   type EnvironmentId,
@@ -18,9 +18,9 @@ import type { ProviderApprovalDecision } from "@t3tools/contracts/providerPolicy
 import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktreeSetup";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
-import type { CommandOutputView } from "@t3tools/client-runtime/state/command-output";
-import type { ProviderFailureAction } from "@t3tools/client-runtime/state/turn-item-presentation";
-import type { WorkflowOpening } from "@t3tools/client-runtime/state/subagentRuntime";
+import type { CommandOutputView } from "@t3tools/client/state/command-output";
+import type { ProviderFailureAction } from "@t3tools/client/state/turn-item-presentation";
+import type { WorkflowOpening } from "@t3tools/client/state/subagentRuntime";
 import { createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
 import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplates";

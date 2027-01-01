@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import {
   canHideHostPressureUntilClear,
   type HostPressureHide,
@@ -10,9 +10,9 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
-import { hostReportsMoveBlockers, threadCanMoveNow } from "@t3tools/client-runtime/state/peerLinks";
-import { isAtomCommandInterrupted } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/host-pressure-dismissals";
+import { hostReportsMoveBlockers, threadCanMoveNow } from "@t3tools/client/state/peerLinks";
+import { isAtomCommandInterrupted } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, RunId } from "@t3tools/contracts/baseSchemas";
 import {
   HOST_PRESSURE_KINDS,

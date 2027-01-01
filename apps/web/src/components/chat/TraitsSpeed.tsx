@@ -1,4 +1,4 @@
-import { serviceTierSpeed } from "@t3tools/client-runtime/model-traits";
+import { serviceTierSpeed } from "@t3tools/client/model-traits";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import { getProviderOptionCurrentValue } from "@t3tools/shared/model";

@@ -2,8 +2,8 @@ import { pullRequestCommentPreview } from "./pullRequestMarkdown.logic";
 import { parsePullRequestAnchor } from "@t3tools/shared/pullRequestAnchor";
 import { holdLinkedNodeInView, holdScrollTop } from "./holdLinkedNodeInView";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { workflowRunsAboutPullRequest } from "@t3tools/client-runtime/workflows";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { workflowRunsAboutPullRequest } from "@t3tools/client/workflows";
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -99,7 +99,7 @@ import {
   settleDescriptionSave,
   startDescriptionSave,
   type DescriptionDraft,
-} from "@t3tools/client-runtime/pull-request-editing";
+} from "@t3tools/client/pull-request-editing";
 import { setMarkdownTaskChecked } from "@t3tools/shared/markdownTaskEdits";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestCommentBody } from "./PullRequestCommentBody";
@@ -110,8 +110,8 @@ import {
   pullRequestCompletionScope,
 } from "./PullRequestMarkdownTextarea";
 import { PullRequestReactionBar } from "./PullRequestReactions";
-import { isGitLabApprovalWithdrawal } from "@t3tools/client-runtime/pull-request-activity-filter";
-import { canReactPullRequestComment } from "@t3tools/client-runtime/pull-request-reactions";
+import { isGitLabApprovalWithdrawal } from "@t3tools/client/pull-request-activity-filter";
+import { canReactPullRequestComment } from "@t3tools/client/pull-request-reactions";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import { PullRequestConversationGhost } from "./PullRequestGhosts";
 import { sectionCollapseAnchorScrollTop } from "./pullRequestSummaryScroll.logic";

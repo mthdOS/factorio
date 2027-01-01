@@ -1,6 +1,6 @@
 import { getMessages, msg, T, useGT, useLocale, useMessages, Var } from "gt-react-native";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { weekdayShortLabel } from "@t3tools/client-runtime/weekday-label";
+import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
+import { weekdayShortLabel } from "@t3tools/client/weekday-label";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
@@ -30,7 +30,7 @@ import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import {
   DEFAULT_WEBHOOK_PROMPT,
@@ -42,17 +42,14 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
-import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
+} from "@t3tools/client/scheduled-task-webhook";
+import { scheduledTaskDefaultModel } from "@t3tools/client/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
   type ScheduledTaskTemplate,
-} from "@t3tools/client-runtime/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@t3tools/client-runtime/scheduled-task-worktree";
-import {
-  nextLocalHour,
-  scheduleTimeZoneLabel,
-} from "@t3tools/client-runtime/scheduled-task-time-zone";
+} from "@t3tools/client/scheduled-task-templates";
+import { scheduledTaskWorktreeBaseRef } from "@t3tools/client/scheduled-task-worktree";
+import { nextLocalHour, scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task-time-zone";
 import type { MessageResolver } from "../../i18n/messages";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFocusEffect, useNavigation, usePreventRemove } from "@react-navigation/native";
@@ -72,11 +69,11 @@ import type { ComposerEditorSelection } from "../../components/ComposerEditor";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { SegmentedControl } from "../../components/ui/SegmentedControl";
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
-import { webhookAddress } from "@t3tools/client-runtime/webhook-address";
+import { webhookAddress } from "@t3tools/client/webhook-address";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@t3tools/client-runtime/scheduled-task-send-mode";
+} from "@t3tools/client/scheduled-task-send-mode";
 import { tryCopyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { usePreparedConnection } from "../../state/session";
 import { buildModelOptions } from "../../lib/modelOptions";

@@ -3,7 +3,7 @@ import {
   workflowReferenceLabel,
   workflowReferencePullRequest,
   workflowReferenceThreadId,
-} from "@t3tools/client-runtime/workflows";
+} from "@t3tools/client/workflows";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { WorkflowRunSubject } from "@t3tools/contracts/workflow";
 import { StackActions, useNavigation } from "@react-navigation/native";

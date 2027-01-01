@@ -69,7 +69,7 @@ vi.mock("../state/server", () => ({
   serverEnvironment: { refreshProviders: { label: "Refresh providers" } },
 }));
 
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({
+vi.mock("@t3tools/client/state/runtime", () => ({
   runAtomCommand: (
     _registry: unknown,
     _command: unknown,

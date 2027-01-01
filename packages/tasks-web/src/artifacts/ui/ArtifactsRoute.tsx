@@ -5,7 +5,7 @@ import { useGT, useMessages } from "gt-react";
 
 import { composerArtifactDragProps } from "../../../../../apps/web/src/components/chat/composerTaskDrag.ts";
 import { usePrimaryEnvironmentId } from "../../../../../apps/web/src/state/environments.ts";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { FLOATING_ACTIONS_CLEARANCE_CLASS, FloatingActions } from "../../ui/FloatingActions.tsx";
 import { ProjectIconCell, ProjectIconHeader } from "../../ui/ProjectIconCell.tsx";
 import { TaskTagChips } from "../../ui/TaskTagChips.tsx";

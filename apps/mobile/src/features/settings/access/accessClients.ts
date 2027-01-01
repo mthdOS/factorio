@@ -12,10 +12,10 @@ import {
   revokeDevice,
   revokeOnEnvironments,
   waitingDevicesNote,
-} from "@t3tools/client-runtime/access-matrix";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { forgetEndedPairingLinks } from "@t3tools/client-runtime/created-pairing-links";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/access-matrix";
+import { toServerClock } from "@t3tools/client/clock";
+import { forgetEndedPairingLinks } from "@t3tools/client/created-pairing-links";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

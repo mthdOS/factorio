@@ -1,4 +1,4 @@
-import { providerStatusText } from "@t3tools/client-runtime/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider-status-text";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ExecutionEnvironmentPlatformOs } from "@t3tools/contracts/environment";
 import {
@@ -14,7 +14,7 @@ import type {
 } from "@t3tools/contracts/server";
 import { msg } from "gt-react";
 
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { isScratchProject } from "@t3tools/client/state/projects";
 
 import { hasProviderSetup } from "../components/chat/ProviderStatusBanner";
 import { getOnboardingProviderState } from "../onboarding/providerReadiness.logic";

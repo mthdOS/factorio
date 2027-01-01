@@ -1,7 +1,7 @@
 import {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@t3tools/client-runtime/pull-request-markdown";
+} from "@t3tools/client/pull-request-markdown";
 import { markdownTaskMarkerOffset } from "@t3tools/shared/markdownTaskList";
 import type { ReactNode } from "react";
 import { View } from "react-native";
@@ -19,11 +19,11 @@ import {
   resolveChangeRequestMediaUrl,
   resolveRelativeArtifactLink,
   withHttpsScheme,
-} from "@t3tools/client-runtime/pull-request-references";
+} from "@t3tools/client/pull-request-references";
 import {
   sourceControlClients,
   type ReferenceAutolink,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import { nativePullRequestMarkdown } from "./pullRequestAutolinks";
 
 import { tryOpenWebLink } from "../../lib/openExternalUrl";

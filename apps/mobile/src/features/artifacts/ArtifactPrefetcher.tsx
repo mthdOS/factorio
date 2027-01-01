@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useIsFocused } from "@react-navigation/native";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ArtifactRef } from "@t3tools/tasks-client/artifacts/artifactKeys";
 import type { ArtifactChat } from "@t3tools/tasks-client/artifacts/artifactStore";

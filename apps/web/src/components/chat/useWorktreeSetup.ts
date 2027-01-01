@@ -1,4 +1,4 @@
-import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
+import type { ThreadStructure } from "@t3tools/client/state/shell";
 import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import {
@@ -23,7 +23,7 @@ import {
   resolveWorktreeSetupProgress,
   type HeldWorktreeSetup,
 } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import { isProductFeatureShown } from "../../product/productFlags";
 
 // Share in-flight preparation retries across ChatView instances.

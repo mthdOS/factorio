@@ -2,11 +2,11 @@ import { useAtomValue } from "@effect/atom-react";
 import { AuthProvidersManageScope, AuthDiagnosticsReadScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { UsageProviderKind, UsageSummaryInput } from "@t3tools/contracts/usage";
-import { refreshUsage, usageSummaryInput } from "@t3tools/client-runtime/state/usage";
+import { refreshUsage, usageSummaryInput } from "@t3tools/client/state/usage";
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@t3tools/client-runtime/state/usage-access";
+} from "@t3tools/client/state/usage-access";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, mSource, useLocale, useMessages } from "gt-react";
@@ -16,7 +16,7 @@ import type { MergedUsage } from "@t3tools/shared/usageMerge";
 import {
   selectEnvironmentUsage,
   type EnvironmentUsageStatus,
-} from "@t3tools/client-runtime/state/usage-selection";
+} from "@t3tools/client/state/usage-selection";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";

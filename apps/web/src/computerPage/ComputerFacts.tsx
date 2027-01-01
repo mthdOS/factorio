@@ -3,13 +3,13 @@ import {
   getProviderStatusKey,
   getProviderSummary,
   getProviderVersionLabel,
-} from "@t3tools/client-runtime/provider-status";
-import { isProviderUpdateActive } from "@t3tools/client-runtime/provider-update";
+} from "@t3tools/client/provider-status";
+import { isProviderUpdateActive } from "@t3tools/client/provider-update";
 import {
   hasOneClickUpdateProviderCandidate,
   isProviderUpdateCandidate,
-} from "@t3tools/client-runtime/provider-update-all";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@t3tools/client/provider-update-all";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { HostPowerSnapshot } from "@t3tools/contracts/background";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";

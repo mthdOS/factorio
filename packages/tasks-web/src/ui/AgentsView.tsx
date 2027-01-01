@@ -70,7 +70,7 @@ import { IconAction } from "../planner/ui/IconAction.tsx";
 import { LazyMarkdownEditor } from "../markdown/LazyMarkdownEditor.tsx";
 import { isBotAgent } from "../bots/botData.tsx";
 import { agentUpsertInput, setAgentArchived } from "./agentUpsert.ts";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence } from "@t3tools/client/errors";
 
 const INSTRUCTIONS_EDITOR_CLASS =
   "min-h-36 w-full flex-1 px-3 py-2 text-lg leading-8 text-foreground";

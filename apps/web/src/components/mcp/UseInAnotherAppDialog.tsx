@@ -1,11 +1,8 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import {
-  managedCapabilityDenial,
-  managedRuntimeModeDenial,
-} from "@t3tools/client-runtime/contract-labels";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
+import { managedCapabilityDenial, managedRuntimeModeDenial } from "@t3tools/client/contract-labels";
+import { offersLinkedEnvironments } from "@t3tools/client/link-request";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
@@ -23,7 +20,7 @@ import { type M, msg, T, useGT, useMessages, Var } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";
 
 import { checkReachability, readLinkState } from "~/cloud/linkEnvironmentAtoms";
-import { isManagedTunnelActive } from "@t3tools/client-runtime/t3-connect-state";
+import { isManagedTunnelActive } from "@t3tools/client/t3-connect-state";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";
 import { readCachedCloudLinkState } from "~/cloud/cloudLinkState";
 import { useCloudLinkController } from "~/cloud/useCloudLinkController";

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { foldSearchText } from "@t3tools/shared/path";

@@ -1,18 +1,15 @@
-import {
-  AVAILABLE_CONNECTION_STATE,
-  connectionProjectionPhase,
-} from "@t3tools/client-runtime/connection";
+import { AVAILABLE_CONNECTION_STATE, connectionProjectionPhase } from "@t3tools/client/connection";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentSnapshotAtom,
   createShellEnvironmentAtoms,
   type EnvironmentShellState,
   type EnvironmentShellStatus,
-} from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/shell";
 import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
-} from "@t3tools/client-runtime/state/connections";
+} from "@t3tools/client/state/connections";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";

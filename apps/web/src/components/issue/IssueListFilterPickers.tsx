@@ -1,5 +1,5 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
+import type { IssueCandidatesTarget } from "@t3tools/client/state/issues";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   ISSUE_CANDIDATES_QUERY_MAX_LENGTH,

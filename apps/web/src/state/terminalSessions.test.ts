@@ -4,7 +4,7 @@ import type { TerminalSummary } from "@t3tools/contracts/terminal";
 import {
   applyTerminalMetadataStreamEvent,
   selectRunningSubprocessTerminalIds,
-} from "@t3tools/client-runtime/state/terminal";
+} from "@t3tools/client/state/terminal";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 

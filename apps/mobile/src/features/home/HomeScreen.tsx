@@ -1,9 +1,9 @@
-import { createListedThreadGroupsCache } from "@t3tools/client-runtime/state/thread-groups";
+import { createListedThreadGroupsCache } from "@t3tools/client/state/thread-groups";
 import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadGroupHeadingPermissions,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 import { useGT, useMessages } from "gt-react-native";
 
 import { useContentTopInset } from "../../components/ui/useBarInset";
@@ -16,13 +16,10 @@ import type { ThreadMoveDestination } from "../threads/threadOrder";
 import type { LegendListRef, LegendListState } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { THREAD_LIST_ROW_LAYOUT } from "../threads/threadListAnimations";
-import {
-  type EnvironmentProject,
-  type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { threadSearchMatchKey } from "@t3tools/client-runtime/state/thread-search";
-import type { ThreadSelectionState } from "@t3tools/client-runtime/state/thread-selection";
+import { type EnvironmentProject, type EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
+import { threadSearchMatchKey } from "@t3tools/client/state/thread-search";
+import type { ThreadSelectionState } from "@t3tools/client/state/thread-selection";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SidebarProjectGroupingMode } from "@t3tools/contracts/settings";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/productFlags";

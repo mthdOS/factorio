@@ -1,9 +1,9 @@
-import type { SupervisorConnectionState } from "@t3tools/client-runtime/connection";
+import type { SupervisorConnectionState } from "@t3tools/client/connection";
 import {
   type EnvironmentCatalogState,
   enabledEnvironmentIds,
-} from "@t3tools/client-runtime/state/connections";
-import type { EnvironmentShellState } from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/connections";
+import type { EnvironmentShellState } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

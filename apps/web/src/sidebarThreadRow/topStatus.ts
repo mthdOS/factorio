@@ -1,5 +1,5 @@
 import type { SidebarTopStatusKind } from "../components/Sidebar.logic";
-import { type ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
+import { type ThreadListStatus } from "@t3tools/client/state/thread-status";
 
 /**
  * Upstream's kinds, plus worktree setup and work waiting on the user outside the thread, which

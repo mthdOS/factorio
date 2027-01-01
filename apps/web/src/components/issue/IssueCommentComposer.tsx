@@ -4,8 +4,8 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@t3tools/client-runtime/state/issues";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/issues";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { IssueCommentAudience, IssueRef } from "@t3tools/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react";

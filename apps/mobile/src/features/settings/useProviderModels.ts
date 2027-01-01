@@ -3,14 +3,14 @@ import {
   describeProviderInstance,
   providerInstanceFailureText,
   selectedProjectIds,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@t3tools/client/provider-instance-settings";
 import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   providerModelLists,
   providerModelLocks,
   settleModelWrite,
-} from "@t3tools/client-runtime/provider-models";
+} from "@t3tools/client/provider-models";
 import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerSettingsPatch } from "@t3tools/contracts/settings";

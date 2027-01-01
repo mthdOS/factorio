@@ -1,15 +1,12 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { AttachPreviewFile, MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
 import { useMessages, msg, useGT } from "gt-react-native";
 
-import {
-  formatFilePathForClipboard,
-  type MediaActionId,
-} from "@t3tools/client-runtime/media-actions";
+import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media-actions";
 import {
   AuthFilesystemReadScope,
   sessionGrantsScope,

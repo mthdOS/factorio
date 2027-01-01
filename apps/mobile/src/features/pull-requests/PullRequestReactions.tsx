@@ -8,7 +8,7 @@ import {
   pullRequestReactionTooltip,
   retainPendingPullRequestReactions,
   togglePullRequestReaction,
-} from "@t3tools/client-runtime/pull-request-reactions";
+} from "@t3tools/client/pull-request-reactions";
 import type {
   PullRequestComment,
   PullRequestReaction,

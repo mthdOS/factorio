@@ -1,5 +1,5 @@
-import { createReviewPrompt } from "@t3tools/client-runtime/app-store";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { createReviewPrompt } from "@t3tools/client/app-store";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/productFlags";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as StoreReview from "expo-store-review";

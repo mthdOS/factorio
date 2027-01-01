@@ -3,8 +3,8 @@ import {
   fetchRemoteSessionState,
   RemoteEnvironmentAuthUndeclaredStatusError,
   type RemoteEnvironmentAuthError,
-} from "@t3tools/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client/environment";
 import { AuthAccessTokenResult, AuthSessionState } from "@t3tools/contracts/auth";
 import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
 import { EnvironmentScopeRequiredError } from "@t3tools/contracts/environmentConnectHttp";

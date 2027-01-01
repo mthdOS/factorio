@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { layoutDay, type CalendarItem } from "@t3tools/tasks-client/planner/calendarLayout";
 import { dateOfKey, type DateKey } from "@t3tools/tasks-client/planner/dates";
 import type { PlannerTask } from "@t3tools/tasks-client/planner/pendingOps";

@@ -3,7 +3,7 @@ import {
   type AccessEnvironment,
   permissionRows,
   permissionsSummary,
-} from "@t3tools/client-runtime/access-matrix";
+} from "@t3tools/client/access-matrix";
 import {
   ACCESS_SETTINGS,
   type AccessSettingId,
@@ -15,15 +15,15 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client-runtime/access-settings";
+} from "@t3tools/client/access-settings";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
-} from "@t3tools/client-runtime/environment-matrix";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
-import { scopedSwitch } from "@t3tools/client-runtime/scoped-switch";
+} from "@t3tools/client/environment-matrix";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { managedRelaySessionAtom } from "@t3tools/client/relay";
+import { scopedSwitch } from "@t3tools/client/scoped-switch";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

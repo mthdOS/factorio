@@ -1,17 +1,17 @@
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
 import {
   pullRequestProjectRefKey,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
   pullRequestProjectQueries,
   type PullRequestHostAvailability,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/pull-request-list-merge";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   boundPullRequestFilters,
   combinePullRequestFilters,
   parsePullRequestQuery,
-} from "@t3tools/client-runtime/pull-request-query";
+} from "@t3tools/client/pull-request-query";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
   PullRequestInvolvement,
@@ -44,7 +44,7 @@ import {
 } from "./pullRequestList.logic";
 import type { PullRequestExpectedHost } from "./PullRequestListFilters";
 import type { PullRequestListPreferences, PullRequestListSort } from "./pullRequestListPreferences";
-import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@t3tools/client/pull-request-project-filter";
 import { pullRequestListEntryId } from "./pullRequestListGroups.logic";
 
 export interface PullRequestsSearch extends PullRequestListPreferences {

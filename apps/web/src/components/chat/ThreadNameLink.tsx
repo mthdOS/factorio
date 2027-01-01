@@ -1,4 +1,4 @@
-import { threadReferenceRef } from "@t3tools/client-runtime/thread-origin";
+import { threadReferenceRef } from "@t3tools/client/thread-origin";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2ThreadReference } from "@t3tools/contracts/orchestrationV2";
 import { useGT } from "gt-react";

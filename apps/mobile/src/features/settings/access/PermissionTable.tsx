@@ -2,8 +2,8 @@ import {
   type AccessEnvironment,
   permissionDetails,
   permissionRows,
-} from "@t3tools/client-runtime/access-matrix";
-import type { MatrixRow } from "@t3tools/client-runtime/environment-matrix";
+} from "@t3tools/client/access-matrix";
+import type { MatrixRow } from "@t3tools/client/environment-matrix";
 import { useMessages } from "gt-react-native";
 
 import * as Dialog from "../../../components/ui/Dialog";

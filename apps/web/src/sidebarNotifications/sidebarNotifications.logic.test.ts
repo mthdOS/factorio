@@ -1,5 +1,5 @@
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
+import { gtFallback } from "@t3tools/client/gtFallback";
+import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
 import { describe, expect, it } from "vite-plus/test";
 
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";

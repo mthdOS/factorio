@@ -1,9 +1,9 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client-runtime/composer-model-mentions";
-import { isProviderSkillUserInvocable } from "@t3tools/client-runtime/providerSkills";
-import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
+} from "@t3tools/client/composer-model-mentions";
+import { isProviderSkillUserInvocable } from "@t3tools/client/providerSkills";
+import { pastedSecretReferenceFiles } from "@t3tools/client/secret-request";
 import { filePreviewKind } from "@t3tools/shared/filePreview";
 import { videoMimeType } from "@t3tools/shared/video";
 import { type M, mSource, msg } from "gt-react-native";

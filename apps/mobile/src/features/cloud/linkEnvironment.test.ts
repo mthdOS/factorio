@@ -11,9 +11,9 @@ import {
   AVAILABLE_CONNECTION_STATE,
   PrimaryConnectionTarget,
   type PreparedConnection,
-} from "@t3tools/client-runtime/connection";
-import { ManagedRelay } from "@t3tools/client-runtime/relay";
-import { layerRemoteHttpClient, type RpcSession } from "@t3tools/client-runtime/rpc";
+} from "@t3tools/client/connection";
+import { ManagedRelay } from "@t3tools/client/relay";
+import { layerRemoteHttpClient, type RpcSession } from "@t3tools/client/rpc";
 import * as HttpClient from "effect/http/HttpClient";
 
 import * as MobileStorage from "../../persistence/mobile-storage";

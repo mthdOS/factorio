@@ -4,21 +4,21 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
 } from "@t3tools/shared/pullRequestAnchor";
-import { stripInlineContextReferences } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { stripInlineContextReferences } from "@t3tools/client/composer-editor/inline-context-references";
 import type { PullRequestDetailTab } from "~/rightPanelStore";
 import type { Nodes } from "hast";
 import { GITHUB_ALERT_MARKER } from "@t3tools/shared/markdownGithubAlerts";
 import { scriptNumber } from "@t3tools/shared/scriptNumber";
 import { graphemeCutIndex, trimCutPrefix } from "@t3tools/shared/String";
-import { expandGithubEmojiAliases } from "@t3tools/client-runtime/pull-request-markdown";
-import { pullRequestReviewerEntries } from "@t3tools/client-runtime/pull-request-reviewers";
-import { matchesPullRequestCommentFilter } from "@t3tools/client-runtime/pull-request-activity-filter";
-import { orderByTime } from "@t3tools/client-runtime/time-order";
+import { expandGithubEmojiAliases } from "@t3tools/client/pull-request-markdown";
+import { pullRequestReviewerEntries } from "@t3tools/client/pull-request-reviewers";
+import { matchesPullRequestCommentFilter } from "@t3tools/client/pull-request-activity-filter";
+import { orderByTime } from "@t3tools/client/time-order";
 import {
   allowedPullRequestUpdateMethods,
   canPerformPullRequestAction,
   type PullRequestActionSubject,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@t3tools/client/pull-request-actions";
 
 import {
   isEscapedAlertQuote,
@@ -31,7 +31,7 @@ import { markdownProseDirection, type TextDirection } from "~/textDirection";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import * as Schema from "effect/Schema";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
@@ -69,7 +69,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/thread-pull-requests";
 
 import { type M, mSource, msg, select } from "gt-react";
 

@@ -1,0 +1,19 @@
+# One node on one machine. Ursula has no login, so it listens on localhost only.
+[server]
+listen = "127.0.0.1:4437"
+cluster_id = "factorio"
+
+[runtime]
+core_count = 1
+
+[raft]
+node_id = 1
+group_count = 8
+
+# Without this path a restart comes back empty, and actions can repeat.
+[raft.wal]
+path = "/var/lib/ursula"
+
+[[raft.peers]]
+node_id = 1
+url = "http://127.0.0.1:4437"

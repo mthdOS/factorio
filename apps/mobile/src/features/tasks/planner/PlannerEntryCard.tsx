@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { ProjectIconColor } from "@t3tools/contracts/project";
 import type { PlannerTask } from "@t3tools/tasks-client/planner/pendingOps";
 import type { TaskScheduleEntry, TaskScheduleEntryStatus } from "@t3tools/tasks-contracts/v1";

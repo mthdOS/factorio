@@ -1,44 +1,31 @@
-import {
-  isAtomCommandInterrupted,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { ThreadHistoryLoadEarlierResult } from "@t3tools/client-runtime/state/threads";
+import { isAtomCommandInterrupted, type AtomCommandResult } from "@t3tools/client/state/runtime";
+import type { ThreadHistoryLoadEarlierResult } from "@t3tools/client/state/threads";
 import * as DateTime from "effect/DateTime";
 import { type M, mSource, msg, plural, part } from "gt-react";
 import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "@t3tools/client-runtime/turn-fold-replies";
+} from "@t3tools/client/turn-fold-replies";
 import {
   worktreeSetupAgentStarted,
   worktreeSetupSettledTurn,
-} from "@t3tools/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
+} from "@t3tools/client/worktree-setup";
+import { resolveUserMessagePresentation } from "@t3tools/client/user-message";
 import {
   isLiveSubagentTurnItem,
   countLiveSubagentTurnItems,
   createSubagentWakeMatcher,
   waitingOnSubagentsLabel,
-} from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@t3tools/client/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 import { claudeResumeCompactionAge } from "@t3tools/shared/claudeCompaction";
-import {
-  IDLE_COMPACTING_LABELS,
-  IDLE_COMPACTION_TITLES,
-} from "@t3tools/client-runtime/user-message";
-import type { HandoffTimelineRun } from "@t3tools/client-runtime/handoff";
+import { IDLE_COMPACTING_LABELS, IDLE_COMPACTION_TITLES } from "@t3tools/client/user-message";
+import type { HandoffTimelineRun } from "@t3tools/client/handoff";
 import { renderCodexDirectivesForCopy } from "~/markdown/markdownText";
-import {
-  commandDisplayText,
-  commandProgramName,
-} from "@t3tools/client-runtime/work-log/command-label";
-import {
-  type RunEnd,
-  runEndOfInterrupt,
-  runWorkLabel,
-} from "@t3tools/client-runtime/work-log/run-end";
+import { commandDisplayText, commandProgramName } from "@t3tools/client/work-log/command-label";
+import { type RunEnd, runEndOfInterrupt, runWorkLabel } from "@t3tools/client/work-log/run-end";
 import {
   commandlessCommandLabel,
   workEntryCommandDescription,
@@ -60,7 +47,7 @@ import {
   liveThoughtLine,
   workEntryHiddenByToolCallVisibility,
   workEntryIsFoldableTrailingActivity,
-} from "@t3tools/client-runtime/work-log/presentation";
+} from "@t3tools/client/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -92,8 +79,8 @@ import {
   type OrchestrationV2Run,
 } from "@t3tools/contracts/orchestrationV2";
 import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktreeSetup";
-import type { ThreadRunSummary } from "@t3tools/client-runtime/state/shell";
-import type { ThreadHistoryGapSeam } from "@t3tools/client-runtime/state/threads";
+import type { ThreadRunSummary } from "@t3tools/client/state/shell";
+import type { ThreadHistoryGapSeam } from "@t3tools/client/state/threads";
 import type { ToolCallVisibility } from "@t3tools/contracts/settings";
 import { resolveT3McpToolDefinition } from "@t3tools/shared/t3McpToolPresentation";
 import { compactDynamicToolOutput, type ProviderSignInSurface } from "@t3tools/shared/toolOutput";

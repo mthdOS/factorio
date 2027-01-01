@@ -1,4 +1,4 @@
-import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client-runtime/environment";
+import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client/environment";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

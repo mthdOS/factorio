@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { isSourceControlProviderOffered } from "@t3tools/client-runtime/operations/projects";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { isSourceControlProviderOffered } from "@t3tools/client/operations/projects";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   readHostCredentialSettings,
   sourceControlClients,
@@ -10,7 +10,7 @@ import {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlHostSettings,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
 import * as Option from "effect/Option";

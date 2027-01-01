@@ -9,7 +9,7 @@ import {
   TooltipTrigger,
 } from "../../../../../apps/web/src/components/ui/tooltip.tsx";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { ROW_CLASS, ROW_HOVER_CLASS, ROW_TITLE_CLASS } from "../../planner/ui/rowShell.ts";
 import { ProjectTile } from "../../ui/AgentTaskCard.tsx";
 import type { TasksWebProject } from "../../ui/shared.ts";

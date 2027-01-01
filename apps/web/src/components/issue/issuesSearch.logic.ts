@@ -1,8 +1,8 @@
-import { pullRequestFilterProjects } from "@t3tools/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import { pullRequestFilterProjects } from "@t3tools/client/pull-request-project-filter";
+import type { EnvironmentProject } from "@t3tools/client/state/models";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { ISSUE_LIST_MAX_EXCLUDED_PROJECTS, type IssueListInput } from "@t3tools/contracts/issue";
-import type { IssueListTarget } from "@t3tools/client-runtime/state/issues";
+import type { IssueListTarget } from "@t3tools/client/state/issues";
 
 import { boundIssueFilterText } from "./issueListPreferences";
 import type { IssuesSearch } from "./IssuesPage";

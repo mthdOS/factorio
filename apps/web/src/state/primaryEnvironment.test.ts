@@ -3,7 +3,7 @@ import {
   PrimaryConnectionTarget,
   SshConnectionTarget,
   RelayConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

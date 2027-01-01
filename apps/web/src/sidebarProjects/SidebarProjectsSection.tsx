@@ -1,9 +1,5 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { sortThreads } from "@t3tools/client-runtime/state/thread-sort";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
+import { sortThreads } from "@t3tools/client/state/thread-sort";
 import {
   closestCenter,
   DndContext,

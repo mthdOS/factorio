@@ -9,10 +9,7 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { afterEach, vi } from "vite-plus/test";
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@t3tools/client-runtime/connection";
+import { ConnectionBlockedError, ConnectionTransientError } from "@t3tools/client/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,

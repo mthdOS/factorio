@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   comparePullRequestSummaries,
   pullRequestInMergeQueue,
   reconcileThreadPullRequestSnapshots,
   type ObservedPullRequestStatus,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/state/pull-requests";
+import { threadPullRequestKeyOf } from "@t3tools/client/thread-pull-requests";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PullRequestSummary } from "@t3tools/contracts/pullRequest";
 import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";

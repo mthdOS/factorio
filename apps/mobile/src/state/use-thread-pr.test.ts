@@ -4,7 +4,7 @@ import {
   linkedPullRequestMenuTitle,
   openFirstPullRequestListLines,
   selectInlineLinkedPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/thread-pull-requests";
 import { describe, expect, it } from "vite-plus/test";
 
 import { PullRequestGlyph } from "../features/pull-requests/pullRequestGlyphs";
@@ -220,7 +220,7 @@ describe("git menu linked pull requests", () => {
     const longTitle = linkedPr(45, {
       snapshot: {
         state: "open",
-        title: "fix(client-runtime): highlight Node eval scripts after DNS, ICU, and V8 options",
+        title: "fix(client): highlight Node eval scripts after DNS, ICU, and V8 options",
         headBranch: "change-45",
         baseBranch: "main",
         isDraft: false,

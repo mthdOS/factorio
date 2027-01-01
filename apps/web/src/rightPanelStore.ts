@@ -8,11 +8,7 @@
  * workspace paths, and diff/files remain singleton surfaces, as does each
  * product feature's surface.
  */
-import {
-  parseScopedThreadKey,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { create } from "zustand";
@@ -20,8 +16,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import { useClosedViewStore } from "./closedViewStore";
 import { resolveStorage } from "./lib/storage";
-import type { LinkedThreadTarget } from "@t3tools/client-runtime/linked-thread";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import type { LinkedThreadTarget } from "@t3tools/client/linked-thread";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   decodeLinkedThreadSurface,
   linkedThreadSurface,

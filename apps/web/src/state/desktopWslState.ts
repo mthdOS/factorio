@@ -1,4 +1,4 @@
-import { revalidateOnMount } from "@t3tools/client-runtime/state/runtime";
+import { revalidateOnMount } from "@t3tools/client/state/runtime";
 import type { DesktopBridge, DesktopWslState } from "@t3tools/contracts/ipc";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -8,7 +8,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { msg } from "gt-react";
 
-import { markedTextEnglish, type MarkedText } from "@t3tools/client-runtime/errors";
+import { markedTextEnglish, type MarkedText } from "@t3tools/client/errors";
 
 type DesktopWslStateBridge = Pick<DesktopBridge, "getWslState">;
 const WSL_SEARCH_STALE_TIME_MS = 30_000;

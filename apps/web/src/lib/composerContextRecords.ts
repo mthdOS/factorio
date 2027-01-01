@@ -1,7 +1,4 @@
-import {
-  capitalizeTerm,
-  sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+import { capitalizeTerm, sourceControlClients } from "@t3tools/client/source-control-clients";
 import type { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ChatFileAttachment, ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
 import {
@@ -46,7 +43,7 @@ import {
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/inline-context-references";
 import type { ComposerFileAttachment, ComposerImageAttachment } from "~/composerDraftStore";
 import type { AttachmentUploadState } from "./attachmentUploadState";
 import {

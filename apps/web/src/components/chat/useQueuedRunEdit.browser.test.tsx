@@ -1,5 +1,5 @@
-import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import type { ThreadStructure } from "@t3tools/client/state/shell";
+import { scopedThreadKey } from "@t3tools/client/environment";
 import { EnvironmentId, MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { ChatAttachmentId } from "@t3tools/contracts/chatAttachment";
 import { ComposerContextId } from "@t3tools/contracts/composerContext";
@@ -20,7 +20,7 @@ import {
   useComposerThreadDraft,
   type ComposerThreadTarget,
 } from "../../composerDraftStore";
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
 import { threadContextReference } from "../../lib/composerContextRecords";
 import { deriveComposerSendState } from "../ChatView.logic";
 import { ComposerPrimaryActions } from "./ComposerPrimaryActions";

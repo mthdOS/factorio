@@ -1,12 +1,12 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { previewStreamHostSetupMessage } from "@t3tools/client-runtime/preview/server-browser-stream";
+import { previewStreamHostSetupMessage } from "@t3tools/client/preview/server-browser-stream";
 import { T, useMessages } from "gt-react";
 
 import { composerArtifactDragProps } from "../../../../../apps/web/src/components/chat/composerTaskDrag.ts";
 import { CommandBlock } from "../../../../../apps/web/src/components/CommandBlock.tsx";
 import { Button } from "../../../../../apps/web/src/components/ui/button.tsx";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { artifactStore, type ScopedArtifact, useArtifactPreviewSetup } from "../artifactData.ts";
 import { artifactKey } from "../artifactTabs.ts";
 import { ArtifactContextMenu } from "./ArtifactContextMenu.tsx";

@@ -1,6 +1,6 @@
 import { msg, useLocale, useMessages } from "gt-react-native";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff-count";
 
 import { parseReviewInlineComments, relocateDraftReviewComments } from "./reviewCommentSelection";
 import { setComposerDraftContext, setComposerDraftText } from "../../state/use-composer-drafts";
@@ -25,7 +25,7 @@ import {
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { reviewFileGroupSize, reviewFilePatchQueries } from "@t3tools/client-runtime/state/review";
+import { reviewFileGroupSize, reviewFilePatchQueries } from "@t3tools/client/state/review";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { reviewEnvironment } from "../../state/review";
 import type { MessageResolver } from "../../i18n/messages";

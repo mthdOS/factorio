@@ -7,17 +7,17 @@ import {
 import {
   PULL_REQUEST_ACTIVITY_STALE_TIME_MS,
   pullRequestInMergeQueue,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/state/pull-requests";
+import { normalizeThreadPullRequestKey } from "@t3tools/client/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/usePullRequestStack";
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { pullRequestReferenceHostTarget } from "@t3tools/client/change-request-links";
+import { scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -55,7 +55,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { msg, T, useGT, useMessages, Var, select, plural, part, type Msg } from "gt-react";
 
 import { useFormattingLocale } from "~/i18n/I18nProvider";
@@ -95,7 +95,7 @@ import { PullRequestChangeBreakdownStat } from "./PullRequestChangeBreakdownStat
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import { PullRequestThreadLinks } from "./PullRequestThreadLinks";
 import { vcsEnvironment } from "~/state/vcs";
 import { RelativeTime } from "~/components/RelativeTime";
@@ -188,7 +188,7 @@ import {
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@t3tools/client/pull-request-actions";
 import { resolvePickableEnvironments } from "./pullRequestProjectAssignment.logic";
 import { PullRequestChecksPopover } from "./PullRequestChecksPopover";
 import {

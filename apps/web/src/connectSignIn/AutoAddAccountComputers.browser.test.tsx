@@ -1,4 +1,4 @@
-import type { Discovery } from "@t3tools/client-runtime/relay";
+import type { Discovery } from "@t3tools/client/relay";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

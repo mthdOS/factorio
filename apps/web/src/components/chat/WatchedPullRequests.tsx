@@ -1,5 +1,5 @@
-import { pullRequestInMergeQueue } from "@t3tools/client-runtime/state/pull-requests";
-import { pullRequestAuthorPriority } from "@t3tools/client-runtime/thread-pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
+import { pullRequestAuthorPriority } from "@t3tools/client/thread-pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";

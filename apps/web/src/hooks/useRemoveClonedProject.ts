@@ -1,5 +1,5 @@
 import { useRouter } from "@tanstack/react-router";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import { useMessages, msg } from "gt-react";
 

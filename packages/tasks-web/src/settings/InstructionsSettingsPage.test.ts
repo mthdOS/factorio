@@ -140,7 +140,7 @@ vi.mock("../../../../apps/web/src/state/server.ts", () => ({
 vi.mock("../../../../apps/web/src/state/use-atom-command.ts", () => ({
   useAtomCommand: () => async () => ({ _tag: "Failure" }),
 }));
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({
+vi.mock("@t3tools/client/state/runtime", () => ({
   squashAtomCommandFailure: () => new Error("settings failed"),
 }));
 vi.mock("../environmentApi.ts", () => ({

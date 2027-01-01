@@ -41,9 +41,9 @@ import {
   shouldReleaseTimelineAnchorForToolActivity,
 } from "../ChatView.logic";
 import type { Dispatch, RefObject } from "react";
-import type { ThreadStructureVisibleTurnItem } from "@t3tools/client-runtime/state/shell";
-import type { deriveThreadActivityRun } from "@t3tools/client-runtime/state/thread-execution";
-import type { EnvironmentThreadStatus } from "@t3tools/client-runtime/state/threads";
+import type { ThreadStructureVisibleTurnItem } from "@t3tools/client/state/shell";
+import type { deriveThreadActivityRun } from "@t3tools/client/state/thread-execution";
+import type { EnvironmentThreadStatus } from "@t3tools/client/state/threads";
 import type { TimelineEntry } from "../../session-logic";
 
 interface TimelineAnchor {

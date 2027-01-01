@@ -1,5 +1,5 @@
-import type { PullRequestAgentTask } from "@t3tools/client-runtime/pull-request-agent-tasks";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import type { PullRequestAgentTask } from "@t3tools/client/pull-request-agent-tasks";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import type { MenuAction } from "@react-native-menu/menu";
 import type {
   PullRequestDetail,

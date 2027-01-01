@@ -1,7 +1,7 @@
 import { taskHistoryRecords } from "@t3tools/tasks-client/taskHistory";
 import type { TaskActor, TaskEvent } from "@t3tools/tasks-contracts/v1";
 import { useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 
 export interface TaskHistoryEntry {
   readonly id: string;

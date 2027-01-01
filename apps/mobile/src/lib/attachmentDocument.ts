@@ -5,16 +5,16 @@ import {
   messageFromError,
   translatableMessage,
   translatableError,
-} from "@t3tools/client-runtime/errors";
+} from "@t3tools/client/errors";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import * as Dialog from "../components/ui/Dialog";
 import { msg, useMessages } from "gt-react-native";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { downloadWithRetry, readFilePreviewResponse } from "@t3tools/client-runtime/file-preview";
+import { downloadWithRetry, readFilePreviewResponse } from "@t3tools/client/file-preview";
 import {
   isFilePreviewDecodeError,
   filePreviewKind,

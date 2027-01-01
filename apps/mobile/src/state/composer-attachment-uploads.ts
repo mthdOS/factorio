@@ -8,8 +8,8 @@ import {
   ATTACHMENT_UPLOADS_PER_ENVIRONMENT,
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@t3tools/client-runtime/state/attachment-uploads";
-import { verifyPersistedAttachmentUpload } from "@t3tools/client-runtime/state/attachments";
+} from "@t3tools/client/state/attachment-uploads";
+import { verifyPersistedAttachmentUpload } from "@t3tools/client/state/attachments";
 import * as Atom from "effect/reactivity/Atom";
 
 import { uploadComposerAttachment } from "../lib/attachmentUpload";

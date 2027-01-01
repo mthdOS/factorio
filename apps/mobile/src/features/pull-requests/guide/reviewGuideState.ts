@@ -1,4 +1,4 @@
-import { reviewGuideState } from "@t3tools/client-runtime/review-guide-tour";
+import { reviewGuideState } from "@t3tools/client/review-guide-tour";
 import type { PullRequestReviewGuideResult } from "@t3tools/contracts/pullRequestReviewGuide";
 import { mSource, msg } from "gt-react-native";
 

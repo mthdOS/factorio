@@ -1,6 +1,6 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadCanChangeProject } from "@t3tools/client-runtime/state/peerLinks";
+import { scopedThreadKey } from "@t3tools/client/environment";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
+import { threadCanChangeProject } from "@t3tools/client/state/peerLinks";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ThreadWorkspaceDestination } from "@t3tools/contracts/rpc";

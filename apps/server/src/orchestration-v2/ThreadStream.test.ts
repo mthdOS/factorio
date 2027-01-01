@@ -35,7 +35,7 @@ import { boundedSnapshotProjection } from "@t3tools/shared/orchestrationV2Bounde
 import {
   applyOrchestrationV2ProjectionEvent,
   applyOrchestrationV2ThreadTextDelta,
-} from "../../../../packages/client-runtime/src/state/orchestrationV2Projection.ts";
+} from "../../../../packages/client/src/state/orchestrationV2Projection.ts";
 import {
   buildBoundedThreadStreamSnapshot,
   decideThreadResume,

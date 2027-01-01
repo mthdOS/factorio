@@ -1,5 +1,5 @@
 import { useGT, useLocale } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 import { useEffect, useEffectEvent, useMemo } from "react";
 import { BellIcon } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";

@@ -4,10 +4,7 @@ import { Editor, type EditorFactory, type EditorOptions, type Marker } from "@pi
 import { EditProvider, File, Virtualizer } from "@pierre/diffs/react";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { WorkflowDefinitionProblem } from "@t3tools/contracts/workflow";
-import {
-  isAtomCommandInterrupted,
-  atomCommandFailureMessage,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, atomCommandFailureMessage } from "@t3tools/client/state/runtime";
 import { useBlocker } from "@tanstack/react-router";
 import { getMessages, T, useGT, Var } from "gt-react";
 import { FileCode2Icon, PlusIcon } from "lucide-react";

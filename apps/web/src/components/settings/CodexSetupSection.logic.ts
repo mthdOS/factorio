@@ -1,4 +1,4 @@
-import { isProviderInstallActive } from "@t3tools/client-runtime/provider-install";
+import { isProviderInstallActive } from "@t3tools/client/provider-install";
 import type {
   ChatGptHandoffState,
   ProviderAuthState,

@@ -1,7 +1,7 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { LegendList } from "@legendapp/list/react-native";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   deriveThreadSubagentsOverview,
   deriveThreadTurnSubagents,
@@ -10,9 +10,9 @@ import {
   type SubagentThreadTarget,
   type ThreadSubagentOverviewRow,
   type ThreadTurnSubagents,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import type { SubagentWorkflowGroup } from "@t3tools/client-runtime/state/subagentRuntime";
-import { threadFamilyRead } from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/thread-subagents";
+import type { SubagentWorkflowGroup } from "@t3tools/client/state/subagentRuntime";
+import { threadFamilyRead } from "@t3tools/client/state/threads";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
 import {

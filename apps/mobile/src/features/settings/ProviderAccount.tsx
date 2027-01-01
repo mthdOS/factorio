@@ -1,5 +1,5 @@
-import { canSignOutOfAcpAgent } from "@t3tools/client-runtime/acp-sessions";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { canSignOutOfAcpAgent } from "@t3tools/client/acp-sessions";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import {
   CHATGPT_ACCOUNT_HINT,
   CHATGPT_SIGN_OUT_HINT,
@@ -7,19 +7,16 @@ import {
   chatGptSignOutWarning,
   savedChatGptAccounts,
   signInChoices,
-} from "@t3tools/client-runtime/chatgpt-accounts";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@t3tools/client/chatgpt-accounts";
+import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
 import { useMessages, T, useGT, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import {
-  providerInstallStep,
-  providerNeedsInstall,
-} from "@t3tools/client-runtime/provider-install";
+} from "@t3tools/client/state/runtime";
+import { providerInstallStep, providerNeedsInstall } from "@t3tools/client/provider-install";
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
 import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
 import type { ProviderAuthResponse } from "@t3tools/contracts/providerSetup";

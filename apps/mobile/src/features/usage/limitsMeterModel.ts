@@ -1,5 +1,5 @@
-import { providerClients } from "@t3tools/client-runtime/provider-clients";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
+import { providerClients } from "@t3tools/client/provider-clients";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
 import {
   displayLimitWindows,
   usageLimitDisplayPercent,

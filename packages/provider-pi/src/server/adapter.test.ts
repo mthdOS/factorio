@@ -57,7 +57,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { turnItemOutputText } from "../../../client-runtime/src/work-log/itemDetail.ts";
+import { turnItemOutputText } from "../../../client/src/work-log/itemDetail.ts";
 import { PI_PROVIDER } from "./adapter.ts";
 import {
   FAKE_SESSION_FILE,

@@ -14,13 +14,13 @@ import {
   selectPairingEndpoint,
   selectPairingShareOption,
   togglePairingScopeSelection,
-} from "@t3tools/client-runtime/environment-access";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { formatExpiresInLabel } from "@t3tools/client-runtime/relative-time";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+} from "@t3tools/client/environment-access";
+import { toServerClock } from "@t3tools/client/clock";
+import { formatExpiresInLabel } from "@t3tools/client/relative-time";
+import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";
 import { CheckIcon, PlusIcon, QrCodeIcon } from "lucide-react";
-import { plainErrorSentence, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence, thrownErrorMessage } from "@t3tools/client/errors";
 import { type ReactNode, memo, useId, useRef, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
 import {
@@ -32,10 +32,7 @@ import {
 } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useClientSettings } from "../../hooks/useSettings";

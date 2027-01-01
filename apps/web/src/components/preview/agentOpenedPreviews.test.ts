@@ -1,4 +1,4 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import { type EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { DeviceServiceState } from "@t3tools/contracts/device";
 import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";

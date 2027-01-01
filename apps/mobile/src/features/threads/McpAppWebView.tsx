@@ -16,9 +16,9 @@ import {
   type McpAppCallToolResult,
   type McpAppHost,
   type McpAppHostContext,
-} from "@t3tools/client-runtime/mcp-apps";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/mcp-apps";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   mcpAppAllowAttribute,
   mcpAppFileName,

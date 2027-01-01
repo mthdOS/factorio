@@ -7,14 +7,14 @@ import {
   customModelPlaceholder,
   customModelSlugProblem,
   supportsCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
+} from "@t3tools/client/custom-model-editor";
 import {
   describeModelCapabilities,
   type ListedModel,
   listProviderModels,
   moveProviderModel,
   providerModelCounts,
-} from "@t3tools/client-runtime/provider-models";
+} from "@t3tools/client/provider-models";
 import type { CustomModelDefinition } from "@t3tools/shared/model";
 
 import { useStableCallback } from "../../hooks/useStableCallback";

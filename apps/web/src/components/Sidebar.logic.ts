@@ -1,32 +1,29 @@
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
 import {
   resolveThreadConnectionStatus,
   resolveThreadWorkingStartedAt,
-} from "@t3tools/client-runtime/state/models";
-import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/models";
+import { isShownUnderParent } from "@t3tools/client/state/threads";
 import {
   filterVisibleThreadListThreads,
   searchThreadList,
   type ThreadListMessageMatches,
   type ThreadListSearchOptions,
   type ThreadListSection,
-} from "@t3tools/client-runtime/state/thread-list";
-import type { ThreadSearchShell } from "@t3tools/client-runtime/state/thread-search";
+} from "@t3tools/client/state/thread-list";
+import type { ThreadSearchShell } from "@t3tools/client/state/thread-search";
 import {
   hasUnseenCompletion,
   resolveThreadListStatus,
   type ThreadListStatusInput,
   waitsOnlyOnUserAction,
-} from "@t3tools/client-runtime/state/thread-status";
+} from "@t3tools/client/state/thread-status";
 import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
 import { threadPullRequestSearchTerms } from "@t3tools/shared/threadPullRequests";
 import * as React from "react";
 import { type M, mSource, msg, n, part, plural, type useGT } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
-import {
-  isAtomCommandInterrupted,
-  type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, type AtomCommandResult } from "@t3tools/client/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -38,7 +35,7 @@ import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@t3tools/client-runtime/state/thread-settled";
+} from "@t3tools/client/state/thread-settled";
 import {
   activeOrderKeyAt,
   getThreadSortTimestamp,
@@ -46,14 +43,14 @@ import {
   planPinnedReorder,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@t3tools/client-runtime/state/thread-sort";
+} from "@t3tools/client/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isProductFeatureShown } from "../product/productFlags";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@t3tools/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@t3tools/client/state/thread-activity-announcement";
 import { observeIntersection } from "../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@t3tools/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@t3tools/client/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
 import {
   isThreadInProjectScope,
@@ -1280,7 +1277,7 @@ export function resolveWindowTitleThreadStatus(
   }
 }
 
-export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@t3tools/client-runtime/state/thread-list";
+export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@t3tools/client/state/thread-list";
 
 /**
  * Keys the old per-project sidebar saved folder open state under, most
@@ -1344,7 +1341,7 @@ export type SidebarTopStatusKind =
   | "working";
 
 export { pinOrderKeyBetween };
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@t3tools/client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@t3tools/client/state/thread-sort";
 
 // UpComputer: a build without pull requests does not find threads by them. Copies without the
 // pull request fields stand in for the shells, kept per shell so upstream's subject cache holds.

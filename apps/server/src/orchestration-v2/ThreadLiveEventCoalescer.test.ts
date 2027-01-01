@@ -24,7 +24,7 @@ import {
   makeThreadLiveEventCoalescer,
 } from "./ThreadLiveEventCoalescer.ts";
 
-import { applyOrchestrationV2ProjectionEvent } from "../../../../packages/client-runtime/src/state/orchestrationV2Projection.ts";
+import { applyOrchestrationV2ProjectionEvent } from "../../../../packages/client/src/state/orchestrationV2Projection.ts";
 
 type ThreadEvent = Extract<OrchestrationV2ThreadStreamItem, { readonly kind: "event" }>;
 const threadId = ThreadId.make("thread-coalescer-test");

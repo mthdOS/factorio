@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
+import { managedRelaySessionAtom } from "@t3tools/client/relay";
 import { useEffect, useState } from "react";
 import { useGT } from "gt-react";
 

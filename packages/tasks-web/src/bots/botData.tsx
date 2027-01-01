@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { describeError } from "@t3tools/client-runtime/errors";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
+import { describeError } from "@t3tools/client/errors";
 import { ThreadId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { msg, type useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 import {
   defaultBotAppearance,
   type Bot,

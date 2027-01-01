@@ -6,7 +6,7 @@ import { View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";
 import { UpIcon } from "../../components/up-icons/UpIcon";
 import { useNowMinuteMs } from "../../lib/clock";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { useComposerBots } from "../bots/botsData";
 import { BotCharacter } from "../bots/character/BotCharacter";
 

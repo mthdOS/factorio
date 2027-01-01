@@ -29,7 +29,7 @@ interface Hinted {
 
 /**
  * Gives every tool an install hint for the server's own system. The drivers write theirs for a
- * Mac. Clients translate each result by its exact text (`INSTALL_HINTS` in client-runtime).
+ * Mac. Clients translate each result by its exact text (`INSTALL_HINTS` in client).
  */
 export const withInstallHintsForHost = Effect.fn("withInstallHintsForHost")(function* <
   Vcs extends Hinted,

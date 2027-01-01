@@ -2,7 +2,7 @@ import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { getProviderOptionCurrentLabel, getProviderOptionDescriptors } from "@t3tools/shared/model";
 import { type useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 
 import { getProviderModelCapabilities } from "../../../../apps/web/src/providerModels.ts";
 import type { ProviderInstanceEntry } from "../../../../apps/web/src/providerInstances.ts";

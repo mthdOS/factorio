@@ -1,5 +1,5 @@
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { ServerSettings } from "@t3tools/contracts/settings";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 
@@ -9,7 +9,7 @@ import { hasExplicitComposerModelSelection } from "../lib/chatThreadActions";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
+} from "@t3tools/client/state/project-grouping";
 import { isProviderInstanceIdRunnableForProject } from "../providerInstances";
 import { readEnvironmentProviders, useEnvironments } from "../state/environments";
 

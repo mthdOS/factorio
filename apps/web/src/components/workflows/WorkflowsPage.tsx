@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { workflowReferenceThreadId } from "@t3tools/client-runtime/workflows";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import { workflowReferenceThreadId } from "@t3tools/client/workflows";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { WorkflowRunSubject } from "@t3tools/contracts/workflow";
 import { Link, useNavigate, useRouter, useSearch } from "@tanstack/react-router";

@@ -1,5 +1,5 @@
 import type { HostPressure } from "@t3tools/contracts/resourceTelemetry";
-import { percentOf } from "@t3tools/client-runtime/host-storage";
+import { percentOf } from "@t3tools/client/host-storage";
 import { plural, part, useGT } from "gt-react";
 import type { ReactNode } from "react";
 

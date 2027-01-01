@@ -1,5 +1,5 @@
 import { mSource, msg, n, ordinal, part, type useGT, type useMessages } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 import {
   calendarScheduleFromCron,
   type CalendarSchedule,

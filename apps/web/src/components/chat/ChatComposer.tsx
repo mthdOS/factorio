@@ -1,5 +1,5 @@
 import { copySnapshot } from "./copySnapshot";
-import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
+import { composerRequiresModifier } from "@t3tools/client/composer-shortcut-context";
 import { useAgentSetupOfferTyping } from "../../onboardingSurface/agentSetupOffer.logic";
 import { AGENT_SETUP_OFFER_COPY } from "../../onboardingSurface/agentSetupOfferCopy";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
@@ -8,7 +8,7 @@ import { readVoiceRecording, saveVoiceRecording } from "../../lib/voiceRecording
 import { VoiceInputSetup } from "./VoiceInputSetup";
 import { useComposerTypingGuard } from "./useComposerTypingGuard";
 import { insertAttachmentReferencesForDraft } from "./composerAttachmentReferences";
-import type { ComposerAttachmentInsertion } from "@t3tools/client-runtime/composer-editor/attachment-insertion";
+import type { ComposerAttachmentInsertion } from "@t3tools/client/composer-editor/attachment-insertion";
 import { DESKTOP_PASTE_AS_TEXT_EVENT } from "../../lib/desktopPasteAsText";
 import { useOwnerWindow } from "../../lib/ownerWindow";
 import { isPreviewFocused } from "../../lib/previewFocus";
@@ -81,29 +81,29 @@ import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest
 import type {
   EnvironmentConnectionPresentation,
   IndirectUploadRoute,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { projectEnvironment } from "../../state/projects";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { formatComposerModelMention } from "@t3tools/client-runtime/composer-model-mentions";
+import { formatComposerModelMention } from "@t3tools/client/composer-model-mentions";
 import { composerRecipientMention } from "@t3tools/tasks-client/composerRecipients";
 import { useComposerRecipientBanner } from "../../composerRecipients/composerRecipients";
-import { isPasteAsTextShortcut } from "@t3tools/client-runtime/text-paste";
+import { isPasteAsTextShortcut } from "@t3tools/client/text-paste";
 import {
   detectPastedSecrets,
   pastedSecretReference,
   pastedSecretReferenceFiles,
   secretRequestFailureMessage,
   type PastedSecretSource,
-} from "@t3tools/client-runtime/secret-request";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/secret-request";
+import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import { isTriggerAtPromptStart, serializeComposerFileLink } from "@t3tools/shared/composerTrigger";
 import { openAttachPicker } from "./attachPicker";
 import {
@@ -266,7 +266,7 @@ import {
   insertInlineContextReference,
   inlineContextReferenceReplacement,
   leadingBoundary,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/inline-context-references";
 import {
   attachmentContextRecord,
   copyableAttachmentContextRecord,
@@ -372,14 +372,14 @@ import {
   resolveComposerDispatchMode,
   type ComposerDispatchMode,
   type ForkLatest,
-} from "@t3tools/client-runtime/state/composer-dispatch";
-import { parseCodexFeedbackCommand } from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/composer-dispatch";
+import { parseCodexFeedbackCommand } from "@t3tools/client/state/threads";
 import {
   providerSkillHasFile,
   providerSkillInstructions,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@t3tools/client/providerSkills";
 import { useRecordClientEvent } from "../../hooks/useRecordClientEvent";
 import {
   blockedProviderReason,

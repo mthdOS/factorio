@@ -1,12 +1,12 @@
-import { findProjectOnChangeRequestHost } from "@t3tools/client-runtime/change-request-links";
+import { findProjectOnChangeRequestHost } from "@t3tools/client/change-request-links";
 import {
   mergePullRequestLists,
   type MergedPullRequestList,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/pull-request-list-merge";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
+import { scopeProjectRef } from "@t3tools/client/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   applyPullRequestSummaryEdits,
   acceptsObservedMergeability,
@@ -19,8 +19,8 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@t3tools/client-runtime/state/pull-requests";
-import { isAwaitingAnswer } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/pull-requests";
+import { isAwaitingAnswer } from "@t3tools/client/state/runtime";
 
 export { newestPullRequestSummary };
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
@@ -44,7 +44,7 @@ import {
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/thread-pull-requests";
 import { useMessages } from "gt-react";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

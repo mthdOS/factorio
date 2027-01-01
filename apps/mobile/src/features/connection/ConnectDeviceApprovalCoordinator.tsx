@@ -1,10 +1,10 @@
 import { useMessages, getMessages, msg, plural, part, type M } from "gt-react-native";
-import { deviceRowKey } from "@t3tools/client-runtime/access-matrix";
+import { deviceRowKey } from "@t3tools/client/access-matrix";
 import {
   mergeUnseenConnectDevices,
   unseenConnectDevices,
-} from "@t3tools/client-runtime/connect-device-notices";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/connect-device-notices";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthConnectDevice,

@@ -1,4 +1,4 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { type EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { INCOGNITO_BROWSER_PROFILE_ID } from "@t3tools/contracts/browserProfile";
 import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";

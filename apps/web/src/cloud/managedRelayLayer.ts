@@ -1,4 +1,4 @@
-import { DpopProof, ManagedRelay } from "@t3tools/client-runtime/relay";
+import { DpopProof, ManagedRelay } from "@t3tools/client/relay";
 import { RelayWebClientId } from "@t3tools/contracts/relay";
 import * as Layer from "effect/Layer";
 

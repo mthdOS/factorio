@@ -1,5 +1,5 @@
 import type { OrchestrationV2FileSearchResult } from "@t3tools/contracts/orchestrationV2";
-import { groupFileSearchResults } from "@t3tools/client-runtime/work-log/item-detail";
+import { groupFileSearchResults } from "@t3tools/client/work-log/item-detail";
 import { splitSearchText, type SearchRange } from "@t3tools/shared/paletteSearch";
 import { useGT, plural, part as gtPart } from "gt-react";
 

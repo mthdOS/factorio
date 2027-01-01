@@ -1,4 +1,4 @@
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
+import { offersLinkedEnvironments } from "@t3tools/client/link-request";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { useEnvironment } from "../../../../apps/web/src/state/environments.ts";

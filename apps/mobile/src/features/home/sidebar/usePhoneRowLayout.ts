@@ -3,7 +3,7 @@ import type {
   SidebarRowItemId,
   SidebarRowLayout,
   StoredSidebarRowLayout,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMemo } from "react";
 

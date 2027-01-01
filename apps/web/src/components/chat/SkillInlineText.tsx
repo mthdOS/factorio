@@ -1,8 +1,5 @@
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import {
-  providerSkillHasFile,
-  type ProviderMentionSkill,
-} from "@t3tools/client-runtime/providerSkills";
+import { collectComposerModelMentions } from "@t3tools/client/composer-model-mentions";
+import { providerSkillHasFile, type ProviderMentionSkill } from "@t3tools/client/providerSkills";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";

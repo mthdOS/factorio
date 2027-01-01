@@ -1,5 +1,5 @@
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { sessionDeniesScope } from "@t3tools/client-runtime/state/session";
+import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { sessionDeniesScope } from "@t3tools/client/state/session";
 import {
   AuthOrchestrationOperateScope,
   sessionGrantsScope,
@@ -10,7 +10,7 @@ import type { ServerConfig } from "@t3tools/contracts/server";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
-import { canShareWithGuest } from "@t3tools/client-runtime/state/guest-share";
+import { canShareWithGuest } from "@t3tools/client/state/guest-share";
 
 export interface ThreadRowPermissions {
   readonly canOperateThread: boolean;

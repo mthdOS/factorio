@@ -1,4 +1,4 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { useGT } from "gt-react-native";
 
 import type { AppSymbolName } from "../../components/ui/AppSymbol.android";

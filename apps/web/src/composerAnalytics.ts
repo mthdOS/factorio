@@ -1,8 +1,5 @@
-import { EnvironmentRpcUnavailableError, isLostTransportCause } from "@t3tools/client-runtime/rpc";
-import {
-  type AtomCommandResult,
-  isAtomCommandOutcomeUnknown,
-} from "@t3tools/client-runtime/state/runtime";
+import { EnvironmentRpcUnavailableError, isLostTransportCause } from "@t3tools/client/rpc";
+import { type AtomCommandResult, isAtomCommandOutcomeUnknown } from "@t3tools/client/state/runtime";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";

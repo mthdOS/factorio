@@ -1,8 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import {
-  createEnvironmentSessionAtoms,
-  sessionDeniesScope,
-} from "@t3tools/client-runtime/state/session";
+import { createEnvironmentSessionAtoms, sessionDeniesScope } from "@t3tools/client/state/session";
 import {
   type AuthEnvironmentScope,
   type AuthSessionState,

@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { runStopReasonLabel } from "@t3tools/client-runtime/contract-labels";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { runInterruptReason } from "@t3tools/client-runtime/work-log/run-end";
+import { runStopReasonLabel } from "@t3tools/client/contract-labels";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { runInterruptReason } from "@t3tools/client/work-log/run-end";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestrationV2";
 import { useGT, useMessages } from "gt-react";

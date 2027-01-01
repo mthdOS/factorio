@@ -3,7 +3,7 @@ import {
   createUiClickGate,
   uiClickTarget,
   type UiClickEvent,
-} from "@t3tools/client-runtime/ui-analytics";
+} from "@t3tools/client/ui-analytics";
 import type { AppView } from "@t3tools/contracts/server";
 
 import type { WorkspaceTab } from "../layout/workspace/workspace-tabs-state";

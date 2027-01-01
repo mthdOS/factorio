@@ -1,8 +1,8 @@
 import {
   pullRequestAuthorPriority,
   pullRequestMergeReadinessTier,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/thread-pull-requests";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import { msg } from "gt-react";
 
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
@@ -24,14 +24,14 @@ import {
 } from "@t3tools/contracts/pullRequest";
 import type { ThreadPullRequestSnapshot } from "@t3tools/contracts/threadPullRequest";
 
-import { isStalePullRequestReply } from "@t3tools/client-runtime/pull-request-reply";
+import { isStalePullRequestReply } from "@t3tools/client/pull-request-reply";
 import {
   compareUpdateTimestamps,
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
+} from "@t3tools/client/pull-request-list-merge";
+import { toSortableTimestamp } from "@t3tools/client/state/thread-sort";
 import { resolveEventKeys, type ShortcutEventLike } from "@t3tools/shared/keybindingMatching";
 import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
 import type { PullRequestListSort } from "./pullRequestListPreferences";

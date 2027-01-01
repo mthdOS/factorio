@@ -1,5 +1,5 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { Discovery } from "@t3tools/client-runtime/relay";
+import type { Discovery } from "@t3tools/client/relay";
 
 /*
  * UpComputer Connect sign-in on the desktop app: a fresh sign-in publishes this computer and

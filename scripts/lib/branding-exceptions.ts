@@ -1,6 +1,6 @@
 /**
  * Where T3 text may stay: the copy pass leaves these lines alone and check-branding's strict scan
- * accepts them (docs/branding.md). `path` is a file, or a folder ending in "/"; `line` narrows it.
+ * accepts them. `path` is a file, or a folder ending in "/"; `line` narrows it.
  * `todo` marks user-facing T3 text that waits for a decision.
  */
 export interface BrandingException {
@@ -86,7 +86,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "The launchd label the background service is installed under (bootService.ts).",
   },
   {
-    path: "packages/client-runtime/src/appStore.ts",
+    path: "packages/client/src/appStore.ts",
     line: /PLAY_STORE_PAGE/,
     reason:
       "T3 Code's store listing, which the `appStores` product flag keeps the phone from opening.",
@@ -261,8 +261,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   {
     path: "apps/web/public/.well-known/",
     line: /com\.t3tools\.t3code/,
-    reason:
-      "Upstream's app association files; ours wait for confirmed bundle ids (docs/branding.md).",
+    reason: "Upstream's app association files; ours wait for confirmed bundle ids.",
   },
   {
     path: "apps/web/public/manifest.webmanifest",
@@ -418,7 +417,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   },
   { path: "apps/web/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
   { path: "apps/mobile/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
-  { path: "packages/client-runtime/src/relay/", line: /T3 Chat/, reason: T3_CHAT },
+  { path: "packages/client/src/relay/", line: /T3 Chat/, reason: T3_CHAT },
   { path: "infra/relay/src/t3chat/", line: /T3 Chat/, reason: T3_CHAT },
   { path: "infra/relay/src/worker.ts", line: /"https:\/\/t3\.chat"/, reason: T3_CHAT },
   {
@@ -439,7 +438,6 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "The branding rules name what they rewrite and forbid.",
   },
   { path: "scripts/lib/branding-exceptions.ts", reason: "This list." },
-  { path: "docs/branding.md", reason: "Explains the brand by naming upstream's values." },
   { path: "AGENTS.md", reason: "The contributor guide names upstream and its folders." },
   {
     path: "README.md",
@@ -477,7 +475,6 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     path: "evals/",
     reason: "Model evals that replay upstream's recorded runs; run by maintainers.",
   },
-  { path: ".coderabbit.config.ts", reason: "Review bot configuration." },
   { path: ".cursor/", reason: "Upstream's Cursor Cloud notes for contributors." },
   { path: ".devcontainer/", reason: "Upstream's dev container for contributors." },
   {

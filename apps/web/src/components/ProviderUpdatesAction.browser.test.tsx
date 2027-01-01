@@ -39,7 +39,7 @@ vi.mock(import("~/state/environments"), async () => {
       ),
   };
 });
-vi.mock(import("@t3tools/client-runtime/state/session"), async (original) => {
+vi.mock(import("@t3tools/client/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,

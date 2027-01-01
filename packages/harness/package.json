@@ -1,0 +1,13 @@
+{
+  "name": "@t3tools/harness",
+  "private": true,
+  "keywords": [
+    "pi-package"
+  ],
+  "type": "module",
+  "pi": {
+    "prompts": [
+      "./prompts/*.md"
+    ]
+  }
+}

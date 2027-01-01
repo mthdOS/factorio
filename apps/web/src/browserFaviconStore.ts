@@ -3,7 +3,7 @@ import {
   scopedProjectKey,
   scopedThreadKey,
   scopeProjectRef,
-} from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/environment";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { DesktopPreviewFavicon } from "@t3tools/contracts/ipc";
 import * as Option from "effect/Option";

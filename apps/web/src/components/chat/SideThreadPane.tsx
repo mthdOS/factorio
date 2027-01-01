@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
-import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
-import { selectLatestSubagentsByChildThread } from "@t3tools/client-runtime/state/thread-relationships";
+import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import { sideThreadKindOf } from "@t3tools/client/side-thread";
+import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent-display";
+import { selectLatestSubagentsByChildThread } from "@t3tools/client/state/thread-relationships";
 import {
   normalizeSubagentStatus,
   reconcileProjectedSubagentWithShell,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@t3tools/client/state/thread-subagents";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2";

@@ -5,7 +5,7 @@ import { builtInSecretProviderDefinitions } from "@t3tools/secret-provider-defin
 import {
   invalidSecretReferenceText,
   supportsSecretReferences,
-} from "@t3tools/client-runtime/secret-request";
+} from "@t3tools/client/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

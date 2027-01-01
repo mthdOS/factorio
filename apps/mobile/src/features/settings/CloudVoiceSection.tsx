@@ -1,15 +1,12 @@
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
-import { setCloudSpeechKey } from "@t3tools/client-runtime/voice-input";
+import { setCloudSpeechKey } from "@t3tools/client/voice-input";
 import { OpenRouterSignIn } from "./OpenRouterSignIn";
 import { VoiceStatusRow } from "./VoiceModelSection";
 import { CatalogPicker } from "./CatalogPicker";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import {
-  configuredSecretSources,
-  secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
+import { configuredSecretSources, secretRequestReference } from "@t3tools/client/secret-request";
 import { AuthProvidersManageScope, AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { SecretProviderId } from "@t3tools/contracts/secretReference";
 import type { VoiceTranscriptionDestination } from "@t3tools/contracts/settings";

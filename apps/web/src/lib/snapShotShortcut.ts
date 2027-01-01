@@ -1,4 +1,4 @@
-import { canWhenClauseMatch } from "@t3tools/client-runtime/keybinding-when";
+import { canWhenClauseMatch } from "@t3tools/client/keybinding-when";
 import type { KeybindingShortcut, KeybindingWhenNode } from "@t3tools/contracts/keybindings";
 import {
   isModifierPairShortcut,

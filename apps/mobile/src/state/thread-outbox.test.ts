@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentNotRegisteredError } from "@t3tools/client-runtime/connection";
-import { isTransportConnectionErrorMessage } from "@t3tools/client-runtime/errors";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentNotRegisteredError } from "@t3tools/client/connection";
+import { isTransportConnectionErrorMessage } from "@t3tools/client/errors";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import {
   CommandId,

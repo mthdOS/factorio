@@ -698,8 +698,8 @@ const WORKSPACE_ENTRIES_FIXTURE: ReadonlyArray<ProjectEntry> = Array.from(
   (_, index) => ({
     path:
       index % 8 === 0
-        ? `packages/client-runtime/src/module-${String(index + 1).padStart(2, "0")}`
-        : `packages/client-runtime/src/module-${String(Math.floor(index / 8) + 1).padStart(2, "0")}/file-${String(index + 1).padStart(2, "0")}.ts`,
+        ? `packages/client/src/module-${String(index + 1).padStart(2, "0")}`
+        : `packages/client/src/module-${String(Math.floor(index / 8) + 1).padStart(2, "0")}/file-${String(index + 1).padStart(2, "0")}.ts`,
     kind: index % 8 === 0 ? "directory" : "file",
   }),
 );

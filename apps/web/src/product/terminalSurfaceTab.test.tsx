@@ -75,7 +75,7 @@ vi.mock("@t3tools/terminal-ghostty/surface", () => ({
 // A fake server session: the attach stream already holds a prompt.
 vi.mock("../state/terminalSessions", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../state/terminalSessions")>();
-  const { EMPTY_TERMINAL_SESSION_STATE } = await import("@t3tools/client-runtime/state/terminal");
+  const { EMPTY_TERMINAL_SESSION_STATE } = await import("@t3tools/client/state/terminal");
   const { Atom } = await import("effect/reactivity");
   return {
     ...actual,

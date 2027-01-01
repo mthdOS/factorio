@@ -7,7 +7,6 @@ import { BRANDING_EXCEPTIONS, type BrandingException } from "./branding-exceptio
  * Up.computer's thin branding: user-visible copy says Up.computer, internal
  * names stay upstream's. `scripts/apply-branding.ts` rewrites the copy and
  * `scripts/check-branding.ts` fails when a merge brings T3 copy back.
- * See docs/branding.md.
  */
 
 export interface CopyRule {
@@ -193,8 +192,6 @@ const COPY_ROOTS = [
   "packages/",
   // The mobile app, iOS and Android.
   "apps/mobile/src/",
-  // Upstream's Nitro port shares the mobile catalogs, so its copy follows them.
-  "apps/mobile-nitro/src/",
   // Push notification and Live Activity text, and the account deletion email, from the
   // Connect relay. The rest of infra/relay runs as upstream ships it.
   ...RELAY_COPY_ROOTS,
@@ -280,7 +277,7 @@ export const T3_MARKER =
  * "T3" alone as JSX text or a whole string in the clients and their shared data:
  * a tag, label or sample monogram the user sees.
  */
-const BARE_T3_FILE = /^(apps\/(web|mobile)\/src\/.+\.tsx?|packages\/client-runtime\/src\/.+\.ts)$/;
+const BARE_T3_FILE = /^(apps\/(web|mobile)\/src\/.+\.tsx?|packages\/client\/src\/.+\.ts)$/;
 const BARE_T3 = />\s*T3\s*<|(["'`])T3\1/;
 
 /** "T3" as a word anywhere in the clients' English catalogs ("Searched T3 tools"): all of it is UI copy. */
@@ -493,8 +490,8 @@ export function listTrackedFiles(repoRoot: string): ReadonlyArray<string> {
 
 /**
  * Every place that sets the Up.computer identity, with the text that must be
- * there and the upstream text that must not come back. docs/branding.md
- * explains each entry; `scripts/check-branding.ts` enforces them.
+ * there and the upstream text that must not come back. `scripts/check-branding.ts`
+ * enforces them.
  */
 export interface BrandingRegistryEntry {
   readonly path: string;
@@ -705,7 +702,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
   { path: "scripts/lib/public-config.ts", requires: ["applyUpcomputerEnvAliases("] },
   // Links that send users to a repository: stars, issues and help must reach ours.
   {
-    path: "packages/client-runtime/src/githubStarPrompt.ts",
+    path: "packages/client/src/githubStarPrompt.ts",
     requires: ["GITHUB_STAR_PROMPT_REPOSITORY = UPCOMPUTER_UPDATE_REPOSITORY"],
     forbids: ["pingdotgg/t3code"],
   },
@@ -793,7 +790,6 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     path: "apps/desktop/src/updates/DesktopUpdates.ts",
     requires: ["`${feed.owner}/${feed.repo}` === UPCOMPUTER_UPDATE_REPOSITORY"],
   },
-  { path: "apps/docs/blume.config.ts", forbids: ["t3.codes"] },
   // The theme stored as `t3-chat` is shown as Berry; the id stays so saved choices survive.
   {
     path: "packages/shared/src/themePalettes.ts",

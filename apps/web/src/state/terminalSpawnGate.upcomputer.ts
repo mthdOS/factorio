@@ -1,4 +1,4 @@
-import type { TerminalGridSize } from "@t3tools/client-runtime/state/terminal";
+import type { TerminalGridSize } from "@t3tools/client/state/terminal";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 

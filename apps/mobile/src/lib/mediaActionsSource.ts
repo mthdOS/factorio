@@ -1,4 +1,4 @@
-import type { MediaReference } from "@t3tools/client-runtime/media-reference";
+import type { MediaReference } from "@t3tools/client/media-reference";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { FileBackedComposerAttachment } from "./composerImages";

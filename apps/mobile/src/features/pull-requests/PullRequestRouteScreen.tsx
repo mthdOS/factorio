@@ -2,8 +2,8 @@ import {
   isFileDiffCollapsed,
   withFileDiffFold,
   type FileDiffFoldChoices,
-} from "@t3tools/client-runtime/pull-request-diff-fold";
-import { updatedAgo } from "@t3tools/client-runtime/relative-time";
+} from "@t3tools/client/pull-request-diff-fold";
+import { updatedAgo } from "@t3tools/client/relative-time";
 import {
   parsePullRequestAnchor,
   pullRequestAnchorMatchesUrl,
@@ -18,13 +18,13 @@ import { T, useGT, useMessages, useLocale, plural, part, select } from "gt-react
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { Chip } from "../../components/ui/Chip";
 import { pullRequestTabOffset } from "./pullRequestTabScroll";
-import { guideFocusedRows, type GuideDiffFocus } from "@t3tools/client-runtime/review-guide-tour";
+import { guideFocusedRows, type GuideDiffFocus } from "@t3tools/client/review-guide-tour";
 import { PullRequestGuideContent } from "./guide/PullRequestGuideScreen";
 import { useReviewGuidesEnabled } from "./guide/useReviewGuide";
 import {
   filterPullRequestActivity,
   type ActivityFilter,
-} from "@t3tools/client-runtime/pull-request-activity-filter";
+} from "@t3tools/client/pull-request-activity-filter";
 import { PullRequestActivityFilters } from "./PullRequestActivityFilters";
 import { usePullRequestActivityFilter } from "./usePullRequestActivityFilter";
 import type { LegendListRef } from "@legendapp/list/react-native";
@@ -36,7 +36,7 @@ import {
   PR_ROW_EXIT,
   PR_POSITION_LAYOUT,
 } from "./pullRequestAnimations";
-import { canPerformPullRequestAction } from "@t3tools/client-runtime/pull-request-actions";
+import { canPerformPullRequestAction } from "@t3tools/client/pull-request-actions";
 import { openOnProviderLabel, PR_ACTION_ICONS, pullRequestActionLabel } from "./pullRequestActions";
 import * as Clipboard from "expo-clipboard";
 import { Button } from "../../components/ui/Button";
@@ -66,16 +66,16 @@ import {
   pullRequestArtifactPage,
   type PullRequestArtifactPage,
   type PullRequestArtifactSelection,
-} from "@t3tools/client-runtime/state/pull-requests";
+} from "@t3tools/client/state/pull-requests";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
 import {
   pullRequestReviewKey,
   reviewDraftReplacement,
-} from "@t3tools/client-runtime/pull-request-review-drafts";
-import { pullRequestReferenceHostTarget } from "@t3tools/client-runtime/change-request-links";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { workflowRunsAboutPullRequest } from "@t3tools/client-runtime/workflows";
+} from "@t3tools/client/pull-request-review-drafts";
+import { pullRequestReferenceHostTarget } from "@t3tools/client/change-request-links";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import { workflowRunsAboutPullRequest } from "@t3tools/client/workflows";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   pullRequestConversationThreads,
@@ -165,7 +165,7 @@ import { subscribePullRequestFileJump } from "./pullRequestFileJump";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { WorkflowRunsAbout } from "../workflows/WorkflowRunsAbout";
 

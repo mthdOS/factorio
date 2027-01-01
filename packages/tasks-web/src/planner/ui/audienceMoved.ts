@@ -1,6 +1,6 @@
 import type { TaskAudience } from "@t3tools/tasks-contracts/v1";
 import { type useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 
 import { toastManager } from "../../../../../apps/web/src/components/ui/toast.tsx";
 

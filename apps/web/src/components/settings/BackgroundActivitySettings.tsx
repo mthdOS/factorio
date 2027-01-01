@@ -1,4 +1,4 @@
-import { backgroundActivityOverrideSettings } from "@t3tools/client-runtime/provider-advanced";
+import { backgroundActivityOverrideSettings } from "@t3tools/client/provider-advanced";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
 import { msg, plural, T, useGT, useMessages, type Msg } from "gt-react";

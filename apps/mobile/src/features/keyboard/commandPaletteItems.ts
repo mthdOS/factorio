@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { insertLead } from "@t3tools/client-runtime/state/thread-search";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
+import { insertLead } from "@t3tools/client/state/thread-search";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,

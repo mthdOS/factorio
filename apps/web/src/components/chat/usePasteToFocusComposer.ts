@@ -1,5 +1,5 @@
 import { shouldPasteToFocusComposer, shouldRedirectInputToComposer } from "./composerFocusRedirect";
-import { isPasteAsTextShortcut } from "@t3tools/client-runtime/text-paste";
+import { isPasteAsTextShortcut } from "@t3tools/client/text-paste";
 import { useEffect, useRef } from "react";
 import { isMacPlatform } from "../../lib/utils";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";

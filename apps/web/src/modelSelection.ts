@@ -1,4 +1,4 @@
-import { resolveTextGenerationProvider } from "@t3tools/client-runtime/provider-instance-settings";
+import { resolveTextGenerationProvider } from "@t3tools/client/provider-instance-settings";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
@@ -43,10 +43,10 @@ import {
   resolveDefaultProviderModelSelection,
   resolveProjectDefaultProviderModelSelection,
 } from "./providerInstances";
-import { MAX_CUSTOM_MODEL_LENGTH } from "@t3tools/client-runtime/custom-model-editor";
-import { sortModelsForProviderInstance } from "@t3tools/client-runtime/model-ordering";
+import { MAX_CUSTOM_MODEL_LENGTH } from "@t3tools/client/custom-model-editor";
+import { sortModelsForProviderInstance } from "@t3tools/client/model-ordering";
 import { isDroppedFreeZenModel } from "./product/openCodeZenModels";
-import { resolveModelShortName } from "@t3tools/client-runtime/provider-clients";
+import { resolveModelShortName } from "@t3tools/client/provider-clients";
 
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");
 

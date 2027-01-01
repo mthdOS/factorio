@@ -13,14 +13,14 @@ import {
   PROJECT_APPROVAL_LABEL,
   PUSH_HOOKS_APPROVAL_QUESTION,
   pushHooksApprovalRows,
-} from "@t3tools/client-runtime/state/thread-requests";
+} from "@t3tools/client/state/thread-requests";
 import { T, useGT, useMessages, plural, part as gtPart } from "gt-react-native";
 import { type ComponentRef, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
-import type { PendingApproval } from "@t3tools/client-runtime/work-log/thread-feed";
+import type { PendingApproval } from "@t3tools/client/work-log/thread-feed";
 import { useEnvironmentScope } from "../../state/session";
 
 export interface PendingApprovalCardProps {

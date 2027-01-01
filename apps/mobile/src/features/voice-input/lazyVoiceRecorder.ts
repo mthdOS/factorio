@@ -1,10 +1,7 @@
 import { msg } from "gt-react-native";
 
-import { translatableError } from "@t3tools/client-runtime/errors";
-import {
-  throwIfVoiceTranscriptionAborted,
-  type VoiceRecorder,
-} from "@t3tools/client-runtime/voice-input";
+import { translatableError } from "@t3tools/client/errors";
+import { throwIfVoiceTranscriptionAborted, type VoiceRecorder } from "@t3tools/client/voice-input";
 
 type Subscription = { remove(): void };
 type RecordingDestination = "local" | "environment";

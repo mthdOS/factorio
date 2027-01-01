@@ -1,5 +1,5 @@
 import { LegendList } from "@legendapp/list/react-native";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { TaskAutomationListItem } from "@t3tools/tasks-contracts/v1";
 import { n, part, plural, useGT, useLocale, useMessages } from "gt-react-native";

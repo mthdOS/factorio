@@ -1,4 +1,4 @@
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff-count";
 import type { PullRequestChangeBreakdown } from "@t3tools/contracts/pullRequest";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 

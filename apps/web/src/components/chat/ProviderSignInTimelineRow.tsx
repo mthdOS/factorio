@@ -6,7 +6,7 @@ import {
   providerSignInInstanceId,
   resolveProviderSignInCommand,
 } from "@t3tools/shared/providerSignIn";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
 import { T, useGT } from "gt-react";
 import { use, useEffect, useRef } from "react";
 
@@ -17,7 +17,7 @@ import { terminalEnvironment } from "../../state/terminal";
 import { useKnownTerminalSessions } from "../../state/terminalSessions";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { usePersistEnvironmentProviderInstanceMutation } from "../../hooks/useSettings";
-import { withProviderEnabled } from "@t3tools/client-runtime/provider-instance-settings";
+import { withProviderEnabled } from "@t3tools/client/provider-instance-settings";
 import { SwitchChatToSignedInAgent } from "../../onboardingSurface/SwitchChatToSignedInAgent";
 import { SetupTerminal } from "../onboarding/SetupTerminal";
 import { ProviderAuthenticationSection } from "../settings/ProviderAuthenticationSection";

@@ -1,6 +1,6 @@
 import { useAtom } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import type { IssueCandidatesTarget } from "@t3tools/client-runtime/state/issues";
+import type { IssueCandidatesTarget } from "@t3tools/client/state/issues";
 import { foldSearchText } from "@t3tools/shared/path";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
@@ -10,7 +10,7 @@ import { PullRequestLabelDot } from "../pull-requests/PullRequestLabelDot";
 import { PullRequestAvatar } from "../pull-requests/PullRequestPresentation";
 import { pullRequestLabelColor } from "../pull-requests/pullRequestList";
 import { IssueCandidatesSheet } from "./IssueCandidatesSheet";
-import { unofferedIssueFilters } from "@t3tools/client-runtime/issue-list";
+import { unofferedIssueFilters } from "@t3tools/client/issue-list";
 import { withTextDirectionMark } from "@t3tools/shared/textDirection";
 import { issueListFiltersAtom } from "./issueListFilters";
 

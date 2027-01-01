@@ -3,7 +3,7 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   type EnvironmentConnectionPhase,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { KeybindingRule } from "@t3tools/contracts/keybindings";
 import type { ServerConfig } from "@t3tools/contracts/server";

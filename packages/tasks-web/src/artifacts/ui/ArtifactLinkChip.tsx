@@ -17,7 +17,7 @@ import {
   ThreadHoverCardPopup,
 } from "../../../../../apps/web/src/components/ThreadHoverCard.tsx";
 import { Tooltip, TooltipTrigger } from "../../../../../apps/web/src/components/ui/tooltip.tsx";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { type ScopedArtifact, useArtifact, useArtifactHistory } from "../artifactData.ts";
 import { ArtifactAuthor } from "./ArtifactAuthor.tsx";
 import { ArtifactKindIcon, ArtifactTags } from "./ArtifactRow.tsx";

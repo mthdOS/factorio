@@ -1,4 +1,4 @@
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
 import {
   collectLimitAccounts,
   collectLimitPools,

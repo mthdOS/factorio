@@ -1,4 +1,4 @@
-import { type KnownTerminalSession } from "@t3tools/client-runtime/state/terminal";
+import { type KnownTerminalSession } from "@t3tools/client/state/terminal";
 import type { ProjectScript } from "@t3tools/contracts/project";
 import { DEFAULT_TERMINAL_ID } from "@t3tools/contracts/terminal";
 import { fileBasename, isWindowsAbsolutePath } from "@t3tools/shared/path";

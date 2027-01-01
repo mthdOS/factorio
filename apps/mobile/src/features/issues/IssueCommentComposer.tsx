@@ -4,7 +4,7 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@t3tools/client-runtime/state/issues";
+} from "@t3tools/client/state/issues";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { IssueCommentAudience } from "@t3tools/contracts/issue";
 import { useMessages, useGT } from "gt-react-native";

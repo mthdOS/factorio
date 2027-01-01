@@ -6,7 +6,7 @@ import {
   workflowReferencePullRequest,
   workflowReferenceThreadId,
   type WorkflowQuestionView,
-} from "@t3tools/client-runtime/workflows";
+} from "@t3tools/client/workflows";
 import {
   workflowQuestionKey,
   type WorkflowQuestion,

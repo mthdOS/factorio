@@ -1,8 +1,4 @@
-import {
-  errorDisplayMessage,
-  findErrorTraceId,
-  thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage, findErrorTraceId, thrownErrorMessage } from "@t3tools/client/errors";
 import {
   connectionErrorText,
   type ConnectionTarget,
@@ -10,13 +6,13 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   orchestrationProtocolCompatibilityError,
-} from "@t3tools/client-runtime/connection";
-import { relayOfflineReasonMessage } from "@t3tools/client-runtime/relay";
+} from "@t3tools/client/connection";
+import { relayOfflineReasonMessage } from "@t3tools/client/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { resolveEnvironmentMachineKind, type ServerConfig } from "@t3tools/contracts/server";
 import type {

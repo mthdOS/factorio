@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { markedTextEnglish } from "@t3tools/client-runtime/errors";
-import { relayProtectedErrorText } from "@t3tools/client-runtime/relay";
+import { markedTextEnglish } from "@t3tools/client/errors";
+import { relayProtectedErrorText } from "@t3tools/client/relay";
 import { RelayEnvironmentLinkUnavailableError } from "@t3tools/contracts/relay";
 import { RELAY_HEALTH_RESPONSE_TYP } from "@t3tools/shared/relayJwt";
 import { and, eq } from "drizzle-orm";

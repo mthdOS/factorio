@@ -56,7 +56,7 @@ vi.mock("../state/entities", () => ({
   useServerConfigs: () => new Map(),
 }));
 
-import { resolveSidebarRowLayout } from "@t3tools/client-runtime/thread-row-layout";
+import { resolveSidebarRowLayout } from "@t3tools/client/thread-row-layout";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import type { SidebarCompactThreadRowProps } from "./SidebarCompactThreadRow";
 

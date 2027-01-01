@@ -3,7 +3,7 @@ import {
   MarkedText,
   messageFromError,
   translatableMessage,
-} from "@t3tools/client-runtime/errors";
+} from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

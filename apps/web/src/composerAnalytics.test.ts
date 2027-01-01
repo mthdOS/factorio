@@ -1,4 +1,4 @@
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import { CommandId, EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";

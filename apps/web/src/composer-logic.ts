@@ -3,8 +3,8 @@ import type { ClientSettings } from "@t3tools/contracts/settings";
 import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
-import type { ComposerPathSearchTarget } from "@t3tools/client-runtime/state/threads";
+import { composerRequiresModifier } from "@t3tools/client/composer-shortcut-context";
+import type { ComposerPathSearchTarget } from "@t3tools/client/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
@@ -14,7 +14,7 @@ import { detectComposerTrigger, type ComposerTrigger } from "@t3tools/shared/com
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
-} from "@t3tools/client-runtime/composer-editor/mentions";
+} from "@t3tools/client/composer-editor/mentions";
 
 import {
   resolveShortcutCommand,

@@ -1,5 +1,5 @@
-import { providerVersionState } from "@t3tools/client-runtime/provider-update";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { providerVersionState } from "@t3tools/client/provider-update";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import {
   ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER,
   type EnvironmentDraftRow,
@@ -13,7 +13,7 @@ import {
   reconcileEnvironmentDraft,
   seedEnvironmentDraft,
   withEnvironmentRowSecret,
-} from "@t3tools/client-runtime/provider-environment-variables";
+} from "@t3tools/client/provider-environment-variables";
 import {
   isProviderSwitchFixed,
   managedInstanceLocks,
@@ -26,15 +26,15 @@ import {
   withProviderEnabled,
   withGenericProviderEnvironment,
   withProviderEnvironment,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
+} from "@t3tools/client/provider-instance-settings";
+import { deriveProviderSettingsFields } from "@t3tools/client/provider-settings-form";
 import {
   getProviderInstanceSummary,
   getProviderStatusKey,
   type ProviderStatusKey,
   getProviderVersionLabel,
   providerAuthLabel,
-} from "@t3tools/client-runtime/provider-status";
+} from "@t3tools/client/provider-status";
 import { Spinner } from "~/components/ui/spinner";
 
 import {
@@ -66,11 +66,8 @@ import type { SecretReference } from "@t3tools/contracts/secretReference";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
 
-import {
-  readInstanceCustomModels,
-  withCustomModels,
-} from "@t3tools/client-runtime/custom-model-editor";
-import { providerModelsForDisplay } from "@t3tools/client-runtime/provider-models";
+import { readInstanceCustomModels, withCustomModels } from "@t3tools/client/custom-model-editor";
+import { providerModelsForDisplay } from "@t3tools/client/provider-models";
 import type { CustomModelDefinition } from "@t3tools/shared/model";
 import { cn } from "../../lib/utils";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";

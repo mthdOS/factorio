@@ -13,8 +13,8 @@ import {
   type ComposerContextId,
   type KnownComposerContextRecord,
 } from "@t3tools/contracts/composerContext";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { fileQuotePreview } from "@t3tools/client-runtime/user-message";
+import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { fileQuotePreview } from "@t3tools/client/user-message";
 import { useRenderedAppearance } from "~/hooks/useTheme";
 import { useFormattingLocale } from "~/i18n/I18nProvider";
 import { lazy, Suspense, use, type ReactNode } from "react";

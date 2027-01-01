@@ -6,9 +6,9 @@ import { settingsScopeEnvironmentLabels } from "./settingsScopeAxis";
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
 import { Spinner } from "~/components/ui/spinner";
 import { ArchiveIcon, ArchiveX, CheckCheckIcon, SearchIcon, Trash2Icon, XIcon } from "lucide-react";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { presentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { threadSearchSubject } from "@t3tools/client-runtime/state/thread-search";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
+import { presentThreadShell } from "@t3tools/client/state/shell";
+import { threadSearchSubject } from "@t3tools/client/state/thread-search";
 import {
   foldSearchQuery,
   projectSearchPathTerm,
@@ -19,7 +19,7 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { useThreadActions } from "../../hooks/useThreadActions";
 import { readLocalApi } from "../../localApi";

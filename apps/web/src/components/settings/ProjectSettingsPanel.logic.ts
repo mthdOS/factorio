@@ -1,4 +1,4 @@
-import { deriveProjectGroupLabel } from "@t3tools/client-runtime/state/project-grouping";
+import { deriveProjectGroupLabel } from "@t3tools/client/state/project-grouping";
 import type { ProjectIconOverride } from "@t3tools/contracts/project";
 
 import type {

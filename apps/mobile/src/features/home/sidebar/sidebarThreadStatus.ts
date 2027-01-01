@@ -1,11 +1,11 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { msg, type Msg } from "gt-react-native";
 
 import {
   resolveThreadListRowStatus,
   threadHasUnseenCompletion,
   type ThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 
 export interface SidebarStatusWord {
   readonly label: string | Msg;

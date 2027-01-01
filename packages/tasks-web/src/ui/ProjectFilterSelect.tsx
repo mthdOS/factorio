@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 
 import {
   Select,

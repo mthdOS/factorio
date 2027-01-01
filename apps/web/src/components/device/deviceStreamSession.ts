@@ -1,12 +1,12 @@
-import { createCanvasFrameSink } from "@t3tools/client-runtime/device/frame";
-import type { DuoControlState } from "@t3tools/client-runtime/device/duo-control";
+import { createCanvasFrameSink } from "@t3tools/client/device/frame";
+import type { DuoControlState } from "@t3tools/client/device/duo-control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
   type DeviceStreamClient,
   type DeviceStreamStatus,
-} from "@t3tools/client-runtime/device/stream";
-import type { DeviceHubAccess } from "@t3tools/client-runtime/state/deviceHubAccess";
+} from "@t3tools/client/device/stream";
+import type { DeviceHubAccess } from "@t3tools/client/state/deviceHubAccess";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { DevicePlatform } from "@t3tools/contracts/device";
 import type { M } from "gt-react";

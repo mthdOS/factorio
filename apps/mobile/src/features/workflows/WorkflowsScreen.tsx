@@ -11,7 +11,7 @@ import {
   type WorkflowListTab,
   type WorkflowRunNode,
   type WorkflowRunTone,
-} from "@t3tools/client-runtime/workflows";
+} from "@t3tools/client/workflows";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { WorkflowRunsSnapshot } from "@t3tools/contracts/workflow";
 import { useAtomValue } from "@effect/atom-react";

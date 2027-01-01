@@ -1,5 +1,5 @@
 import type { MenuAction } from "@react-native-menu/menu";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/taskPages";
 import { sameTaskStatus } from "@t3tools/tasks-contracts/v1";
 import { useGT, useMessages } from "gt-react-native";

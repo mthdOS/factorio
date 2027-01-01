@@ -2,7 +2,7 @@ import { graphemePrefixByCodePoints } from "@t3tools/shared/graphemes";
 import type { RunId } from "@t3tools/contracts/baseSchemas";
 import type { ScreenReaderAnnouncements } from "@t3tools/contracts/settings";
 import * as DateTime from "effect/DateTime";
-import { workEntryFileAction } from "@t3tools/client-runtime/work-log/presentation";
+import { workEntryFileAction } from "@t3tools/client/work-log/presentation";
 import { searchToolLabelParts } from "@t3tools/shared/toolActivity";
 import { type M, mSource, msg } from "gt-react";
 

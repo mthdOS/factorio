@@ -9,9 +9,9 @@ import {
   resolveScratchProjectScopeKey,
   selectGroupDefaultProject,
   type ProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import { selectProjectWithProvider } from "@t3tools/client-runtime/state/new-thread-project";
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
+} from "@t3tools/client/state/project-grouping";
+import { selectProjectWithProvider } from "@t3tools/client/state/new-thread-project";
+import { scopedProjectKey } from "@t3tools/client/environment";
 import { msg, mSource, type Msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

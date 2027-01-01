@@ -1,13 +1,10 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
-import type { SidebarRowLayout } from "@t3tools/client-runtime/thread-row-layout";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
+import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { canBecomeBotChat } from "@t3tools/tasks-client/bots/bots";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
+import { isScratchProject } from "@t3tools/client/state/projects";
+import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
 import type { Bot } from "@t3tools/tasks-contracts/v1";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
@@ -16,7 +13,7 @@ import { View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/AppText";
 import { scopedProjectKey, scopedThreadKey } from "../../../lib/scopedEntities";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import type { PendingNewTask } from "../../../state/pending-new-tasks-model";
 import { useServerConfigs } from "../../../state/entities";
 import { threadListEnvironmentsAtom } from "../../../state/presentation";

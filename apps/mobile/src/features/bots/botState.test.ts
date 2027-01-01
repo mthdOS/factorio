@@ -1,4 +1,4 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { EMPTY_BOT_LIST } from "@t3tools/tasks-client/bots/botList";
 import { TaskAgentId, type Bot } from "@t3tools/tasks-contracts/v1";
