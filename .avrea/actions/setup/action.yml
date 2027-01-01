@@ -95,7 +95,8 @@ runs:
       if: inputs.chromium == 'true'
       shell: bash
       run: |
-        cli=$(ls apps/web/node_modules/playwright/cli.js apps/server/node_modules/playwright-core/cli.js 2> /dev/null | head -1)
+        cli=apps/web/node_modules/playwright/cli.js
+        test -f "$cli" || cli=apps/server/node_modules/playwright-core/cli.js
         node "$cli" install --only-shell chromium
         browser=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f -print -quit)
         test -n "$browser"
