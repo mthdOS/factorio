@@ -51,7 +51,8 @@ jobs:
         uses: ./.github/actions/ci-changes
 
       # The client, desktop, mobile and tasks-server tests are slow enough to have their own jobs.
-      # `packages` holds the filters for every other package that needs testing.
+      # `packages` holds the filters for every other package that needs testing, in two parts:
+      # the packages that start with one of `prefixes`, and the rest.
       - name: Select packages
         id: select
         env:
@@ -59,18 +60,24 @@ jobs:
           TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
         run: |
           own=(@t3tools/client @t3tools/desktop @t3tools/mobile @t3tools/tasks-server)
-          filters=()
-          if [[ $TEST != true ]]; then
-            selected=()
-          elif [[ -z $TEST_PACKAGES ]]; then
+          prefixes=(@t3tools/provider- @t3tools/source-control-)
+          integrations=() others=() selected=()
+          if [[ $TEST == true && -z $TEST_PACKAGES ]]; then
             selected=("${own[@]}")
             for package in t3 @t3tools/web @t3tools/monorepo "${own[@]}"; do
-              filters+=(--filter "!$package")
+              others+=(--filter "!$package")
             done
-          else
+            for prefix in "${prefixes[@]}"; do
+              integrations+=(--filter "$prefix*")
+              others+=(--filter "!$prefix*")
+            done
+          elif [[ $TEST == true ]]; then
             read -ra selected <<< "$TEST_PACKAGES"
             for package in "${selected[@]}"; do
-              [[ " ${own[*]} " == *" $package "* ]] || filters+=(--filter "$package")
+              case $package in
+                "${prefixes[0]}"* | "${prefixes[1]}"*) integrations+=(--filter "$package") ;;
+                *) [[ " ${own[*]} " == *" $package "* ]] || others+=(--filter "$package") ;;
+              esac
             done
           fi
           runs() { [[ " ${selected[*]} " == *" $1 "* ]] && echo true || echo false; }
@@ -79,7 +86,9 @@ jobs:
             echo "desktop=$(runs @t3tools/desktop)"
             echo "mobile=$(runs @t3tools/mobile)"
             echo "tasks_server=$(runs @t3tools/tasks-server)"
-            echo "packages=${filters[*]}"
+            jq -nrc --arg integrations "${integrations[*]}" --arg others "${others[*]}" '
+              [{name: "Integrations", filters: $integrations}, {name: "Packages", filters: $others}]
+              | map(select(.filters != "")) | "packages=\(tojson)"'
           } | tee -a "$GITHUB_OUTPUT"
 
   # Checks that read the whole repository. They run for every change. Lint and types use all
@@ -143,11 +152,15 @@ jobs:
             "Built web client boots" "node apps/web/scripts/verify-built-boot.ts"
 
   packages:
-    name: Test Packages
+    name: Test ${{ matrix.part.name }}
     needs: changes
-    if: needs.changes.outputs.packages != ''
+    if: needs.changes.outputs.packages != '[]'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.changes.outputs.packages) }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-tests
@@ -155,7 +168,7 @@ jobs:
       # no order between packages.
       - name: Test
         env:
-          FILTERS: ${{ needs.changes.outputs.packages }}
+          FILTERS: ${{ matrix.part.filters }}
         run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
 
   desktop:
@@ -188,7 +201,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2]
+        # The Test step names the number of shards too.
+        part: [1, 2, compiler]
     defaults:
       run:
         shell: bash
@@ -200,20 +214,18 @@ jobs:
       - uses: ./.github/actions/setup-tests
         with:
           install-args: --filter=@t3tools/mobile... --filter=@t3tools/monorepo --filter=@t3tools/scripts
-      - name: Test without the React Compiler, and part of it
-        if: matrix.part == 1
+      - name: Test
+        if: matrix.part != 'compiler'
         run: |
           files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/reactCompilerCoverage\.test\.ts$')
-          export files
-          "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
-            "Mobile" 'vp test run --project unit --project react $files' \
-            "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
-      - name: Test the React Compiler on features
-        if: matrix.part == 2
+          vp test run --project unit --project react --shard ${{ matrix.part }}/2 $files
+      - name: Test the React Compiler
+        if: matrix.part == 'compiler'
         run: |
           "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
-            "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
-            "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'"
+            "Threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
+            "Other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'" \
+            "Everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
 
   client:
     name: Test Client
