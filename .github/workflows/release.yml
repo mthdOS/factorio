@@ -94,8 +94,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      # Reads the CI workflow's runs for the released commit.
-      actions: read
+      # Reads the results of Avrea CI for the released commit.
+      checks: read
     outputs:
       release_channel: ${{ steps.release_meta.outputs.release_channel }}
       version: ${{ steps.release_meta.outputs.version }}
@@ -117,30 +117,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
         run: |
-          # CI starts within seconds of a push and takes about ten minutes, so
+          # CI starts within seconds of a push and takes about five minutes, so
           # a release dispatched right after a merge waits for it.
           for poll in $(seq 1 40); do
-            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&per_page=20" --jq '.workflow_runs')
-            # A pull request that changes only the website passes CI without the
-            # product's tests. Such a run does not count: the push to main runs them all.
-            for run in $(jq -r '.[] | select(.conclusion == "success") | .id' <<<"$runs"); do
-              full=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --jq '(.jobs | length > 0)
-                and all(.jobs[]; .conclusion == "success" or (.name | startswith("Mobile Native")))')
-              if [[ "$full" != true ]]; then
-                runs=$(jq --argjson run "$run" 'map(select(.id != $run))' <<<"$runs")
-              fi
-            done
-            passed=$(jq -r '[.[] | select(.conclusion == "success")][0].html_url // empty' <<<"$runs")
-            if [[ -n "$passed" ]]; then
-              echo "CI passed for $SHA: $passed"
-              exit 0
-            fi
-            if jq -e 'any(.[]; .status != "completed")' <<<"$runs" >/dev/null; then
-              echo "CI for $SHA is still running; checking again in 30 s."
-            elif jq -e 'length > 0' <<<"$runs" >/dev/null; then
-              failed=$(jq -r '.[0] | "\(.conclusion): \(.html_url)"' <<<"$runs")
+            # The newest `CI` and `Server Tests` checks (.avrea/workflows). A pull
+            # request's checks do not count, because they skip the tests that its change
+            # does not affect: the push to main runs them all.
+            checks=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" --paginate --jq '.check_runs[]' | jq -s '
+              map(select((.app.slug | startswith("avrea"))
+                and (.name == "CI" or .name == "Server Tests")
+                and ((.output.summary // "") | contains("refs/pull/") | not)))
+              | group_by(.name) | map(max_by(.id))')
+            failed=$(jq -r '.[] | select(.status == "completed" and .conclusion != "success") | "\(.name) \(.conclusion): \(.html_url)"' <<<"$checks")
+            if [[ -n "$failed" ]]; then
               echo "::error::CI did not pass for $SHA ($failed). Fix it or re-run the failed CI jobs, then dispatch the release again."
               exit 1
+            elif jq -e 'length == 2 and all(.[]; .status == "completed")' <<<"$checks" >/dev/null; then
+              echo "CI passed for $SHA:"
+              jq -r '.[].html_url' <<<"$checks"
+              exit 0
+            elif jq -e 'length > 0' <<<"$checks" >/dev/null; then
+              echo "CI for $SHA is still running; checking again in 30 s."
             elif (( poll > 4 )); then
               echo "::error::CI never ran for $SHA. The release ships only a commit with a green CI run; release a commit of main that CI checked."
               exit 1
