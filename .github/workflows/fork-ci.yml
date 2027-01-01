@@ -337,7 +337,20 @@ jobs:
   # The one required check. A skipped job was not needed; anything else that did not pass fails it.
   CI:
     if: always()
-    needs: [changes, checks, other_checks, build, packages, mobile, client, tasks_server, web, rust, server]
+    needs:
+      [
+        changes,
+        checks,
+        other_checks,
+        build,
+        packages,
+        mobile,
+        client,
+        tasks_server,
+        web,
+        rust,
+        server,
+      ]
     runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
