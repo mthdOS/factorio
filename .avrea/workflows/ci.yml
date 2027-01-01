@@ -16,6 +16,11 @@ on:
 permissions:
   contents: read
 
+# Naming bash adds pipefail.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -76,9 +81,9 @@ jobs:
             # The web tests get larger runners when neither the mobile nor the server tests
             # need their part of the 64 vCPUs.
             if [[ $(runs @t3tools/mobile) == true || $TEST_SERVER == true ]]; then
-              echo "web_size=4-vcpu"
+              echo 'web_size=["4-vcpu"]'
             else
-              echo "web_size=8-vcpu-16gb"
+              echo 'web_size=["8-vcpu-16gb"]'
             fi
           } | tee -a "$GITHUB_OUTPUT"
 
@@ -164,6 +169,7 @@ jobs:
     timeout-minutes: 3
     defaults:
       run:
+        shell: bash
         working-directory: apps/mobile
     env:
       COVERAGE: vp test run --project unit src/reactCompilerCoverage.test.ts
@@ -207,6 +213,7 @@ jobs:
     timeout-minutes: 3
     defaults:
       run:
+        shell: bash
         working-directory: packages/tasks-server
     env:
       LIVE: vp test run src/agents/TaskAgentService.v2.integration.test.ts
@@ -228,13 +235,14 @@ jobs:
     name: Test Web ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: avrea-ubuntu-24.04-${{ needs.changes.outputs.web_size }}
+    runs-on: avrea-ubuntu-24.04-${{ matrix.size }}
     timeout-minutes: 4
     strategy:
       fail-fast: false
       matrix:
         # The Test step names the number of shards too.
         shard: [1, 2, 3, 4]
+        size: ${{ fromJSON(needs.changes.outputs.web_size) }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
