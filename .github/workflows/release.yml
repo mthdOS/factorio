@@ -117,10 +117,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.sha }}
         run: |
-          # CI starts within seconds of a push and takes about ten minutes, so
+          # CI starts within seconds of a push and takes a few minutes, so
           # a release dispatched right after a merge waits for it.
           for poll in $(seq 1 40); do
-            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SHA&per_page=20" --jq '.workflow_runs')
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fork-ci.yml/runs?head_sha=$SHA&per_page=20" --jq '.workflow_runs')
             # A pull request that changes only the website passes CI without the
             # product's tests. Such a run does not count: the push to main runs them all.
             for run in $(jq -r '.[] | select(.conclusion == "success") | .id' <<<"$runs"); do

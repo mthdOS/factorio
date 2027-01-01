@@ -1,10 +1,9 @@
-name: CI
+# fork-ci.yml checks pull requests and main. Run this copy of the upstream CI by hand to record
+# server test durations for apps/server/scripts/update-test-shard-weights.ts.
+name: Upstream CI
 
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -1,0 +1,38 @@
+name: Setup tests
+description: Install Vite+ and the workspace dependencies, and on request the browser and Electron that tests start.
+inputs:
+  install-args:
+    description: Arguments for `vp install`, such as filters. Empty installs the whole workspace.
+    default: ""
+  save-package-cache:
+    description: Set to "true" in the one job that saves the package cache for every other job.
+    default: "false"
+  chromium:
+    description: Set to "true" to install the headless Chromium that the browser tests use.
+    default: "false"
+  electron:
+    description: Set to "true" to install the Electron runtime.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/setup-ci-deps
+      with:
+        install-args: ${{ inputs.install-args }}
+        save-package-cache: ${{ inputs.save-package-cache }}
+
+    - name: Install Electron
+      if: inputs.electron == 'true'
+      shell: bash
+      run: vp run --filter @t3tools/desktop ensure:electron
+
+    - name: Install Chromium
+      if: inputs.chromium == 'true'
+      shell: bash
+      run: |
+        cli=apps/web/node_modules/playwright/cli.js
+        test -f "$cli" || cli=apps/server/node_modules/playwright-core/cli.js
+        node "$cli" install --only-shell chromium
+        browser=$(find "$HOME/.cache/ms-playwright" -name chrome-headless-shell -type f -print -quit)
+        test -n "$browser"
+        if ldd "$browser" | grep '=> not found'; then node "$cli" install-deps chromium; fi

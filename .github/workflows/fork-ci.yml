@@ -1,0 +1,394 @@
+# The checks of pull requests and main. The job `CI` at the end is the one required check.
+# The tests that need no particular processor run on ARM machines, which are as free as the x86
+# ones and faster at them.
+#
+# GitHub runs at most 20 jobs at once for the organization, so a busy moment queues some.
+#
+# Each timeout is two to three times the job's normal duration. Only a maintainer may
+# raise one: a job that reaches it is stuck or has become too slow.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Naming bash adds pipefail.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # A pull request runs the jobs for the packages it changes and the packages that depend
+  # on them. Unknown paths, such as this file and the lockfile, run every job, and so does
+  # a push to main. See .github/scripts/ci-changes.cjs.
+  changes:
+    name: Changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      build: ${{ steps.detect.outputs.build }}
+      rust: ${{ steps.detect.outputs.rust }}
+      server: ${{ steps.detect.outputs.test_server }}
+      web: ${{ steps.detect.outputs.test_web }}
+      client: ${{ steps.select.outputs.client }}
+      desktop: ${{ steps.select.outputs.desktop }}
+      mobile: ${{ steps.select.outputs.mobile }}
+      tasks_server: ${{ steps.select.outputs.tasks_server }}
+      packages: ${{ steps.select.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: detect
+        uses: ./.github/actions/ci-changes
+
+      # The client, desktop, mobile and tasks-server tests are slow enough to have their own jobs.
+      # `packages` holds the filters for every other package that needs testing, in two parts:
+      # the packages that start with one of `prefixes`, and the rest.
+      - name: Select packages
+        id: select
+        env:
+          TEST: ${{ steps.detect.outputs.test }}
+          TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
+        run: |
+          own=(@t3tools/client @t3tools/desktop @t3tools/mobile @t3tools/tasks-server)
+          prefixes=(@t3tools/provider- @t3tools/source-control-)
+          integrations=() others=() selected=()
+          if [[ $TEST == true && -z $TEST_PACKAGES ]]; then
+            selected=("${own[@]}")
+            for package in t3 @t3tools/web @t3tools/monorepo "${own[@]}"; do
+              others+=(--filter "!$package")
+            done
+            for prefix in "${prefixes[@]}"; do
+              integrations+=(--filter "$prefix*")
+              others+=(--filter "!$prefix*")
+            done
+          elif [[ $TEST == true ]]; then
+            read -ra selected <<< "$TEST_PACKAGES"
+            for package in "${selected[@]}"; do
+              case $package in
+                "${prefixes[0]}"* | "${prefixes[1]}"*) integrations+=(--filter "$package") ;;
+                *) [[ " ${own[*]} " == *" $package "* ]] || others+=(--filter "$package") ;;
+              esac
+            done
+          fi
+          runs() { [[ " ${selected[*]} " == *" $1 "* ]] && echo true || echo false; }
+          {
+            echo "client=$(runs @t3tools/client)"
+            echo "desktop=$(runs @t3tools/desktop)"
+            echo "mobile=$(runs @t3tools/mobile)"
+            echo "tasks_server=$(runs @t3tools/tasks-server)"
+            jq -nrc --arg integrations "${integrations[*]}" --arg others "${others[*]}" '
+              [{name: "Integrations", filters: $integrations}, {name: "Packages", filters: $others}]
+              | map(select(.filters != "")) | "packages=\(tojson)"'
+          } | tee -a "$GITHUB_OUTPUT"
+
+  # Checks that read the whole repository. They run for every change. Lint and types use all
+  # CPUs of their machine, so the others have one of their own.
+  checks:
+    name: Checks
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+      - name: Format, lint and types
+        run: vpr check
+
+  other_checks:
+    name: Other Checks
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+      - name: Check
+        run: |
+          .github/scripts/run-parallel.sh \
+            "Unused code" "vp run knip:check" \
+            "Generated HTML preview assets" "vp run html-render:generate --check" \
+            "Branding" "node scripts/check/branding.ts" \
+            "Patched dependencies resolve" "vp run patches:check" \
+            "Release smoke" "node scripts/release-smoke.ts" \
+            "Preview artifact validation" "python3 -B .github/scripts/stage-preview-bundle.test.py" \
+            "Nightly release checks" "node --test .github/scripts/check-nightly-release.test.cjs" \
+            "No committed PR assets" '
+              files=$(git ls-files .github/pr-assets)
+              test -z "$files" || {
+                printf "Upload PR evidence to GitHub instead of committing it:\n%s\n" "$files"
+                exit 1
+              }'
+
+  build:
+    name: Build
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install libraries for the browser secret helper
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.github/actions/setup-tests
+        with:
+          save-package-cache: "true"
+          electron: "true"
+          chromium: "true"
+      - name: Build desktop pipeline
+        run: vp run build:desktop
+      # Browser tests run source modules; the last check boots the production chunk graph.
+      - name: Check the build
+        run: |
+          .github/scripts/run-parallel.sh \
+            "Preload bundle" "node apps/desktop/scripts/verify/preload-bundle.mjs" \
+            "Startup chunk budget" "node apps/web/scripts/verify/eager-chunks.ts" \
+            "Built web client boots" "node apps/web/scripts/verify/built-boot.ts"
+
+  packages:
+    name: Test ${{ matrix.part.name }}
+    needs: changes
+    if: needs.changes.outputs.packages != '[]'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.changes.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+      # --parallel because these tests read workspace packages from source, so they need
+      # no order between packages.
+      - name: Test
+        env:
+          FILTERS: ${{ matrix.part.filters }}
+        run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
+
+  desktop:
+    name: Test Desktop
+    needs: changes
+    if: needs.changes.outputs.desktop == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      # The tests compile the browser secret helper.
+      - name: Install libraries for the browser secret helper
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.github/actions/setup-tests
+        with:
+          electron: "true"
+      - name: Test
+        run: vp run --filter @t3tools/desktop test
+
+  # src/react/compiler-coverage.test.ts compiles every source file one after another, which
+  # takes longer than all the other mobile tests together. Three processes share its cases:
+  # the last pattern matches every case that the others do not. The other tests are listed by
+  # name because Vitest ignores --exclude for a config with projects.
+  mobile:
+    name: Test Mobile ${{ matrix.part }}
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Test step names the number of shards too.
+        part: [1, 2, compiler]
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/mobile
+    env:
+      COVERAGE: vp test run --project unit src/react/compiler-coverage.test.ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+        with:
+          install-args: --filter=@t3tools/mobile... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Test
+        if: matrix.part != 'compiler'
+        run: |
+          files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/react/compiler-coverage\.test\.ts$')
+          vp test run --project unit --project react --shard ${{ matrix.part }}/2 $files
+      - name: Test the React Compiler
+        if: matrix.part == 'compiler'
+        run: |
+          "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
+            "Threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
+            "Other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'" \
+            "Everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
+
+  client:
+    name: Test Client
+    needs: changes
+    if: needs.changes.outputs.client == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+        with:
+          install-args: --filter=@t3tools/client... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Test
+        run: vp run --filter @t3tools/client test
+
+  # The cases in src/agents/task/service.v2.integration.test.ts wait for live timers one after
+  # another. Four processes share them: the last pattern matches every case that the
+  # others do not.
+  tasks_server:
+    name: Test Tasks Server
+    needs: changes
+    if: needs.changes.outputs.tasks_server == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    defaults:
+      run:
+        shell: bash
+        working-directory: packages/tasks-server
+    env:
+      LIVE: vp test run src/agents/task/service.v2.integration.test.ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+        with:
+          install-args: --filter=@t3tools/tasks-server... --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Test
+        run: |
+          "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
+            "Tasks server" "vp test run --exclude src/agents/task/service.v2.integration.test.ts" \
+            "Live agents, waits and turns" "$LIVE -t '^(a wait|a turn)'" \
+            "Live agents, releases and runs" "$LIVE -t '^(a release|a run )'" \
+            "Live agents, delegation and stops" "$LIVE -t '^(a dele|Stop a|a held|after )'" \
+            "Live agents, everything else" "$LIVE -t '^(?!a wait|a turn|a release|a run |a dele|Stop a|a held|after )'"
+
+  web:
+    name: Test Web ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Test step names the number of shards too.
+        shard: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+        with:
+          chromium: "true"
+          save-package-cache: ${{ matrix.shard == 1 }}
+      - name: Test
+        env:
+          # Chromium crbug.com/530892387 (Vitest #12024): on Linux, 304 module responses leak
+          # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
+          # default. This threshold makes Vitest collect garbage after each file.
+          VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/5
+
+  # To cover another native crate, add its directory to `crates`. The agent loop in kernel/
+  # is a Cargo workspace with vendored code, so only its runner is format-checked.
+  rust:
+    name: Rust
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      crates: native/resource-monitor native/kde-snap-shot native/hyprland-snap-shot
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check formatting
+        run: for crate in $crates; do cargo fmt --manifest-path "$crate/Cargo.toml" -- --check; done
+      - name: Test
+        run: for crate in $crates; do cargo test --locked --manifest-path "$crate/Cargo.toml"; done
+      - name: Check and test the agent loop
+        run: |
+          cargo fmt --manifest-path kernel/runner/Cargo.toml -- --check
+          cargo test --locked --manifest-path kernel/Cargo.toml
+
+  # apps/server sets `fileParallelism: false`: its test files must not share a machine with
+  # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
+  # apps/server/src/test-utils/shardWeights.json holds the durations that balance the shards.
+  #
+  # Each file is a cached task. A pull request replays a file's earlier result when nothing
+  # that the file read has changed, and runs one replayed file again to check the cache.
+  # main never restores the cache, so it runs every file and saves the results.
+  server:
+    name: Test Server ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        # The cache key and the Test step name the number of shards too.
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+
+      # The cache does not track the Node.js version or the browser, so the key names the
+      # files that pin them.
+      - name: Resolve cache key
+        id: key
+        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of12-${{ hashFiles('bun.lock', 'bunfig.toml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore test results
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.key.outputs.prefix }}
+
+      - name: Test
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/12 --verify-hits 1 apps/server
+
+      - name: Save test results
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+
+  # The one required check. A skipped job was not needed; anything else that did not pass fails it.
+  CI:
+    if: always()
+    needs:
+      [
+        changes,
+        checks,
+        other_checks,
+        build,
+        packages,
+        desktop,
+        mobile,
+        client,
+        tasks_server,
+        web,
+        rust,
+        server,
+      ]
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case "$RESULTS" in *failure* | *cancelled*) exit 1 ;; esac
