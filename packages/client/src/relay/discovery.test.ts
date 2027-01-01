@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ORCHESTRATION_PROTOCOL_VERSION } from "@t3tools/contracts/environment";
 import type {
   RelayClientEnvironmentRecord,
@@ -17,14 +17,14 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import * as ManagedRelay from "./managedRelay.ts";
+import * as ManagedRelay from "./managed-relay/index.ts";
 import * as ClientCapabilities from "../platform/capabilities.ts";
 import { orchestrationProtocolCompatibilityError } from "../connection/compatibility.ts";
 import * as Connectivity from "../connection/connectivity.ts";
 import { ConnectionBlockedError, type NetworkStatus } from "../connection/model.ts";
 import * as ConnectionWakeups from "../connection/wakeups.ts";
 import * as RelayEnvironmentDiscovery from "./discovery.ts";
-import { createRelayEnvironmentDiscoveryAtoms } from "../state/relayDiscovery.ts";
+import { createRelayEnvironmentDiscoveryAtoms } from "../state/relay-discovery.ts";
 
 const environments = [
   {

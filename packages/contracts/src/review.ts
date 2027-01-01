@@ -1,5 +1,5 @@
 import * as Schema from "effect/Schema";
-import { GitRefName, NonBlankString, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import { GitRefName, NonBlankString, TrimmedNonEmptyString } from "./base-schemas.ts";
 import { GitCommandError } from "./git.ts";
 import { VcsError } from "./vcs.ts";
 

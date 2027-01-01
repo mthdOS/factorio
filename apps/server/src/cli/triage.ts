@@ -4,8 +4,8 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeReadlinePromises from "node:readline/promises";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { windowsSystem32Path } from "@t3tools/shared/windowsSystem";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { windowsSystem32Path } from "@t3tools/shared/windows-system";
 import { isCommandAvailable, resolveCommandPath, resolveSpawnCommand } from "@t3tools/shared/shell";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
@@ -18,10 +18,10 @@ import * as Flag from "effect/cli/Flag";
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";
 import { resolveBaseDir } from "../os-jank.ts";
-import { buildTriageLaunchPrompt } from "../triage/triagePrompt.ts";
-import { describeServerProcess, writeTriageSession } from "../triage/triageSession.ts";
+import { buildTriageLaunchPrompt } from "../triage/prompt.ts";
+import { describeServerProcess, writeTriageSession } from "../triage/session.ts";
 import { baseDirFlag } from "./config.ts";
-import { interactiveStdin } from "./consoleStdin.ts";
+import { interactiveStdin } from "./console-stdin.ts";
 import { resolveCliCommand, resolveHostCliHint } from "./invocation.ts";
 
 interface TriageAgent {

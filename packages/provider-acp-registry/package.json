@@ -5,11 +5,11 @@
   "exports": {
     "./client": "./src/client.ts",
     "./settings": "./src/settings.ts",
-    "./server": "./src/server.ts",
+    "./server": "./src/server/index.ts",
     "./server/driver": "./src/server/driver.ts",
     "./testing": "./src/testing.ts",
-    "./server/AcpRegistrySupport": "./src/server/AcpRegistrySupport.ts",
-    "./server/AcpRegistryRuntimeCoordinator": "./src/server/AcpRegistryRuntimeCoordinator.ts"
+    "./server/support": "./src/server/support.ts",
+    "./server/runtime-coordinator": "./src/server/runtime-coordinator.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

@@ -3,7 +3,7 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodePath from "node:path";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -14,7 +14,7 @@ import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 import * as Prompt from "effect/cli/Prompt";
 
-import * as BootService from "../cloud/bootService.ts";
+import * as BootService from "../cloud/boot-service.ts";
 import {
   findPosixLauncher,
   generatedWindowsShimTarget,
@@ -23,12 +23,12 @@ import {
   pinnedRuntimeVersionsDir,
   readPosixLauncherTarget,
   resolveLauncherPath,
-} from "../cloud/pinnedRuntime.ts";
+} from "../cloud/pinned-runtime.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
-import * as CliService from "./service.ts";
-import { awaitDetachedSpawn } from "../process/windowsVerbatimSpawn.ts";
-import { windowsSystem32Path } from "@t3tools/shared/windowsSystem";
-import { findWindowsShim } from "./update.ts";
+import * as CliService from "./service/index.ts";
+import { awaitDetachedSpawn } from "../process/windows/verbatim-spawn.ts";
+import { windowsSystem32Path } from "@t3tools/shared/windows-system";
+import { findWindowsShim } from "./update/index.ts";
 
 export class CliUninstallError extends Schema.TaggedError<CliUninstallError>()(
   "CliUninstallError",

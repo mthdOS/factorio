@@ -22,7 +22,7 @@ set -eu
 
 repo="krl-gr/upcomputer"
 base_url="${T3CODE_RELEASE_BASE_URL:-https://github.com/${repo}/releases/download}"
-# `up` prefers the UPCOMPUTER_ names too (packages/shared/src/upcomputerEnv.ts).
+# `up` prefers the UPCOMPUTER_ names too (packages/shared/src/upcomputer/env.ts).
 t3_home="${UPCOMPUTER_HOME:-${T3CODE_HOME:-$HOME/.upcomputer}}"
 case "$t3_home" in
   /*) ;;
@@ -220,7 +220,7 @@ case "$version" in
     ;;
 esac
 
-# As cliReleaseTag in packages/shared/src/cliRelease.ts.
+# As cliReleaseTag in packages/shared/src/cli/release.ts.
 case "$version" in
   *-nightly.* | *-preview.*) tag="v${version}" ;;
   *) tag="core-v${version}" ;;

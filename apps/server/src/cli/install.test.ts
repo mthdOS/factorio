@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -9,7 +9,7 @@ import * as Path from "effect/Path";
 import * as TestClock from "effect/testing/TestClock";
 
 import packageJson from "../../package.json" with { type: "json" };
-import { posixLauncherScript } from "../cloud/pinnedRuntime.ts";
+import { posixLauncherScript } from "../cloud/pinned-runtime.ts";
 import { installCli, offerCliInstall } from "./install.ts";
 
 const VERSION = packageJson.version;

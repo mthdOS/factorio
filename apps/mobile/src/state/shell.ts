@@ -7,11 +7,11 @@ import {
   type EnvironmentShellState,
 } from "@t3tools/client/state/shell";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { connectionAtomRuntime } from "../connection/runtime";
 
 export const shellEnvironment = createShellEnvironmentAtoms(connectionAtomRuntime);

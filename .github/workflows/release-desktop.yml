@@ -167,46 +167,35 @@ jobs:
           git sparse-checkout set --no-cone '/*' '!/.repos/'
           git -c checkout.workers=0 checkout --detach FETCH_HEAD
 
-      # pnpm checks the lockfile and policy before reusing this result. A missing
-      # artifact leaves the cache empty, so installation runs the checks again.
-      - name: Download dependency verification
-        continue-on-error: true
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-dependency-verification
-          path: ${{ runner.temp }}/pnpm-metadata
-
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
           install-args: --filter=@t3tools/desktop... --filter=t3... --filter=@t3tools/scripts...
           # On the Macs a save takes about 34s and a later hit wins back about 8s.
-          save-pnpm-store: ${{ inputs.platform != 'mac' }}
-        env:
-          pnpm_config_cache_dir: ${{ runner.temp }}/pnpm-metadata
+          save-package-cache: ${{ inputs.platform != 'mac' }}
 
       # The CLI archive and the staged app install without a lockfile, so they
       # ask the registry about every package and fetch platform packages the
-      # workspace store lacks. They share this registry metadata and store. A
+      # workspace cache lacks. They share this cache. A
       # new week starts cold, which bounds how stale cached ranges can get.
       - name: Resolve staged install cache
-        id: stage_pnpm
+        id: stage_bun
         shell: bash
         run: |
-          echo "dir=$RUNNER_TEMP/desktop-stage-pnpm" >> "$GITHUB_OUTPUT"
-          echo "prefix=desktop-stage-pnpm-v2-${{ inputs.platform }}-${{ inputs.arch }}-$(date -u +%G-%V)-" >> "$GITHUB_OUTPUT"
+          echo "dir=$RUNNER_TEMP/desktop-stage-bun" >> "$GITHUB_OUTPUT"
+          echo "prefix=desktop-stage-bun-v1-${{ inputs.platform }}-${{ inputs.arch }}-$(date -u +%G-%V)-" >> "$GITHUB_OUTPUT"
 
       - name: Restore staged install cache
-        id: stage_pnpm_cache
+        id: stage_bun_cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ steps.stage_pnpm.outputs.dir }}
-          key: ${{ steps.stage_pnpm.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: ${{ steps.stage_pnpm.outputs.prefix }}
+          path: ${{ steps.stage_bun.outputs.dir }}
+          key: ${{ steps.stage_bun.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.stage_bun.outputs.prefix }}
 
       - name: Mark staged install cache
         shell: bash
-        run: mkdir -p "${{ steps.stage_pnpm.outputs.dir }}" && touch "$RUNNER_TEMP/desktop-stage-pnpm.marker"
+        run: mkdir -p "${{ steps.stage_bun.outputs.dir }}" && touch "$RUNNER_TEMP/desktop-stage-bun.marker"
 
       - name: Cache resource monitor
         id: resource_monitor_cache
@@ -237,7 +226,7 @@ jobs:
             ~/.cache/electron-builder/appimage@*/appimage-tools-runtime-*.tar.gz
             ~/.cache/electron-builder/fpm@*/fpm-*.7z
             ~/.cache/electron-builder/7zip@*/7zip-linux-*.tar.gz
-          key: electron-builder-linux-tools-${{ inputs.arch }}-${{ hashFiles('node_modules/.pnpm/app-builder-lib@*/node_modules/app-builder-lib/out/toolsets/linux.js', 'node_modules/.pnpm/app-builder-lib@*/node_modules/app-builder-lib/out/toolsets/7zip.js') }}
+          key: electron-builder-linux-tools-${{ inputs.arch }}-${{ hashFiles('node_modules/.bun/app-builder-lib@*/node_modules/app-builder-lib/out/toolsets/linux.js', 'node_modules/.bun/app-builder-lib@*/node_modules/app-builder-lib/out/toolsets/7zip.js') }}
 
       - name: Ensure Rosetta for macOS x64 bytecode generation
         if: inputs.platform == 'mac' && inputs.arch == 'x64'
@@ -271,7 +260,7 @@ jobs:
           cat "$config_path" >> "$GITHUB_ENV"
 
       - name: Align package versions to release version
-        run: node scripts/update-release-package-versions.ts "${{ inputs.version }}"
+        run: node scripts/package-versions.ts "${{ inputs.version }}"
 
       - name: Install cargo-xwin
         if: inputs.platform == 'win' && steps.resource_monitor_cache.outputs.cache-hit != 'true'
@@ -286,7 +275,7 @@ jobs:
         shell: bash
         run: cargo ${{ inputs.platform == 'win' && 'xwin build' || 'build' }} --locked --release --manifest-path native/resource-monitor/Cargo.toml --target "${{ inputs.rust_target }}"
 
-      # Off Windows, scripts/lib/windows-jsign.ts signs through jsign instead of
+      # Off Windows, scripts/lib/windows/jsign.ts signs through jsign instead of
       # the TrustedSigning PowerShell module.
       - name: Install jsign
         if: inputs.platform == 'win'
@@ -417,7 +406,7 @@ jobs:
           fi
 
       # The desktop build applies the same branding to apps/server/dist/client
-      # (resolveDesktopWebAssetBrand in scripts/build-desktop-artifact.ts); the
+      # (resolveDesktopWebAssetBrand in scripts/build/desktop-artifact.ts); the
       # CLI archive below ships that client and is now built first.
       - name: Apply web client branding
         if: inputs.cli_archive
@@ -425,7 +414,7 @@ jobs:
         run: |
           brand=production
           if [[ "${{ inputs.version }}" =~ -nightly\.[0-9]{8}\.[0-9]+$ ]]; then brand=nightly; fi
-          node scripts/apply-web-brand-assets.ts "$brand" apps/server/dist/client
+          node scripts/apply/brand-assets.ts "$brand" apps/server/dist/client
 
       # Setup Vite+ selects the exact engines.node version from package.json.
       # Native builds embed that executable; cross-target builds download the
@@ -437,7 +426,7 @@ jobs:
           # The executable bundles the server again, so it needs the same stamp
           # as release.yml's JS bundle.
           T3CODE_TELEMETRY_CHANNEL: ${{ github.repository == 'pingdotgg/t3code' && inputs.release_channel || 'dev' }}
-        run: node apps/server/scripts/cli.ts build-exe --verbose ${{ inputs.platform == 'win' && format('--target win-{0}', inputs.arch) || '' }}
+        run: node apps/server/scripts/cli/index.ts build-exe --verbose ${{ inputs.platform == 'win' && format('--target win-{0}', inputs.arch) || '' }}
 
       - name: Import macOS signing certificate for the CLI archive
         if: inputs.cli_archive && inputs.platform == 'mac'
@@ -497,9 +486,7 @@ jobs:
         if: inputs.cli_archive
         shell: bash
         env:
-          pnpm_config_cache_dir: ${{ steps.stage_pnpm.outputs.dir }}/cache
-          pnpm_config_store_dir: ${{ steps.stage_pnpm.outputs.dir }}/store
-          pnpm_config_prefer_offline: "true"
+          BUN_INSTALL_CACHE_DIR: ${{ steps.stage_bun.outputs.dir }}/cache
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
@@ -521,13 +508,13 @@ jobs:
               export APPLE_API_KEY="$key_path"
             fi
             # Older release refs lack deferred notarization and still wait here.
-            cli_help="$(node scripts/build-cli-archive.ts --help)"
+            cli_help="$(node scripts/build/cli-archive.ts --help)"
             if [[ "$cli_help" == *--notary-submission-file* ]]; then
               extra_args=(--notary-submission-file "$RUNNER_TEMP/t3-cli-notary-submission")
               echo "deferred_notarization=true" >> "$GITHUB_OUTPUT"
             fi
           fi
-          node scripts/build-cli-archive.ts \
+          node scripts/build/cli-archive.ts \
             --platform "${{ inputs.platform }}" \
             --arch "${{ inputs.arch }}" \
             --version "${{ inputs.version }}" \
@@ -538,7 +525,7 @@ jobs:
       - name: Smoke-test CLI archive
         if: inputs.cli_archive && inputs.verify_runner == ''
         shell: bash
-        run: node scripts/smoke-cli-archive.ts --archive release-cli/* --expect-version "${{ inputs.version }}"
+        run: node scripts/smoke/cli-archive.ts --archive release-cli/* --expect-version "${{ inputs.version }}"
 
       # macOS uploads its archive after "Await CLI notarization" instead.
       - name: Upload CLI archive
@@ -635,10 +622,8 @@ jobs:
       - name: Build desktop artifact
         shell: bash
         env:
-          # pnpm only goes to the registry for packages or versions the cache lacks.
-          pnpm_config_cache_dir: ${{ steps.stage_pnpm.outputs.dir }}/cache
-          pnpm_config_store_dir: ${{ steps.stage_pnpm.outputs.dir }}/store
-          pnpm_config_prefer_offline: "true"
+          # Bun only goes to the registry for packages or versions the cache lacks.
+          BUN_INSTALL_CACHE_DIR: ${{ steps.stage_bun.outputs.dir }}/cache
           T3CODE_DESKTOP_REUSE_RESOURCE_MONITOR: true
           T3CODE_DESKTOP_REUSE_LINUX_CAPTURE_HELPERS: ${{ steps.capture_helper_cache.outputs.cache-hit == 'true' }}
           T3CODE_DESKTOP_UNTRUSTED_BUNDLE: ${{ inputs.untrusted_bundle }}
@@ -744,7 +729,7 @@ jobs:
             (umask 077 && printf '%s' "$APPLE_API_KEY" > "$key_path")
             export APPLE_API_KEY="$key_path"
           fi
-          node scripts/build-cli-archive.ts await-notarization \
+          node scripts/build/cli-archive.ts await-notarization \
             --submission-file "$RUNNER_TEMP/t3-cli-notary-submission"
 
       - name: Upload notarized CLI archive
@@ -757,22 +742,22 @@ jobs:
           # The archive is already gzip or zip; deflating it again saves under 2%.
           compression-level: 0
 
-      # Warm installs only touch the store index, so new content means a fetch.
+      # Warm installs add nothing to the cache, so new content means a fetch.
       - name: Check staged install cache for new content
-        id: stage_pnpm_changed
+        id: stage_bun_changed
         shell: bash
         run: |
-          dir="${{ steps.stage_pnpm.outputs.dir }}"
-          new=$(find "$dir/cache/v12" "$dir/store/v11/files" -type f -newer "$RUNNER_TEMP/desktop-stage-pnpm.marker" 2>/dev/null | wc -l | tr -d ' ')
+          dir="${{ steps.stage_bun.outputs.dir }}"
+          new=$(find "$dir/cache" -type f -newer "$RUNNER_TEMP/desktop-stage-bun.marker" 2>/dev/null | wc -l | tr -d ' ')
           echo "Staged installs added $new cached files."
           echo "changed=$([[ "$new" -gt 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - name: Save staged install cache
-        if: steps.stage_pnpm_changed.outputs.changed == 'true'
+        if: steps.stage_bun_changed.outputs.changed == 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ steps.stage_pnpm.outputs.dir }}
-          key: ${{ steps.stage_pnpm_cache.outputs.cache-primary-key }}
+          path: ${{ steps.stage_bun.outputs.dir }}
+          key: ${{ steps.stage_bun_cache.outputs.cache-primary-key }}
 
       # A build can package fine and still not open (a missing module in the
       # backend or the bundle). This launches the app from the shipped
@@ -782,7 +767,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          check=(node scripts/smoke-desktop-app.ts --artifacts-dir "$RUNNER_TEMP/desktop-launch-check")
+          check=(node scripts/smoke/desktop-app.ts --artifacts-dir "$RUNNER_TEMP/desktop-launch-check")
           if [[ "${{ inputs.platform }}" == "mac" ]]; then
             mount="$RUNNER_TEMP/desktop-launch-dmg"
             hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$(ls "$GITHUB_WORKSPACE"/release/*.dmg)"
@@ -818,12 +803,12 @@ jobs:
           tar -C "$(dirname "$unpacked")" -cf verify/unpacked.tar "$(basename "$unpacked")"
           esbuild=scripts/node_modules/.bin/esbuild
           banner="import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);"
-          # build-desktop-artifact.ts's own import.meta.main guard must not run
+          # scripts/build/desktop-artifact.ts's own import.meta.main guard must not run
           # its CLI inside the verify bundle.
-          "$esbuild" scripts/verify-windows-desktop-artifact.ts --bundle --platform=node --format=esm \
+          "$esbuild" scripts/verify-windows.ts --bundle --platform=node --format=esm \
             --target=node24 --define:import.meta.main=false --banner:js="$banner" \
             --outfile=verify/verify-windows-desktop-artifact.mjs
-          "$esbuild" scripts/smoke-cli-archive.ts --bundle --platform=node --format=esm \
+          "$esbuild" scripts/smoke/cli-archive.ts --bundle --platform=node --format=esm \
             --target=node24 --banner:js="$banner" --outfile=verify/smoke-cli-archive.mjs
 
       - name: Upload verification inputs

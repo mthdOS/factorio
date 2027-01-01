@@ -7,13 +7,13 @@ import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
 } from "@t3tools/client/state/presentation";
-import { createMcpFailuresAtom } from "@t3tools/client/tools-settings";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { createMcpFailuresAtom } from "@t3tools/client/tools/settings";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { environmentServerConfigsAtom, serverEnvironment } from "./server";
-import { createThreadListEnvironmentsAtom } from "./thread-list-environments";
+import { createThreadListEnvironmentsAtom } from "./thread/list-environments";
 
 export const environmentPresentations = createEnvironmentPresentationAtoms({
   catalogValueAtom: environmentCatalog.catalogValueAtom,

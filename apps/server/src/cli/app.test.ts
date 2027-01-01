@@ -7,17 +7,17 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { DesktopAppActivationRequest } from "@t3tools/contracts/desktopAppActivation";
-import { resolveDesktopAppControlAddress } from "@t3tools/shared/desktopAppControl";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import type { DesktopAppActivationRequest } from "@t3tools/contracts/desktop/app-activation";
+import { resolveDesktopAppControlAddress } from "@t3tools/shared/desktop/app-control";
+import * as HostProcess from "@t3tools/shared/host/process";
+import * as NetService from "@t3tools/shared/net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import { describe, expect } from "vite-plus/test";
 
-import { runCliWith } from "../binCli.ts";
+import { runCliWith } from "../bin-cli.ts";
 
 // Node reads this variable itself, so the test must set the real process environment.
 const setProcessEnv = (name: string, value: string) => {

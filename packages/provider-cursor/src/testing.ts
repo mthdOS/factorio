@@ -4,4 +4,4 @@ export {
   cursorSdkModelSelection,
   makeCursorAgentOptions,
   makeCursorAdapter,
-} from "./server/adapter.ts";
+} from "./server/adapter/index.ts";

@@ -1,6 +1,6 @@
 import { Persistence } from "@t3tools/client/platform";
 import { EnvironmentQueryStore } from "@t3tools/client/state/query-persistence";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

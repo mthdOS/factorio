@@ -24,11 +24,10 @@
     "T3CODE_HOME": "${containerWorkspaceFolder}/.t3"
   },
   "mounts": [
-    // vp keeps the pnpm content-addressable store and metadata cache under
-    // ~/.cache/pnpm (verified: the v11 store dir lives there); mounting a
+    // Bun keeps downloaded packages under ~/.bun/install/cache; mounting a
     // volume there lets installs survive container rebuilds.
-    "source=t3code-pnpm-store,target=/home/vscode/.cache/pnpm,type=volume",
-    // Root node_modules holds the whole pnpm virtual store (.pnpm), so one
+    "source=t3code-bun-cache,target=/home/vscode/.bun/install/cache,type=volume",
+    // Root node_modules holds the whole Bun package store (.bun), so one
     // volume keeps the heavy tree off the slow macOS/Windows bind mount.
     // Scoped by devcontainerId so parallel checkouts do not share it.
     // Codespaces note: prebuild snapshots exclude volumes; drop these mounts

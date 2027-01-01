@@ -39,7 +39,7 @@ import {
   pullRequestRoutingPermissionFor,
 } from "@t3tools/client/connection";
 import { EnvironmentQueryStore } from "@t3tools/client/state/query-persistence";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { VcsListRefsResult } from "@t3tools/contracts/git";
 import { ServerConfig } from "@t3tools/contracts/server";
 import * as Clock from "effect/Clock";
@@ -52,8 +52,8 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { projectFaviconCache } from "../assets/projectFaviconCache";
-import { browserThreadTriageOutboxStore } from "./threadTriageOutboxStore";
+import { projectFaviconCache } from "../assets/favicon-cache";
+import { browserThreadTriageOutboxStore } from "./triage-outbox";
 
 const DATABASE_NAME = "t3code:connection-runtime";
 const DATABASE_VERSION = 5;

@@ -12,10 +12,10 @@ import {
   forkParked,
   registerThreadProjectMoveGate,
   registerTurnContextResolver,
-} from "../../../../apps/server/src/extensionApi.ts";
-import { retryOperational } from "../retryOperational.ts";
-import { BotMentions, withMentionNote } from "./BotMentions.ts";
-import { BotService } from "./BotService.ts";
+} from "../../../../apps/server/src/extension-api.ts";
+import { retryOperational } from "../retry-operational.ts";
+import { BotMentions, withMentionNote } from "./mentions.ts";
+import { BotService } from "./service.ts";
 
 export const BotContextLive = Layer.effectDiscard(
   Effect.gen(function* () {

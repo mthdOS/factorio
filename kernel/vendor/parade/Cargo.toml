@@ -1,0 +1,32 @@
+# Parade v0.5.0 (mthdOS/parade, c14fcec), copied here because its build needs rules.wasm, which
+# that repository does not commit. rules.wasm and NOTICES.md come from the npm package
+# @mthd/parade@0.5.0. Update both together. Tests and examples are left out.
+[package]
+name = "parade"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+description = "A framework for running agent swarms."
+homepage = "https://parade.method.computer"
+repository = "https://github.com/mthdOS/parade"
+license-file = "LICENSE"
+include = ["src", "build.rs", "rules.wasm", "NOTICES.md"]
+
+[features]
+# Keeps single actions in Postgres. The application chooses how sqlx encrypts connections.
+postgres = ["dep:sqlx"]
+
+[dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream"] }
+ryu-js = "1"
+serde = { version = "1", features = ["derive"] }
+# Without `float_roundtrip`, reading back a number can change its last digit.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sqlx = { version = "0.9", default-features = false, features = ["postgres", "runtime-tokio"], optional = true }
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+uuid = { version = "1", features = ["v4"] }
+wasmtime = { version = "52", default-features = false, features = ["runtime", "std"] }
+
+[build-dependencies]
+wasmtime = { version = "52", default-features = false, features = ["cranelift", "all-arch", "std"] }

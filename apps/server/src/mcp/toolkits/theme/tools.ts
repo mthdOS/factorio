@@ -1,13 +1,13 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import { EnvironmentThemeFile, EnvironmentThemeId } from "@t3tools/contracts/server";
 import { DefaultThemePreference } from "@t3tools/contracts/settings";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
-import * as EnvironmentTheme from "../../../environmentTheme.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import * as EnvironmentTheme from "../../../environment/theme.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
 
 const Appearance = Schema.Literals(["light", "dark", "system"]);
 const SidebarRowLayout = Schema.Record(Schema.String, Schema.Array(Schema.String));

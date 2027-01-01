@@ -36,7 +36,7 @@ export async function cachedTestInclude(
   cwd = process.cwd(),
 ) {
   if (env[includeMarker] !== "1") return undefined;
-  const { cliTestFiles } = await import("./cli-test-files.ts");
+  const { cliTestFiles } = await import("./cli/test-files.ts");
   const files = await cliTestFiles(argv, cwd);
   const root = NodePath.resolve(import.meta.dirname, "../..");
   return files?.map((file) =>

@@ -2,7 +2,7 @@ import * as Axiom from "@alchemy.run/axiom";
 import * as Output from "alchemy/Output";
 import * as Effect from "effect/Effect";
 import { cacheName } from "./resources.ts";
-import { missReasons } from "./taskOutcomes.ts";
+import { missReasons } from "./task-outcomes.ts";
 
 // Native summaries may be observed by nested launchers and retried after a lost response.
 // Deduplicate before summing; task runtime is a compute proxy, not measured CPU or critical-path time.
@@ -24,7 +24,7 @@ export const savingsQuery = (
 
 const summaryRows = (dataset: string) => savingsQuery(dataset).split("\n").slice(0, -1).join("\n");
 
-// One row per native-client install report (scripts/mobile-native-client.ts), deduplicated by report id.
+// One row per native-client install report (scripts/mobile/native/client.ts), deduplicated by report id.
 const nativeInstalls = (dataset: string) =>
   [
     `['${dataset}']`,

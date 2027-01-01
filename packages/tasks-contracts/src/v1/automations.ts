@@ -5,7 +5,7 @@ import {
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import * as Schema from "effect/Schema";
 
 import { DEFAULT_TASK_STATUS, TaskId, TaskRank, TaskTag } from "./tasks.ts";

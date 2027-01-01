@@ -1,10 +1,10 @@
 import type { GhosttyHost } from "@t3tools/terminal-ghostty/host";
 import { getLocale, getMessages, type M, mSource, msg, onLocaleChange } from "gt-react";
 
-import { isMonospaceFamily } from "../../appearanceFonts";
-import { SELECTION_MULTI_CLICK_INTERVAL_MS } from "../../lib/selectionActions";
-import { observeResize } from "../../lib/observeResize";
-import { isPressMove } from "../../lib/pressPointer";
+import { isMonospaceFamily } from "../../appearance/fonts";
+import { SELECTION_MULTI_CLICK_INTERVAL_MS } from "../../lib/selection-actions";
+import { observeResize } from "../../lib/observe/resize";
+import { isPressMove } from "../../lib/press-pointer";
 
 type TerminalLabels = ReturnType<GhosttyHost["labels"]>;
 

@@ -1,9 +1,9 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { VcsListRefsResult } from "@t3tools/contracts/git";
 import type {
   OrchestrationV2ShellSnapshot,
   OrchestrationV2ThreadDetailSnapshot,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -12,9 +12,9 @@ import * as Schema from "effect/Schema";
 
 import { MarkedText } from "../errors/translatable.ts";
 import type { ConnectionRegistration } from "../connection/catalog.ts";
-import type { DeferredShellSnapshot } from "../state/shellPullRequests.ts";
+import type { DeferredShellSnapshot } from "../state/shell/pull-requests.ts";
 import type { ConnectionTarget, PersistedConnectionTarget } from "../connection/model.ts";
-import type { ShellCacheOrigin } from "./orchestrationCache.ts";
+import type { ShellCacheOrigin } from "./orchestration-cache.ts";
 
 export type { ShellCacheOrigin };
 

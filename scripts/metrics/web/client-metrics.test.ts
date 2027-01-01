@@ -178,7 +178,7 @@ describe("analyzeTrace", () => {
   const mapper = (url: string, line: number) => {
     if (url.endsWith("react.js")) return { source: "node_modules/react-dom/index.js", line: 0 };
     if (url.endsWith("lib.js")) {
-      return { source: "node_modules/.pnpm/x@1/node_modules/@base-ui/react/a.js", line: 0 };
+      return { source: "node_modules/.bun/x@1/node_modules/@base-ui/react/a.js", line: 0 };
     }
     if (url.endsWith("app.js")) return { source: "apps/web/src/Panel.tsx", line: line + 11 };
     return undefined;

@@ -4,7 +4,7 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@t3tools/shared/hostClassification";
+} from "@t3tools/shared/host/classification";
 import { parseUrl } from "@t3tools/shared/url";
 import type { DesktopSshEnvironmentTarget } from "@t3tools/contracts/ipc";
 import * as Option from "effect/Option";

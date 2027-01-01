@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 import { DeviceServiceState, EasDeviceHostConfig, SimlockDeviceHostConfig } from "./device.ts";
-import { secretSettingsFields } from "./settings.ts";
+import { secretSettingsFields } from "./settings/index.ts";
 const encodeState = Schema.encodeSync(DeviceServiceState);
 const decodeState = Schema.decodeUnknownSync(DeviceServiceState);
 // The host summary as clients decoded it before Expo hosts existed.

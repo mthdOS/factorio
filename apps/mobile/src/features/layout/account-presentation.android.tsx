@@ -1,9 +1,9 @@
 import * as Atom from "effect/reactivity/Atom";
 import { useNavigation } from "@react-navigation/native";
 
-import { rootNavigationRef } from "../../lib/rootNavigation";
-import { AccountView } from "../cloud/AccountView";
-import { hasCloudPublicConfig } from "../cloud/publicConfig";
+import { rootNavigationRef } from "../../lib/root/navigation";
+import { AccountView } from "../cloud/account/view";
+import { hasCloudPublicConfig } from "../cloud/public-config";
 
 /** Opens sign-in, or the account profile when signed in. Android shows it as a route. */
 export function openAccount() {

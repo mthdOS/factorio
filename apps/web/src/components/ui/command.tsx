@@ -3,7 +3,7 @@ import { SearchIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type * as React from "react";
 import { cn } from "~/lib/utils";
-import { useNativeTitlebarHeight } from "~/lib/windowControlsOverlay";
+import { useNativeTitlebarHeight } from "~/lib/window-controls";
 import {
   Autocomplete,
   AutocompleteCollection,
@@ -20,7 +20,7 @@ import {
   DIALOG_POPUP_CLASS,
   DIALOG_POPUP_LAYOUT_CLASS,
   DIALOG_SURFACE_CLASS,
-} from "~/components/ui/dialog-styles";
+} from "~/components/ui/dialog/styles";
 import { Button } from "~/components/ui/button";
 import { closeOpenPopups } from "~/components/ui/open-popups";
 import { Kbd, KbdGroup } from "./kbd";

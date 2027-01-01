@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";
@@ -13,15 +13,15 @@ import * as Prompt from "effect/cli/Prompt";
 import * as CliError from "effect/cli/CliError";
 
 import packageJson from "../../package.json" with { type: "json" };
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import * as BootService from "../cloud/bootService.ts";
-import * as CliState from "../cloud/CliState.ts";
+import * as ServerSecretStore from "../auth/secret-store.ts";
+import * as BootService from "../cloud/boot-service.ts";
+import * as CliState from "../cloud/cli/state.ts";
 import { CLOUD_ENDPOINT_RUNTIME_CONFIG, CLOUD_LINK_REVOKED } from "../cloud/config.ts";
-import { hasCloudPublicConfig } from "../cloud/publicConfig.ts";
-import { compareExactServiceVersions } from "../cloud/serviceProtocol.ts";
+import { hasCloudPublicConfig } from "../cloud/public-config.ts";
+import { compareExactServiceVersions } from "../cloud/service/protocol.ts";
 import * as ServerConfig from "../config.ts";
-import * as ManagedLimits from "../policy/managedLimits.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as ManagedLimits from "../policy/managed/limits.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
 import {
   connectSubcommands,
@@ -31,15 +31,15 @@ import {
   requireConnectAllowed,
   runCloudCommand,
   waitForReachability,
-} from "./connect.ts";
+} from "./connect/index.ts";
 import {
   connectRequestCommand,
   hostRequestFlags,
   requestHostEnrollment,
-} from "./connectRequest.ts";
+} from "./connect/request.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
-import * as CliService from "./service.ts";
-import { createUpdateProgress } from "./updateProgress.ts";
+import * as CliService from "./service/index.ts";
+import { createUpdateProgress } from "./update/progress.ts";
 
 export const UpConnectHooks = Context.Reference<{
   readonly hasCloudPublicConfig: boolean;

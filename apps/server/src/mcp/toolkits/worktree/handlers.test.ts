@@ -9,12 +9,12 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ManagedPolicySummary } from "@t3tools/contracts/managedPolicy";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import type { WorktreeMcpHandoffResult } from "@t3tools/contracts/worktreeMcp";
+} from "@t3tools/contracts/base-schemas";
+import type { ManagedPolicySummary } from "@t3tools/contracts/managed-policy";
+import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
+import type { WorktreeMcpHandoffResult } from "@t3tools/contracts/worktree/mcp";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -23,24 +23,24 @@ import * as Path from "effect/Path";
 import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 
-import * as McpToolkitSupport from "../../../../testkit/McpToolkitSupport.ts";
-import * as BackgroundPolicy from "../../../background/BackgroundPolicy.ts";
-import * as HostPowerMonitor from "../../../background/HostPowerMonitor.ts";
-import * as EventSink from "../../../orchestration-v2/EventSink.ts";
-import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
-import type * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ManagedPolicy from "../../../policy/ManagedPolicy.ts";
-import * as ProjectSetupScriptRunner from "../../../project/ProjectSetupScriptRunner.ts";
-import * as DesktopTelemetryReceiver from "../../../resourceTelemetry/DesktopTelemetryReceiver.ts";
-import * as ServerSettings from "../../../serverSettings.ts";
-import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
-import * as VcsStatusBroadcaster from "../../../vcs/VcsStatusBroadcaster.ts";
-import * as LayoutCommandApprovals from "../../../workspace/LayoutCommandApprovals.ts";
-import * as TaskFolders from "../../../workspace/TaskFolders.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import * as McpToolAccessTestkit from "../../McpToolAccess.testkit.ts";
-import * as WorktreeMcpService from "../../WorktreeMcpService.ts";
+import * as McpToolkitSupport from "../../../../testkit/toolkit-support.ts";
+import * as BackgroundPolicy from "../../../background/policy.ts";
+import * as HostPowerMonitor from "../../../background/power-monitor.ts";
+import * as EventSink from "../../../orchestration-v2/event/sink.ts";
+import * as ProjectStore from "../../../orchestration-v2/project/store.ts";
+import type * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as ManagedPolicy from "../../../policy/managed/policy.ts";
+import * as ProjectSetupScriptRunner from "../../../project/setup-script.ts";
+import * as DesktopTelemetryReceiver from "../../../resource-telemetry/desktop/telemetry-receiver.ts";
+import * as ServerSettings from "../../../settings/index.ts";
+import * as GitVcsDriver from "../../../vcs/git/driver/index.ts";
+import * as VcsStatusBroadcaster from "../../../vcs/status-broadcaster.ts";
+import * as LayoutCommandApprovals from "../../../workspace/layout-approvals/index.ts";
+import * as TaskFolders from "../../../workspace/task-folders/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import * as McpToolAccessTestkit from "../../tool/access.testkit.ts";
+import * as WorktreeMcpService from "../../worktree-service.ts";
 import * as WorktreeHandlers from "./handlers.ts";
 import { WorktreeToolkit } from "./tools.ts";
 

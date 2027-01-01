@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import {
   BrowserNavigationTarget,
   PreviewAutomationActInput,
@@ -19,18 +19,18 @@ import {
   PreviewAutomationStatus,
   PreviewAutomationTabTargetInput,
   PreviewAutomationWaitForInput,
-} from "@t3tools/contracts/previewAutomation";
-import { ToolActivityIcon } from "@t3tools/contracts/providerRuntime";
+} from "@t3tools/contracts/preview/automation";
+import { ToolActivityIcon } from "@t3tools/contracts/provider/runtime";
 import * as Schema from "effect/Schema";
 import * as FileSystem from "effect/FileSystem";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as PreviewAutomationBroker from "../../PreviewAutomationBroker.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as PreviewAutomationBroker from "../../preview-broker.ts";
 import * as ServerConfig from "../../../config.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

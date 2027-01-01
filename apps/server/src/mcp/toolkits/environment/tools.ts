@@ -1,11 +1,11 @@
-import { McpServerName } from "@t3tools/contracts/agentTools";
-import { ProjectId, SecretRef, TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
+import { McpServerName } from "@t3tools/contracts/agent/tools";
+import { ProjectId, SecretRef, TrimmedNonEmptyString } from "@t3tools/contracts/base-schemas";
 import { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts/orchestratorMcp";
-import { HostPressureLevel } from "@t3tools/contracts/resourceTelemetry";
+} from "@t3tools/contracts/orchestrator-mcp";
+import { HostPressureLevel } from "@t3tools/contracts/resource-telemetry";
 import {
   BackgroundActivityProfile,
   BackgroundActivityProfileSelection,
@@ -15,15 +15,15 @@ import {
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
-import * as ServerEnvironment from "../../../environment/ServerEnvironment.ts";
-import * as McpSignIn from "../../../mcpApps/McpSignIn.ts";
-import * as HostResources from "../../../resourceTelemetry/HostResources.ts";
-import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as Project from "../../../project/ProjectService.ts";
-import * as SecretRequests from "../../../secrets/SecretRequests.ts";
-import * as Settings from "../../../serverSettings.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as ServerEnvironment from "../../../environment/index.ts";
+import * as McpSignIn from "../../apps/sign-in.ts";
+import * as HostResources from "../../../resource-telemetry/host-resources.ts";
+import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as Project from "../../../project/service.ts";
+import * as SecretRequests from "../../../secrets/requests.ts";
+import * as Settings from "../../../settings/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const PreferenceFields = {
   environmentName: ServerSettings.fields.environmentName,

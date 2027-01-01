@@ -4,24 +4,24 @@ import type {
   McpServerConfig,
   McpServerProjectOverride,
   McpServerVariable,
-} from "@t3tools/contracts/agentTools";
-import type { ProjectId, SecretRef } from "@t3tools/contracts/baseSchemas";
-import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/agent/tools";
+import type { ProjectId, SecretRef } from "@t3tools/contracts/base-schemas";
+import { isManagedSettingPath } from "@t3tools/contracts/managed-policy";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import type { ServerSettings } from "@t3tools/contracts/settings";
-import { mcpServerStartsEagerly } from "@t3tools/shared/agentTools";
+import { mcpServerStartsEagerly } from "@t3tools/shared/agent/tools";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as Environment from "../../../environment/ServerEnvironment.ts";
-import * as HostResources from "../../../resourceTelemetry/HostResources.ts";
-import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
-import * as McpSignIn from "../../../mcpApps/McpSignIn.ts";
-import * as Project from "../../../project/ProjectService.ts";
-import * as SecretRequests from "../../../secrets/SecretRequests.ts";
-import * as Settings from "../../../serverSettings.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { readCaller, unavailable } from "../../threadAccess.ts";
+import * as Environment from "../../../environment/index.ts";
+import * as HostResources from "../../../resource-telemetry/host-resources.ts";
+import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
+import * as McpSignIn from "../../apps/sign-in.ts";
+import * as Project from "../../../project/service.ts";
+import * as SecretRequests from "../../../secrets/requests.ts";
+import * as Settings from "../../../settings/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { readCaller, unavailable } from "../../thread/access.ts";
 import { EnvironmentToolkit } from "./tools.ts";
 
 function cutInstructions(text: string, limit: number) {

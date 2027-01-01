@@ -2,16 +2,16 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@t3tools/contracts/environmentConnectHttp";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/connect-http";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
 import * as Effect from "effect/Effect";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpEffect from "effect/http/HttpEffect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
-import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
-import * as PeerClientPairing from "./PeerClientPairing.ts";
+import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
+import * as PeerClientPairing from "./client-pairing.ts";
 
 // The response is a credential.
 const noStore = HttpEffect.appendPreResponseHandler((_request, response) =>

@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, part, plural, type M } from "gt-i18n";
@@ -19,7 +19,7 @@ import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
   type EnvironmentShellSummary,
-} from "./shell.ts";
+} from "./shell/index.ts";
 
 export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "./presentation.ts";
 

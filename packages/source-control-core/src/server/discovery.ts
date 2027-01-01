@@ -4,13 +4,13 @@ import type {
   SourceControlProviderDiscoveryItem,
   SourceControlProviderInfo,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import {
   VcsProcessExitError,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
 } from "@t3tools/contracts/vcs";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -19,8 +19,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import type * as SourceControlProvider from "./SourceControlProvider.ts";
-import type * as SourceControlHost from "./SourceControlHost.ts";
+import type * as SourceControlProvider from "./provider.ts";
+import type * as SourceControlHost from "./host.ts";
 
 export interface SourceControlAuthProbeInput {
   readonly stdout: string;

@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { connectCliAuthRoutesEnabled } from "../cloud/connectCliAuth";
-import { ConnectCliAuthorizeSurface } from "../components/cloud/ConnectCliAuthSurface";
+import { connectCliAuthRoutesEnabled } from "../cloud/connect/cli-auth";
+import { ConnectCliAuthorizeSurface } from "../components/cloud/connect/cli-auth";
 
 export const Route = createFileRoute("/connect")({
   beforeLoad: () => {

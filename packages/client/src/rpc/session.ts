@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
+import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/provider/usage-limits";
 import { WsSubscribeServerConfigRpc, WS_METHODS } from "@t3tools/contracts/rpc";
 import {
   applyServerProviderCheckStamps,
@@ -13,14 +13,14 @@ import {
   type ServerProvider,
 } from "@t3tools/contracts/server";
 import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@t3tools/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybinding";
 import {
   DEFAULT_SOCKET_ACK_WINDOW,
   joinSocketFrameParts,
   SOCKET_ACK_WINDOW_QUERY_PARAM,
   SOCKET_BYTE_WINDOWED_STREAMS,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
-} from "@t3tools/shared/socketFrameParts";
+} from "@t3tools/shared/frame-parts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -62,7 +62,7 @@ import {
   expandServerConfigStreamEvent,
   type ServerConfigProjection,
   withoutEnvironmentThemes,
-} from "../state/serverConfigProjection.ts";
+} from "../state/server/config-projection.ts";
 import { environmentMismatchError } from "../connection/errors.ts";
 import { recordServerClock } from "../clock.ts";
 import * as Persistence from "../platform/persistence.ts";

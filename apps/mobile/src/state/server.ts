@@ -2,10 +2,10 @@ import { createServerEnvironmentAtoms } from "@t3tools/client/state/server";
 import {
   createOutdatedServerDescriptionCommand,
   createOutdatedServerUpdateCommand,
-} from "@t3tools/client/state/outdatedServerUpdate";
+} from "@t3tools/client/state/server/update";
 import { createEnvironmentServerConfigsAtom } from "@t3tools/client/state/shell";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentSession } from "./session";
 

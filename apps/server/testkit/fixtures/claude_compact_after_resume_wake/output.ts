@@ -1,7 +1,7 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestrationV2";
+import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestration/v2";
 
-import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
+import type { OrchestratorV2ScenarioResult } from "../../orchestrator-scenario.ts";
 import { assertSemanticProjectionIntegrity, projectionFor } from "../shared.ts";
 import { CLAUDE_COMPACT_FIRST_PROMPT } from "../claude_compact_after_peer_turn/input.ts";
 import { claudeCompactRuns } from "../claude_compact_after_peer_turn/output.ts";

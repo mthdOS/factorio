@@ -1,0 +1,99 @@
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
+import { useNavigation, useNavigationState } from "@react-navigation/native";
+import { use } from "react";
+
+import { scopedThreadKey } from "../../../lib/scoped-entities";
+import { uuidv4 } from "../../../lib/uuid";
+import { NativeWorkspaceTabActivityContext } from "../../../native/v5/workspace-context";
+import { usePendingTaskListActions } from "../../home/pending-actions";
+import { useAdaptiveWorkspaceLayout, useWorkspacePaneState } from "../adaptive-workspace/context";
+import { openSettings } from "../../settings/navigation/index";
+import { ThreadNavigationSidebar } from "../../threads/navigation-sidebar";
+import { useOpenThreadPullRequests } from "../../threads/open-thread/use-requests";
+import { useSelectWorkspaceDetail } from "./select-workspace/use-detail";
+import { readNewThreadProject } from "../../../state/new/thread-project";
+
+type Route = { readonly name: string; readonly params?: object };
+
+function selectedThreadKey(state: { readonly index: number; readonly routes: readonly Route[] }) {
+  const params = state.routes
+    .slice(0, state.index + 1)
+    .findLast((route) => route.name.startsWith("Thread"))?.params;
+  if (
+    !params ||
+    !("environmentId" in params) ||
+    !("threadId" in params) ||
+    typeof params.environmentId !== "string" ||
+    typeof params.threadId !== "string"
+  ) {
+    return null;
+  }
+  try {
+    return scopedThreadKey(
+      EnvironmentId.make(params.environmentId),
+      ThreadId.make(params.threadId),
+    );
+  } catch {
+    return null;
+  }
+}
+
+/** The thread list in the workspace's sidebar column. */
+export function WorkspaceThreadSidebar() {
+  const navigation = useNavigation();
+  const { layout, setPrimarySidebarSearchQuery, revealPrimarySidebar, openWorkspaceTab } =
+    useAdaptiveWorkspaceLayout();
+  const { panes, primarySidebarSearchQuery } = useWorkspacePaneState();
+  const selectDetail = useSelectWorkspaceDetail();
+  const openThreadPullRequests = useOpenThreadPullRequests();
+  const selectedThread = useNavigationState(selectedThreadKey);
+  const selectThreadRoute = (params: ReactNavigation.RootParamList["Thread"]) =>
+    selectDetail({ name: "Thread", params });
+  const { openPendingTask } = usePendingTaskListActions(selectThreadRoute);
+  // A retained Android tab pane keeps this list mounted while another tab is shown.
+  const tabActive = use(NativeWorkspaceTabActivityContext)?.active ?? true;
+  return (
+    <ThreadNavigationSidebar
+      width={layout.listPaneWidth ?? 0}
+      visible={panes.primarySidebarVisible && tabActive}
+      onRequestVisibility={revealPrimarySidebar}
+      selectedThreadKey={selectedThread}
+      onOpenSettings={() => openWorkspaceTab("settings")}
+      onOpenEnvironmentSettings={() => openSettings(navigation, "SettingsEnvironments")}
+      onNewThreadInProject={(folderProject: EnvironmentProject) => {
+        const project = readNewThreadProject(folderProject);
+        selectThreadRoute({
+          draft: {
+            requestId: uuidv4(),
+            environmentId: String(project.environmentId),
+            projectId: String(project.id),
+            title: project.title,
+          },
+        });
+      }}
+      onNewThreadOnBranch={(thread: EnvironmentThreadShell) =>
+        selectThreadRoute({
+          draft: {
+            requestId: uuidv4(),
+            environmentId: String(thread.environmentId),
+            projectId: String(thread.projectId),
+            branch: thread.branch,
+            worktreePath: thread.worktreePath,
+          },
+        })
+      }
+      onOpenPendingTask={openPendingTask}
+      onSelectThread={(thread) =>
+        selectThreadRoute({
+          environmentId: String(thread.environmentId),
+          threadId: String(thread.id),
+        })
+      }
+      onOpenThread={selectThreadRoute}
+      onOpenThreadPullRequests={openThreadPullRequests}
+      onSearchQueryChange={setPrimarySidebarSearchQuery}
+      searchQuery={primarySidebarSearchQuery}
+    />
+  );
+}

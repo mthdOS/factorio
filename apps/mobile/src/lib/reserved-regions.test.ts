@@ -5,7 +5,7 @@ import {
   deriveSharedTopBand,
   type NativeLayoutMetrics,
 } from "./reserved-regions";
-import { deriveLayout, deriveWorkspacePaneLayout } from "./layout";
+import { deriveLayout, deriveWorkspacePaneLayout } from "./layout/index";
 
 const innerDisplay: NativeLayoutMetrics = {
   width: 960,

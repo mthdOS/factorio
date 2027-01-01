@@ -150,7 +150,7 @@ pub(super) fn capture_on(connection: Connection, address: u64, directory: &Path)
     Ok(())
 }
 
-/// The desktop app rejects larger capture PNGs (`linuxCaptureSession.ts`).
+/// The desktop app rejects larger capture PNGs (`snapshot/linux/capture-session.ts`).
 const MAX_PNG_BYTES: usize = 32 * 1024 * 1024;
 
 /// Level 6 dominated capture time, so encode at the much faster level 2 and fall back

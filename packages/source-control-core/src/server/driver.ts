@@ -4,7 +4,7 @@ import type {
   SourceControlSignInError,
   SourceControlSignInPrompt,
   SourceControlSignInResult,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import type * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -14,16 +14,16 @@ import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import type * as Redacted from "effect/Redacted";
 import type * as Scope from "effect/Scope";
-import type * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import type * as FeatureFlags from "@t3tools/shared/feature-flags";
 
 import type { SourceControlDefinition } from "../shared/definition.ts";
 
 import type { SourceControlProviderDiscoverySpec } from "./discovery.ts";
-import type { IssueTrackerApi } from "./IssueTracker.ts";
-import type { PullRequestProviderApi } from "./PullRequestProvider.ts";
-import type * as SourceControlHost from "./SourceControlHost.ts";
-import type * as SourceControlProvider from "./SourceControlProvider.ts";
-import type * as SourceControlRateLimit from "./SourceControlRateLimit.ts";
+import type { IssueTrackerApi } from "./issue-tracker/index.ts";
+import type { PullRequestProviderApi } from "./pull-request/provider.ts";
+import type * as SourceControlHost from "./host.ts";
+import type * as SourceControlProvider from "./provider.ts";
+import type * as SourceControlRateLimit from "./rate-limit.ts";
 
 export interface SourceControlMediaRequest {
   /** A `fetchUrl` this host's definition returned from `mediaUrl`. */

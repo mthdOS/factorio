@@ -3,14 +3,14 @@
  * mobile:metrics' interactions. Each measured step opens a probe window, makes one real tap,
  * swipe or typed string through agent-device, waits until the app is quiet, and reads the window.
  */
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import * as Clock from "effect/Clock";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import type { AxNode, Device, ProbeState } from "../../mobile-behavior/device.ts";
-import type { Session } from "../../mobile-behavior/session.ts";
+import type { AxNode, Device, ProbeState } from "../../mobile/behavior/device.ts";
+import type { Session } from "../../mobile/behavior/session.ts";
 import { stepOf, type PerfWindow, type Step } from "./report.ts";
 
 export class CaseFailure extends Schema.TaggedError<CaseFailure>()("CaseFailure", {

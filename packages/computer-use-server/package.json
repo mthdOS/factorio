@@ -4,8 +4,8 @@
   "type": "module",
   "exports": {
     "./feature": {
-      "types": "./src/serverFeature.ts",
-      "import": "./src/serverFeature.ts"
+      "types": "./src/feature.ts",
+      "import": "./src/feature.ts"
     }
   },
   "scripts": {

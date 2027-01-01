@@ -6,11 +6,11 @@ import * as NodePath from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderSessionId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderSessionId, ThreadId } from "@t3tools/contracts/base-schemas";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import type { OpenCodeSettings } from "../settings.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -26,20 +26,20 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as UrlParams from "effect/http/UrlParams";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import * as ProviderMaintenance from "@t3tools/provider-core/server/maintenanceResolver";
-import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import * as OpenCode2Client from "./v2/OpenCode2ClientService.ts";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
+import * as ProviderMaintenance from "@t3tools/provider-core/server/maintenance/resolver";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCode2Client from "./v2/client/service.ts";
 import { OpenCodeDriver, openCodeUpdateFor } from "./driver.ts";
 import {
   OPENCODE_2_RESPONSES,
   OPENCODE_2_WORKSPACE_RESPONSES,
   replayOpenCodeServer,
-} from "./probeResponses.fixture.ts";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
+} from "./probe-responses.fixture.ts";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 
 const serverStarts: Array<string> = [];
 const reachedServer = (operation: string) =>

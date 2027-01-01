@@ -62,7 +62,7 @@ If that login is missing or the download fails, the helper resolves the client a
 install and sends it to the device. The writer token stays on the caller's machine.
 Use `--prepare` to resolve the client before starting a device lease.
 
-For a read-only decision, run `node ../../scripts/mobile-native-client.ts check <ios|android>
+For a read-only decision, run `node ../../scripts/mobile/native/client.ts check <ios|android>
 [device]`: exit 0 means compatible, 2 means an install is needed, and 1 means an operational error.
 An externally installed client is unverified until the helper installs it once.
 
@@ -80,7 +80,7 @@ vp run dev:client:reset
 ```
 
 Run that reset once after installing or changing the Uniwind dependency patch. Cached transforms
-can otherwise reference its previous pnpm package path. Ordinary Metro starts still keep the cache.
+can otherwise reference its previous package path. Ordinary Metro starts still keep the cache.
 
 Component edits use Fast Refresh. See [mobile development lifecycle](../../docs/internals/13_mobile-development.md)
 before changing runtime ownership or refresh behavior.
@@ -92,7 +92,7 @@ vp run ios:dev
 ```
 
 After changing a native dependency patch, rerun CocoaPods before rebuilding an existing iOS
-project. pnpm gives each patch hash a new package path; Pods can otherwise keep compiling the
+project. Bun gives each patch hash a new package path; Pods can otherwise keep compiling the
 previous directory.
 
 If your Xcode account only has a Personal Team, use a bundle identifier you control and opt into the
@@ -135,7 +135,7 @@ vp run config:preview
 Run static checks for mobile native code:
 
 ```bash
-node ../../scripts/mobile-native-static-check.ts
+node ../../scripts/mobile/native/static-check.ts
 ```
 
 The native lint task runs SwiftLint for Swift plus ktlint and detekt for Kotlin. Missing native tools are reported as warnings and skipped locally. CI installs the default toolset from `apps/mobile/Brewfile` before running the native checks.

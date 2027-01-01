@@ -11,16 +11,16 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   type OrchestrationV2Command,
   type OrchestrationV2GetThreadProjectionInput,
   type OrchestrationV2ThreadLaunchInput,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type { ProjectMutation } from "@t3tools/contracts/project";
-import { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { assert, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
@@ -47,7 +47,7 @@ import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import { isLostTransportCause } from "../rpc/client.ts";
 import * as RpcSession from "../rpc/session.ts";
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
-import { v2Now, v2Projection, v2ThreadId } from "../state/orchestrationV2TestFixtures.ts";
+import { v2Now, v2Projection, v2ThreadId } from "../state/orchestration/v2/test-fixtures.ts";
 import { isAtomCommandOutcomeUnknown } from "../state/runtime.ts";
 import {
   confirmSideChatTurn,

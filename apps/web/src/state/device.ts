@@ -3,9 +3,9 @@ import { createDeviceEnvironmentAtoms } from "@t3tools/client/state/device";
 import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,
-} from "@t3tools/client/state/deviceHubAccess";
+} from "@t3tools/client/state/device/hub-access";
 import { createEnvironmentRpcQueryAtomFamily } from "@t3tools/client/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { DeviceDetail, DeviceServiceState } from "@t3tools/contracts/device";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Effect from "effect/Effect";
@@ -16,7 +16,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { appAtomRegistry } from "../atom-registry";
 import { environmentSession } from "./session";
 import type * as Cause from "effect/Cause";
 import { useEnvironmentQuery } from "./query";

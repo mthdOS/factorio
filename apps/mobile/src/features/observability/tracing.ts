@@ -1,9 +1,9 @@
 import Constants from "expo-constants";
-import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/releaseResource";
-import * as RelayTracing from "@t3tools/shared/relayTracing";
+import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/release-resource";
+import * as RelayTracing from "@t3tools/shared/relay/tracing";
 
-import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/publicConfig";
-import { connectionTracesEnabled } from "./diagnosticsSetting";
+import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/public-config";
+import { connectionTracesEnabled } from "./diagnostics-setting";
 
 export interface TracingConfig {
   readonly tracesUrl: string;

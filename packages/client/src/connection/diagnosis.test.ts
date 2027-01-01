@@ -1,8 +1,8 @@
-import { EnvironmentScopeRequiredError } from "@t3tools/contracts/environmentConnectHttp";
+import { EnvironmentScopeRequiredError } from "@t3tools/contracts/environment/connect-http";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentInternalError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import {
   RelayEnvironmentEndpointUnavailableError,
   type RelayProtectedError,
@@ -20,7 +20,7 @@ import {
   type ConnectionAttemptError,
   type SupervisorConnectionState,
 } from "./model.ts";
-import { ManagedRelayRequestFailedError } from "../relay/managedRelay.ts";
+import { ManagedRelayRequestFailedError } from "../relay/managed-relay/index.ts";
 
 const backoff = (lastFailure: ConnectionAttemptError): SupervisorConnectionState => ({
   ...AVAILABLE_CONNECTION_STATE,

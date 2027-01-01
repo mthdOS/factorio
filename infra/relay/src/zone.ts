@@ -9,7 +9,7 @@ import {
   MANAGED_ENDPOINT_ZONE_OWNER_STAGE,
   relayOwnsManagedEndpointZone,
   relayPublicDomainForStage,
-} from "./deploymentConfig.ts";
+} from "./deployment-config.ts";
 
 function withLogicalId<Resource extends object>(resource: Resource, logicalId: string): Resource {
   return new Proxy(resource, {

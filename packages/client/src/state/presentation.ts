@@ -1,5 +1,5 @@
 import type { MarkedText } from "../errors/translatable.ts";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import {
   resolveEnvironmentMachineKind,

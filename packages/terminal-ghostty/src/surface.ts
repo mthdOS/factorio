@@ -1,9 +1,9 @@
-import { resolveEventKeys } from "@t3tools/shared/keybindingMatching";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import {
   countThreadSearchOccurrences,
   findThreadSearchOccurrences,
-} from "@t3tools/shared/threadSearch";
+} from "@t3tools/shared/thread/search";
 import { defaultGhosttyHost, type GhosttyHost, resolveGhosttyHost } from "./host";
 import {
   collectWrappedTerminalLinkLine,
@@ -28,7 +28,7 @@ import {
   type GhosttyCellMetrics,
 } from "./renderer";
 import symbolsFontUrl from "./fonts/SymbolsNerdFontMono-Regular.woff2?url";
-import { PromptResizeHandoff } from "./promptHandoff";
+import { PromptResizeHandoff } from "./prompt-handoff";
 
 const DEFAULT_TERMINAL_FONT_SIZE = 12;
 const MIN_TERMINAL_FONT_SIZE = 6;

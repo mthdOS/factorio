@@ -1,7 +1,7 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestrationV2";
+import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestration/v2";
 
-import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
+import type { OrchestratorV2ScenarioResult } from "../../orchestrator-scenario.ts";
 import { assertSemanticProjectionIntegrity, projectionFor } from "../shared.ts";
 
 /** Tool call ids Kiro reported `failed` after T3's `session/cancel`. */

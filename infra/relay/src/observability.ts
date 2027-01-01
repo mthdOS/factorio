@@ -13,8 +13,8 @@ import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Tracer from "effect/Tracer";
 
-import { relayResourceNameForStage } from "./deploymentConfig.ts";
-import { MobileMonitoring } from "./mobileTelemetry/monitoring.ts";
+import { relayResourceNameForStage } from "./deployment-config.ts";
+import { MobileMonitoring } from "./mobile-telemetry/monitoring.ts";
 import { RelayMonitoring } from "./monitoring.ts";
 
 const relayRecentSpansQuery = (dataset: string) =>
@@ -63,7 +63,7 @@ export const RelayObservability = Effect.gen(function* () {
     })),
   });
 
-  // expo-observe data, forwarded by src/mobileTelemetry. Mobile spans share the traces dataset.
+  // expo-observe data, forwarded by src/mobile-telemetry. Mobile spans share the traces dataset.
   const mobileLogs = yield* Axiom.Dataset("MobileLogsDataset", {
     name: relayResourceNameForStage("t3-code-mobile-logs", stage),
     kind: "otel:logs:v1",

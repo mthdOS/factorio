@@ -1,16 +1,16 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodePath from "node:path";
 
-import { desktopDir, resolveElectronLaunchCommand } from "./electron-launcher.mjs";
+import { desktopDir, resolveElectronLaunchCommand } from "./electron/launcher.mjs";
 
 NodeChildProcess.execFileSync(
   process.execPath,
-  [NodePath.join(desktopDir, "scripts/build-browser-secret.mjs")],
+  [NodePath.join(desktopDir, "scripts/build/browser-secret.mjs")],
   { stdio: "inherit" },
 );
 NodeChildProcess.execFileSync(
   process.execPath,
-  [NodePath.join(desktopDir, "scripts/build-apple-speech.mjs")],
+  [NodePath.join(desktopDir, "scripts/build/apple-speech.mjs")],
   { stdio: "inherit" },
 );
 

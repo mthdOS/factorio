@@ -4,8 +4,8 @@ import {
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import { ModelSelection } from "@t3tools/contracts/model/selection";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";

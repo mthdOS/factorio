@@ -1,5 +1,5 @@
-import { ghosttyConsumedMods, ghosttyKeyForEvent, ghosttyUnshiftedCodepoint } from "./keyCodes";
-import { getKeyboardLayoutMap } from "@t3tools/shared/keyboardLayout";
+import { ghosttyConsumedMods, ghosttyKeyForEvent, ghosttyUnshiftedCodepoint } from "./key-codes";
+import { getKeyboardLayoutMap } from "@t3tools/shared/keyboard-layout";
 import { GhosttyRuntime } from "./runtime";
 
 const GHOSTTY_SUCCESS = 0;

@@ -1,21 +1,21 @@
-import type { ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import {
   IssueOperationError,
   threadIssueKeysEqual,
   type IssueDetail,
   type IssueRef,
 } from "@t3tools/contracts/issue";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestration/v2";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import * as IssueService from "../../../issue/IssueService.ts";
-import * as Orchestrator from "../../../orchestration-v2/Orchestrator.ts";
-import * as ThreadIssueService from "../../../orchestration-v2/ThreadIssueService.ts";
-import { endedNote } from "../../../sourceControl/mergedListPage.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as IssueService from "../../../issue/service.ts";
+import * as Orchestrator from "../../../orchestration-v2/orchestrator.ts";
+import * as ThreadIssueService from "../../../orchestration-v2/thread/issue-service.ts";
+import { endedNote } from "../../../source-control/merged-list.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import {
   IssueLinkFailedError,
   IssueProjectNotFoundError,

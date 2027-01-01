@@ -18,23 +18,23 @@ import * as Schema from "effect/Schema";
 import {
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@t3tools/contracts/desktopBootstrap";
-import * as NetService from "@t3tools/shared/Net";
+} from "@t3tools/contracts/desktop/bootstrap";
+import * as NetService from "@t3tools/shared/net";
 import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
-import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
+import * as OtelEnvironment from "@t3tools/shared/otel-environment";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import packageJson from "../../package.json" with { type: "json" };
-import { ServiceLauncherHostProcess } from "../cloud/serviceLauncherClient.ts";
+import { ServiceLauncherHostProcess } from "../cloud/service/launcher-client.ts";
 import {
   SERVICE_LAUNCHER_CONTEXT_ENV,
   SERVICE_LAUNCHER_PROTOCOL,
-} from "../cloud/serviceProtocol.ts";
+} from "../cloud/service/protocol.ts";
 import { deriveServerPaths } from "../config.ts";
-import * as ProcessRunner from "../processRunner.ts";
-import { acquireServerOwnership } from "../serverOwnership.ts";
-import { resolveLocalOrigin } from "../startupAccess.ts";
+import * as ProcessRunner from "../process/runner.ts";
+import { acquireServerOwnership } from "../ownership.ts";
+import { resolveLocalOrigin } from "../startup/access.ts";
 import { resolveServerConfig } from "./config.ts";
 
 const deriveExplicitServerPaths = (baseDir: string, devUrl: URL | undefined) =>

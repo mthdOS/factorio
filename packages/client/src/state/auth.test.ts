@@ -1,5 +1,5 @@
 import type { AuthAccessSnapshot, AuthAccessStreamSnapshotEvent } from "@t3tools/contracts/auth";
-import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
+import { AuthSessionId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Queue from "effect/Queue";
@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { createdPairingLinkEnded } from "../environmentAccess.ts";
+import { createdPairingLinkEnded } from "../environment/access.ts";
 import {
   applyAuthAccessStreamEvent,
   EMPTY_AUTH_ACCESS_SNAPSHOT,

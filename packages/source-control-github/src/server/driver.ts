@@ -1,7 +1,7 @@
 import {
   SourceControlSignInError,
   type SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import {
   defineSourceControlDriver,
   withOwnServices,
@@ -13,16 +13,16 @@ import * as HttpClient from "effect/http/HttpClient";
 
 import { definition } from "../shared/definition.ts";
 
-import * as GitHubAgentEnvironment from "./gitHubAgentEnvironment.ts";
-import * as GitHubAppAccess from "./GitHubAppAccess.ts";
-import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
-import * as GitHubMediaFetch from "./gitHubMediaFetch.ts";
-import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
-import * as GitHubPullRequestProvider from "./GitHubPullRequestProvider.ts";
-import * as GitHubRest from "./GitHubRest.ts";
-import * as GitHubHttpClient from "./GitHubHttpClient.ts";
-import * as GitHubIssueTracker from "./GitHubIssueTracker.ts";
-import * as GitHubSourceControlProvider from "./GitHubSourceControlProvider.ts";
+import * as GitHubAgentEnvironment from "./agent-environment.ts";
+import * as GitHubAppAccess from "./app/access.ts";
+import * as GitHubAppSignIn from "./app/sign-in.ts";
+import * as GitHubMediaFetch from "./media-fetch.ts";
+import * as GitHubPullRequestApi from "./pull-request/api.ts";
+import * as GitHubPullRequestProvider from "./pull-request/provider.ts";
+import * as GitHubRest from "./rest.ts";
+import * as GitHubHttpClient from "./http-client.ts";
+import * as GitHubIssueTracker from "./issue/tracker.ts";
+import * as GitHubSourceControlProvider from "./provider.ts";
 
 // `GitHubRest.layerWithDependencies` carries the quota reserve every GitHub reader shares, so it
 // must be built once; the driver is.

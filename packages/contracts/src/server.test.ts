@@ -2,11 +2,11 @@ import * as Duration from "effect/Duration";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
-import { EnvironmentId, ProjectId } from "./baseSchemas.ts";
-import { canonicalJsonDigest } from "./canonicalDigest.ts";
-import { ExecutionEnvironmentDescriptor } from "./environment.ts";
-import type { ProviderOptionDescriptor } from "./model.ts";
-import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
+import { EnvironmentId, ProjectId } from "./base-schemas.ts";
+import { canonicalJsonDigest } from "./canonical-digest.ts";
+import { ExecutionEnvironmentDescriptor } from "./environment/index.ts";
+import type { ProviderOptionDescriptor } from "./model/index.ts";
+import { ProviderDriverKind, ProviderInstanceId } from "./provider/instance.ts";
 import {
   ClientTelemetryEvent,
   applyServerProviderCheckStamps,
@@ -38,9 +38,12 @@ import {
   decodeSparseServerSettings,
   diffServerSettingsWire,
   encodeSparseServerSettings,
-} from "./settings.ts";
-import { type UsageLimitSourceSnapshot, UsageLimitSourceSnapshots } from "./providerUsageLimits.ts";
-import { UsageLimitSourceId } from "./usageLimitSourceId.ts";
+} from "./settings/index.ts";
+import {
+  type UsageLimitSourceSnapshot,
+  UsageLimitSourceSnapshots,
+} from "./provider/usage-limits.ts";
+import { UsageLimitSourceId } from "./usage/limit-source.ts";
 
 const decodeServerProvider = Schema.decodeUnknownSync(ServerProvider);
 const decodeServerProviders = Schema.decodeUnknownSync(ServerProviders);

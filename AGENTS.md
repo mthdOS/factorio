@@ -120,6 +120,7 @@ The dev runner seeds a worktree's empty database from upstream's `~/.t3/userdata
 - Client mutations use `createEnvironmentRpcCommand`, declare protected methods in `CLIENT_GUARDED_RPC_SCOPES`, and gate UI with `permissionAtom` (server stays authoritative). Keep raw RPC clients inside `rpc/`.
 - Server features are Effect services using `Effect.fn("Service.operation")` with thin transport handlers.
 - `apps/web/src/components/ui` exports own their look (`shadcn/no-restyle` enforces this).
+- Files and folders are kebab-case with at most two words; dotted suffixes (`.test`, `.logic`) do not count. A shared first word becomes a folder and leaves the names (`provider/codex/audio.ts`), with `index.ts` as its main module. A folder holds at least two modules; otherwise the file stays in its parent. Names that are data or that a tool owns (routes, migrations, native modules) keep theirs.
 - Inferred types over annotations. `any` is the enemy.
 - Default to no comment. Write one only for a constraint, external quirk, or invariant the code can't show (1–4 lines max; `t3code/no-low-value-comments` enforces this).
 - React effects are only for synchronizing with external systems. Derive in render and act in handlers; any remaining effect states its reason via `// oxlint-disable-next-line t3code/no-unreasoned-state-sync -- <why>`.

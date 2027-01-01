@@ -1,6 +1,6 @@
 import { TextGenerationError } from "@t3tools/contracts/git";
 import { FxSettings } from "../settings.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,10 +9,10 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazyAdapter";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazy-adapter";
+import { acpSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import type { FxAdapterDriverEnv } from "./adapter.ts";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import {
@@ -20,28 +20,28 @@ import {
   checkFxProviderStatus,
   readFxDefaultChoice,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
-import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@t3tools/provider-core/server/instance/identity";
+import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
+import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { discoverFxSkills } from "./skills.ts";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@t3tools/provider-core/server/maintenance/resolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@t3tools/provider-core/server/textGeneration";
+} from "@t3tools/provider-core/server/snapshot/settings";
+import type { ProviderTextGeneration } from "@t3tools/provider-core/server/text-generation";
 import { FX_DRIVER_KIND, FxProviderCapabilities } from "./constants.ts";
 
 const decodeFxSettings = Schema.decodeSync(FxSettings);

@@ -1,7 +1,7 @@
 #include <libsecret/secret.h>
 #include <stdio.h>
 
-/* Exit codes are consumed by ChromiumKeys.ts. Stdout contains only the secret,
+/* Exit codes are consumed by import/chromium/keys.ts. Stdout contains only the secret,
  * with no newline or other framing that could change the derived cookie key. */
 enum { KEY_MISSING = 2, KEY_LOCKED = 3, READ_FAILED = 4 };
 

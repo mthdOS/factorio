@@ -6,9 +6,9 @@ import { FormSheet } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../../state/atom-registry";
-import { AccountView } from "../cloud/AccountView";
-import { hasCloudPublicConfig } from "../cloud/publicConfig";
+import { appAtomRegistry } from "../../state/atom/registry";
+import { AccountView } from "../cloud/account/view";
+import { hasCloudPublicConfig } from "../cloud/public-config";
 
 // iOS shows the account in a sheet of its own: the iPhone Duo's side rail never takes the bars
 // of Clerk's navigation stack inside a native-stack screen.

@@ -3,9 +3,9 @@ import {
   type AcpRegistryDisableProviderInput,
   type AcpRegistryListProvidersInput,
   type AcpRegistrySetProviderInput,
-} from "@t3tools/contracts/acpRegistry";
-import { AgentToolsListError } from "@t3tools/contracts/agentTools";
-import type { ApplicationStoredEvent } from "@t3tools/contracts/applicationEvent";
+} from "@t3tools/contracts/acp-registry";
+import { AgentToolsListError } from "@t3tools/contracts/agent/tools";
+import type { ApplicationStoredEvent } from "@t3tools/contracts/application-event";
 import {
   AssetWorkspaceContextNotFoundError,
   AssetWorkspaceContextResolutionError,
@@ -33,16 +33,16 @@ import {
   RpcClientId,
   ThreadId,
   type MessageId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import {
   PROVIDER_SEND_TURN_MAX_DIRECT_FILE_BYTES,
   ChatAttachmentId,
   PersistChatAttachmentsError,
-} from "@t3tools/contracts/chatAttachment";
+} from "@t3tools/contracts/chat-attachment";
 import {
   OrchestrationGetFullThreadDiffError,
   OrchestrationGetTurnDiffError,
-} from "@t3tools/contracts/checkpointDiff";
+} from "@t3tools/contracts/checkpoint-diff";
 import type { EditorId, FileManagerRevealKind } from "@t3tools/contracts/editor";
 import {
   type ExecutionEnvironmentCapabilities,
@@ -61,8 +61,8 @@ import {
   type GitRunStackedActionResult,
 } from "@t3tools/contracts/git";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestrationDispatch";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import { OrchestrationDispatchCommandError } from "@t3tools/contracts/orchestration/dispatch";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
 import {
   type OrchestrationV2Command,
   type OrchestrationV2SearchThreadInput,
@@ -77,7 +77,7 @@ import {
   OrchestrationV2GetShellSnapshotError,
   OrchestrationV2GetThreadProjectionError,
   OrchestrationV2ThreadLaunchError,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type { DiscoveredLocalServerList } from "@t3tools/contracts/preview";
 import {
   type ProjectEntriesFailure,
@@ -92,16 +92,16 @@ import {
   ProjectMutationError,
 } from "@t3tools/contracts/project";
 import { ProviderUploadFeedbackError } from "@t3tools/contracts/provider";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
-import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
+import { ProviderSetupError } from "@t3tools/contracts/provider/setup";
+import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/provider/usage-limits";
+import type { PullRequestRef } from "@t3tools/contracts/pull-request";
 import {
   RelayClientInstallFailedError,
   type RelayClientInstallProgressEvent,
-} from "@t3tools/contracts/relayClient";
+} from "@t3tools/contracts/relay/client";
 import { type RpcScopeAuthorization, WS_METHODS, WsRpcGroup } from "@t3tools/contracts/rpc";
-import type { ScheduledTaskListResult } from "@t3tools/contracts/scheduledTask";
+import type { ScheduledTaskListResult } from "@t3tools/contracts/scheduled-task";
 import {
   type CompactServerConfig,
   type ServerConfig as ClientServerConfig,
@@ -128,29 +128,29 @@ import {
   type ServerSettings as ContractServerSettings,
 } from "@t3tools/contracts/settings";
 import type { TerminalMetadataStreamEvent } from "@t3tools/contracts/terminal";
-import { OrchestrationSearchThreadsError } from "@t3tools/contracts/threadSearch";
+import { OrchestrationSearchThreadsError } from "@t3tools/contracts/thread/search";
 import { WorkflowRequestError } from "@t3tools/contracts/workflow";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- A synchronous digest inside the pure provider mapping.
 import * as NodeCrypto from "node:crypto";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as HttpObservability from "@t3tools/shared/httpObservability";
+import * as FeatureFlags from "@t3tools/shared/feature-flags";
+import * as HostProcess from "@t3tools/shared/host/process";
+import * as HttpObservability from "@t3tools/shared/http/observability";
 import {
   KEYBINDINGS_DEFAULTS_DIGEST,
   extractKeybindingOverrides,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import * as Context from "effect/Context";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
-import * as AgentMcpServers from "./mcp/AgentMcpServers.ts";
-import { listAgentTools } from "./mcp/resolveAgentTools.ts";
-import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
-import { CanRememberProjectApproval } from "./orchestration-v2/CommandPolicy.ts";
-import * as PeerClientPairing from "./peer/PeerClientPairing.ts";
-import * as PeerLinkRequests from "./peer/PeerLinkRequests.ts";
-import * as PeerLinks from "./peer/PeerLinks.ts";
-import * as PeerThreadRelay from "./peer/PeerThreadRelay.ts";
-import * as ThreadHandoff from "./peer/handoff/ThreadHandoff.ts";
+import * as AgentMcpServers from "./mcp/agent/servers.ts";
+import { listAgentTools } from "./mcp/agent/tools.ts";
+import * as Orchestrator from "./orchestration-v2/orchestrator.ts";
+import { CanRememberProjectApproval } from "./orchestration-v2/command/policy.ts";
+import * as PeerClientPairing from "./peer/client-pairing.ts";
+import * as PeerLinkRequests from "./peer/link/requests.ts";
+import * as PeerLinks from "./peer/link/index.ts";
+import * as PeerThreadRelay from "./peer/thread-relay.ts";
+import * as ThreadHandoff from "./peer/handoff/thread-handoff.ts";
 
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -168,8 +168,8 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
-import { rpcInitialItems } from "./rpcInitialItems.ts";
-import { subscribeChatGptHandoff } from "./provider/CodexChatGptHandoff.ts";
+import { rpcInitialItems } from "./initial-items.ts";
+import { subscribeChatGptHandoff } from "./provider/codex/chatgpt/handoff.ts";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerRespondable from "effect/http/HttpServerRespondable";
@@ -178,30 +178,30 @@ import * as RpcGroup from "effect/rpc/RpcGroup";
 import * as RpcSerialization from "effect/rpc/RpcSerialization";
 import * as RpcServer from "effect/rpc/RpcServer";
 
-import * as CheckpointDiffQuery from "./checkpointing/CheckpointDiffQuery.ts";
-import * as CheckpointStore from "./checkpointing/CheckpointStore.ts";
-import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.ts";
+import * as CheckpointDiffQuery from "./checkpointing/checkpoint/diff-query.ts";
+import * as CheckpointStore from "./checkpointing/checkpoint/store.ts";
+import * as NativeChildWorkQuery from "./orchestration-v2/native-work.ts";
 import * as ServerConfig from "./config.ts";
-import * as BackgroundNotices from "./background/BackgroundNotices.ts";
-import * as EnvironmentTheme from "./environmentTheme.ts";
-import * as HomeWidgets from "./homeWidgets.ts";
+import * as BackgroundNotices from "./background/notices.ts";
+import * as EnvironmentTheme from "./environment/theme.ts";
+import * as HomeWidgets from "./home-widgets.ts";
 import * as Keybindings from "./keybindings.ts";
-import * as ExternalLauncher from "./process/externalLauncher.ts";
-import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
-import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
-import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
-import * as McpAppRequests from "./mcpApps/McpAppRequests.ts";
-import * as McpSignIn from "./mcpApps/McpSignIn.ts";
-import * as ProviderSessionManager from "./orchestration-v2/ProviderSessionManager.ts";
-import * as ThreadLaunchService from "./orchestration-v2/ThreadLaunchService.ts";
-import * as ThreadMessageIntake from "./orchestration-v2/ThreadMessageIntake.ts";
-import * as DocumentText from "./provider/DocumentText.ts";
-import * as ScheduledTasks from "./scheduledTasks/ScheduledTaskService.ts";
-import * as Workflows from "./workflows/Workflows.ts";
-import * as WorkflowRuntime from "./workflows/WorkflowRuntime.ts";
-import * as SecretRequests from "./secrets/SecretRequests.ts";
-import * as FeedbackStore from "./feedback/FeedbackStore.ts";
-import * as GuestShareService from "./guest/GuestShareService.ts";
+import * as ExternalLauncher from "./process/external-launcher.ts";
+import * as ThreadManagementService from "./orchestration-v2/thread/management-service.ts";
+import * as ThreadViewers from "./orchestration-v2/thread/viewers.ts";
+import * as CommandOutputHub from "./orchestration-v2/command/output-hub.ts";
+import * as McpAppRequests from "./mcp/apps/requests.ts";
+import * as McpSignIn from "./mcp/apps/sign-in.ts";
+import * as ProviderSessionManager from "./orchestration-v2/provider/session/manager.ts";
+import * as ThreadLaunchService from "./orchestration-v2/thread/launch-service.ts";
+import * as ThreadMessageIntake from "./orchestration-v2/thread/message-intake.ts";
+import * as DocumentText from "./provider/document-text.ts";
+import * as ScheduledTasks from "./scheduled-tasks/service.ts";
+import * as Workflows from "./workflows/service.ts";
+import * as WorkflowRuntime from "./workflows/runtime.ts";
+import * as SecretRequests from "./secrets/requests.ts";
+import * as FeedbackStore from "./feedback/store.ts";
+import * as GuestShareService from "./guest/share-service.ts";
 import {
   SHELL_EVENT_BATCH_SIZE,
   applyShellStreamWireOptions,
@@ -223,16 +223,16 @@ import {
   skipUnchangedThreadShells,
   toShellApplicationEvent,
   type ShellApplicationEvent,
-} from "./orchestration-v2/ShellStream.ts";
-import { shellReplayFromChanges } from "./orchestration-v2/ShellChangeLog.ts";
+} from "./orchestration-v2/shell/stream.ts";
+import { shellReplayFromChanges } from "./orchestration-v2/shell/change-log.ts";
 import {
   ORCHESTRATION_V2_PROJECTION_SCHEMA_VERSION,
   ProjectionStoreThreadNotFoundError,
-} from "./orchestration-v2/ProjectionStore.ts";
+} from "./orchestration-v2/projection/store.ts";
 import {
   coalesceLiveUpdatedEvents,
   coalesceThreadLiveStream,
-} from "./orchestration-v2/ThreadLiveEventCoalescer.ts";
+} from "./orchestration-v2/thread/event-coalescer.ts";
 import {
   buildBoundedThreadStreamSnapshot,
   decideThreadResume,
@@ -240,12 +240,12 @@ import {
   threadReplayEncodedBytes,
   THREAD_RESUME_MAX_REPLAY_EVENTS,
   withLiveTextDeltas,
-} from "./orchestration-v2/ThreadStream.ts";
+} from "./orchestration-v2/thread/stream.ts";
 import {
   buildBoundedThreadProjection,
   THREAD_HISTORY_PAGE_POLICY,
   THREAD_HISTORY_SNAPSHOT_ROW_LIMIT,
-} from "./orchestration-v2/threadHistoryPaging.ts";
+} from "./orchestration-v2/thread/history-paging.ts";
 import {
   compactThreadStreamItemForWire,
   makeLiveBodyDeduper,
@@ -253,142 +253,142 @@ import {
   projectDomainEventForWire,
   projectThreadProjectionForWire,
   threadStreamEventItem,
-} from "./orchestration-v2/WireProjection.ts";
-import { dedupeSnapshotBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
-import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
-import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
-import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
-import { userFacingDispatchErrorMessage } from "./orchestration-v2/UserFacingErrors.ts";
-import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
-import * as SecretCheck from "./secrets/SecretCheck.ts";
-import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
-import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderMaintenanceRunner from "./provider/providerMaintenanceRunner.ts";
-import * as ProviderAuthService from "./provider/ProviderAuthService.ts";
-import * as ProviderInstallation from "./provider/providerInstallation.ts";
-import * as ServerSelfUpdate from "./cloud/selfUpdate.ts";
-import * as NpmRelease from "./cloud/npmRelease.ts";
-import * as RelayTracing from "./cloud/relayTracing.ts";
-import * as ServerLifecycleEvents from "./serverLifecycleEvents.ts";
-import * as ServerRuntimeStartup from "./serverRuntimeStartup.ts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import * as ManagedProviders from "./policy/managedProviders.ts";
-import * as ServerSettings from "./serverSettings.ts";
-import { invalidateSettingsSecrets } from "./sourceControl/sourceControlHostSecrets.ts";
-import * as DatabaseStorage from "./persistence/DatabaseStorage.ts";
-import * as StorageCleanup from "./storageCleanup.ts";
-import * as TerminalManager from "./terminal/Manager.ts";
-import { makePrepareTerminalLaunch } from "./workspace/restoreMissingWorktree.ts";
-import { terminalOutputStream, withOutputWindow } from "./terminal/OutputProtocol.ts";
-import { withSocketHeartbeat } from "./socketHeartbeat.ts";
-import * as ServerBrowser from "./preview/ServerBrowser.ts";
-import * as DeviceService from "./device/DeviceService.ts";
-import { remoteSshDeviceHosts } from "./device/localSshDeviceHost.ts";
-import * as PreviewManager from "./preview/Manager.ts";
-import { issueAssetUrl } from "./assets/AssetAccess.ts";
+} from "./orchestration-v2/wire-projection.ts";
+import { dedupeSnapshotBodies } from "@t3tools/shared/orchestration/v2/deduped-bodies";
+import * as ProjectStore from "./orchestration-v2/project/store.ts";
+import * as ThreadSearch from "./orchestration-v2/thread/search.ts";
+import * as OrchestrationEventStore from "./persistence/orchestration/event-store.ts";
+import { userFacingDispatchErrorMessage } from "./orchestration-v2/user-errors.ts";
+import * as ProviderRegistry from "./provider/registry.ts";
+import * as SecretCheck from "./secrets/check.ts";
+import * as AcpRegistrySessions from "./provider/acp/registry/sessions.ts";
+import * as ProviderInstanceRegistry from "./provider/instance-registry/index.ts";
+import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/support";
+import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/runtime-coordinator";
+import * as ProviderMaintenanceRunner from "./provider/maintenance/runner.ts";
+import * as ProviderAuthService from "./provider/auth-service.ts";
+import * as ProviderInstallation from "./provider/installation/index.ts";
+import * as ServerSelfUpdate from "./cloud/self-update.ts";
+import * as NpmRelease from "./cloud/npm-release.ts";
+import * as RelayTracing from "./cloud/relay/tracing.ts";
+import * as ServerLifecycleEvents from "./lifecycle-events.ts";
+import * as ServerRuntimeStartup from "./runtime/startup.ts";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
+import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
+import * as ManagedProviders from "./policy/managed/providers.ts";
+import * as ServerSettings from "./settings/index.ts";
+import { invalidateSettingsSecrets } from "./source-control/host/secrets.ts";
+import * as DatabaseStorage from "./persistence/database/storage.ts";
+import * as StorageCleanup from "./storage-cleanup.ts";
+import * as TerminalManager from "./terminal/manager.ts";
+import { makePrepareTerminalLaunch } from "./workspace/missing-worktree.ts";
+import { terminalOutputStream, withOutputWindow } from "./terminal/output-protocol.ts";
+import { withSocketHeartbeat } from "./socket-heartbeat.ts";
+import * as ServerBrowser from "./preview/browser/server-browser.ts";
+import * as DeviceService from "./device/service.ts";
+import { remoteSshDeviceHosts } from "./device/local/ssh-host.ts";
+import * as PreviewManager from "./preview/manager.ts";
+import { issueAssetUrl } from "./assets/access.ts";
 import {
   attachmentRelativePath,
   chatAttachmentStableKey,
   createDeterministicAttachmentId,
-} from "./attachmentStore.ts";
-import { parseBase64DataUrl } from "./imageMime.ts";
-import { deletePendingAttachment, issueAttachmentUploadUrl } from "./assets/AttachmentUpload.ts";
-import * as PortScanner from "./preview/PortScanner.ts";
-import * as WorkspaceEntries from "./workspace/WorkspaceEntries.ts";
-import * as WorkspaceFolders from "./workspace/WorkspaceFolders.ts";
-import * as LayoutCommandApprovalWrites from "./workspace/LayoutCommandApprovalWrites.ts";
-import * as TaskFolders from "./workspace/TaskFolders.ts";
-import * as KnownWorkspaces from "./workspace/KnownWorkspaces.ts";
-import * as WorkspaceFileSystem from "./workspace/WorkspaceFileSystem.ts";
-import { readWorkflowScript } from "./orchestration-v2/workflowScriptQuery.ts";
-import * as WorkspacePaths from "./workspace/WorkspacePaths.ts";
-import * as VcsStatusBroadcaster from "./vcs/VcsStatusBroadcaster.ts";
-import * as VcsProvisioningService from "./vcs/VcsProvisioningService.ts";
-import * as GitWorkflowService from "./git/GitWorkflowService.ts";
-import { assertCheckoutIdle } from "./git/sharedCheckoutGuard.ts";
-import { refreshPushedPullRequests } from "./git/refreshPushedPullRequests.ts";
-import { linkCreatedPullRequest } from "./git/linkCreatedPullRequest.ts";
-import * as ReviewService from "./review/ReviewService.ts";
-import * as ProjectEnrichmentService from "./project/ProjectEnrichmentService.ts";
-import * as ProjectService from "./project/ProjectService.ts";
-import { threadWorkspaceRoot } from "./project/threadWorkspaceRoot.ts";
-import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
-import * as ThreadWorkspaceService from "./project/ThreadWorkspaceService.ts";
-import { mutateProjectWithClone } from "./project/ProjectMutation.ts";
-import * as ProjectCloneTracker from "./project/ProjectCloneTracker.ts";
-import * as RepositoryIdentityResolver from "./project/RepositoryIdentityResolver.ts";
-import * as WorktreeSetupTracker from "./project/WorktreeSetupTracker.ts";
-import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
-import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
-import * as RemoteOpenTargets from "./environment/RemoteOpenTargets.ts";
-import * as DefectReporter from "./observability/DefectReporter.ts";
-import * as EventLoopMonitor from "./observability/EventLoopMonitor.ts";
-import * as BackgroundPolicy from "./background/BackgroundPolicy.ts";
-import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";
-import { requiredScopeForDeviceList, rpcAuthorizationError } from "./auth/RpcAuthorization.ts";
-import * as RpcAuthorization from "./auth/RpcAuthorization.ts";
-import * as RpcInstrumentation from "./observability/RpcInstrumentation.ts";
-import * as ProcessDiagnostics from "./diagnostics/ProcessDiagnostics.ts";
-import * as ProcessResourceMonitor from "./diagnostics/ProcessResourceMonitor.ts";
-import * as ResourceTelemetry from "./resourceTelemetry/ResourceTelemetry.ts";
-import * as HostResources from "./resourceTelemetry/HostResources.ts";
-import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
-import { commandFeatureUsage, featureUsage } from "./telemetry/FeatureUsage.ts";
-import type { TelemetryOwner } from "./telemetry/Identify.ts";
-import * as ErrorTelemetry from "./telemetry/ErrorTelemetry.ts";
-import * as UsageService from "./usage/UsageService.ts";
-import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
-import * as TriageService from "./triage/TriageService.ts";
-import * as PullRequestService from "./pullRequest/PullRequestService.ts";
-import * as IssueService from "./issue/IssueService.ts";
-import * as ThreadIssueService from "./orchestration-v2/ThreadIssueService.ts";
-import * as IssueTrackerConnections from "./issue/IssueTrackerConnections.ts";
-import * as PullRequestReviewGuideService from "./pullRequest/PullRequestReviewGuideService.ts";
-import { listLinkedPullRequestThreads } from "./pullRequest/linkedThreads.ts";
-import { pullRequestSyncKey } from "./pullRequest/pullRequestSyncKey.ts";
+} from "./attachment/store.ts";
+import { parseBase64DataUrl } from "./image-mime.ts";
+import { deletePendingAttachment, issueAttachmentUploadUrl } from "./assets/attachment-upload.ts";
+import * as PortScanner from "./preview/port-scanner.ts";
+import * as WorkspaceEntries from "./workspace/entries.ts";
+import * as WorkspaceFolders from "./workspace/folders.ts";
+import * as LayoutCommandApprovalWrites from "./workspace/layout-approvals/writes.ts";
+import * as TaskFolders from "./workspace/task-folders/index.ts";
+import * as KnownWorkspaces from "./workspace/known-workspaces.ts";
+import * as WorkspaceFileSystem from "./workspace/file/system.ts";
+import { readWorkflowScript } from "./orchestration-v2/workflow/script-query.ts";
+import * as WorkspacePaths from "./workspace/paths.ts";
+import * as VcsStatusBroadcaster from "./vcs/status-broadcaster.ts";
+import * as VcsProvisioningService from "./vcs/provisioning-service.ts";
+import * as GitWorkflowService from "./git/workflow-service.ts";
+import { assertCheckoutIdle } from "./git/checkout-guard.ts";
+import { refreshPushedPullRequests } from "./git/pull-request/refresh-pushed.ts";
+import { linkCreatedPullRequest } from "./git/pull-request/link-created.ts";
+import * as ReviewService from "./review-service.ts";
+import * as ProjectEnrichmentService from "./project/enrichment-service.ts";
+import * as ProjectService from "./project/service.ts";
+import { threadWorkspaceRoot } from "./project/thread-workspace/root.ts";
+import * as ManagedProjectFolders from "./project/managed-folders.ts";
+import * as ThreadWorkspaceService from "./project/thread-workspace/service.ts";
+import { mutateProjectWithClone } from "./project/mutation.ts";
+import * as ProjectCloneTracker from "./project/clone/tracker.ts";
+import * as RepositoryIdentityResolver from "./project/repository-identity.ts";
+import * as WorktreeSetupTracker from "./project/worktree/setup-tracker.ts";
+import * as ServerEnvironment from "./environment/index.ts";
+import * as DirectEndpoints from "./environment/direct/endpoints.ts";
+import * as RemoteOpenTargets from "./environment/open-targets.ts";
+import * as DefectReporter from "./observability/defect-reporter.ts";
+import * as EventLoopMonitor from "./observability/loop-monitor.ts";
+import * as BackgroundPolicy from "./background/policy.ts";
+import * as EnvironmentAuth from "./auth/environment-auth/index.ts";
+import { requiredScopeForDeviceList, rpcAuthorizationError } from "./auth/rpc-authorization.ts";
+import * as RpcAuthorization from "./auth/rpc-authorization.ts";
+import * as RpcInstrumentation from "./observability/rpc-instrumentation.ts";
+import * as ProcessDiagnostics from "./diagnostics/process/diagnostics.ts";
+import * as ProcessResourceMonitor from "./diagnostics/process/resource-monitor.ts";
+import * as ResourceTelemetry from "./resource-telemetry/index.ts";
+import * as HostResources from "./resource-telemetry/host-resources.ts";
+import * as AnalyticsService from "./telemetry/analytics-service.ts";
+import { commandFeatureUsage, featureUsage } from "./telemetry/feature-usage.ts";
+import type { TelemetryOwner } from "./telemetry/identify.ts";
+import * as ErrorTelemetry from "./telemetry/error-telemetry.ts";
+import * as UsageService from "./usage/service.ts";
+import * as TraceDiagnostics from "./diagnostics/trace-diagnostics.ts";
+import * as TriageService from "./triage/service.ts";
+import * as PullRequestService from "./pull-request/service.ts";
+import * as IssueService from "./issue/service.ts";
+import * as ThreadIssueService from "./orchestration-v2/thread/issue-service.ts";
+import * as IssueTrackerConnections from "./issue/tracker/connections.ts";
+import * as PullRequestReviewGuideService from "./pull-request/review/guide/service.ts";
+import { listLinkedPullRequestThreads } from "./pull-request/linked-threads.ts";
+import { pullRequestSyncKey } from "./pull-request/sync-key.ts";
 import * as SqlClient from "effect/sql/SqlClient";
-import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReactor.ts";
-import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
-import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
-import * as TextGenerators from "./textGeneration/TextGenerators.ts";
-import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
-import * as SourceControlSignIn from "./sourceControl/SourceControlSignIn.ts";
-import * as SourceControlBuiltInDrivers from "./sourceControl/builtInDrivers.ts";
-import * as SourceControlProviderRegistry from "./sourceControl/SourceControlProviderRegistry.ts";
-import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
-import * as VcsDriverRegistry from "./vcs/VcsDriverRegistry.ts";
-import * as VcsProjectConfig from "./vcs/VcsProjectConfig.ts";
-import * as PairingGrantStore from "./auth/PairingGrantStore.ts";
-import * as SessionStore from "./auth/SessionStore.ts";
+import * as PullRequestSyncReactor from "./orchestration-v2/pull-request/sync-reactor.ts";
+import * as SourceControlDiscovery from "./source-control/discovery.ts";
+import * as OtlpEndpointCheck from "./observability/otlp/endpoint-check.ts";
+import * as TextGenerators from "./text-generation/generators.ts";
+import * as SourceControlRepositoryService from "./source-control/repository-service.ts";
+import * as SourceControlSignIn from "./source-control/sign-in.ts";
+import * as SourceControlBuiltInDrivers from "./source-control/builtin-drivers.ts";
+import * as SourceControlProviderRegistry from "./source-control/provider-registry.ts";
+import * as GitVcsDriver from "./vcs/git/driver/index.ts";
+import * as VcsDriverRegistry from "./vcs/driver/registry.ts";
+import * as VcsProjectConfig from "./vcs/project-config.ts";
+import * as PairingGrantStore from "./auth/pairing-grants.ts";
+import * as SessionStore from "./auth/session-store.ts";
 import { failEnvironmentAuthInvalid, failEnvironmentInternal } from "./auth/http.ts";
 import { isDirectRouteRequest, isTailscalePeerRequest } from "./auth/utils.ts";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import { isNetworkPath } from "@t3tools/shared/path";
-import * as RelayClient from "@t3tools/shared/relayClient";
+import * as RelayClient from "@t3tools/shared/relay/client";
 import {
   parseSocketAckWindow,
   SOCKET_ACK_WINDOW_QUERY_PARAM,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
   splitLargeSocketFrames,
-} from "@t3tools/shared/socketFrameParts";
-import { isTelemetryIdHash } from "@t3tools/shared/telemetryId";
+} from "@t3tools/shared/frame-parts";
+import { isTelemetryIdHash } from "@t3tools/shared/telemetry/id";
 import {
   sameUsageLimitCommandCoverage,
   withUsageLimitsCommands,
-} from "@t3tools/shared/usageLimits";
-import * as AgentSessionScanner from "./project/AgentSessionScanner.ts";
-import * as AgentSessionImporter from "./project/AgentSessionImporter.ts";
-import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
-import { ServerProduct } from "./product/ServerProduct.ts";
+} from "@t3tools/shared/usage/limits";
+import * as AgentSessionScanner from "./project/agent-session/scanner.ts";
+import * as AgentSessionImporter from "./project/agent-session/importer.ts";
+import * as UsageLimitSources from "./usage/limit-sources.ts";
+import { ServerProduct } from "./product/index.ts";
 import {
   mergeRpcContributionGroups,
   rpcContributionHandlersLayer,
   rpcContributionScopes,
-} from "./product/RpcContribution.ts";
-import { requestUrl } from "./requestUrl.ts";
+} from "./product/rpc-contribution.ts";
+import { requestUrl } from "./request-url.ts";
 
 const CONFIG_DISCOVERY_TIMEOUT = Duration.seconds(5);
 const isProviderUploadFeedbackError = Schema.is(ProviderUploadFeedbackError);

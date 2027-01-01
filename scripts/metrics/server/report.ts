@@ -1,4 +1,4 @@
-// The pure half of server-metrics.ts: the JSON it writes, and how two of them compare.
+// The pure half of metrics.ts: the JSON it writes, and how two of them compare.
 import * as Schema from "effect/Schema";
 
 import { bootstrapMedianDifference, loadWarnings, MachineState, round } from "../core/report.ts";

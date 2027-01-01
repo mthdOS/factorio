@@ -1,7 +1,7 @@
 // Adapted from enfect's `prefer-redacted-config` (https://github.com/mpsuesser/enfect, MIT).
 import { defineRule } from "@oxlint/plugins";
 
-import { effectCallName } from "../effectImports.ts";
+import { effectCallName } from "../effect-imports.ts";
 
 const PLAIN_READERS = new Set(["String", "string", "NonEmptyString", "nonEmptyString"]);
 const SECRET_NAME = /(?:TOKEN|SECRET|PASSWORD|PASSPHRASE|API_KEY|PRIVATE_KEY|CREDENTIALS?)$/i;

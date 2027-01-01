@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshot/probe";
 import {
   ACP_REGISTRY_LEGACY_SESSION_CURSOR_MAX_LENGTH,
   ACP_REGISTRY_SESSION_CURSOR_MAX_LENGTH,
@@ -9,8 +9,8 @@ import {
   type AcpRegistryProbeAuthMethod,
   type AcpRegistryProbeModel,
   type AcpRegistryUrlAuthAction,
-} from "@t3tools/contracts/acpRegistry";
-import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/acp-registry";
+import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerProviderSkill, ServerProviderSlashCommand } from "@t3tools/contracts/server";
 import { AcpRegistrySettings } from "../settings.ts";
 import * as Deferred from "effect/Deferred";
@@ -27,19 +27,19 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
-import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
+import * as PtyAdapter from "@t3tools/shared/pty-adapter";
+import * as AcpRegistrySupport from "./support.ts";
 import {
   findModelConfigOption,
   parseSessionModeState,
-} from "@t3tools/provider-acp/server/runtimeModel";
+} from "@t3tools/provider-acp/server/runtime-model";
 import {
   acpProviderOptionDescriptors,
   flattenSelectChoices,
   isAcpThoughtLevelOption,
-} from "@t3tools/provider-acp/server/sessionConfig";
-import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+} from "@t3tools/provider-acp/server/session/config";
+import * as AcpRegistryRuntimeCoordinator from "./runtime-coordinator.ts";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 const MAX_AUTH_METHODS = 32;
 const MAX_ID_LENGTH = 128;

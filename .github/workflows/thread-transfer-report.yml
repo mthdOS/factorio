@@ -30,14 +30,14 @@ jobs:
           sparse-checkout: .github/scripts
 
       - name: Test trusted publisher
-        run: node --test .github/scripts/thread-transfer-report.test.cjs
+        run: node --test .github/scripts/transfer-report.test.cjs
 
       - id: resolve
         name: Resolve PR and baseline artifacts
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           script: |
-            const reporter = require("./.github/scripts/thread-transfer-report.cjs");
+            const reporter = require("./.github/scripts/transfer-report.cjs");
             await reporter.resolve({ github, context, core });
 
       - name: Download PR result
@@ -119,5 +119,5 @@ jobs:
           BASELINE_CLIENT_WIRE_DIR: ${{ runner.temp }}/client-wire/main
         with:
           script: |
-            const reporter = require("./.github/scripts/thread-transfer-report.cjs");
+            const reporter = require("./.github/scripts/transfer-report.cjs");
             await reporter.publish({ github, context, core });

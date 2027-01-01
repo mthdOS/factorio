@@ -1,24 +1,24 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@t3tools/contracts/base-schemas";
 import { VcsListRefsInput, VcsListRefsResult } from "@t3tools/contracts/git";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import {
   WorktreeMcpFailure,
   WorktreeMcpHandoffInput,
   WorktreeMcpHandoffResult,
   WorktreeMcpStatusResult,
-} from "@t3tools/contracts/worktreeMcp";
+} from "@t3tools/contracts/worktree/mcp";
 import * as Schema from "effect/Schema";
-import * as ProjectService from "../../../project/ProjectService.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
+import * as ProjectService from "../../../project/service.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as WorktreeMcpService from "../../WorktreeMcpService.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as WorktreeMcpService from "../../worktree-service.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

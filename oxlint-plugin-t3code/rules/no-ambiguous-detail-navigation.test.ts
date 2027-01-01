@@ -3,7 +3,7 @@ import { describe } from "@effect/vitest";
 import { createOxlintRuleHarness } from "../test/utils.ts";
 
 const rule = createOxlintRuleHarness("t3code/no-ambiguous-detail-navigation", {
-  filename: "apps/mobile/src/features/threads/ThreadFeed.tsx",
+  filename: "apps/mobile/src/features/threads/feed/index.tsx",
 });
 
 describe("t3code/no-ambiguous-detail-navigation", () => {

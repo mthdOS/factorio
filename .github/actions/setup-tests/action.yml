@@ -4,8 +4,8 @@ inputs:
   install-args:
     description: Arguments for `vp install`, such as filters. Empty installs the whole workspace.
     default: ""
-  save-pnpm-store:
-    description: Set to "true" in the one job that saves the pnpm store for every other job.
+  save-package-cache:
+    description: Set to "true" in the one job that saves the package cache for every other job.
     default: "false"
   chromium:
     description: Set to "true" to install the headless Chromium that the browser tests use.
@@ -19,7 +19,7 @@ runs:
     - uses: ./.github/actions/setup-ci-deps
       with:
         install-args: ${{ inputs.install-args }}
-        save-pnpm-store: ${{ inputs.save-pnpm-store }}
+        save-package-cache: ${{ inputs.save-package-cache }}
 
     - name: Install Electron
       if: inputs.electron == 'true'

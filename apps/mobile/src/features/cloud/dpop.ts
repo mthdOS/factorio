@@ -12,7 +12,7 @@ import { msg } from "gt-react-native";
 import { MarkedText, translatableError, translatableMessage } from "@t3tools/client/errors";
 import * as SecureStore from "expo-secure-store";
 import { DpopProof } from "@t3tools/client/relay";
-import { DpopPublicJwk } from "@t3tools/shared/dpopCommon";
+import { DpopPublicJwk } from "@t3tools/shared/dpop/common";
 import * as Layer from "effect/Layer";
 
 export class CloudDpopError extends Schema.TaggedError<CloudDpopError>()("CloudDpopError", {

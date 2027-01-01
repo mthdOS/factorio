@@ -24,7 +24,7 @@
   "include": [
     "src",
     "../../apps/web/src/vite-env.d.ts",
-    "../../apps/web/src/markdown/wordsWasm.d.ts",
+    "../../apps/web/src/markdown/words/wasm.d.ts",
     "../../apps/web/src/router.ts"
   ]
 }

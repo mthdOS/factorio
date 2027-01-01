@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
 import { LoaderCircleIcon } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { observeVisibleAnimation } from "~/lib/visibleAnimation";
+import { observeVisibleAnimation } from "~/lib/visible/animation";
 import { cn } from "~/lib/utils";
 
 // No default size: inside a Button the parent's svg rule sizes the glyph.

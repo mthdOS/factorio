@@ -6,8 +6,8 @@ import {
   AuthEnvironmentBootstrapTokenType,
   AuthTokenExchangeGrantType,
 } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
 import {
   RelayEnvironmentLinkProofPayload,
   type RelayLinkProofRequest,
@@ -25,24 +25,24 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as NetAddress from "effect/net/NetAddress";
-import { decodeRelayJwt, RELAY_LINK_PROOF_TYP, verifyRelayJwt } from "@t3tools/shared/relayJwt";
+import { decodeRelayJwt, RELAY_LINK_PROOF_TYP, verifyRelayJwt } from "@t3tools/shared/relay/jwt";
 
-import * as EnvironmentKeys from "./environmentKeys.ts";
-import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
+import * as EnvironmentKeys from "./environment-keys.ts";
+import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
 import * as AuthHttp from "../auth/http.ts";
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as ServerHttp from "../http.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as ExternalLauncher from "../process/externalLauncher.ts";
-import * as CliTokenManager from "./CliTokenManager.ts";
-import * as CloudLink from "./CloudLink.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import * as ServerHttp from "../http/index.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
+import * as ExternalLauncher from "../process/external-launcher.ts";
+import * as CliTokenManager from "./cli/token-manager.ts";
+import * as CloudLink from "./link/index.ts";
 import * as ConnectHttp from "./http.ts";
-import * as ConnectReachability from "./ConnectReachability.ts";
-import * as ManagedEndpointRuntime from "./ManagedEndpointRuntime.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ConnectReachability from "./connect-reachability.ts";
+import * as ManagedEndpointRuntime from "./managed/endpoint-runtime.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import * as ServerSettings from "../settings/index.ts";
 
 const DESKTOP_BOOTSTRAP_TOKEN = "test-desktop-bootstrap-token";
 const NON_LOOPBACK_ORIGIN = "http://172.24.162.233:3773";

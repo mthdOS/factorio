@@ -18,9 +18,9 @@ import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
-import { ManagedRelayDpopSigner } from "../relay/managedRelay.ts";
+import { ManagedRelayDpopSigner } from "../relay/managed-relay/index.ts";
 import { subscribe } from "../rpc/client.ts";
-import { executeConnectedEnvironmentHttpRequest } from "./environmentHttpAuth.ts";
+import { executeConnectedEnvironmentHttpRequest } from "./environment/http-auth.ts";
 import { createEnvironmentCommand, createEnvironmentSubscriptionAtomFamily } from "./runtime.ts";
 
 const ACCESS_REQUEST_TIMEOUT_MS = 8_000;

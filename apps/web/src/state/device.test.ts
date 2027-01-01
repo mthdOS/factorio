@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "vite-plus/test";
 
-import { needsDeviceSetup } from "../components/chat/useRightPanelActions";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { needsDeviceSetup } from "../components/chat/right-panel/use-actions";
+import { appAtomRegistry } from "../atom-registry";
 import { deviceEnvironment, readLoadedDeviceState } from "./device";
 
 describe("device state demand gating", () => {

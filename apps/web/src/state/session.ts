@@ -6,14 +6,14 @@ import {
   AuthRelayConfigureScope,
   sessionGrantsScope,
 } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { environmentAtomList, environmentIdsKey } from "./environmentAtomList";
+import { appAtomRegistry } from "../atom-registry";
+import { environmentAtomList, environmentIdsKey } from "./environment/atoms";
 
 export const environmentSession = createEnvironmentSessionAtoms(connectionAtomRuntime);
 export const environmentSessionStatesAtom = environmentAtomList(

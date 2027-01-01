@@ -1,7 +1,7 @@
 import * as Schema from "effect/Schema";
 
 import { IssueRef } from "./issue.ts";
-import { PullRequestRef } from "./pullRequest.ts";
+import { PullRequestRef } from "./pull-request/index.ts";
 
 export const WorkflowRunStatus = Schema.Literals([
   "running",

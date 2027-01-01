@@ -2,7 +2,7 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
@@ -51,12 +51,12 @@ test(
   WEB,
   async ({ t3, app, browser }) => {
     const agent = await NodeFSP.readFile(
-      NodePath.join(APP_DIR, "apps/server/scripts/dev-replay-agent.ts"),
+      NodePath.join(APP_DIR, "apps/server/scripts/dev/replay/agent.ts"),
       "utf8",
     );
     const project = await t3.project("demo", {
       "replay.ts": agent,
-      "dev-replay/showcase_transcript.ndjson": fixture,
+      "showcase_transcript.ndjson": fixture,
     });
     const instanceId = ProviderInstanceId.make("devReplay");
     const original = await runPromise(

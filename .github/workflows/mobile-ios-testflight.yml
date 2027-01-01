@@ -150,7 +150,7 @@ jobs:
         name: Resolve app version
         env:
           VERSION: ${{ inputs.version }}
-        run: node .github/scripts/mobile-build-version.cjs "$VERSION"
+        run: node .github/scripts/mobile/store-version.cjs "$VERSION"
 
       - name: Install the App Store Connect key
         env:
@@ -182,7 +182,7 @@ jobs:
 
       - id: asc
         name: Check App Store Connect
-        run: node .github/scripts/app-store-connect.cjs check "$BUNDLE_ID"
+        run: node .github/scripts/mobile/app-store.cjs check "$BUNDLE_ID"
 
       - name: Install the signing certificate and profiles
         if: steps.asc.outputs.can_sign == 'true'
@@ -199,7 +199,7 @@ jobs:
           # LibreSSL writes a .p12 that `security import` reads; OpenSSL 3's default does not.
           ssl=/usr/bin/openssl
           "$ssl" req -new -key "$signing/key.pem" -subj "/CN=Up.computer/O=Up.computer/C=US" -out "$signing/request.csr"
-          certificate_id="$(node .github/scripts/app-store-connect.cjs certificate "$signing/key.pem" "$signing/request.csr" "$signing/certificate.cer")"
+          certificate_id="$(node .github/scripts/mobile/app-store.cjs certificate "$signing/key.pem" "$signing/request.csr" "$signing/certificate.cer")"
           "$ssl" x509 -inform DER -in "$signing/certificate.cer" -out "$signing/certificate.pem"
           p12_password="$("$ssl" rand -hex 16)"
           "$ssl" pkcs12 -export -inkey "$signing/key.pem" -in "$signing/certificate.pem" -out "$signing/identity.p12" -passout "pass:$p12_password"
@@ -217,7 +217,7 @@ jobs:
           security find-identity -v -p codesigning "$keychain"
           rm "$signing/key.pem" "$signing/identity.p12"
 
-          node .github/scripts/app-store-connect.cjs profiles "$BUNDLE_ID" "$certificate_id" "$T3CODE_IOS_TEAM_ID" "$signing/profiles"
+          node .github/scripts/mobile/app-store.cjs profiles "$BUNDLE_ID" "$certificate_id" "$T3CODE_IOS_TEAM_ID" "$signing/profiles"
           for directory in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
             mkdir -p "$directory"
             for profile in "$signing/profiles"/*.mobileprovision; do

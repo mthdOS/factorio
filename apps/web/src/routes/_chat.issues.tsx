@@ -1,9 +1,9 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { IssuesPage } from "../components/issue/IssuesPage";
-import { issuesSearchFromUrl } from "../components/issue/issuesSearch.logic";
-import { ensureClientSettingsHydrated } from "../hooks/useSettings";
-import { areIssuesShown } from "../issuesSetting/issuesShown";
+import { IssuesPage } from "../components/issue/page";
+import { issuesSearchFromUrl } from "../components/issue/search.logic";
+import { ensureClientSettingsHydrated } from "../hooks/settings";
+import { areIssuesShown } from "../issues-setting/issues-shown";
 
 export const Route = createFileRoute("/_chat/issues")({
   beforeLoad: async () => {

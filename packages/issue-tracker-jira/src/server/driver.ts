@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 
-import * as JiraApi from "./JiraApi.ts";
-import * as JiraIssueTracker from "./JiraIssueTracker.ts";
+import * as JiraApi from "./api.ts";
+import * as JiraIssueTracker from "./tracker.ts";
 
 /**
  * The Jira Cloud tracker over its own REST client. Needs the platform HttpClient, and the

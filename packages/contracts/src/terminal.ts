@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
-import { NonBlankString, TrimmedNonEmptyString } from "./baseSchemas.ts";
-import { ProviderInstanceId } from "./providerInstance.ts";
+import { NonBlankString, TrimmedNonEmptyString } from "./base-schemas.ts";
+import { ProviderInstanceId } from "./provider/instance.ts";
 
 export const DEFAULT_TERMINAL_ID = "term-1";
 export const DEFAULT_MAX_TERMINAL_BUFFER_BYTES = 512 * 1024;

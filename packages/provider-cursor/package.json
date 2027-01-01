@@ -5,15 +5,15 @@
   "exports": {
     "./client": "./src/client.ts",
     "./settings": "./src/settings.ts",
-    "./server": "./src/server.ts",
+    "./server": "./src/server/index.ts",
     "./testing": "./src/testing.ts",
-    "./server/CursorAgentSdk": "./src/server/CursorAgentSdk.ts",
-    "./server/CursorAgentSdkProcessRunner": "./src/server/CursorAgentSdkProcessRunner.ts",
-    "./server/worker": "./src/server/CursorAgentSdkWorker.ts",
-    "./server/accountUsage": "./src/server/accountUsage.ts",
-    "./server/CursorAccountReader": "./src/server/CursorAccountReader.ts",
-    "./server/CursorUsageAccounts": "./src/server/CursorUsageAccounts.ts",
-    "./server/CursorSdk": "./src/server/CursorSdk.ts"
+    "./server/agent-sdk": "./src/server/agent-sdk/index.ts",
+    "./server/agent-sdk/process-runner": "./src/server/agent-sdk/process-runner.ts",
+    "./server/agent-sdk/worker": "./src/server/agent-sdk/worker/index.ts",
+    "./server/account/usage": "./src/server/account/usage.ts",
+    "./server/account/reader": "./src/server/account/reader.ts",
+    "./server/usage/accounts": "./src/server/usage/accounts.ts",
+    "./server/sdk": "./src/server/sdk/index.ts"
   },
   "dependencies": {
     "@cursor/sdk": "1.7.0",

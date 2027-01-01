@@ -10,20 +10,20 @@ import {
   ScheduledTaskId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ChatImageAttachment } from "@t3tools/contracts/chatAttachment";
+} from "@t3tools/contracts/base-schemas";
+import { ChatImageAttachment } from "@t3tools/contracts/chat-attachment";
 import type {
   OrchestrationV2DomainEvent,
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpThreadReadResult } from "@t3tools/contracts/orchestratorMcp";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { ScheduledTask } from "@t3tools/contracts/scheduledTask";
+} from "@t3tools/contracts/orchestration/v2";
+import { OrchestratorMcpThreadReadResult } from "@t3tools/contracts/orchestrator-mcp";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import type { ScheduledTask } from "@t3tools/contracts/scheduled-task";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import { formatAssistantCitationHref } from "@t3tools/shared/assistantCitations";
-import { htmlRenderFromToolItem } from "@t3tools/shared/toolOutput";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
+import { formatAssistantCitationHref } from "@t3tools/shared/assistant-citations";
+import { htmlRenderFromToolItem } from "@t3tools/shared/tool/output";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -34,36 +34,36 @@ import * as TestClock from "effect/testing/TestClock";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../../testkit/McpToolkitSupport.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import {
   makeRun,
   makeTurnItem,
   runEvent,
   threadCreatedEvent,
-} from "../../../testkit/PersistenceFixtures.ts";
-import * as AssetSigner from "../../assets/AssetSigner.ts";
+} from "../../../testkit/persistence/fixtures.ts";
+import * as AssetSigner from "../../assets/signer.ts";
 import * as ServerConfig from "../../config.ts";
-import { CodexProviderCapabilities } from "../../orchestration-v2/Adapters/CodexAdapterSupport.ts";
-import * as EffectWorker from "../../orchestration-v2/EffectWorker.ts";
-import * as EventSink from "../../orchestration-v2/EventSink.ts";
+import { CodexProviderCapabilities } from "../../orchestration-v2/adapters/codex/support.ts";
+import * as EffectWorker from "../../orchestration-v2/effect/worker.ts";
+import * as EventSink from "../../orchestration-v2/event/sink.ts";
 import {
   OrchestratorCommandRejectedError,
   OrchestratorDispatchError,
   OrchestratorProjectionError,
   OrchestratorProviderSelectionBusyError,
   OrchestratorThreadMovedError,
-} from "../../orchestration-v2/Orchestrator.ts";
-import * as ProviderAdapterRegistry from "../../orchestration-v2/ProviderAdapterRegistry.ts";
-import * as ThreadManagement from "../../orchestration-v2/ThreadManagementService.ts";
-import * as ThreadViewers from "../../orchestration-v2/ThreadViewers.ts";
-import * as PreviewBrowser from "../../preview/PreviewBrowser.ts";
-import * as DocumentText from "../../provider/DocumentText.ts";
-import * as ScheduledTaskService from "../../scheduledTasks/ScheduledTaskService.ts";
-import * as McpHttpServer from "../McpHttpServer.ts";
-import * as McpInvocationContext from "../McpInvocationContext.ts";
-import * as McpToolAccessTestkit from "../McpToolAccess.testkit.ts";
-import { dispatchFailure } from "../threadAccess.ts";
-import * as ToolFailures from "../ToolFailures.ts";
+} from "../../orchestration-v2/orchestrator.ts";
+import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
+import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
+import * as ThreadViewers from "../../orchestration-v2/thread/viewers.ts";
+import * as PreviewBrowser from "../../preview/browser/index.ts";
+import * as DocumentText from "../../provider/document-text.ts";
+import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
+import * as McpHttpServer from "../http-server.ts";
+import * as McpInvocationContext from "../invocation-context.ts";
+import * as McpToolAccessTestkit from "../tool/access.testkit.ts";
+import { dispatchFailure } from "../thread/access.ts";
+import * as ToolFailures from "../tool/failures.ts";
 import * as AttachmentHandlers from "./attachment/handlers.ts";
 import { McpAttachmentInput } from "./attachment/input.ts";
 import * as EnvironmentHandlers from "./environment/handlers.ts";
@@ -76,7 +76,7 @@ const declaredFailure = (result: McpSchema.CallToolResult) => {
   const text = result.content[0];
   return result.isError === true && text?.type === "text" ? JSON.parse(text.text) : undefined;
 };
-import { htmlRenderMarkdown } from "@t3tools/shared/htmlRender";
+import { htmlRenderMarkdown } from "@t3tools/shared/html-render";
 
 const decodeMcpAttachmentInput = Schema.decodeUnknownEffect(McpAttachmentInput);
 const decodeThreadReadResult = Schema.decodeUnknownEffect(OrchestratorMcpThreadReadResult);

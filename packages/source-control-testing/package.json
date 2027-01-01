@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./fakeSourceControlDriver": "./src/fakeSourceControlDriver.ts",
-    "./TestSourceControlHost": "./src/TestSourceControlHost.ts"
+    "./fake-driver": "./src/fake-driver.ts",
+    "./test-host": "./src/test-host.ts"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",

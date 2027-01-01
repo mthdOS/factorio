@@ -5,7 +5,7 @@
   "exports": {
     "./shared/definition": "./src/shared/definition.ts",
     "./server/driver": "./src/server/driver.ts",
-    "./server/SecretResolver": "./src/server/SecretResolver.ts"
+    "./server/secret-resolver": "./src/server/secret-resolver.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

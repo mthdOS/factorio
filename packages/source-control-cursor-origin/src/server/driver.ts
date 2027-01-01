@@ -12,9 +12,9 @@ import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";
 
-import * as OriginCli from "./OriginCli.ts";
-import * as OriginPullRequestProvider from "./OriginPullRequestProvider.ts";
-import * as OriginSourceControlProvider from "./OriginSourceControlProvider.ts";
+import * as OriginCli from "./cli.ts";
+import * as OriginPullRequestProvider from "./pull-request/provider.ts";
+import * as OriginSourceControlProvider from "./provider.ts";
 
 const makeInstance = Effect.all({
   sourceControl: OriginSourceControlProvider.make,

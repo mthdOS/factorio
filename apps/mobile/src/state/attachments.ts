@@ -1,10 +1,10 @@
-import { createAttachmentEnvironmentAtoms } from "@t3tools/client/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@t3tools/client/state/attachment";
 import type { AtomCommand } from "@t3tools/client/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
 } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-react-native";
 import { withI18nMessage } from "@t3tools/client/errors";

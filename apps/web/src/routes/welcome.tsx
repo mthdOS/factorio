@@ -7,23 +7,23 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { useState } from "react";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 
-import { BlankWorkspacePage } from "../components/BlankWorkspacePage";
-import { NoProjectsHero } from "../components/NoProjectsHero";
-import { WelcomeSignInStep as DesktopSignInStep } from "../phoneSignIn/PhoneSignInGate"; // UpComputer: the phone sign-in step
-import { WelcomePage } from "../components/onboarding/WelcomePage";
-import { useNewThreadHandler } from "../hooks/useHandleNewThread";
+import { BlankWorkspacePage } from "../components/blank-workspace";
+import { NoProjectsHero } from "../components/project/empty-hero";
+import { WelcomeSignInStep as DesktopSignInStep } from "../sign-in/phone/gate"; // UpComputer: the phone sign-in step
+import { WelcomePage } from "../components/onboarding/welcome/page";
+import { useNewThreadHandler } from "../hooks/thread/handle-new";
 import {
   useEnvironmentCatalogReady,
   useEnvironmentIdentities,
   usePrimaryEnvironmentId,
-} from "../state/environments";
-import { useClientSettings } from "../hooks/useSettings";
-import { newThreadStartsWithoutProject } from "../sidebarProjects/SidebarThreadsSection";
+} from "../state/environment/index";
+import { useClientSettings } from "../hooks/settings";
+import { newThreadStartsWithoutProject } from "../sidebar/projects/thread/section";
 
 const decodeEnvironmentId = Schema.decodeOption(EnvironmentId);
 const decodeProviderInstanceId = Schema.decodeUnknownOption(ProviderInstanceId);

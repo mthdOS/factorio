@@ -1,36 +1,30 @@
-import { workspaceAreaProps } from "../lib/workspaceFocus";
+import { workspaceAreaProps } from "../lib/workspace-focus";
 import { Outlet, createFileRoute, useLocation, useRouter } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { RotateCcwIcon } from "lucide-react";
 import { Button } from "../components/ui/button";
-import { useSettingsRestore } from "../components/settings/SettingsPanels";
+import { useSettingsRestore } from "../components/settings/panels";
 
-import { AppRouteModal, AppRouteModalClose } from "../components/AppRouteModal";
-import { SettingsBreadcrumb } from "../components/settings/SettingsBreadcrumb";
-import { SettingsSidebarNav } from "../components/settings/SettingsSidebarNav";
-import {
-  SettingsScopeProvider,
-  useSettingsScope,
-} from "../components/settings/SettingsScopeContext";
-import { useEnvironments } from "../state/environments";
-import { SettingsScopeNotice } from "../components/settings/SettingsScopeNotice";
-import { SETTINGS_DEVICE_ONLY_PATHS } from "../components/settings/SettingsScopeSentence";
-import {
-  SettingsLoadingNotice,
-  SettingsPageContainer,
-} from "../components/settings/settingsLayout";
-import { useRenderedSettingsPathname } from "../components/settings/useRenderedSettingsPathname";
+import { AppRouteModal, AppRouteModalClose } from "../components/app/route-modal";
+import { SettingsBreadcrumb } from "../components/settings/breadcrumb";
+import { SettingsSidebarNav } from "../components/settings/sidebar/nav";
+import { SettingsScopeProvider, useSettingsScope } from "../components/settings/scope/context";
+import { useEnvironments } from "../state/environment/index";
+import { SettingsScopeNotice } from "../components/settings/scope/notice";
+import { SETTINGS_DEVICE_ONLY_PATHS } from "../components/settings/scope/sentence";
+import { SettingsLoadingNotice, SettingsPageContainer } from "../components/settings/layout";
+import { useRenderedSettingsPathname } from "../components/settings/rendered-pathname";
 import {
   redirectSettingsEntry,
   retainSettingsScope,
   validateSettingsRouteSearch,
-} from "../components/settings/settingsScopeNavigation";
+} from "../components/settings/scope/navigation";
 import {
   getSettingsSearchTargetScope,
   getThreadAutoSettlementSearchAvailability,
   isSettingsSearchScopeAvailable,
-} from "../components/settings/settingsSearch";
+} from "../components/settings/search/index";
 
 function RestoreDeviceDefaultsButton({ onRestored }: { onRestored: () => void }) {
   const { changedSettingLabels, restoreDefaults } = useSettingsRestore(onRestored);

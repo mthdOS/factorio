@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ProjectId } from "@t3tools/contracts/base-schemas";
 import type { IssueListInput, IssueListResult, IssueTrackerKind } from "@t3tools/contracts/issue";
 import { expect } from "e2e";
 

@@ -4,7 +4,7 @@ import {
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   nextTerminalAttachSeedState,
 } from "@t3tools/client/state/terminal";
-import { synchronizeTerminalSession } from "../../components/ThreadTerminalDrawer";
+import { synchronizeTerminalSession } from "../../components/thread/terminal-drawer";
 import { webGhosttyHost } from "./host";
 
 import {

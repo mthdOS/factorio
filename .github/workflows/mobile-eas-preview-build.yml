@@ -125,7 +125,7 @@ jobs:
         name: Check build record
         run: |
           if git fetch --quiet origin "refs/tags/$BUILD_TAG:refs/tags/$BUILD_TAG" 2>/dev/null; then
-            link="$(git tag -l --format='%(contents)' "$BUILD_TAG" | node .github/scripts/mobile-ios-preview-record.cjs read)"
+            link="$(git tag -l --format='%(contents)' "$BUILD_TAG" | node .github/scripts/mobile/preview/record.cjs read)"
             if [ -n "$link" ]; then
               echo "built=true" >> "$GITHUB_OUTPUT"
               echo "link=$link" >> "$GITHUB_OUTPUT"
@@ -172,7 +172,7 @@ jobs:
           profile_path="$(unzip -Z -1 "$RUNNER_TEMP/t3code-preview.ipa" | grep -E '^Payload/[^/]+\.app/embedded\.mobileprovision$')"
           unzip -p "$RUNNER_TEMP/t3code-preview.ipa" "$profile_path" > "$RUNNER_TEMP/preview.mobileprovision"
           security cms -D -i "$RUNNER_TEMP/preview.mobileprovision" > "$RUNNER_TEMP/preview-profile.plist"
-          record="$(node .github/scripts/mobile-ios-preview-record.cjs create "$LINK" "$RUNNER_TEMP/preview-profile.plist")"
+          record="$(node .github/scripts/mobile/preview/record.cjs create "$LINK" "$RUNNER_TEMP/preview-profile.plist")"
           echo "record=$record" >> "$GITHUB_OUTPUT"
 
   # The tag is the record later runs look up. Android's message is the install

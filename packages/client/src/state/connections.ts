@@ -1,4 +1,4 @@
-import type { EnvironmentId as EnvironmentIdType } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId as EnvironmentIdType } from "@t3tools/contracts/base-schemas";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
@@ -13,7 +13,7 @@ import {
   PullRequestRoutingPermissions,
   type PullRequestRoutingPermission,
   type StoredPullRequestRoutingPermission,
-} from "../connection/pullRequestRoutingPermissions.ts";
+} from "../connection/pr-routing.ts";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,

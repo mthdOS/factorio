@@ -9,14 +9,14 @@ import {
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
+} from "./base-schemas.ts";
 import {
   PullRequestActor,
   PullRequestLabel,
   PullRequestReaction,
   PullRequestReactionContent,
   PullRequestState,
-} from "./pullRequest.ts";
+} from "./pull-request/index.ts";
 
 /**
  * Which tracker an issue lives in. Git hosts reuse their `SourceControlProviderKind` spelling

@@ -1,11 +1,11 @@
-// The pure half of mobile-metrics.ts: what one probe window measured, the JSON a run
+// The pure half of metrics.ts: what one probe window measured, the JSON a run
 // writes, its tables, and the series `compare` and `noise` share with client-metrics.
 import * as Schema from "effect/Schema";
 
-import { frameStats } from "../../mobile-behavior/grade.ts";
+import { frameStats } from "../../mobile/behavior/grade.ts";
 import { MachineState, median, percentile, round, slope, topCounts } from "../core/report.ts";
 
-/** One perf window as the probe's `perfStop` returns it (see behavior-probe.ts). */
+/** One perf window as the probe's `perfStop` returns it (see development/behavior-probe/index.ts). */
 export interface PerfWindow {
   readonly startedAt: number;
   readonly inputs: ReadonlyArray<{ readonly kind: string; readonly at: number }>;

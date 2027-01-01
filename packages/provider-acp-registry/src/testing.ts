@@ -4,13 +4,13 @@ export {
   acpRegistryPromptFailure,
   makeAcpRegistryAdapter,
   registerMistralVibeAcpExtensions,
-} from "./server/adapter.ts";
+} from "./server/adapter/index.ts";
 export {
   extractDevinSubagentUpdate,
   normalizeDevinSessionUpdate,
   normalizeDevinToolCall,
-} from "./server/devinAcp.ts";
-export { extractCopilotSubagentUpdate, makeCopilotSubagentRouting } from "./server/copilotAcp.ts";
+} from "./server/devin-acp.ts";
+export { extractCopilotSubagentUpdate, makeCopilotSubagentRouting } from "./server/copilot-acp.ts";
 export {
   acpRegistryProbeFailure,
   acpRegistryProbeResult,
@@ -22,4 +22,4 @@ export {
   type AcpRegistryAvailableCommands,
   type AcpRegistryLiveConfiguration,
 } from "./server/probe.ts";
-export { makeAcpRegistryTextGeneration } from "./server/textGeneration.ts";
+export { makeAcpRegistryTextGeneration } from "./server/text-generation.ts";

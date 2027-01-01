@@ -1,0 +1,4 @@
+[install]
+linker = "isolated"
+# @cursor/sdk finds its platform package by walking up from the entry script.
+publicHoistPattern = ["@cursor/sdk-*"]

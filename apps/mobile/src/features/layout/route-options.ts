@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-import { GLASS_HEADER_OPTIONS, type AppScreenOptions } from "../../native/glass-header-options";
+import { GLASS_HEADER_OPTIONS, type AppScreenOptions } from "../../native/glass/header-options";
 import { formSheetDetents } from "../../native/sheet-surface";
 
 /**

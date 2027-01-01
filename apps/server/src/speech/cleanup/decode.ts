@@ -2,7 +2,7 @@ import { type Atoms, DASHES, isCjk } from "./atoms.ts";
 import { formatClockText } from "./clock.ts";
 import type { Asr, Config, Decode } from "./config.ts";
 import { actionCrf, gated, gatedBio, spanCrf } from "./crf.ts";
-import { formatWithContext, type Kind, norm } from "./itn.ts";
+import { formatWithContext, type Kind, norm } from "./itn/index.ts";
 import {
   type Action,
   caseLocked,

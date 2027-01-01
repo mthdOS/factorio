@@ -127,7 +127,7 @@ jobs:
         name: Resolve app version
         env:
           VERSION: ${{ inputs.version }}
-        run: node .github/scripts/mobile-build-version.cjs "$VERSION"
+        run: node .github/scripts/mobile/store-version.cjs "$VERSION"
 
       # Push notifications need our Firebase file; prebuild copies it into the native project.
       - name: Write google-services.json

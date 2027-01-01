@@ -16,25 +16,25 @@ import {
   RunId,
   ThreadId,
   ProjectId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type { ProviderOptionSelection } from "@t3tools/contracts/model";
 import type {
   OrchestrationV2ProviderThread,
   OrchestrationV2ProviderTurn,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import {
   EMPTY_MCP_PROVIDER_SESSION_TOOLS,
   type McpProviderSessionTools,
-} from "@t3tools/provider-core/server/mcpSession";
-import { setProjectUserInstructions } from "@t3tools/provider-core/server/userInstructions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@t3tools/provider-core/server/mcp/session";
+import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
+import { toolOutputImages } from "@t3tools/shared/tool/output";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -62,8 +62,8 @@ import {
   openCodePermissionRules,
   OPENCODE_PROVIDER,
 } from "./adapter.ts";
-import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCodeServerLedger from "./ledger.ts";
 
 const encodeJson = Schema.encodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(OpenCodeSettings);

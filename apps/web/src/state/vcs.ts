@@ -8,7 +8,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { subscribeDocumentReturn } from "../lib/documentActivity";
+import { subscribeDocumentReturn } from "../lib/document-activity";
 
 const vcs = createVcsEnvironmentAtoms(connectionAtomRuntime);
 const statusWithEquality = Atom.family((status: ReturnType<typeof vcs.status>) =>

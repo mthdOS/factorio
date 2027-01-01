@@ -1,12 +1,12 @@
 // Shared with the client settings form; keep schema code browser-safe.
-import { TrimmedString } from "@t3tools/contracts/baseSchemas";
+import { TrimmedString } from "@t3tools/contracts/base-schemas";
 import { CustomModelSetting } from "@t3tools/contracts/model";
 import {
   makeBinaryPathSetting,
   makeProviderSettingsSchema,
   secretSetting,
 } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

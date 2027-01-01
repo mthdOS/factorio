@@ -2,7 +2,7 @@
 // itself a port of cevr/effect-oxlint's rule (MIT).
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
-import { effectCallName, laterPipeSteps } from "../effectImports.ts";
+import { effectCallName, laterPipeSteps } from "../effect-imports.ts";
 
 const MESSAGE =
   "This retry never gives up. Bound it with `times`, `Schedule.upTo`, `Schedule.recurs`, or a later `Effect.timeout`.";

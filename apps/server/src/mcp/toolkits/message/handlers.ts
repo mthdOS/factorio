@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import { MessageToolkit } from "./tools.ts";
 
 const handlers = {

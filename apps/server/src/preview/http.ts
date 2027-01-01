@@ -1,5 +1,5 @@
 import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
@@ -8,8 +8,8 @@ import {
   failEnvironmentInternal,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import { traceLocalHandlerWork } from "../cloud/traceRelayRequest.ts";
-import * as ThreadBrowser from "./ThreadBrowser.ts";
+import { traceLocalHandlerWork } from "../cloud/relay/request-trace.ts";
+import * as ThreadBrowser from "./thread-browser.ts";
 
 export const layer = HttpApiBuilder.group(
   EnvironmentHttpApi,

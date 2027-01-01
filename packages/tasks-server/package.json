@@ -4,24 +4,24 @@
   "type": "module",
   "exports": {
     "./feature": {
-      "types": "./src/serverFeature.ts",
-      "import": "./src/serverFeature.ts"
+      "types": "./src/feature.ts",
+      "import": "./src/feature.ts"
     },
-    "./agents": {
-      "types": "./src/agents/TaskAgentService.ts",
-      "import": "./src/agents/TaskAgentService.ts"
+    "./agents/task/service": {
+      "types": "./src/agents/task/service.ts",
+      "import": "./src/agents/task/service.ts"
     },
     "./persistence": {
       "types": "./src/persistence/index.ts",
       "import": "./src/persistence/index.ts"
     },
-    "./cutover": {
-      "types": "./src/cutover/V1Cutover.ts",
-      "import": "./src/cutover/V1Cutover.ts"
+    "./v1-cutover": {
+      "types": "./src/v1-cutover.ts",
+      "import": "./src/v1-cutover.ts"
     },
     "./import": {
-      "types": "./src/import/WandeImport.ts",
-      "import": "./src/import/WandeImport.ts"
+      "types": "./src/import/index.ts",
+      "import": "./src/import/index.ts"
     }
   },
   "scripts": {

@@ -1,8 +1,8 @@
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 
-import { LinkedThreadPage } from "../components/chat/LinkedThreadPage";
+import { LinkedThreadPage } from "../components/chat/linked-thread/page";
 
 const isEnvironmentId = Schema.is(EnvironmentId);
 const isThreadId = Schema.is(ThreadId);

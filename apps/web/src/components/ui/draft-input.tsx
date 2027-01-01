@@ -1,5 +1,5 @@
-import { useCommitOnBlur } from "~/hooks/useCommitOnBlur";
-import { Input, type InputProps } from "./input";
+import { useCommitOnBlur } from "~/hooks/commit-blur";
+import { Input, type InputProps } from "./input/index";
 
 export type DraftInputProps = Omit<InputProps, "value" | "onChange" | "defaultValue"> & {
   readonly value: string;

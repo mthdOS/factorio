@@ -1,5 +1,5 @@
-import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestrationV2";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestration/v2";
+import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
 
 /**

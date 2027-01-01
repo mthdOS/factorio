@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtQml.Models
 import org.kde.kwin
-import "feedbackGeometry.js" as Geometry
+import "feedback-geometry.js" as Geometry
 
 // Internal output-only windows do not change, activate, or intercept input to the real window.
 Item {

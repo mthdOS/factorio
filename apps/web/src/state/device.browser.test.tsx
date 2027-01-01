@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { DeviceServiceState } from "@t3tools/contracts/device";
 import { scopedThreadKey } from "@t3tools/client/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -12,9 +12,9 @@ import { act, render } from "../../test/render";
 import {
   startAgentOpenedPreviews,
   resetDeviceSessionBaselinesForTests,
-} from "../components/preview/agentOpenedPreviews";
-import { usePreviewMiniPlayerStore } from "../previewMiniPlayerStore";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+} from "../components/preview/agent/opened-previews";
+import { usePreviewMiniPlayerStore } from "../preview/mini-player";
+import { appAtomRegistry } from "../atom-registry";
 import { deviceEnvironment, useDeviceState } from "./device";
 
 vi.mock(import("./presentation"), async (original) => ({
@@ -24,7 +24,7 @@ vi.mock(import("./presentation"), async (original) => ({
     connectedEnvironmentIdsAtom: Atom.make([EnvironmentId.make("device-loading")]),
   },
 }));
-vi.mock(import("./server"), async (original) => ({
+vi.mock(import("./server/index"), async (original) => ({
   ...(await original()),
   environmentServerConfigsAtom: Atom.make(
     new Map([
@@ -40,17 +40,17 @@ vi.mock(import("./server"), async (original) => ({
     ]),
   ),
 }));
-vi.mock(import("../hooks/useSettings"), () => ({
+vi.mock(import("../hooks/settings"), () => ({
   getClientSettings: (() => ({ browserAutoShowFloatingPreview: true })) as never,
   useClientSettings: ((
     select: (settings: { browserAutoShowFloatingPreview: boolean }) => unknown,
   ) => select({ browserAutoShowFloatingPreview: true })) as never,
 }));
-vi.mock(import("./use-atom-command"), () => {
+vi.mock(import("./atom/use-command"), () => {
   const run = () => Promise.resolve({ _tag: "Success", value: {} });
   return { useAtomCommand: (() => run) as never };
 });
-vi.mock(import("../components/device/DeviceHostUpdates"), () => ({
+vi.mock(import("../components/device/host/updates"), () => ({
   DeviceHostUpdates: () => null,
 }));
 

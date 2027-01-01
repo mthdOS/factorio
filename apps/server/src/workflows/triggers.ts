@@ -3,9 +3,9 @@
 import * as Duration from "effect/Duration";
 import * as Schema from "effect/Schema";
 
-import { parseTimeOfDay } from "../scheduledTasks/Schedule.ts";
+import { parseTimeOfDay } from "../scheduled-tasks/schedule.ts";
 import { checkOptions, durationOf } from "./options.ts";
-import type { Issue, PullRequest } from "./WorkflowForge.ts";
+import type { Issue, PullRequest } from "./forge/index.ts";
 
 /** The time a scheduled run was due, which is not the time it started. */
 export const Tick = Schema.Struct({ scheduledAt: Schema.String });

@@ -1,5 +1,5 @@
 import { ConnectionTransientError, PrimaryConnectionTarget } from "@t3tools/client/connection";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { ConnectionCatalogDocument, Persistence } from "@t3tools/client/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

@@ -5,15 +5,15 @@
   "exports": {
     "./client": "./src/client.ts",
     "./settings": "./src/settings.ts",
-    "./server": "./src/server.ts",
+    "./server": "./src/server/index.ts",
     "./server/driver": "./src/server/driver.ts",
     "./testing": "./src/testing.ts",
-    "./server/OpenCodeRuntime": "./src/server/OpenCodeRuntime.ts",
-    "./server/OpenCodeServerLedger": "./src/server/OpenCodeServerLedger.ts",
+    "./server/runtime": "./src/server/runtime.ts",
+    "./server/ledger": "./src/server/ledger.ts",
     "./server/v2/adapter": "./src/server/v2/adapter.ts",
-    "./server/v2/OpenCode2Client": "./src/server/v2/OpenCode2Client.ts",
-    "./server/v2/OpenCode2Server": "./src/server/v2/OpenCode2Server.ts",
-    "./server/v2/textGeneration": "./src/server/v2/textGeneration.ts"
+    "./server/v2/client": "./src/server/v2/client/index.ts",
+    "./server/v2/server": "./src/server/v2/server.ts",
+    "./server/v2/text-generation": "./src/server/v2/text-generation.ts"
   },
   "dependencies": {
     "@opencode-ai/sdk": "^1.3.15",

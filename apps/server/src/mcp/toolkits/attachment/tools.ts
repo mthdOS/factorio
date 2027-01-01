@@ -4,23 +4,23 @@ import {
   AttachmentCreateUploadUrlResult,
   AttachmentDeleteInput,
 } from "@t3tools/contracts/assets";
-import { MessageId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestrationV2";
+import { MessageId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
+import { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestration/v2";
 import {
   OrchestratorMcpClientRequestId,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
-import * as ServerSecretStore from "../../../auth/ServerSecretStore.ts";
+import * as ServerSecretStore from "../../../auth/secret-store.ts";
 import * as ServerConfig from "../../../config.ts";
-import * as DocumentText from "../../../provider/DocumentText.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as DocumentText from "../../../provider/document-text.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const shared = {
   failure: OrchestratorMcpFailure,

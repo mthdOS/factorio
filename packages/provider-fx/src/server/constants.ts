@@ -1,7 +1,7 @@
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestration/v2";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
+import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");

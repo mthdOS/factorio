@@ -6,7 +6,7 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as HostProcess from "./HostProcess.ts";
+import * as HostProcess from "./host/process.ts";
 import { SpawnExecutableResolution } from "./shell.ts";
 
 export const findVoiceDecoder = Effect.gen(function* () {

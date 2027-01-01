@@ -9,7 +9,7 @@ import org.json.JSONObject
 import org.json.JSONArray
 
 internal object T3ComposerClipboard {
-  // Pasted thread links become chips in JS; packages/shared/src/threadLinks.ts parses them.
+  // Pasted thread links become chips in JS; packages/shared/src/thread/links/index.ts parses them.
   fun hasThreadLink(text: String): Boolean =
     text.contains("t3-thread://v2/") || text.contains("https://app.up.computer/threads/")
 

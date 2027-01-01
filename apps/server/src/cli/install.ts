@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { pathSetupCommand, resolveCommandPath } from "@t3tools/shared/shell";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
@@ -19,7 +19,7 @@ import {
   readPosixLauncherTarget,
   recordPinnedRuntimeLauncher,
   writePosixLauncher,
-} from "../cloud/pinnedRuntime.ts";
+} from "../cloud/pinned-runtime.ts";
 import {
   detectCliRunner,
   hostShellWord,

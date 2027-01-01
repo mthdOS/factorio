@@ -1,11 +1,11 @@
-import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
 import {
   resolveSelectableProviderInstanceEntry,
   type ProviderInstanceEntry,
-} from "../../providerInstances";
+} from "../../provider/instances";
 
 function providerSupportsManualCompaction(
   provider: ProviderInstanceEntry | null | undefined,

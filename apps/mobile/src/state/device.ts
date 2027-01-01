@@ -1,6 +1,6 @@
 import { createDeviceEnvironmentAtoms } from "@t3tools/client/state/device";
-import { resolveDeviceHubAccess } from "@t3tools/client/state/deviceHubAccess";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { resolveDeviceHubAccess } from "@t3tools/client/state/device/hub-access";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -8,7 +8,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { useAtomValue } from "@effect/atom-react";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { useEnvironmentQuery } from "./query";
+import { useEnvironmentQuery } from "./query/index";
 import { environmentSession, usePreparedConnection } from "./session";
 
 export const deviceEnvironment = createDeviceEnvironmentAtoms(connectionAtomRuntime);

@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import type { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProviderCompatibilityAdvisory } from "@t3tools/contracts/server";
 import * as Effect from "effect/Effect";
 

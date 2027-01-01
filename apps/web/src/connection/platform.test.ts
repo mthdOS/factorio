@@ -1,5 +1,5 @@
 import { AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
   DesktopBridge,
   DesktopSshEnvironmentBootstrap,

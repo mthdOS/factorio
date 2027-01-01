@@ -4,18 +4,18 @@
  */
 import { mSource, msg, useMessages } from "gt-react";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { TaskScheduleEntry } from "@t3tools/tasks-contracts/v1";
 
-import { toastManager } from "../../../../../apps/web/src/components/ui/toast.tsx";
-import { readTasksWebAccess, readTasksWebClient } from "../../environmentApi.ts";
+import { toastManager } from "../../../../../apps/web/src/components/ui/toast/index.tsx";
+import { readTasksWebAccess, readTasksWebClient } from "../../environment-api.ts";
 import { addDays } from "@t3tools/tasks-client/planner/dates";
 import {
   AutomationStore,
   type AutomationSnapshot,
   type AutomationWriteFailure,
-} from "@t3tools/tasks-client/automations/automationStore";
-import type { PlannerTask } from "@t3tools/tasks-client/planner/pendingOps";
+} from "@t3tools/tasks-client/automations/store";
+import type { PlannerTask } from "@t3tools/tasks-client/planner/pending-ops";
 import {
   errorMessage,
   PlannerStore,
@@ -24,7 +24,7 @@ import {
   type PlannerSnapshot,
   type PlannerWriteFailure,
   type ProgressWindow,
-} from "@t3tools/tasks-client/planner/plannerStore";
+} from "@t3tools/tasks-client/planner/store";
 
 /**
  * The UI's `useMessages()`, kept current by `usePlannerLive`, so the stores'

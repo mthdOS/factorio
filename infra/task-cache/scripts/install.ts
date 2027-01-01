@@ -7,7 +7,7 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeReadlinePromises from "node:readline/promises";
-import { patchNativeCli } from "../src/nativeHook.js";
+import { patchNativeCli } from "../src/native-hook.js";
 
 const home = NodeOS.homedir();
 const root = NodePath.resolve(import.meta.dirname, "../../..");
@@ -39,7 +39,7 @@ if (process.argv.includes("--uninstall")) {
   }
   try {
     const config = JSON.parse(await NodeFSP.readFile(hookConfig, "utf8"));
-    if (config.module === NodePath.join(installed, "runHook.ts")) await NodeFSP.unlink(hookConfig);
+    if (NodePath.dirname(String(config.module)) === installed) await NodeFSP.unlink(hookConfig);
   } catch (error) {
     if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
   }
@@ -213,12 +213,12 @@ for (const candidate of candidates) {
 await NodeFSP.mkdir(installed, { recursive: true });
 await NodeFSP.writeFile(NodePath.join(installed, "package.json"), '{"type":"module"}\n');
 for (const file of [
-  "runHook.ts",
-  "remoteCache.ts",
+  "run-hook.ts",
+  "remote-cache.ts",
   "flush.ts",
   "telemetry.ts",
-  "nativeHook.js",
-  "nativeRunHook.js",
+  "native-hook.js",
+  "start-hook.js",
   "preload.mjs",
 ]) {
   const destination = NodePath.join(installed, file);
@@ -235,7 +235,7 @@ await NodeFSP.writeFile(
   hookConfig,
   JSON.stringify({
     rootMarker: ".task-cache.json",
-    module: NodePath.join(installed, "runHook.ts"),
+    module: NodePath.join(installed, "run-hook.ts"),
   }),
 );
 for (const [path, { original }] of targets) {
@@ -244,7 +244,12 @@ for (const [path, { original }] of targets) {
   await NodeFSP.rm(NodePath.join(NodePath.dirname(path), "run-hook.js"), { force: true });
 }
 for (const file of [
+  "nativeHook.js",
   "nativeHook.ts",
+  "nativeRunHook.js",
+  "native-run-hook.js",
+  "remoteCache.ts",
+  "runHook.ts",
   "launcher-telemetry.ts",
   "launcherTelemetry.ts",
   "vp.ts",

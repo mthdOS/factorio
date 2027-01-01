@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -12,9 +12,9 @@ import {
   projectChangeRequestHost,
   remoteWebOrigin,
 } from "@t3tools/source-control-core/shared/definition";
-import { gitLabMediaUrl, isGitLabProjectRelativePath } from "./gitLabMedia.ts";
+import { gitLabMediaUrl, isGitLabProjectRelativePath } from "./gitlab-media.ts";
 import { icon } from "./icon.ts";
-import { gitLabReferenceAutolinks } from "./referenceAutolinks.ts";
+import { gitLabReferenceAutolinks } from "./reference-autolinks.ts";
 
 const CHECKOUT_COMMAND = /^glab\s+mr\s+checkout\s+(.+)$/i;
 const CHANGE_REQUEST_REFERENCE =

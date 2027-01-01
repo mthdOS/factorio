@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
 import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import { withRelayClientTracing } from "@t3tools/shared/relay/tracing";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -22,17 +22,14 @@ import {
   type ConnectionCatalogEntry,
   SshConnectionProfile,
 } from "./catalog.ts";
-import * as ConnectionCredentialStore from "./credentialStore.ts";
+import * as ConnectionCredentialStore from "./credential-store.ts";
 import {
   credentialMissingError,
   environmentMismatchError,
   mapRemoteEnvironmentError,
   profileMissingError,
 } from "./errors.ts";
-import {
-  PullRequestRoutingPermissions,
-  pullRequestRoutingConnectionKey,
-} from "./pullRequestRoutingPermissions.ts";
+import { PullRequestRoutingPermissions, pullRequestRoutingConnectionKey } from "./pr-routing.ts";
 import type {
   BearerConnectionTarget,
   ConnectionTarget,
@@ -42,7 +39,7 @@ import type {
   SshConnectionTarget,
 } from "./model.ts";
 import { ConnectionBlockedError, type ConnectionAttemptError } from "./model.ts";
-import * as ConnectionProfileStore from "./profileStore.ts";
+import * as ConnectionProfileStore from "./profile-store.ts";
 import {
   appendOrchestrationProtocol,
   orchestrationProtocolCompatibilityError,

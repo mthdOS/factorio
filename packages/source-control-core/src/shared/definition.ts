@@ -1,22 +1,22 @@
-import { TrimmedNonEmptyString, TrimmedString } from "@t3tools/contracts/baseSchemas";
+import { TrimmedNonEmptyString, TrimmedString } from "@t3tools/contracts/base-schemas";
 import type { RepositoryIdentity } from "@t3tools/contracts/environment";
 import type {
   PullRequestAction,
   PullRequestActor,
   PullRequestReviewVerdict,
-} from "@t3tools/contracts/pullRequest";
+} from "@t3tools/contracts/pull-request";
 import { secretSetting } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import {
   SourceControlProviderKind,
   type SourceControlProviderInfo,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import {
   canonicalRepositoryPath,
   normalizeGitRemoteUrl,
   parseGitRemoteRepository,
 } from "@t3tools/shared/git";
-import { userlessScpRemoteHost } from "@t3tools/shared/sourceControl";
+import { userlessScpRemoteHost } from "@t3tools/shared/source-control";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";

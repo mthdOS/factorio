@@ -5,14 +5,14 @@ import {
   type AuthSessionState,
   sessionGrantsScope,
 } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 
 export const environmentSession = createEnvironmentSessionAtoms(connectionAtomRuntime);
 

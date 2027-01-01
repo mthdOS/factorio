@@ -2,7 +2,7 @@
  * `t3 cutover-v1` - moves an Up.computer V1 home onto v2, once, with the app
  * closed. The server does the same on its first start on a V1 home; this is
  * the manual way, and the retry after a failed cutover. It backs up first and
- * prints the command that undoes it. See `upcomputerCutover/V1Cutover.ts`.
+ * prints the command that undoes it. See `v1-cutover.ts`.
  */
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -13,8 +13,8 @@ import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 
 import { expandHomePath } from "../os-jank.ts";
-import { ServerProduct } from "../product/ServerProduct.ts";
-import { runV1Cutover } from "../upcomputerCutover/V1Cutover.ts";
+import { ServerProduct } from "../product/index.ts";
+import { runV1Cutover } from "../v1-cutover.ts";
 
 export const cutoverV1Command = Command.make("cutover-v1", {
   baseDir: Flag.String("base-dir").pipe(

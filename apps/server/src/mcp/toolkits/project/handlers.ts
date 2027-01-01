@@ -6,59 +6,59 @@ import {
   ProjectId,
   type EnvironmentId,
   type RunId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   linkOriginIsFenced,
   type OrchestrationV2ThreadLaunchWorkspaceStrategy,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestration/v2";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import type { Project as ProjectRecord } from "@t3tools/contracts/project";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3ProjectFile";
-import type { TaskFolderError } from "@t3tools/contracts/workspaceFolders";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
+import type { TaskFolderError } from "@t3tools/contracts/workspace-folders";
 import type * as Tool from "effect/ai/Tool";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
-import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/Orchestrator.ts";
-import { outputRequestProblem } from "../../../orchestration-v2/runOutput.ts";
-import { runOutcome } from "../../../orchestration-v2/RestartBackgroundNote.ts";
-import * as ThreadImportService from "../../../orchestration-v2/ThreadImportService.ts";
-import * as ThreadLaunch from "../../../orchestration-v2/ThreadLaunchService.ts";
-import * as HandoffImport from "../../../peer/handoff/HandoffImport.ts";
-import { resolveTarget } from "../../../pullRequest/pullRequestTarget.ts";
-import * as ThreadMessageIntake from "../../../orchestration-v2/ThreadMessageIntake.ts";
-import * as Claims from "../../../orchestration-v2/AttachmentClaims.ts";
-import * as Project from "../../../project/ProjectService.ts";
-import * as ProjectCloneTracker from "../../../project/ProjectCloneTracker.ts";
-import { mutateProjectWithClone } from "../../../project/ProjectMutation.ts";
-import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
-import * as Repositories from "../../../sourceControl/SourceControlRepositoryService.ts";
-import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
-import * as ServerSettings from "../../../serverSettings.ts";
-import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
+import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/orchestrator.ts";
+import { outputRequestProblem } from "../../../orchestration-v2/run/output.ts";
+import { runOutcome } from "../../../orchestration-v2/restart/background-note.ts";
+import * as ThreadImportService from "../../../orchestration-v2/thread/import-service.ts";
+import * as ThreadLaunch from "../../../orchestration-v2/thread/launch-service.ts";
+import * as HandoffImport from "../../../peer/handoff/import.ts";
+import { resolveTarget } from "../../../pull-request/target.ts";
+import * as ThreadMessageIntake from "../../../orchestration-v2/thread/message-intake.ts";
+import * as Claims from "../../../orchestration-v2/attachment-claims.ts";
+import * as Project from "../../../project/service.ts";
+import * as ProjectCloneTracker from "../../../project/clone/tracker.ts";
+import { mutateProjectWithClone } from "../../../project/mutation.ts";
+import * as ManagedProjectFolders from "../../../project/managed-folders.ts";
+import * as Repositories from "../../../source-control/repository-service.ts";
+import * as GitVcsDriver from "../../../vcs/git/driver/index.ts";
+import * as ServerSettings from "../../../settings/index.ts";
+import * as ProviderRegistry from "../../../provider/registry.ts";
 import * as DateTime from "effect/DateTime";
-import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@t3tools/shared/usage/limits";
 import {
   resolveProjectFileBackedSetting,
   resolveProjectSettings,
-} from "@t3tools/shared/projectSettings";
-import { resolveProjectScripts } from "@t3tools/shared/projectScripts";
-import { parseT3ProjectFile } from "@t3tools/shared/t3ProjectFile";
+} from "@t3tools/shared/project/settings";
+import { resolveProjectScripts } from "@t3tools/shared/project/scripts";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import {
   providerOptionDescriptors,
   refuseAgentModePick,
   resolveRuntimeMode,
-} from "../../delegatedTaskModes.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import * as OrchestrationMcp from "../../OrchestratorMcpService.ts";
-import { firstLineTitle } from "../../firstLineTitle.ts";
-import * as PeerForwarding from "../../../peer/PeerForwarding.ts";
-import * as SpawnGroup from "../../spawnGroup.ts";
+} from "../../task-modes.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import * as OrchestrationMcp from "../../orchestrator-mcp/service.ts";
+import { firstLineTitle } from "../../line-title.ts";
+import * as PeerForwarding from "../../../peer/forwarding.ts";
+import * as SpawnGroup from "../../spawn-group.ts";
 import {
   launchCommandId,
   loadCaller,
@@ -66,7 +66,7 @@ import {
   readCaller,
   resolveProjectId,
   unavailable,
-} from "../../threadAccess.ts";
+} from "../../thread/access.ts";
 import { ThreadToolkit } from "../thread/tools.ts";
 import { type ProjectListRow, ProjectToolkit } from "./tools.ts";
 

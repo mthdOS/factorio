@@ -16,12 +16,12 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { beforeEach } from "vite-plus/test";
-import { settingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
+import { settingsSecretLiteral } from "@t3tools/contracts/settings/secret-value";
 
 import { OpenCodeSettings } from "../settings.ts";
 import type { ProviderCompatibilityLookup } from "@t3tools/provider-core/server/compatibility";
-import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
 import {
   checkOpenCodeProviderStatus,
   makeOpenCode2CatalogWatch,
@@ -30,13 +30,13 @@ import {
   type OpenCode2Model,
   makePendingOpenCodeProvider,
 } from "./status.ts";
-import { readOpenCodeGoUsageLimits } from "./usageLimits.ts";
-import { probeOpenCodeRuntime } from "./versionProbe.ts";
+import { readOpenCodeGoUsageLimits } from "./usage/limits.ts";
+import { probeOpenCodeRuntime } from "./version-probe.ts";
 import {
   OPENCODE_1_RESPONSES,
   OPENCODE_2_RESPONSES,
   replayOpenCodeServer,
-} from "./probeResponses.fixture.ts";
+} from "./probe-responses.fixture.ts";
 import { DEFAULT_VARIANT_CHOICE_ID } from "@t3tools/shared/model";
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 

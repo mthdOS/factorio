@@ -2,7 +2,7 @@ import { useGT, useLocale } from "gt-react";
 import { DayPicker, type Labels } from "@daypicker/react";
 import { ChevronLeftIcon, ChevronRightIcon, ChevronsUpDownIcon } from "lucide-react";
 import type * as React from "react";
-import { useFormattingLocale } from "~/i18n/I18nProvider";
+import { useFormattingLocale } from "~/i18n/provider";
 import { cn } from "~/lib/utils";
 
 const buttonClassNames =

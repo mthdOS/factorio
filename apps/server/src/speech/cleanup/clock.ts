@@ -1,4 +1,11 @@
-import { endsSentence, isAmountWord, isClockZone, MERIDIEMS, norm, TIME_LEADS } from "./itn.ts";
+import {
+  endsSentence,
+  isAmountWord,
+  isClockZone,
+  MERIDIEMS,
+  norm,
+  TIME_LEADS,
+} from "./itn/index.ts";
 import type { ProtectedTerms } from "./safety.ts";
 import { trimEndChars, whitespaceWords } from "./text.ts";
 

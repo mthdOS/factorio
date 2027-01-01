@@ -1,8 +1,8 @@
 import { createFileRoute, notFound, useLocation } from "@tanstack/react-router";
 
-import { ProductRoutePage } from "../product/ProductSlots";
-import { WEB_PRODUCT } from "../product/productEntry";
-import { findExperimentalWebRoute } from "../product/WebProduct";
+import { ProductRoutePage } from "../product/slots";
+import { WEB_PRODUCT } from "../product/entry";
+import { findExperimentalWebRoute } from "../product/index";
 
 function ProductRouteView() {
   const pathname = useLocation({ select: (location) => location.pathname });

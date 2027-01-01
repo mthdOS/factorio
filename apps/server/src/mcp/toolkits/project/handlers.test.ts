@@ -2,11 +2,17 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId, EventId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import {
+  EnvironmentId,
+  EventId,
+  ProjectId,
+  RunId,
+  ThreadId,
+} from "@t3tools/contracts/base-schemas";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestration/v2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -14,20 +20,20 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
-import * as McpToolkitSupport from "../../../../testkit/McpToolkitSupport.ts";
-import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/Orchestrator.ts";
-import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
-import * as ThreadImportService from "../../../orchestration-v2/ThreadImportService.ts";
-import * as ThreadLaunch from "../../../orchestration-v2/ThreadLaunchService.ts";
-import * as ThreadManagement from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
-import * as Project from "../../../project/ProjectService.ts";
-import * as DocumentText from "../../../provider/DocumentText.ts";
-import * as ProviderRegistryMock from "../../../provider/testUtils/providerRegistryMock.ts";
-import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { idleThreadProjection, liveThreadShell } from "../../McpToolAccess.testkit.ts";
+import * as McpToolkitSupport from "../../../../testkit/toolkit-support.ts";
+import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/orchestrator.ts";
+import * as ProjectStore from "../../../orchestration-v2/project/store.ts";
+import * as ThreadImportService from "../../../orchestration-v2/thread/import-service.ts";
+import * as ThreadLaunch from "../../../orchestration-v2/thread/launch-service.ts";
+import * as ThreadManagement from "../../../orchestration-v2/thread/management-service.ts";
+import * as ManagedProjectFolders from "../../../project/managed-folders.ts";
+import * as Project from "../../../project/service.ts";
+import * as DocumentText from "../../../provider/document-text.ts";
+import * as ProviderRegistryMock from "../../../provider/testing/mock-registry.ts";
+import * as GitVcsDriver from "../../../vcs/git/driver/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { idleThreadProjection, liveThreadShell } from "../../tool/access.testkit.ts";
 import * as ProjectHandlers from "./handlers.ts";
 import { ProjectToolkit } from "./tools.ts";
 

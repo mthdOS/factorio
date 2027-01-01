@@ -5,9 +5,9 @@ import * as Layer from "effect/Layer";
 import { vi } from "vite-plus/test";
 
 import { layerRemoteHttpClient } from "@t3tools/client/rpc";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import { withRelayClientTracing } from "@t3tools/shared/relay/tracing";
 
-import { setConnectionTracesEnabled } from "./diagnosticsSetting";
+import { setConnectionTracesEnabled } from "./diagnostics-setting";
 import * as Tracing from "./tracing";
 
 vi.mock("expo-constants", () => ({

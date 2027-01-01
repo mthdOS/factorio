@@ -1,7 +1,7 @@
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { Task } from "@t3tools/tasks-contracts/v1";
 
-import type { ProjectFaviconProject } from "../../../../apps/web/src/components/ProjectFavicon.tsx";
+import type { ProjectFaviconProject } from "../../../../apps/web/src/components/project/favicon.tsx";
 
 export interface TasksWebProject {
   readonly environmentId: EnvironmentId;
@@ -32,7 +32,7 @@ export function tasksEnvironmentIds(
   return [...ids];
 }
 
-export { splitListInput } from "@t3tools/tasks-client/tags/tagSuggestions";
+export { splitListInput } from "@t3tools/tasks-client/tag-suggestions";
 
 /** Identifies a task across environments; the Tasks route's `task` search param. */
 export function taskKey(task: {

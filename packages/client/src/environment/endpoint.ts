@@ -1,4 +1,4 @@
-export * from "@t3tools/shared/advertisedEndpoint";
+export * from "@t3tools/shared/advertised-endpoint";
 
 export const environmentEndpointUrl = (httpBaseUrl: string, pathname: string): string => {
   const url = new URL(httpBaseUrl);

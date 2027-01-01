@@ -36,7 +36,7 @@ jobs:
         with:
           fetch-depth: 2
           sparse-checkout: |
-            /pnpm-workspace.yaml
+            /package.json
             /.github/scripts/ci-changes.cjs
             /.github/actions/ci-changes/
             /*/package.json
@@ -85,7 +85,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/electron
-          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.bun/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @t3tools/desktop ensure:electron
@@ -93,6 +93,9 @@ jobs:
       # Files/dependencies are repo-wide; export checks cover clean workspaces only.
       - name: Check unused code
         run: vp run knip:check
+
+      - name: Patched dependencies resolve
+        run: vp run patches:check
 
       - name: Check generated HTML preview assets
         run: vp run html-render:generate --check
@@ -141,7 +144,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/electron
-          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.bun/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @t3tools/desktop ensure:electron
@@ -159,10 +162,10 @@ jobs:
         run: vp run build:desktop
 
       - name: Verify preload bundle output
-        run: node apps/desktop/scripts/verify-preload-bundle.mjs
+        run: node apps/desktop/scripts/verify-preload.mjs
 
       - name: Check the web app's startup chunk budget
-        run: node apps/web/scripts/verify-eager-chunks.ts
+        run: node apps/web/scripts/verify/eager-chunks.ts
 
   # Everything except `t3` (apps/server) and the web app, which have their own jobs
   # below, and LARGE_TEST_PACKAGES, which `test_large` runs.
@@ -222,16 +225,16 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/electron
-          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.pnpm/electron@*/node_modules/electron/package.json') }}
+          key: electron-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('node_modules/.bun/electron@*/node_modules/electron/package.json') }}
 
       - name: Ensure Electron runtime is installed
         run: vp run --filter @t3tools/desktop ensure:electron
 
       - name: Test preview artifact validation
-        run: python3 -B .github/scripts/stage-preview-bundle.test.py
+        run: python3 -B .github/scripts/preview-bundle.test.py
 
       - name: Test nightly release checks
-        run: node --test .github/scripts/check-nightly-release.test.cjs
+        run: node --test .github/scripts/nightly-release.test.cjs
 
       - name: Finish installing browser secret helper build libraries
         timeout-minutes: 5
@@ -364,14 +367,14 @@ jobs:
         if: matrix.shard == 1
         run: |
           vp run --filter @t3tools/web build
-          node apps/web/scripts/verify-built-boot.ts
+          node apps/web/scripts/verify/built-boot.ts
 
   # apps/server sets `fileParallelism: false`, so its test files run strictly
   # one at a time. Sharding spreads them over separate runners instead of
   # separate workers, so no two server test files ever share a machine and the
   # isolation that flag buys is preserved exactly. One file at a time keeps
   # about 1.5 cores busy, so 4 vCPU runners lose nothing against 8. The shards
-  # split files by recorded duration (apps/server/src/testUtils/weightedShardSequencer.ts).
+  # split files by recorded duration (apps/server/src/test-utils/shard/sequencer.ts).
   test_server:
     name: Test Server ${{ matrix.shard }}
     needs: changes
@@ -431,7 +434,7 @@ jobs:
         env:
           T3CODE_TRANSFER_BUDGET_REPORT_PATH: ${{ runner.temp }}/t3code-transfer-budget.md
           T3CODE_TRANSFER_BUDGET_RESULT_PATH: ${{ runner.temp }}/thread-transfer-result.json
-        # The JSON report feeds apps/server/scripts/update-test-shard-weights.ts, so the
+        # The JSON report feeds apps/server/scripts/shard-weights.ts, so the
         # shard weights come from these runners. Naming reporters drops Vitest's automatic
         # ones, so default and github-actions are listed again.
         run: >-
@@ -448,7 +451,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      # integration/transferBudgetV2.integration.test.ts writes the report; exactly one shard
+      # benchmarks/transfer-budget/v2/index.integration.test.ts writes the report; exactly one shard
       # produces these files. Gating the upload on their presence keeps a
       # single `thread-transfer-results` artifact per run, which is the name
       # thread-transfer-report.yml resolves.
@@ -529,6 +532,11 @@ jobs:
             cargo test --locked --manifest-path "native/$crate/Cargo.toml"
           done
 
+      - name: Check and test the agent loop
+        run: |
+          cargo fmt --manifest-path kernel/runner/Cargo.toml -- --check
+          cargo test --locked --manifest-path kernel/Cargo.toml
+
   # The static analysis below needs a macOS runner, which bills ~6.7x a Linux
   # minute, so gate it on the native sources it actually lints instead of paying
   # for it on every push. Detection is API-only (no checkout) and fails open: if
@@ -594,10 +602,10 @@ jobs:
 
           paths=$(tr '\t' '\n' <<< "$rows")
 
-          # Sources scripts/mobile-native-static-check.ts lints, plus the tool
+          # Sources scripts/mobile/native/static-check.ts lints, plus the tool
           # and rule configuration that decides how it lints them, plus the
           # root package.json that defines the lint:mobile command.
-          pattern='^apps/mobile/.*\.(swift|kt|kts)$|^apps/mobile/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts/mobile-native-static-check\.ts$|^package\.json$|^\.github/workflows/ci\.yml$'
+          pattern='^apps/mobile/.*\.(swift|kt|kts)$|^apps/mobile/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts/mobile/native/static-check\.ts$|^package\.json$|^\.github/workflows/ci\.yml$'
 
           if grep -qE "$pattern" <<< "$paths"; then
             echo "Native sources or lint configuration changed:"
@@ -665,7 +673,7 @@ jobs:
               - --filter=@t3tools/scripts...
 
       - name: Exercise release-only workflow steps
-        run: node scripts/release-smoke.ts
+        run: node scripts/smoke/release.ts
 
   # Branch protection requires this job by its name, `Check`. It fails when any
   # other job fails, is cancelled, or is skipped without a reason, so splitting

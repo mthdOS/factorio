@@ -1,26 +1,30 @@
 import * as Schema from "effect/Schema";
 import type { DatabaseMigrationProgress } from "./server.ts";
-import type { PreviewCaptureFailureEncoded } from "./previewCapture.ts";
+import type { PreviewCaptureFailureEncoded } from "./preview/capture.ts";
 
-import { SnapShotSource } from "./chatAttachment.ts";
-import { EnvironmentId, PortSchema, TrimmedNonEmptyString } from "./baseSchemas.ts";
-import { BrowserProfileId } from "./browserProfile.ts";
+import { SnapShotSource } from "./chat-attachment.ts";
+import { EnvironmentId, PortSchema, TrimmedNonEmptyString } from "./base-schemas.ts";
+import { BrowserProfileId } from "./browser/profile.ts";
 import type {
   BrowserImportResult,
   BrowserImportSource,
   BrowserImportSourceId,
-} from "./browserImport.ts";
+} from "./browser/import.ts";
 import { AuthAccessTokenResult, AuthSessionState } from "./auth.ts";
-import { AdvertisedEndpoint } from "./remoteAccess.ts";
-import { ExecutionEnvironmentDescriptor } from "./environment.ts";
-import { type ClientSettings, type QuitConfirmationMode, SnapShotShortcut } from "./settings.ts";
+import { AdvertisedEndpoint } from "./remote-access.ts";
+import { ExecutionEnvironmentDescriptor } from "./environment/index.ts";
+import {
+  type ClientSettings,
+  type QuitConfirmationMode,
+  SnapShotShortcut,
+} from "./settings/index.ts";
 import type { EditorId } from "./editor.ts";
 import { KeybindingShortcut, type PreviewForwardedShortcut } from "./keybindings.ts";
 
 import type {
   DesktopAppActivationRequest,
   DesktopAppActivationResponse,
-} from "./desktopAppActivation.ts";
+} from "./desktop/app-activation.ts";
 
 export interface ContextMenuItem<T extends string = string> {
   id: T;

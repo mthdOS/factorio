@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { WorkflowHook, WorkflowRun } from "@t3tools/contracts/workflow";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -10,11 +10,11 @@ import * as Stream from "effect/Stream";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as Workflows from "../../../workflows/Workflows.ts";
-import * as McpHttpServer from "../../McpHttpServer.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import * as McpToolAccessTestkit from "../../McpToolAccess.testkit.ts";
+import * as Workflows from "../../../workflows/service.ts";
+import * as McpHttpServer from "../../http-server.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import * as McpToolAccessTestkit from "../../tool/access.testkit.ts";
 import * as WorkflowHandlers from "./handlers.ts";
 import { WorkflowToolkit } from "./tools.ts";
 

@@ -3,8 +3,8 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 import { makeIsRepositoryStarred, makeStarRepository } from "./driver.ts";
-import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
-import * as GitHubRest from "./GitHubRest.ts";
+import * as GitHubRequestPolicy from "./request-policy.ts";
+import * as GitHubRest from "./rest.ts";
 
 describe("starred", () => {
   it.effect("checks and stars only a valid repository, true only on 204", () => {

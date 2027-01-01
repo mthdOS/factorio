@@ -9,13 +9,13 @@ import * as Path from "effect/Path";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import * as HostProcess from "@t3tools/shared/host/process";
+import * as NetService from "@t3tools/shared/net";
 
 import packageJson from "../../package.json" with { type: "json" };
-import * as BootService from "../cloud/bootService.ts";
-import { posixLauncherScript } from "../cloud/pinnedRuntime.ts";
-import * as ProcessRunner from "../processRunner.ts";
+import * as BootService from "../cloud/boot-service.ts";
+import { posixLauncherScript } from "../cloud/pinned-runtime.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import {
   findOwnedLauncher,
   findRecordedLaunchers,

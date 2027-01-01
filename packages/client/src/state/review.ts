@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   REVIEW_FILE_GROUP_LIMIT,
   type ReviewDiffFileStat,
@@ -22,7 +22,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { projectFileWriteRevision } from "./projectCommands.ts";
+import { projectFileWriteRevision } from "./project/commands.ts";
 import {
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,

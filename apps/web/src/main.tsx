@@ -1,19 +1,19 @@
-import "./i18n/initializeI18n";
-import "./product/installWebProduct";
+import "./i18n/initialize-i18n";
+import "./product/install-product";
 import React from "react";
 import ReactDOM from "react-dom/client";
 
 import "@fontsource-variable/inter";
 import "./index.css";
 
-import { trackKeyboardLayout } from "@t3tools/shared/keyboardLayout";
-import { appErrorReporter, installGlobalErrorTelemetry } from "./errorTelemetry";
-import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./cloud/publicConfig";
+import { trackKeyboardLayout } from "@t3tools/shared/keyboard-layout";
+import { appErrorReporter, installGlobalErrorTelemetry } from "./error-telemetry";
+import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./cloud/public-config";
 import { isElectron } from "./env";
-import { startAppServices } from "./appInit";
-import { AppRoot } from "./AppRoot";
+import { startAppServices } from "./app/init";
+import { AppRoot } from "./app/root";
 import { whenLocaleReady } from "./i18n/runtime";
-import { chunkLoadState } from "./lib/chunkReloadGuard";
+import { chunkLoadState } from "./lib/chunk-reload";
 
 const stopTrackingKeyboardLayout = trackKeyboardLayout();
 import.meta.hot?.dispose(stopTrackingKeyboardLayout);
@@ -32,8 +32,8 @@ const app = <AppRoot router={router} />;
 // Split by runtime to keep Clerk out of local startup and clerk-js out of browser builds.
 const managedAuthShellModule = hasCloudPublicConfig(cloudConfig)
   ? isElectron
-    ? import("./components/clerk/ElectronManagedAuthShell")
-    : import("./components/clerk/BrowserManagedAuthShell")
+    ? import("./components/clerk/electron-shell")
+    : import("./components/clerk/browser-shell")
   : null;
 
 const initialRouteLoad = router.load();

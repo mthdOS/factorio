@@ -179,8 +179,8 @@ pub(super) fn run(connection: &Connection, directory: &Path, options: &str) -> R
         .replace("/*FACTOR*/ 1", &factor.clamp(0.0, 3.0).to_string());
     std::fs::write(&path, source)?;
     std::fs::write(
-        directory.join("feedbackGeometry.js"),
-        include_str!("feedbackGeometry.js"),
+        directory.join("feedback-geometry.js"),
+        include_str!("feedback-geometry.js"),
     )?;
     let scripting = Proxy::new(
         connection,

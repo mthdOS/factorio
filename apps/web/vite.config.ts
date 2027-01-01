@@ -14,16 +14,16 @@ import * as Hash from "effect/Hash";
 import pkg from "./package.json" with { type: "json" };
 import pdfjsPkg from "pdfjs-dist/package.json" with { type: "json" };
 
-import { DEV_PROXIED_PATH_PREFIXES } from "@t3tools/shared/devProxy";
+import { DEV_PROXIED_PATH_PREFIXES } from "@t3tools/shared/dev/proxy";
 
-import { cliTestFiles } from "../../scripts/lib/cli-test-files";
+import { cliTestFiles } from "../../scripts/lib/cli/test-files";
 import { loadRepoEnv } from "../../scripts/lib/public-config";
-import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged-source-version";
-import { thirdPartyLicensesPlugin } from "../../scripts/lib/third-party-licenses";
-import { networkProbeCommands } from "./test/networkProbe";
-import { desktopFrontendPlugin } from "./vite/desktopFrontend";
+import { resolveTaggedSourceVersion } from "../../scripts/lib/source-version";
+import { thirdPartyLicensesPlugin } from "../../scripts/lib/licenses";
+import { networkProbeCommands } from "./test/network-probe";
+import { desktopFrontendPlugin } from "./vite/desktop-frontend";
 import { tailwindPlugins } from "./vite/tailwind";
-import { warmBundledDevPlugin } from "./vite/warmBundledDev";
+import { warmBundledDevPlugin } from "./vite/warm-dev";
 import { formatAppDisplayName, resolveWebAppStageLabel } from "./src/branding.logic";
 
 const repoEnv = loadRepoEnv();
@@ -81,7 +81,7 @@ const bundledDevEnv = process.env.T3CODE_BUNDLED_DEV?.trim().toLowerCase();
 const bundledDev = bundledDevEnv === "1" || bundledDevEnv === "true";
 
 // Bundled dev and `build --watch` pass Rolldown `exclude` but not Vite's default `ignored`, so
-// they watch node_modules. Those files are pnpm-store hardlinks shared by every worktree, so each
+// they watch node_modules. Those files are package-cache hardlinks shared by every worktree, so each
 // `vp i` or worktree removal elsewhere rebuilds every long-running server and leaks native memory.
 const rolldownWatchExclude = [/[\\/]node_modules[\\/]/];
 
@@ -92,11 +92,11 @@ const buildSourcemap: boolean | "hidden" =
       ? "hidden"
       : true;
 
-// The app installs its product from main.tsx (src/product/activeWebProduct.ts); tests read
-// `productEntry` directly, so mocking or aliasing the entry still sets the product.
+// The app installs its product from main.tsx (src/product/active-product.ts); tests read
+// `product/entry.ts` directly, so mocking or aliasing the entry still sets the product.
 const activeWebProductTestAlias = {
-  find: /^(?:\.\.\/product|\.)\/activeWebProduct$/,
-  replacement: NodeURL.fileURLToPath(new URL("./test/activeWebProduct.ts", import.meta.url)),
+  find: /^(?:\.{1,2}\/)+(?:product\/)?active-product$/,
+  replacement: NodeURL.fileURLToPath(new URL("./test/active-product.ts", import.meta.url)),
 };
 
 const unitTestProject = {
@@ -109,11 +109,11 @@ const unitTestProject = {
     hookTimeout: 15_000,
     testTimeout: 15_000,
     setupFiles: [
-      "./test/i18n.ts",
-      "../../packages/shared/src/testing/longTempDir.ts",
-      "../../packages/shared/src/testing/providerEnv.ts",
-      "../../packages/shared/src/testing/gitEnv.ts",
-      "./test/i18nSetup.ts",
+      "./test/i18n/index.ts",
+      "../../packages/shared/src/testing/temp-dir.ts",
+      "../../packages/shared/src/testing/provider-env.ts",
+      "../../packages/shared/src/testing/git/env.ts",
+      "./test/i18n/setup.ts",
     ],
     alias: [
       // Tests render without a GTProvider; gt-react's testing entry needs none.
@@ -124,8 +124,8 @@ const unitTestProject = {
         ),
       },
       {
-        find: /^(?:\.\.\/(?:src\/)?product|\.)\/productEntry$/,
-        replacement: NodeURL.fileURLToPath(new URL("./test/coreProductEntry.ts", import.meta.url)),
+        find: /^(?:\.{1,2}\/)+(?:(?:src\/)?product\/)?entry$/,
+        replacement: NodeURL.fileURLToPath(new URL("./test/product-entry.ts", import.meta.url)),
       },
       activeWebProductTestAlias,
     ],
@@ -195,7 +195,7 @@ const browserTestProject = {
     alias: [activeWebProductTestAlias],
     hookTimeout: 15_000,
     testTimeout: 15_000,
-    setupFiles: ["./test/browserSetup.ts"],
+    setupFiles: ["./test/browser-setup.ts"],
     api: { port: browserTestApiPort, strictPort: false },
     browser: {
       enabled: true,
@@ -205,7 +205,7 @@ const browserTestProject = {
       screenshotFailures: false,
       commands: {
         // Playwright's mouse outlives each test, so whatever mounts under its last
-        // position starts hovered. test/browserSetup.ts parks it off the page before each test.
+        // position starts hovered. test/browser-setup.ts parks it off the page before each test.
         resetPointer: async ({ page }) => {
           await page.mouse.move(-1, -1);
         },
@@ -231,7 +231,7 @@ const uiStatesProject = {
   test: {
     ...browserTestProject.test,
     name: "ui-states",
-    include: ["src/uiStates/*.states.tsx"],
+    include: ["src/ui-states/*.states.tsx"],
     // A sheet renders every state twice, once per theme.
     testTimeout: 60_000,
     browser: {
@@ -566,14 +566,17 @@ export default defineConfig(({ command, mode }) => {
         ? undefined
         : thirdPartyLicensesPlugin({
             bundleName: "web",
-            configFile: new URL("../../third-party-licenses.config.json", import.meta.url),
+            configFile: new URL("../../licenses.config.json", import.meta.url),
             packageManifests: [
               { bundle: "web", path: new URL("./package.json", import.meta.url) },
               { bundle: "server", path: new URL("../server/package.json", import.meta.url) },
               { bundle: "desktop", path: new URL("../desktop/package.json", import.meta.url) },
             ],
           }),
-      tanstackRouter({ autoCodeSplitting: true }),
+      tanstackRouter({
+        autoCodeSplitting: true,
+        generatedRouteTree: "./src/route-tree.gen.ts",
+      }),
       // Precompute before React Compiler, without loading GT's compiler in dev or tests (generaltranslation/gt#3093).
       command === "build"
         ? import("@generaltranslation/compiler").then(({ vite }) => vite())

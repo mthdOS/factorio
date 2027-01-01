@@ -3,7 +3,7 @@ import * as NodeNet from "node:net";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
 import { ClaudeSettings } from "@t3tools/contracts/settings";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import {
   CommandAvailability,
   PosixProbeTimeoutError,
@@ -24,7 +24,7 @@ import {
   refreshWindowsPath,
   resolveBaseDir,
 } from "./os-jank.ts";
-import { checkClaudeProviderStatus } from "./provider/ClaudeProvider.ts";
+import { checkClaudeProviderStatus } from "./provider/claude/provider.ts";
 
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 

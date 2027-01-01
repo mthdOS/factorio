@@ -1,6 +1,6 @@
 /** Texts for wall-clock times and durations of schedule entries; the arithmetic is shared. */
 import { type useGT } from "gt-react";
-import { gtFallback } from "@t3tools/client/gtFallback";
+import { gtFallback } from "@t3tools/client/gt-fallback";
 import { parseTimeToMinutes, type EntryTiming } from "@t3tools/tasks-client/planner/time";
 
 export * from "@t3tools/tasks-client/planner/time";

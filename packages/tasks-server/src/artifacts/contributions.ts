@@ -7,9 +7,9 @@ import {
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { defineNamespacedRpcContribution } from "../../../../apps/server/src/extensionApi.ts";
-import { ARTIFACT_PERSON, ArtifactService } from "./ArtifactService.ts";
-import { ArtifactThumbnails } from "./ArtifactThumbnails.ts";
+import { defineNamespacedRpcContribution } from "../../../../apps/server/src/extension-api.ts";
+import { ARTIFACT_PERSON, ArtifactService } from "./service.ts";
+import { ArtifactThumbnails } from "./thumbnails.ts";
 
 export const ARTIFACTS_RPC_CONTRIBUTION = defineNamespacedRpcContribution({
   id: "artifacts-rpc-v1",

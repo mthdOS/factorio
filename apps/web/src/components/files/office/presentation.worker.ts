@@ -9,8 +9,8 @@ import {
   type SlideDisplayList,
   type SlidePrimitive,
 } from "@betteroffice/pptx";
-import { slideFonts } from "./slide-fonts";
-import type { SlideMethods, SlidePainted, SlideSummary } from "./slide-protocol";
+import { slideFonts } from "./slide/fonts";
+import type { SlideMethods, SlidePainted, SlideSummary } from "./slide/protocol";
 import {
   cappedVectorSize,
   intrinsicTileScale,
@@ -19,10 +19,10 @@ import {
   type VectorRequest,
   type VectorSize,
 } from "./vector-pictures";
-import { deckText } from "./slide-text";
+import { deckText } from "./slide/text";
 import { officeImageBitmap } from "./image-bitmap";
 import { serveWorker, Transfer } from "./worker-rpc";
-import { PreviewError } from "../previewFailure";
+import { PreviewError } from "../preview/failure/index";
 
 // One worker holds one open PowerPoint deck: its engine, fonts, laid-out slides, decoded pictures and painting. The
 // window terminates the worker when the deck closes, which is the only way the engine's memory is given back.

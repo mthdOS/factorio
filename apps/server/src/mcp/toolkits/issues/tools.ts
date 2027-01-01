@@ -1,4 +1,4 @@
-import { ProjectId, ThreadId, TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
+import { ProjectId, ThreadId, TrimmedNonEmptyString } from "@t3tools/contracts/base-schemas";
 import {
   IssueCapabilities,
   IssueCommentAudience,
@@ -9,18 +9,18 @@ import {
   IssueUnavailableError,
   ThreadIssueLinkSource,
 } from "@t3tools/contracts/issue";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { McpCapabilityUnavailableError } from "@t3tools/contracts/previewAutomation";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import { McpCapabilityUnavailableError } from "@t3tools/contracts/preview/automation";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as IssueService from "../../../issue/IssueService.ts";
-import * as Orchestrator from "../../../orchestration-v2/Orchestrator.ts";
-import * as ThreadIssueService from "../../../orchestration-v2/ThreadIssueService.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ProjectService from "../../../project/ProjectService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as IssueService from "../../../issue/service.ts";
+import * as Orchestrator from "../../../orchestration-v2/orchestrator.ts";
+import * as ThreadIssueService from "../../../orchestration-v2/thread/issue-service.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as ProjectService from "../../../project/service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

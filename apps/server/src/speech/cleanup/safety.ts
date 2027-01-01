@@ -1,5 +1,5 @@
 import { isCjk } from "./atoms.ts";
-import { bareCase, norm, number } from "./itn.ts";
+import { bareCase, norm, number } from "./itn/index.ts";
 import {
   chars,
   containsAny,

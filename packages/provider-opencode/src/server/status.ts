@@ -1,6 +1,6 @@
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshot/probe";
 import type { ModelCapabilities, ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type {
   ServerProvider,
   ServerProviderModel,
@@ -8,7 +8,7 @@ import type {
   ServerProviderSlashCommand,
   ServerProviderStatusReason,
 } from "@t3tools/contracts/server";
-import { settingsSecretLiteral } from "@t3tools/contracts/settingsSecretValue";
+import { settingsSecretLiteral } from "@t3tools/contracts/settings/secret-value";
 import type { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
@@ -33,8 +33,8 @@ import {
   nonEmptyTrimmed,
   providerModelsFromSettings,
   type ServerProviderDraft,
-} from "@t3tools/provider-core/server/snapshotProbe";
-import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
+} from "@t3tools/provider-core/server/snapshot/probe";
+import * as OpenCodeRuntime from "./runtime.ts";
 import {
   automaticZenModel,
   isFreeZenModel,
@@ -42,12 +42,12 @@ import {
   ZEN_PROVIDER_ID,
   zenDefaultOf,
   zenModelsOf,
-} from "./automaticModels.ts";
-import type { ProbedOpenCode } from "./versionProbe.ts";
+} from "./automatic-models.ts";
+import type { ProbedOpenCode } from "./version-probe.ts";
 import type { Agent, ProviderListResponse } from "@opencode-ai/sdk/v2";
 import * as Predicate from "effect/Predicate";
-import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
-import { OPENCODE_START_FAILURE_MESSAGES } from "./OpenCodeStartupFailure.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
+import { OPENCODE_START_FAILURE_MESSAGES } from "./startup-failure.ts";
 
 const OPENCODE_PRESENTATION = {
   displayName: "OpenCode",

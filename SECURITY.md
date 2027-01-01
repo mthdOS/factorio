@@ -142,14 +142,14 @@ revocation and ceilings hold, not what a full-scope session can do once issued.
 
 ## Where enforcement lives
 
-- Session issuance, pairing, token exchange: [`auth/http.ts`](apps/server/src/auth/http.ts), [`auth/EnvironmentAuth.ts`](apps/server/src/auth/EnvironmentAuth.ts), [`auth/dpop.ts`](apps/server/src/auth/dpop.ts)
-- Per-RPC scopes: [`auth/RpcAuthorization.ts`](apps/server/src/auth/RpcAuthorization.ts). It also enforces the scopes [`clientRpcPermissions.ts`](packages/contracts/src/clientRpcPermissions.ts) declares for client UI.
-- MCP: [`auth/McpOAuth.ts`](apps/server/src/auth/McpOAuth.ts), [`mcp/McpToolAccess.ts`](apps/server/src/mcp/McpToolAccess.ts), [`mcp/threadAccess.ts`](apps/server/src/mcp/threadAccess.ts), [`mcp/linkOrigin.ts`](apps/server/src/mcp/linkOrigin.ts)
-- Guest links: [`guest/GuestShareService.ts`](apps/server/src/guest/GuestShareService.ts)
-- Files and assets: [`workspace/WorkspaceFileSystem.ts`](apps/server/src/workspace/WorkspaceFileSystem.ts), [`assets/AssetAccess.ts`](apps/server/src/assets/AssetAccess.ts)
+- Session issuance, pairing, token exchange: [`auth/http.ts`](apps/server/src/auth/http.ts), [`auth/environment-auth/index.ts`](apps/server/src/auth/environment-auth/index.ts), [`auth/dpop.ts`](apps/server/src/auth/dpop.ts)
+- Per-RPC scopes: [`auth/rpc-authorization.ts`](apps/server/src/auth/rpc-authorization.ts). It also enforces the scopes [`rpc/permissions.ts`](packages/contracts/src/rpc/permissions.ts) declares for client UI.
+- MCP: [`auth/mcp-oauth/index.ts`](apps/server/src/auth/mcp-oauth/index.ts), [`mcp/tool/access.ts`](apps/server/src/mcp/tool/access.ts), [`mcp/thread/access.ts`](apps/server/src/mcp/thread/access.ts), [`mcp/link-origin.ts`](apps/server/src/mcp/link-origin.ts)
+- Guest links: [`guest/share-service.ts`](apps/server/src/guest/share-service.ts)
+- Files and assets: [`workspace/file/system.ts`](apps/server/src/workspace/file/system.ts), [`assets/access.ts`](apps/server/src/assets/access.ts)
 - Managed policy: [`apps/server/src/policy`](apps/server/src/policy)
-- T3 Connect: [`cloud/CloudLink.ts`](apps/server/src/cloud/CloudLink.ts), [`cloud/CloudMintKeys.ts`](apps/server/src/cloud/CloudMintKeys.ts), [`EnvironmentConnector.ts`](infra/relay/src/environments/EnvironmentConnector.ts)
-- Desktop preview isolation: [`preview/WebviewPreferences.ts`](apps/desktop/src/preview/WebviewPreferences.ts)
+- T3 Connect: [`cloud/link/index.ts`](apps/server/src/cloud/link/index.ts), [`cloud/mint-keys.ts`](apps/server/src/cloud/mint-keys.ts), [`environments/connector.ts`](infra/relay/src/environments/connector.ts)
+- Desktop preview isolation: [`preview/webview-preferences.ts`](apps/desktop/src/preview/webview-preferences.ts)
 
 ## How to audit and triage
 

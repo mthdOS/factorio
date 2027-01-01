@@ -1,12 +1,12 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import * as Option from "effect/Option";
-import * as Project from "../../../project/ProjectService.ts";
-import { readThread, unavailable } from "../../threadAccess.ts";
+import * as Project from "../../../project/service.ts";
+import { readThread, unavailable } from "../../thread/access.ts";
 import * as Effect from "effect/Effect";
 
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import * as WorktreeMcpService from "../../WorktreeMcpService.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import * as WorktreeMcpService from "../../worktree-service.ts";
 import { WorktreeToolkit } from "./tools.ts";
 
 const handlers = {

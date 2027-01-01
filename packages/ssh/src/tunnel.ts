@@ -1,23 +1,23 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@t3tools/contracts/desktopBootstrap";
+} from "@t3tools/contracts/desktop/bootstrap";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentEnsureOptions,
   DesktopSshEnvironmentTarget,
 } from "@t3tools/contracts/ipc";
-import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl, cliReleaseTag } from "@t3tools/shared/cliRelease";
+import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/http/readiness";
+import { cliReleaseDownloadBaseUrl, cliReleaseTag } from "@t3tools/shared/cli/release";
 import {
   DATABASE_MIGRATION_PROGRESS_MESSAGE,
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
-} from "@t3tools/shared/databaseMigrationLog";
-import { redactConfiguredUrl } from "@t3tools/shared/httpObservability";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import * as NetService from "@t3tools/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@t3tools/shared/schemaJson";
+} from "@t3tools/shared/migration-log";
+import { redactConfiguredUrl } from "@t3tools/shared/http/observability";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
+import * as NetService from "@t3tools/shared/net";
+import { extractJsonObject, fromLenientJson } from "@t3tools/shared/schema/json";
 import { satisfiesSemverRange } from "@t3tools/shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -715,7 +715,7 @@ trap t3_cleanup_install EXIT
 trap 'exit 1' HUP INT PIPE TERM
 t3_acquire_lock "$T3_LOCK" @@T3_ARCHIVE_LOCK_WAIT_SECONDS@@ "t3 $T3_ARCHIVE_VERSION" installation
 if ! t3_runtime_ready; then
-  # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cliRelease.ts.
+  # Keep aligned with CLI_ARCHIVE_PLATFORM_KEYS in packages/shared/src/cli/release.ts.
   case "$(uname -s) $(uname -m)" in
     "Darwin arm64") T3_PLATFORM_KEY="darwin-arm64" ;;
     "Linux arm64" | "Linux aarch64") T3_PLATFORM_KEY="linux-arm64" ;;
@@ -812,7 +812,7 @@ const REMOTE_ENSURE_T3_HOME_SCRIPT = `if [ -L "$HOME/.upcomputer" ] && [ ! -e "$
   (cd "$HOME" && mkdir -p "$(readlink .upcomputer)")
 fi`;
 
-// The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (DesktopHomeOwner.ts).
+// The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (backend/home-owner.ts).
 const REMOTE_LAUNCH_SCRIPT = `set -eu
 # sh -s executes complete commands as they arrive. Parse the entire launch before
 # taking the lock, then exit without waiting for SSH to deliver EOF.
@@ -971,7 +971,7 @@ process.exitCode =
 NODE
 }
 # A home shared between machines has one owner lock for all of them. The server
-# also locks a file named <boot and PID namespace>@<hostname> (serverOwnerMachine.ts),
+# also locks a file named <boot and PID namespace>@<hostname> (owner-machine.ts),
 # so one held under another machine's name is a server that no PID or loopback
 # port here reaches. Prints that hostname. Linux only.
 owner_elsewhere() {

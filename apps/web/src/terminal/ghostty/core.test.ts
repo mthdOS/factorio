@@ -12,11 +12,11 @@ import {
 import {
   terminalPromptNavigationData,
   writeTerminalOutputUpdate,
-} from "../../components/ThreadTerminalDrawer";
+} from "../../components/thread/terminal-drawer";
 import { GHOSTTY_CELL_WIDE, GhosttyTerminalCore } from "@t3tools/terminal-ghostty/core";
 import { GhosttyRuntime } from "@t3tools/terminal-ghostty/runtime";
-import { terminalNavigationShortcutData } from "../../keybindings";
-import { trackKeyboardLayout } from "@t3tools/shared/keyboardLayout";
+import { terminalNavigationShortcutData } from "../../keybindings/index";
+import { trackKeyboardLayout } from "@t3tools/shared/keyboard-layout";
 
 vi.mock("@t3tools/terminal-ghostty/vendor/ghostty-vt.wasm?url", async () => ({
   default: (await import("@t3tools/terminal-ghostty/vendor/ghostty-vt.wasm?inline")).default,

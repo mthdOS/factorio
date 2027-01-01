@@ -6,10 +6,10 @@ import * as NodePath from "node:path";
 import * as NodeSqlite from "node:sqlite";
 import * as NodeURL from "node:url";
 
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { describe, expect, it } from "vite-plus/test";
 
-import { renderBootServiceUnit } from "./cloud/bootService.ts";
+import { renderBootServiceUnit } from "./cloud/boot-service.ts";
 import { isEntrypoint } from "./entrypoint.ts";
 import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 

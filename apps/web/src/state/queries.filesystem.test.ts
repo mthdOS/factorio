@@ -1,5 +1,5 @@
 import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({
@@ -39,7 +39,7 @@ vi.mock("./presentation", () => ({
     connection: { phase: state.phase, error: null },
   }),
 }));
-vi.mock("./projects", () => ({
+vi.mock("./project/index", () => ({
   projectEnvironment: {
     searchEntries: (target: unknown) => {
       state.searchRequests(target);
@@ -51,9 +51,9 @@ vi.mock("./projects", () => ({
     return state.contentAtom;
   },
 }));
-vi.mock("../rpc/atomRegistry", () => ({ appAtomRegistry: {} }));
-vi.mock("./orchestration", () => ({ orchestrationEnvironment: {} }));
-vi.mock("./threads", () => ({ useEnvironmentThread: vi.fn() }));
+vi.mock("../atom-registry", () => ({ appAtomRegistry: {} }));
+vi.mock("./orchestration/index", () => ({ orchestrationEnvironment: {} }));
+vi.mock("./thread/index", () => ({ useEnvironmentThread: vi.fn() }));
 vi.mock("./vcs", () => ({ vcsEnvironment: {} }));
 vi.mock("./query", () => ({
   useEnvironmentQuery: (atom: unknown) => ({

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { VoiceSettingsPanel } from "../components/settings/VoiceSettingsPanel";
+import { VoiceSettingsPanel } from "../components/settings/voice/panel";
 
 export const Route = createFileRoute("/_chat/settings/voice")({
   component: VoiceSettingsPanel,

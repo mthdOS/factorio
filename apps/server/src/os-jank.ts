@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -29,7 +29,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
-import { UPCOMPUTER_HOME_DIRECTORY_NAME } from "@t3tools/shared/upcomputerIdentity";
+import { UPCOMPUTER_HOME_DIRECTORY_NAME } from "@t3tools/shared/upcomputer/identity";
 
 // A single-executable server resolves packages on disk only through `require`.
 const requireForKoffi = NodeModule.createRequire(import.meta.url);

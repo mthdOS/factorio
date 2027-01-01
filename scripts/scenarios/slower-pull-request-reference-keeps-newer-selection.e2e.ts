@@ -4,8 +4,8 @@ import type {
   PullRequestDetail,
   PullRequestActivity,
   PullRequestPreview,
-} from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/pull-request";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";

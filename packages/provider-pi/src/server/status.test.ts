@@ -10,7 +10,7 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { VERSION_PROBE_TIMEOUT_MS } from "@t3tools/provider-core/server/snapshotProbe";
+import { VERSION_PROBE_TIMEOUT_MS } from "@t3tools/provider-core/server/snapshot/probe";
 
 import { buildInitialPiProviderSnapshot, checkPiProviderStatus } from "./status.ts";
 

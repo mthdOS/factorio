@@ -4,7 +4,7 @@ import {
   RunId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import { PreviewStreamHostSetup } from "@t3tools/contracts/preview";
 import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";

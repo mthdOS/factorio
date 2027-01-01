@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { AppearanceSettingsPanel } from "../components/settings/AppearanceSettingsPanel";
+import { AppearanceSettingsPanel } from "../components/settings/appearance-panel";
 
 function SettingsAppearanceRoute() {
   return <AppearanceSettingsPanel />;

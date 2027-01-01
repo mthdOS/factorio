@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
-import { type ManagedPolicyDocument, ManagedPolicyRemote } from "@t3tools/contracts/managedPolicy";
-import { readManagedPolicyFile, signRemotePolicy } from "@t3tools/shared/managedPolicyFile";
+import { type ManagedPolicyDocument, ManagedPolicyRemote } from "@t3tools/contracts/managed-policy";
+import { readManagedPolicyFile, signRemotePolicy } from "@t3tools/shared/policy-file";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as FileSystem from "effect/FileSystem";
@@ -16,11 +16,11 @@ import * as GlobalFlag from "effect/cli/GlobalFlag";
 import * as CliError from "effect/cli/CliError";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import { listManageableSettings } from "../policy/managedSettings.ts";
-import { macosProfile, windowsAdml, windowsAdmx } from "../policy/policyTemplates.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import { listManageableSettings } from "../policy/managed/settings.ts";
+import { macosProfile, windowsAdml, windowsAdmx } from "../policy/templates.ts";
 import { expandHomePath } from "../os-jank.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
 
 const describePolicy = (

@@ -1,7 +1,7 @@
-import { routineSpan } from "@t3tools/shared/routineSpan";
+import { routineSpan } from "@t3tools/shared/routine-span";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";
@@ -26,8 +26,8 @@ import {
   SshConnectionProfile,
   connectionRegistrationCatalogEntry,
 } from "./catalog.ts";
-import * as ConnectionCredentialStore from "./credentialStore.ts";
-import * as ConnectionProfileStore from "./profileStore.ts";
+import * as ConnectionCredentialStore from "./credential-store.ts";
+import * as ConnectionProfileStore from "./profile-store.ts";
 import * as Connectivity from "./connectivity.ts";
 import type {
   ConnectionAttemptError,
@@ -41,10 +41,7 @@ import * as Persistence from "../platform/persistence.ts";
 import * as EnvironmentSupervisor from "./supervisor.ts";
 import * as ConnectionDriver from "./driver.ts";
 import * as ConnectionWakeups from "./wakeups.ts";
-import {
-  PullRequestRoutingPermissions,
-  pullRequestRoutingConnectionKey,
-} from "./pullRequestRoutingPermissions.ts";
+import { PullRequestRoutingPermissions, pullRequestRoutingConnectionKey } from "./pr-routing.ts";
 import {
   connectionRouteId,
   connectionRoutes,

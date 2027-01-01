@@ -1,8 +1,8 @@
 import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationSearchThreadsResult } from "@t3tools/contracts/threadSearch";
+import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
+import type { OrchestrationSearchThreadsResult } from "@t3tools/contracts/thread/search";
 import { RegistryContext } from "@effect/atom-react";
-import { nextShownOrder, type ShownOrder } from "@t3tools/client/state/thread-search";
+import { nextShownOrder, type ShownOrder } from "@t3tools/client/state/thread/search";
 import type { VcsRefTarget } from "@t3tools/client/state/vcs";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -32,22 +32,22 @@ vi.mock("./presentation", () => ({
     connection: { phase: "connected", error: null },
   }),
 }));
-vi.mock("./pull-requests", () => ({
+vi.mock("./pull-requests/index", () => ({
   composerPullRequests: { list: mocks.pullRequestList },
 }));
-vi.mock("./projects", () => ({
+vi.mock("./project/index", () => ({
   projectEnvironment: { searchEntries: mocks.searchEntries },
 }));
-vi.mock("./atom-registry", () => ({ appAtomRegistry: { refresh: mocks.refresh } }));
+vi.mock("./atom/registry", () => ({ appAtomRegistry: { refresh: mocks.refresh } }));
 vi.mock("./orchestration", () => ({
   orchestrationEnvironment: { threadSearch: mocks.threadSearch },
 }));
-vi.mock("./vcs", () => ({ vcsEnvironment: { listRefs: mocks.listRefs } }));
-vi.mock("./threads", () => ({
+vi.mock("./vcs/index", () => ({ vcsEnvironment: { listRefs: mocks.listRefs } }));
+vi.mock("./thread/index", () => ({
   olderSettledThreads: { olderSettledAtom: () => Atom.make(null) },
   threadFamilies: { mountRows: () => () => {} },
 }));
-vi.mock("./query", () => ({
+vi.mock("./query/index", () => ({
   useEnvironmentQuery: (atom: unknown) => ({
     data:
       atom === mocks.sessionAtom

@@ -2,7 +2,7 @@ import { BackgroundActivity } from "@t3tools/client/rpc";
 import * as Effect from "effect/Effect";
 import { AppState } from "react-native";
 
-import * as MobileStorage from "../persistence/mobile-storage";
+import * as MobileStorage from "../persistence/storage";
 
 const activity = BackgroundActivity.makeBackgroundActivity({
   clientKind: "mobile",

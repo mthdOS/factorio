@@ -5,9 +5,9 @@ import {
   ProviderSessionId,
   ProviderTurnId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ProviderTurn } from "@t3tools/contracts/orchestrationV2";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
+} from "@t3tools/contracts/base-schemas";
+import type { OrchestrationV2ProviderTurn } from "@t3tools/contracts/orchestration/v2";
+import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -20,7 +20,7 @@ import {
   makeSessionTreeFake,
   piRef,
   sessionMessage,
-} from "./fakePi.testkit.ts";
+} from "./fake-pi.testkit.ts";
 
 const layerTest = AdapterHarness.testLayer();
 
