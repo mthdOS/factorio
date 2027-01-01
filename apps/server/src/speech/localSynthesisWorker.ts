@@ -1,6 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- native inference and IPC cleanup need killable Promise boundaries outside the Effect runtime.
 import * as NodeChildProcess from "node:child_process";
-import * as NodeSea from "node:sea";
 import {
   bindAudioCpp,
   type AudioCppAlignedWord,
@@ -16,6 +15,9 @@ import {
   wavAudio,
 } from "./synthesisAudio.ts";
 import { rawAsset } from "../rawAsset.ts";
+
+// Bun has no node:sea, so a static import would stop the server from loading there.
+const NodeSea = process.getBuiltinModule("node:sea");
 
 const entry =
   `  const bindAudioCpp = ${bindAudioCpp.toString()};
@@ -36,7 +38,7 @@ export async function runLocalSynthesisWorker() {
 }
 
 const workerArgs = () =>
-  NodeSea.isSea()
+  NodeSea?.isSea()
     ? ["__speech-worker", "synthesis"]
     : ["--input-type=module", "-e", `const baseUrl = ${JSON.stringify(import.meta.url)};${entry}`];
 

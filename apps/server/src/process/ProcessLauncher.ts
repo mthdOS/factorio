@@ -21,12 +21,13 @@ export class ProcessLauncher extends Context.Reference<{
 
 // On Linux, libuv forks the whole server for every spawn and blocks the event loop while the
 // kernel copies its page tables, so commands are launched by a small long-lived helper instead.
+// Bun spawns without libuv, and the helper's IPC channel and socket handoff do not work there.
 const make = Effect.fn("ProcessLauncher.make")(function* (responseTimeout?: Duration.Input) {
   const fallback = Context.make(
     ChildProcessSpawner.ChildProcessSpawner,
     yield* ChildProcessSpawner.ChildProcessSpawner,
   ).pipe(Context.add(ProcessLauncher, { currentPid: Effect.undefined }));
-  if ((yield* HostProcess.Platform) !== "linux") return fallback;
+  if ((yield* HostProcess.Platform) !== "linux" || process.versions.bun) return fallback;
 
   const helper = NodeChildProcessSpawner.layerProxyProcess({
     executable: yield* HostProcess.ExecutablePath,
