@@ -1,0 +1,13 @@
+[package]
+name = "runner"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+parade = { path = "../vendor/parade" }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "process", "rt-multi-thread", "sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3"

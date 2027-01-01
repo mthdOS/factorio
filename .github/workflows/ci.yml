@@ -530,6 +530,11 @@ jobs:
             cargo test --locked --manifest-path "native/$crate/Cargo.toml"
           done
 
+      - name: Check and test the agent loop
+        run: |
+          cargo fmt --manifest-path kernel/runner/Cargo.toml -- --check
+          cargo test --locked --manifest-path kernel/Cargo.toml
+
   # The static analysis below needs a macOS runner, which bills ~6.7x a Linux
   # minute, so gate it on the native sources it actually lints instead of paying
   # for it on every push. Detection is API-only (no checkout) and fails open: if

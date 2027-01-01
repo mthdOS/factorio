@@ -396,6 +396,7 @@ const EFFECT_RULES = {
 
 export const lintIgnorePatterns = [
   "infra/task-cache/vendor/**",
+  "kernel/vendor/**",
   "dist",
   "dist-electron",
   "node_modules",
@@ -512,6 +513,7 @@ export default defineConfig({
   fmt: {
     ignorePatterns: [
       "infra/task-cache/vendor/**",
+      "kernel/vendor/**",
       // Macroscope requires one glob per line; Markdown formatting corrupts it.
       ".macroscope/ignore.md",
       ".alchemy",
