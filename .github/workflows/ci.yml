@@ -1,3 +1,6 @@
+# Avrea CI checks pull requests and main with .avrea/workflows/ci.yml. Run this copy by hand
+# when Avrea is unavailable, or to record server test durations for
+# apps/server/scripts/update-test-shard-weights.ts.
 name: CI
 
 on:

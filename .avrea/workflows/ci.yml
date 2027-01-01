@@ -1,15 +1,296 @@
+# Avrea CI (https://docs.avrea.com/avrea-ci/) runs this workflow and reports it as one
+# check named `CI`, which fails when any job fails. The jobs are sized to use at most 64
+# vCPUs at once, the organization's limit.
+#
+# Each timeout is two to three times the job's normal duration. Only a maintainer may
+# raise one: a job that reaches it is stuck or has become too slow.
 name: CI
 
 on:
   pull_request:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  hello:
+  # A pull request runs the jobs for the packages it changes and the packages that depend
+  # on them. Unknown paths, such as this file and the lockfile, run every job, and so does
+  # a push to main. See .github/scripts/ci-changes.cjs.
+  changes:
+    name: Changes
     runs-on: avrea-ubuntu-24.04-1-vcpu
-    timeout-minutes: 5
+    timeout-minutes: 2
+    outputs:
+      build: ${{ steps.detect.outputs.build }}
+      rust: ${{ steps.detect.outputs.rust }}
+      server: ${{ steps.detect.outputs.test_server }}
+      web: ${{ steps.detect.outputs.test_web }}
+      client: ${{ steps.select.outputs.client }}
+      mobile: ${{ steps.select.outputs.mobile }}
+      tasks_server: ${{ steps.select.outputs.tasks_server }}
+      packages: ${{ steps.select.outputs.packages }}
+    steps:
+      # Depth 2 brings the base commit that the change is compared with.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - id: detect
+        uses: ./.github/actions/ci-changes
+
+      # The client, mobile and tasks-server tests are slow enough to have their own jobs.
+      # `packages` holds the filters for every other package that needs testing.
+      - name: Select packages
+        id: select
+        env:
+          TEST: ${{ steps.detect.outputs.test }}
+          TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
+        run: |
+          own=(@t3tools/client @t3tools/mobile @t3tools/tasks-server)
+          filters=()
+          if [[ $TEST != true ]]; then
+            selected=()
+          elif [[ -z $TEST_PACKAGES ]]; then
+            selected=("${own[@]}")
+            for package in t3 @t3tools/web @t3tools/monorepo "${own[@]}"; do
+              filters+=(--filter "!$package")
+            done
+          else
+            read -ra selected <<< "$TEST_PACKAGES"
+            for package in "${selected[@]}"; do
+              [[ " ${own[*]} " == *" $package "* ]] || filters+=(--filter "$package")
+            done
+          fi
+          runs() { [[ " ${selected[*]} " == *" $1 "* ]] && echo true || echo false; }
+          {
+            echo "client=$(runs @t3tools/client)"
+            echo "mobile=$(runs @t3tools/mobile)"
+            echo "tasks_server=$(runs @t3tools/tasks-server)"
+            echo "packages=${filters[*]}"
+          } | tee -a "$GITHUB_OUTPUT"
+
+  # Checks that read the whole repository. They run for every change.
+  checks:
+    name: Checks
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v7
-      - run: git log -1 --stat | tail -3; nproc
+      - uses: ./.avrea/actions/setup
+      - name: Check
+        run: |
+          .avrea/scripts/run-parallel.sh \
+            "Format, lint and types" "vpr check" \
+            "Unused code" "vp run knip:check" \
+            "Generated HTML preview assets" "vp run html-render:generate --check" \
+            "Branding" "node scripts/check-branding.ts" \
+            "Release smoke" "node scripts/release-smoke.ts" \
+            "Preview artifact validation" "python3 -B .github/scripts/stage-preview-bundle.test.py" \
+            "Nightly release checks" "node --test .github/scripts/check-nightly-release.test.cjs" \
+            "No committed PR assets" '
+              files=$(git ls-files .github/pr-assets)
+              test -z "$files" || {
+                printf "Upload PR evidence to GitHub instead of committing it:\n%s\n" "$files"
+                exit 1
+              }'
+
+  build:
+    name: Build
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install libraries for the browser secret helper
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.avrea/actions/setup
+        with:
+          electron: "true"
+          chromium: "true"
+      - name: Build desktop pipeline
+        run: vp run build:desktop
+      # Browser tests run source modules; the last check boots the production chunk graph.
+      - name: Check the build
+        run: |
+          .avrea/scripts/run-parallel.sh \
+            "Preload bundle" "node apps/desktop/scripts/verify-preload-bundle.mjs" \
+            "Startup chunk budget" "node apps/web/scripts/verify-eager-chunks.ts" \
+            "Built web client boots" "node apps/web/scripts/verify-built-boot.ts"
+
+  packages:
+    name: Test Packages
+    needs: changes
+    if: needs.changes.outputs.packages != ''
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      # The desktop tests compile the browser secret helper.
+      - name: Install libraries for the browser secret helper
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.avrea/actions/setup
+        with:
+          electron: "true"
+      # --parallel because these tests read workspace packages from source, so they need
+      # no order between packages.
+      - name: Test
+        env:
+          FILTERS: ${{ needs.changes.outputs.packages }}
+        run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
+
+  # src/reactCompilerCoverage.test.ts compiles every source file one after another, which
+  # takes longer than all the other mobile tests together. Three processes share its cases:
+  # the last pattern matches every case that the first two do not.
+  mobile:
+    name: Test Mobile and Client
+    needs: changes
+    if: needs.changes.outputs.mobile == 'true' || needs.changes.outputs.client == 'true'
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 3
+    env:
+      COVERAGE: vp test run --project unit src/reactCompilerCoverage.test.ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+      - name: Test
+        env:
+          CLIENT: ${{ needs.changes.outputs.client }}
+          MOBILE: ${{ needs.changes.outputs.mobile }}
+        run: |
+          suites=()
+          if [[ $MOBILE == true ]]; then
+            cd apps/mobile
+            suites+=(
+              "Mobile" "vp test run --project unit --project react --exclude src/reactCompilerCoverage.test.ts"
+              "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'"
+              "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'"
+              "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
+            )
+          fi
+          if [[ $CLIENT == true ]]; then
+            suites+=("Client" "vp run --filter @t3tools/client test")
+          fi
+          "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" "${suites[@]}"
+
+  # The cases in TaskAgentService.v2.integration.test.ts wait for live timers one after
+  # another. Four processes share them: the last pattern matches every case that the
+  # others do not.
+  tasks_server:
+    name: Test Tasks Server
+    needs: changes
+    if: needs.changes.outputs.tasks_server == 'true'
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: packages/tasks-server
+    env:
+      LIVE: vp test run src/agents/TaskAgentService.v2.integration.test.ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          install-args: --filter=@t3tools/tasks-server... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Test
+        run: |
+          "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" \
+            "Tasks server" "vp test run --exclude src/agents/TaskAgentService.v2.integration.test.ts" \
+            "Live agents, waits and turns" "$LIVE -t '^(a wait|a turn)'" \
+            "Live agents, releases and runs" "$LIVE -t '^(a release|a run )'" \
+            "Live agents, delegation and stops" "$LIVE -t '^(a dele|Stop a|a held|after )'" \
+            "Live agents, everything else" "$LIVE -t '^(?!a wait|a turn|a release|a run |a dele|Stop a|a held|after )'"
+
+  web:
+    name: Test Web ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+      - name: Test
+        env:
+          # Chromium crbug.com/530892387 (Vitest #12024): on Linux, 304 module responses leak
+          # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
+          # default. This threshold makes Vitest collect garbage after each file.
+          VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+
+  # apps/server sets `fileParallelism: false`: its test files must not share a machine with
+  # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
+  # apps/server/src/testUtils/shardWeights.json holds the durations that balance the shards.
+  #
+  # Each file is a cached task. A pull request replays a file's earlier result when nothing
+  # that the file read has changed, and runs one replayed file again to check the cache.
+  # main never restores the cache, so it runs every file and saves the results.
+  server:
+    name: Test Server ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    runs-on: avrea-ubuntu-24.04-1-vcpu
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+
+      # The cache does not track the Node.js version or the browser, so the key names the
+      # files that pin them.
+      - name: Resolve cache key
+        id: key
+        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of${{ strategy.job-total }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore test results
+        if: github.event_name == 'pull_request'
+        uses: avrea-com/cache/restore@v1
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.key.outputs.prefix }}
+
+      - name: Test
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/${{ strategy.job-total }} --verify-hits 1 apps/server
+
+      - name: Save test results
+        if: ${{ !cancelled() }}
+        uses: avrea-com/cache/save@v1
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+
+  # To cover another crate, add its directory to `crates`.
+  rust:
+    name: Rust
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: avrea-ubuntu-24.04-2-vcpu
+    timeout-minutes: 3
+    env:
+      crates: native/resource-monitor native/kde-snap-shot native/hyprland-snap-shot
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check formatting
+        run: for crate in $crates; do cargo fmt --manifest-path "$crate/Cargo.toml" -- --check; done
+      - name: Test
+        run: for crate in $crates; do cargo test --locked --manifest-path "$crate/Cargo.toml"; done

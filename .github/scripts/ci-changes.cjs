@@ -65,7 +65,7 @@ const DESKTOP_LAUNCH = [
 ];
 
 // Website files that no product code or build reads. The only test that reads them scans the
-// repository for branding, which branding.yml also does. The site's package.json and
+// repository for branding, which CI also checks on every change. The site's package.json and
 // vite.config.ts are left out: `vp run` loads both for every package, and release smoke copies
 // the manifest.
 const SITE = /^apps\/marketing\/((src|public)\/|(astro\.config\.mjs|tweets\.md)$)/;
