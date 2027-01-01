@@ -2,5 +2,3 @@
 export function compareTimestamps(left: string, right: string): number {
   return (Date.parse(left) || 0) - (Date.parse(right) || 0);
 }
-
-// temporary
