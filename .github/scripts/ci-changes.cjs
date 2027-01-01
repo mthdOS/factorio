@@ -88,13 +88,8 @@ const VITE_TASK_TEST_PACKAGES = new Set([
 ]);
 
 function readWorkspace() {
-  const patterns = [];
-  let inPackages = false;
-  for (const line of fs.readFileSync(path.join(root, "pnpm-workspace.yaml"), "utf8").split("\n")) {
-    if (/^\S/.test(line)) inPackages = line.startsWith("packages:");
-    const entry = inPackages && line.match(/^\s+-\s+["']?([^"'\s]+)/);
-    if (entry) patterns.push(entry[1]);
-  }
+  const patterns = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")).workspaces
+    .packages;
 
   const dirs = patterns.flatMap((pattern) => {
     if (!pattern.endsWith("/*")) return [pattern];

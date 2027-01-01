@@ -6,30 +6,30 @@ inputs:
     required: false
     default: ""
   install:
-    description: Set to "false" to set up Vite+ only, with no pnpm store or install
+    description: Set to "false" to set up Vite+ only, with no package cache or install
     required: false
     default: "true"
   install-args:
     description: Arguments for `vp install`, such as filters. Empty installs the whole workspace.
     required: false
     default: ""
-  save-pnpm-store:
-    description: Set to "false" when a concurrent job with the same install args saves the pnpm store
+  save-package-cache:
+    description: Set to "false" when a concurrent job with the same install args saves the package cache
     required: false
     default: "true"
 runs:
   using: composite
   steps:
-    # ~/.vite-plus holds vp, the Node.js runtime, and pnpm. A cache entry never
-    # updates, so the key names all three versions; otherwise a pnpm or Node.js
+    # ~/.vite-plus holds vp, the Node.js runtime, and Bun. A cache entry never
+    # updates, so the key names all three versions; otherwise a Bun or Node.js
     # bump makes every job download them from npm again.
     - name: Resolve Vite+ version
       id: vp
       shell: bash
       run: |
-        echo "version=$(sed -nE 's/^  vite-plus: ([0-9][^ ]*)$/\1/p' pnpm-workspace.yaml)" >> "$GITHUB_OUTPUT"
+        echo "version=$(jq -r '.workspaces.catalog["vite-plus"]' package.json)" >> "$GITHUB_OUTPUT"
         echo "node=$(jq -r '.engines.node' package.json)" >> "$GITHUB_OUTPUT"
-        echo "pnpm=$(jq -r '.packageManager' package.json)" >> "$GITHUB_OUTPUT"
+        echo "bun=$(jq -r '.packageManager' package.json)" >> "$GITHUB_OUTPUT"
 
     # Restore only: "Save Vite+" below writes the toolchain before this job
     # installs or runs project code.
@@ -40,7 +40,7 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.vite-plus
-        key: vite-plus-home-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.vp.outputs.version }}-node${{ steps.vp.outputs.node }}-${{ steps.vp.outputs.pnpm }}
+        key: vite-plus-home-v3-${{ runner.os }}-${{ runner.arch }}-${{ steps.vp.outputs.version }}-node${{ steps.vp.outputs.node }}-${{ steps.vp.outputs.bun }}
 
     # setup-vp always runs the installer, which fetches vp from npm even when
     # this exact version is installed. A cache hit already has everything, so
@@ -66,8 +66,8 @@ runs:
         cache: false
         run-install: false
 
-    # vp downloads pnpm on first use, which would otherwise be after the save.
-    - name: Fetch pnpm
+    # vp downloads Bun on first use, which would otherwise be after the save.
+    - name: Fetch Bun
       if: steps.vp.outputs.version != '' && steps.vp_cache.outputs.cache-hit != 'true'
       shell: bash
       run: vp pm cache dir
@@ -80,51 +80,34 @@ runs:
         key: ${{ steps.vp_cache.outputs.cache-primary-key }}
 
     # A shared key lets whichever install saves first, often a small filtered
-    # one, become every job's store. Each set of install args gets its own.
-    - name: Resolve pnpm store
-      id: pnpm_store
+    # one, become every job's cache. Each set of install args gets its own.
+    - name: Resolve package cache
+      id: package_store
       if: inputs.install == 'true'
       shell: bash
       env:
         INSTALL_ARGS: ${{ inputs.install-args }}
       run: |
-        echo "path=$(vp pm cache dir)" >> "$GITHUB_OUTPUT"
-        metadata_dir="${pnpm_config_cache_dir:-$RUNNER_TEMP/pnpm-metadata}"
-        echo "pnpm_config_cache_dir=$metadata_dir" >> "$GITHUB_ENV"
-        echo "verified=$metadata_dir/lockfile-verified.jsonl" >> "$GITHUB_OUTPUT"
+        echo "path=$HOME/.bun/install/cache" >> "$GITHUB_OUTPUT"
         if [[ -z "$INSTALL_ARGS" ]]; then
           echo "namespace=full" >> "$GITHUB_OUTPUT"
         else
           echo "namespace=filtered-$(printf '%s' "$INSTALL_ARGS" | cksum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
         fi
 
-    # Filtered installs prefer the current full store, which holds every package,
-    # over an older store of their own.
-    # The pnpm store stays a cache tarball on the runner's own disk. A store on a
-    # Blacksmith sticky disk mounts in under a second, but pnpm then copies every
-    # package across filesystems instead of hard-linking it: install took 28-49s
-    # against 9s plus an 11s restore.
-    - name: Restore pnpm store
-      id: pnpm_cache
+    # Filtered installs prefer the current full cache, which holds every package,
+    # over an older cache of their own.
+    - name: Restore package cache
+      id: package_cache
       if: inputs.install == 'true'
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ${{ steps.pnpm_store.outputs.path }}
-        key: pnpm-${{ steps.pnpm_store.outputs.namespace }}-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}
+        path: ${{ steps.package_store.outputs.path }}
+        key: bun-${{ steps.package_store.outputs.namespace }}-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'bunfig.toml', 'package.json') }}
         restore-keys: |
-          pnpm-full-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}
-          pnpm-${{ steps.pnpm_store.outputs.namespace }}-v1-${{ runner.os }}-${{ runner.arch }}-
-          pnpm-full-v1-${{ runner.os }}-${{ runner.arch }}-
-
-    # pnpm accepts an earlier pass for the same lockfile and policy at any age, so
-    # a cached record skips fetching registry metadata for every package.
-    - name: Restore lockfile verification
-      id: pnpm_verified
-      if: inputs.install == 'true'
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ steps.pnpm_store.outputs.verified }}
-        key: pnpm-verified-v1-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}
+          bun-full-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock', 'bunfig.toml', 'package.json') }}
+          bun-${{ steps.package_store.outputs.namespace }}-v1-${{ runner.os }}-${{ runner.arch }}-
+          bun-full-v1-${{ runner.os }}-${{ runner.arch }}-
 
     - name: Install dependencies
       if: inputs.install == 'true'
@@ -134,30 +117,22 @@ runs:
       # Unquoted so each filter is its own argument.
       run: vp install $INSTALL_ARGS
 
-    - name: Save lockfile verification
-      if: inputs.install == 'true' && steps.pnpm_verified.outputs.cache-hit != 'true'
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ steps.pnpm_store.outputs.verified }}
-        key: ${{ steps.pnpm_verified.outputs.cache-primary-key }}
-
-    # A filtered install that started from the current full store adds nothing
-    # worth a second copy of it. A pull request only restores: its store is 1-2 GB
-    # that only its own reruns can read, and those evict the caches main and
-    # releases use from the repository's 25 GB.
-    # Concurrent jobs with the same install args reserve one key, so the losers
-    # compress the store for nothing; all but one pass save-pnpm-store: false.
-    - name: Save pnpm store
+    # A filtered install that started from the current full cache adds nothing
+    # worth a second copy of it. A pull request only restores: its cache is large,
+    # only its own reruns can read it, and it would evict the caches main and
+    # releases use. Concurrent jobs with the same install args reserve one key, so
+    # all but one pass save-package-cache: false.
+    - name: Save package cache
       if: >-
-        inputs.install == 'true' && inputs.save-pnpm-store == 'true' &&
+        inputs.install == 'true' && inputs.save-package-cache == 'true' &&
         github.event_name != 'pull_request' &&
-        steps.pnpm_cache.outputs.cache-hit != 'true' &&
-        (steps.pnpm_store.outputs.namespace == 'full' ||
-          steps.pnpm_cache.outputs.cache-matched-key != format('pnpm-full-v1-{0}-{1}-{2}', runner.os, runner.arch, hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json')))
+        steps.package_cache.outputs.cache-hit != 'true' &&
+        (steps.package_store.outputs.namespace == 'full' ||
+          steps.package_cache.outputs.cache-matched-key != format('bun-full-v1-{0}-{1}-{2}', runner.os, runner.arch, hashFiles('bun.lock', 'bunfig.toml', 'package.json')))
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: ${{ steps.pnpm_store.outputs.path }}
-        key: ${{ steps.pnpm_cache.outputs.cache-primary-key }}
+        path: ${{ steps.package_store.outputs.path }}
+        key: ${{ steps.package_cache.outputs.cache-primary-key }}
 
     - name: Enable shared task cache
       if: >-

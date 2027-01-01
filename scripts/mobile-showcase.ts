@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * App Store / Google Play screenshot harness (`pnpm screenshots:mobile --list`).
+ * App Store / Google Play screenshot harness (`bun run screenshots:mobile --list`).
  * Shares Metro port 8199 across checkouts (run one at a time; `--skip-build --skip-metro` reuses it).
  * Needs Xcode + AXe (`AXE_PATH`) on iOS, `agent-device` for Duo fold pose, and Android SDK/AVD on Android.
  * Outputs store-validated 24-bit RGB PNGs to `artifacts/app-store/screenshots/`; edit targets in `mobile-showcase.config.ts`.
@@ -423,7 +423,7 @@ function printUsage(config: ShowcaseConfig): void {
   NodeProcess.stdout.write(`App screenshot showcase
 
 Usage:
-  pnpm --filter @t3tools/mobile screenshots [options]
+  bun run screenshots:mobile [options]
 
 Options:
   --platform ios|android|all  Capture one platform (repeatable)
@@ -743,8 +743,8 @@ export function encodeAndroidPairingUrls(pairingUrls: ReadonlyArray<string>): st
 
 function startMetro(config: ShowcaseConfig): NodeChildProcess.ChildProcess {
   return spawnProcess(
-    "pnpm",
-    ["exec", "expo", "start", "--dev-client", "--port", String(config.metroPort)],
+    "bun",
+    ["run", "expo", "start", "--dev-client", "--port", String(config.metroPort)],
     {
       cwd: MOBILE_ROOT,
       env: {
@@ -766,7 +766,7 @@ async function warmMetroBundle(
 
 async function buildIos(): Promise<string> {
   const derivedData = NodePath.join(MOBILE_ROOT, ".showcase/ios-derived-data");
-  await runCommand("pnpm", ["exec", "expo", "prebuild", "--clean", "--platform", "ios"], {
+  await runCommand("bun", ["run", "expo", "prebuild", "--clean", "--platform", "ios"], {
     cwd: MOBILE_ROOT,
     env: MOBILE_BUILD_ENV,
   });
@@ -794,7 +794,7 @@ async function buildIos(): Promise<string> {
 }
 
 async function buildAndroid(abis: ReadonlyArray<string>): Promise<string> {
-  await runCommand("pnpm", ["exec", "expo", "prebuild", "--clean", "--platform", "android"], {
+  await runCommand("bun", ["run", "expo", "prebuild", "--clean", "--platform", "android"], {
     cwd: MOBILE_ROOT,
     env: MOBILE_BUILD_ENV,
   });

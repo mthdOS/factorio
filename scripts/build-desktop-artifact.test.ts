@@ -58,8 +58,6 @@ import {
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 
-// Keeps pnpm from auto-installing TypeScript, a types-only peer, into the app.
-
 const makeLinuxCliArchiveFixture = Effect.fn("test.makeLinuxCliArchiveFixture")(function* (input: {
   readonly root: string;
   readonly stem: string;
@@ -418,22 +416,11 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
     ),
   );
 
-  // pnpm writes "set this to true or false" placeholders into allowBuilds when a
-  // tarball changes. pnpm ignores them, but the release build decode rejects them.
-  it.effect("decodes the repo allowBuilds and every file: tarball it names exists", () =>
+  it.effect("reads the workspace install settings from package.json", () =>
     Effect.gen(function* () {
-      const fs = yield* FileSystem.FileSystem;
-      const path = yield* Path.Path;
-      const { allowBuilds = {} } = yield* readWorkspaceConfig();
-      const repoRoot = path.join(import.meta.dirname, "..");
-      for (const key of Object.keys(allowBuilds)) {
-        const tarball = key.split("@file:")[1]?.replace(/\(patch_hash=[a-f0-9]+\)$/, "");
-        if (tarball === undefined) continue;
-        assert.isTrue(
-          yield* fs.exists(path.join(repoRoot, tarball)),
-          `allowBuilds names a missing tarball: ${key}`,
-        );
-      }
+      const { catalog, trustedDependencies = [] } = yield* readWorkspaceConfig();
+      assert.isDefined(catalog);
+      assert.include(trustedDependencies, "node-pty");
     }),
   );
 
@@ -1221,7 +1208,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
 
         const localStore = path.join(
           stageDir,
-          "node_modules/.pnpm/onnxruntime-node@1.0.0/node_modules/onnxruntime-node",
+          "node_modules/.bun/onnxruntime-node@1.0.0/node_modules/onnxruntime-node",
         );
         yield* fs.makeDirectory(path.join(localStore, "bin/napi-v6/linux/x64"), {
           recursive: true,

@@ -18,7 +18,6 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import { fromYaml } from "@t3tools/shared/schemaYaml";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
@@ -26,11 +25,13 @@ import serverPackageJson from "../apps/server/package.json" with { type: "json" 
 import {
   assertStagedPathWithinStageDir,
   createStagePatchedDependencies,
-  createStageWorkspaceConfig,
+  createStageInstallManifest,
   pruneCursorSdkBuilds,
   pruneOnnxBindings,
+  pruneUnusedStagePackages,
+  readWorkspaceConfig,
   resolveFffNativeDependencies,
-  STAGE_INSTALL_ARGS,
+  resolveStageInstallArgs,
   wslRuntimeArchiveStem,
 } from "./build-desktop-artifact.ts";
 import { assertLinuxArm64PageCompatibility } from "./lib/linux-arm64-sea.ts";
@@ -44,28 +45,7 @@ const BuildArch = Schema.Literals(["arm64", "x64"]);
 type BuildPlatform = typeof BuildPlatform.Type;
 type BuildArch = typeof BuildArch.Type;
 
-const WorkspaceConfig = Schema.Struct({
-  catalog: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-  overrides: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-  patchedDependencies: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-  allowBuilds: Schema.optional(Schema.Record(Schema.String, Schema.Boolean)),
-});
-const decodeWorkspaceConfig = Schema.decodeEffect(fromYaml(WorkspaceConfig));
 const encodeJsonString = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const StageWorkspaceConfig = Schema.Struct({
-  enableGlobalVirtualStore: Schema.optional(Schema.Boolean),
-  supportedArchitectures: Schema.Struct({
-    os: Schema.Array(Schema.String),
-    cpu: Schema.Array(Schema.String),
-    libc: Schema.optional(Schema.Array(Schema.String)),
-  }),
-  allowBuilds: Schema.optional(Schema.Record(Schema.String, Schema.Boolean)),
-  patchedDependencies: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-  overrides: Schema.optional(Schema.Record(Schema.String, Schema.String)),
-  nodeLinker: Schema.optional(Schema.Literals(["hoisted"])),
-});
-const encodeStageWorkspaceConfig = Schema.encodeEffect(fromYaml(StageWorkspaceConfig));
-
 const RepoRoot = Effect.service(Path.Path).pipe(
   Effect.flatMap((path) => path.fromFileUrl(new URL("..", import.meta.url))),
 );
@@ -138,7 +118,7 @@ const requireInput = Effect.fn("requireInput")(function* (inputPath: string, hin
   }
 });
 
-/** Installed runtimes cannot rely on pnpm's store layout surviving archival. */
+/** Installed runtimes cannot rely on a linked store layout surviving archival. */
 const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (input: {
   readonly repoRoot: string;
   readonly stageDir: string;
@@ -148,9 +128,7 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
 }) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const workspace = yield* decodeWorkspaceConfig(
-    yield* fs.readFileString(path.join(input.repoRoot, "pnpm-workspace.yaml")),
-  );
+  const workspace = yield* readWorkspaceConfig(input.repoRoot);
   const catalog = workspace.catalog ?? {};
   const serverDependencies = resolveCatalogDependencies(
     serverPackageJson.dependencies,
@@ -181,26 +159,23 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
       private: true,
       packageManager: rootPackageJson.packageManager,
       dependencies,
-    })}\n`,
-  );
-  yield* fs.writeFileString(
-    path.join(input.stageDir, "pnpm-workspace.yaml"),
-    yield* encodeStageWorkspaceConfig({
-      ...createStageWorkspaceConfig({
-        platform: input.platform,
-        arch: input.arch,
-        ...(workspace.allowBuilds ? { allowBuilds: workspace.allowBuilds } : {}),
+      ...createStageInstallManifest({
+        ...(workspace.trustedDependencies
+          ? { trustedDependencies: workspace.trustedDependencies }
+          : {}),
         patchedDependencies,
         overrides: resolveCatalogDependencies(workspace.overrides ?? {}, catalog, "apps/server"),
       }),
-      nodeLinker: "hoisted",
-    }),
+    })}\n`,
   );
   if (Object.keys(patchedDependencies).length > 0) {
     yield* fs.copy(path.join(input.repoRoot, "patches"), path.join(input.stageDir, "patches"));
   }
 
-  const install = yield* resolveSpawnCommand("vp", [...STAGE_INSTALL_ARGS]);
+  const install = yield* resolveSpawnCommand(
+    "vp",
+    resolveStageInstallArgs(input.platform, input.arch),
+  );
   yield* runCommand(
     ChildProcess.make(install.command, install.args, {
       cwd: input.stageDir,
@@ -211,6 +186,7 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
     "vp install --prod (cli archive runtime externals)",
   );
 
+  yield* pruneUnusedStagePackages(input.stageDir);
   yield* pruneOnnxBindings(input.stageDir, input.platform, input.arch);
   yield* pruneCursorSdkBuilds(input.stageDir);
   const platformKey = cliArchivePlatformKey(input.platform, input.arch);
@@ -225,12 +201,9 @@ const stageRuntimeExternals = Effect.fn("stageRuntimeExternals")(function* (inpu
   }
   for (const entry of [
     "package.json",
-    "pnpm-workspace.yaml",
-    "pnpm-lock.yaml",
+    "bun.lock",
     "patches",
-    "node_modules/.pnpm",
-    "node_modules/.modules.yaml",
-    "node_modules/.pnpm-workspace-state-v1.json",
+    "node_modules/.cache",
     "node_modules/.bin",
     ...foreignPrebuilds.map((entry) => `node_modules/node-pty/prebuilds/${entry}`),
   ]) {

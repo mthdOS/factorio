@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   # ARM-only, without release lint (see the production profile in eas.json),
-  # with Gradle, ccache, and pnpm state on a sticky disk.
+  # with Gradle, ccache, and Bun state on a sticky disk.
   android:
     name: Build
     if: ${{ !cancelled() && inputs.platform == 'android' }}

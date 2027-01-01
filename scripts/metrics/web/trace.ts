@@ -144,7 +144,7 @@ export function normalizeSource(source: string) {
     return `nm:${source
       .split("node_modules/")
       .pop()!
-      .replace(/^\.pnpm\/[^/]+\/node_modules\//, "")}`;
+      .replace(/^\.bun\/[^/]+\/node_modules\//, "")}`;
   }
   return source;
 }

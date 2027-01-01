@@ -20,7 +20,7 @@ function jobs(path) {
 
 const steps = (block) => block.split(/^ {4,6}- /m).slice(1);
 const runsProjectCode = (block) =>
-  /setup-vp@|setup-ci-deps|eas-local-build|expo-github-action|\b(?:vp|pnpm|npm|npx|eas) /.test(
+  /setup-vp@|setup-ci-deps|eas-local-build|expo-github-action|\b(?:vp|bun|bunx|npm|npx|eas) /.test(
     block,
   );
 

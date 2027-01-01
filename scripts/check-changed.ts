@@ -29,7 +29,6 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -243,8 +242,8 @@ export const changedInputCategories = (
     .filter((category) => before[category] !== after[category])
     .map((category) => INPUT_CATEGORY_LABELS[category]);
 
-// Pathspecs don't stop git from walking an ignored directory, and on Windows it follows pnpm's
-// junctions in node_modules until MAX_PATH. `--directory` lists one without entering it.
+// Pathspecs don't stop git from walking an ignored directory, and on Windows it follows the package
+// manager's junctions in node_modules until MAX_PATH. `--directory` lists one without entering it.
 export const ignoredCheckInputs = Effect.fn("checkChanged.ignoredCheckInputs")(function* (
   root: string,
 ) {
@@ -447,7 +446,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       generated: yield* hashFiles(byCategory.generated),
       declarations: yield* hashFiles(byCategory.declarations),
       env: yield* hashFiles(byCategory.env),
-      install: yield* hashFiles(["node_modules/.modules.yaml", "node_modules/.pnpm/lock.yaml"]),
+      install: yield* hashFiles(["bun.lock"]),
     };
     const keyHash = NodeCrypto.createHash("sha256");
     // CI changes test behavior (vite.config.ts rejects .only under CI).
@@ -606,57 +605,11 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
     (file) => CODE.test(file) || path.basename(file) === "package.json" || file === "knip.jsonc",
   );
 
-  // A version bump can leave a patch unused, causing pnpm to reject the install
-  // with ERR_PNPM_UNUSED_PATCH. Check it here as Release Smoke does in CI.
+  // A version bump can leave a patch unused.
   const runPatchCheck = files.some(
     (file) =>
-      file === "pnpm-workspace.yaml" ||
-      file === "pnpm-lock.yaml" ||
-      file === ".pnpmfile.cjs" ||
-      file.startsWith("patches/") ||
-      file.startsWith("apps/mobile/deps/") ||
-      file.startsWith("apps/web/deps/") ||
-      path.basename(file) === "package.json",
+      file === "bun.lock" || file.startsWith("patches/") || path.basename(file) === "package.json",
   );
-
-  // Resolve without the lockfile in a temp copy to preserve the working tree and lockfile.
-  // Copy mobile modules too: they are file: dependencies, not workspace packages.
-  // Cached registry metadata limits this to patches stranded by local changes, not registry drift.
-  const checkPatches = Effect.scoped(
-    Effect.gen(function* () {
-      const temp = yield* fs.makeTempDirectoryScoped({ prefix: "t3-patch-check-" });
-      const copy = Effect.fnUntraced(function* (relative: string) {
-        const dest = path.join(temp, relative);
-        yield* fs.makeDirectory(path.dirname(dest), { recursive: true });
-        yield* fs.copy(inRoot(relative), dest);
-      });
-      yield* copy("package.json");
-      yield* copy("pnpm-workspace.yaml");
-      for (const pkg of packages) yield* copy(`${pkg.dir}/package.json`);
-      const modulesDir = "apps/mobile/modules";
-      if (yield* fs.exists(inRoot(modulesDir))) {
-        for (const entry of directoryCandidateNames(
-          yield* fs.readDirectoryEntries(inRoot(modulesDir)),
-        )) {
-          const manifest = `${modulesDir}/${entry}/package.json`;
-          if (yield* fs.exists(inRoot(manifest))) yield* copy(manifest);
-        }
-      }
-      for (const extra of ["apps/mobile/deps", "apps/web/deps", "patches", ".pnpmfile.cjs"]) {
-        if (yield* fs.exists(inRoot(extra))) yield* copy(extra);
-      }
-      const result = yield* vp(["install", "--lockfile-only", "--ignore-scripts"], temp);
-      if (result.ok || !result.output.includes("ERR_PNPM_UNUSED_PATCH")) return result;
-      return {
-        ok: false,
-        output:
-          `${result.output}\nUnused dependency patches: remove each patch named above from ` +
-          "patchedDependencies in pnpm-workspace.yaml and from patches/, " +
-          "update it to the version the install resolves, " +
-          "or pin the dependency that pulls it in to the patched version.",
-      };
-    }),
-  ).pipe(Effect.catch((error) => Effect.succeed({ ok: false, output: error.message })));
 
   // CI's Lint job checks that generated GraphQL operations match their sources.
   const graphql = [
@@ -682,7 +635,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   const compilerFiles = compilerApps.reduce((count, app) => count + app.names.length, 0);
 
   const steps: Array<Step<never>> = [
-    ...(runPatchCheck ? [{ name: "unused patches", run: checkPatches }] : []),
+    ...(runPatchCheck ? [command("unused patches", ["run", "patches:check"])] : []),
     ...(preResults.length === 0 && present.length > 0
       ? [command("format", ["fmt", "--check", "--no-error-on-unmatched-pattern", ...present])]
       : []),

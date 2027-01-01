@@ -80,7 +80,7 @@ vp run dev:client:reset
 ```
 
 Run that reset once after installing or changing the Uniwind dependency patch. Cached transforms
-can otherwise reference its previous pnpm package path. Ordinary Metro starts still keep the cache.
+can otherwise reference its previous package path. Ordinary Metro starts still keep the cache.
 
 Component edits use Fast Refresh. See [mobile development lifecycle](../../docs/internals/13_mobile-development.md)
 before changing runtime ownership or refresh behavior.
@@ -92,7 +92,7 @@ vp run ios:dev
 ```
 
 After changing a native dependency patch, rerun CocoaPods before rebuilding an existing iOS
-project. pnpm gives each patch hash a new package path; Pods can otherwise keep compiling the
+project. Bun gives each patch hash a new package path; Pods can otherwise keep compiling the
 previous directory.
 
 If your Xcode account only has a Personal Team, use a bundle identifier you control and opt into the

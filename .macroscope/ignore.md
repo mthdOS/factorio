@@ -15,7 +15,6 @@
 **/.venv/**
 **/node_modules/**
 **/site-packages/**
-**/.pnpm-store/**
 **/__Snapshots__/**
 **/__snapshots__/**
 **/.agents/skills/**
@@ -89,7 +88,7 @@ ENV/**
 # === Lock / sum files ===
 **/go.sum
 **/package-lock.json
-**/pnpm-lock.yaml
+**/bun.lock
 **/yarn.lock
 **/Package.resolved
 # === Images ===

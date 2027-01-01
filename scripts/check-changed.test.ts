@@ -271,8 +271,10 @@ function launcherFixture() {
     write(file, NodeFS.readFileSync(NodePath.join(import.meta.dirname, "..", file), "utf8"));
   }
   write(".gitignore", "node_modules/\nrecords/\n");
-  write("pnpm-workspace.yaml", "packages:\n  - packages/*\n");
-  write("package.json", JSON.stringify({ type: "module" }));
+  write(
+    "package.json",
+    JSON.stringify({ type: "module", workspaces: { packages: ["packages/*"] } }),
+  );
   write("packages/example/package.json", JSON.stringify({ name: "example" }));
   write("packages/web/package.json", JSON.stringify({ name: "@t3tools/web" }));
   const source = "packages/example/space & (draft) %PATH% ! 研究.ts";
@@ -418,7 +420,7 @@ it("checks changed source paths through the Windows launcher", () => {
     cwd: project.root,
   });
   expect(calls.some(({ args }) => args[0] === "fmt" && args.includes(project.source))).toBe(true);
-  expect(calls.some(({ args }) => args[0] === "install")).toBe(false);
+  expect(calls.some(({ args }) => args[1] === "patches:check")).toBe(false);
   expect(result.stdout).toContain("fixture stdout: exec");
   expect(result.stdout).toContain("fixture stderr: exec");
 });
@@ -432,17 +434,11 @@ it.each(["exec"])("reports a failing %s step with its output", (step) => {
   );
   const result = project.run(step);
   expect(result.status, result.stdout + result.stderr).toBe(1);
-  const install = project.calls().find(({ args }) => args[0] === "install");
-  expect(install?.args, result.stdout + result.stderr).toEqual([
-    "install",
-    "--lockfile-only",
-    "--ignore-scripts",
-  ]);
-  expect(install?.cwd).not.toBe(project.root);
+  expect(project.calls().map(({ args }) => args)).toContainEqual(["run", "patches:check"]);
   expect(result.stdout + result.stderr).toContain(`fixture stdout: ${step}`);
   expect(result.stdout + result.stderr).toContain(`fixture stderr: ${step}`);
-  expect(result.stdout).toContain(step === "install" ? "FAIL  unused patches" : "FAIL  check");
-  if (step === "exec") expect(result.stdout).toContain("pass  unused patches");
+  expect(result.stdout).toContain("FAIL  check");
+  expect(result.stdout).toContain("pass  unused patches");
   expect(
     NodeFS.existsSync(NodePath.join(project.root, "node_modules/.cache/check-changed.json")),
   ).toBe(false);

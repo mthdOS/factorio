@@ -60,7 +60,7 @@ const EXPORT_WORKSPACES = [
 // Files that decide how an import resolves or what Knip reports, beyond the
 // source file that holds the import.
 const RESOLUTION_FILE =
-  /(^|\/)(package\.json|tsconfig[^/]*\.json|knip\.jsonc?|\.gitignore|pnpm-lock\.yaml|pnpm-workspace\.yaml)$|^patches\//;
+  /(^|\/)(package\.json|tsconfig[^/]*\.json|knip\.jsonc?|\.gitignore|bun\.lock|bunfig\.toml)$|^patches\//;
 
 // Knip's cache and the schema verdicts each trust the contents of the files
 // they read, so neither notices an unchanged import resolving elsewhere. Both
@@ -101,7 +101,7 @@ const fingerprint = Effect.fn("knipCheck.fingerprint")(function* (
         .split("\0")
         .filter((file) => RESOLUTION_FILE.test(file))
         .map((file) => path.join(cwd, file)),
-      path.join(cwd, "node_modules/.pnpm/lock.yaml"),
+      path.join(cwd, "bun.lock"),
       ...scripts,
     ],
     (file) =>

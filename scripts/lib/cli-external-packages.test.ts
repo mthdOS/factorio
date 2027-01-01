@@ -50,13 +50,13 @@ describe("shouldBundleCliDependency", () => {
 });
 
 it.layer(NodeServices.layer)("external package dependency closure", (it) => {
-  // Read the pnpm store directly: isolation hides transitive names and exports maps can block package.json.
+  // Read bun's isolated store directly: isolation hides transitive names and exports maps can block package.json.
   const readInstalledPackages = Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const storeDir = path.resolve(
       path.dirname(NodeURL.fileURLToPath(import.meta.url)),
-      "../../node_modules/.pnpm",
+      "../../node_modules/.bun",
     );
 
     // Paths under store files such as lock.yaml raise ENOTDIR, not absence.
@@ -177,8 +177,8 @@ describe("findInlinedExternalPackages", () => {
   it("flags an external package that was inlined", () => {
     const result = findInlinedExternalPackages([
       "\0rolldown/runtime.js",
-      "../../node_modules/.pnpm/node-addon-api@7.1.1/node_modules/node-addon-api/index.js",
-      "../../node_modules/.pnpm/node-gyp-build-optional-packages@5.2.2/node_modules/node-gyp-build-optional-packages/index.js",
+      "../../node_modules/.bun/node-addon-api@7.1.1/node_modules/node-addon-api/index.js",
+      "../../node_modules/.bun/node-gyp-build-optional-packages@5.2.2/node_modules/node-gyp-build-optional-packages/index.js",
       "../src/server/main.ts",
     ]);
 
