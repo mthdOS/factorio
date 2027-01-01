@@ -1,6 +1,5 @@
 # Measures the thread transfer budget for the comment that thread-transfer-report.yml
-# posts. That workflow needs a token that can write and the earlier results from main, so
-# both stay on GitHub Actions. .avrea/workflows/server-tests.yml enforces the budget.
+# posts. The server tests in fork-ci.yml enforce the budget.
 name: Transfer Budget
 
 on:

@@ -1,7 +1,6 @@
-# Avrea CI checks pull requests and main with .avrea/workflows. Run this copy by hand when
-# Avrea is unavailable, or to record server test durations for
-# apps/server/scripts/update-test-shard-weights.ts.
-name: CI
+# fork-ci.yml checks pull requests and main. Run this copy of the upstream CI by hand to record
+# server test durations for apps/server/scripts/update-test-shard-weights.ts.
+name: Upstream CI
 
 on:
   workflow_dispatch:
