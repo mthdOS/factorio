@@ -80,20 +80,28 @@ jobs:
             echo "packages=${filters[*]}"
           } | tee -a "$GITHUB_OUTPUT"
 
-  # Checks that read the whole repository. They run for every change.
+  # Checks that read the whole repository. They run for every change. Lint and types use all
+  # CPUs of their machine, so the others have one of their own.
   checks:
     name: Checks
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-tests
-        with:
-          save-pnpm-store: "true"
+      - name: Format, lint and types
+        run: vpr check
+
+  other_checks:
+    name: Other Checks
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-tests
       - name: Check
         run: |
           .github/scripts/run-parallel.sh \
-            "Format, lint and types" "vpr check" \
             "Unused code" "vp run knip:check" \
             "Generated HTML preview assets" "vp run html-render:generate --check" \
             "Branding" "node scripts/check-branding.ts" \
@@ -119,6 +127,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
       - uses: ./.github/actions/setup-tests
         with:
+          save-pnpm-store: "true"
           electron: "true"
           chromium: "true"
       - name: Build desktop pipeline
@@ -328,7 +337,7 @@ jobs:
   # The one required check. A skipped job was not needed; anything else that did not pass fails it.
   CI:
     if: always()
-    needs: [changes, checks, build, packages, mobile, client, tasks_server, web, rust, server]
+    needs: [changes, checks, other_checks, build, packages, mobile, client, tasks_server, web, rust, server]
     runs-on: ubuntu-slim
     timeout-minutes: 1
     steps:
