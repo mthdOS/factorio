@@ -6,8 +6,8 @@ import {
   secretRequestReference,
   type PastedSecretSource,
   type SecretRequestSource,
-} from "@t3tools/client-runtime/secret-request";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+} from "@t3tools/client/secret-request";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { SecretProviderId } from "@t3tools/contracts/secretReference";

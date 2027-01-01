@@ -1,13 +1,10 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import {
   hostRequestObservedLabel,
   verifiedHostRequestCode,
   type HostRequestDecision,
-} from "@t3tools/client-runtime/relay";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/relay";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { RelayHostRequest } from "@t3tools/contracts/relay";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
@@ -16,7 +13,7 @@ import { Pressable, Text, View } from "react-native";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import * as Dialog from "../../components/ui/Dialog";
 import { useNowMinuteMs } from "../../lib/clock";
-import { formatRelativeTimeSentence, requestedAgo } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeSentence, requestedAgo } from "@t3tools/client/relative-time";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {
   decideManagedRelayHostRequestCommand,

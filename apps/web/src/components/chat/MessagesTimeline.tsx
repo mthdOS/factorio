@@ -1,12 +1,12 @@
 import { ProviderSignInTimelineRow } from "./ProviderSignInTimelineRow";
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
+import type { ProviderMentionSkill } from "@t3tools/client/providerSkills";
 import { readAloudController } from "../../speech/readAloud";
 import { setReadAloudRevealer } from "../../speech/readAloudHighlight";
 import { readAloudSourceAt } from "../../speech/readAloudHighlight";
 import { toastReadAloudError } from "./ReadAloudButton";
 import { T, useGT, useMessages, Var } from "gt-react";
-import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
-import type { ThreadRunSummary } from "@t3tools/client-runtime/state/models";
+import type { SideThreadOpenIntent } from "@t3tools/client/side-thread";
+import type { ThreadRunSummary } from "@t3tools/client/state/models";
 import {
   historyGapSeamsByRow,
   INITIAL_THREAD_HISTORY_AUTO_LOAD_STATE,
@@ -17,13 +17,13 @@ import {
   type ThreadHistoryAutoLoadState,
   type ThreadHistoryAutoLoadViewport,
   type ThreadHistoryGapSeam,
-} from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/threads";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
 import { AudioPreviewUnmountContext } from "../files/AudioPreview";
 import { ThreadFindTimelineContext } from "./ThreadFindProvider";
-import type { ProviderFailureAction } from "@t3tools/client-runtime/state/turn-item-presentation";
+import type { ProviderFailureAction } from "@t3tools/client/state/turn-item-presentation";
 import { MarkdownFindContext } from "./markdownFindContext";
 import { ChatCanvasTimelineContext } from "./ChatCanvasContext";
 import { WorkLogBlock, WorkLogRow } from "./WorkLog";
@@ -45,15 +45,15 @@ import {
   isTimelineMinimapTickInView,
   useTimelineMinimapTicks,
 } from "../../timelineMinimapDays/timelineMinimapDays";
-import { parseScopedThreadKey } from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey } from "@t3tools/client/environment";
 import {
   expandRunFold,
   INITIAL_RUN_FOLDS,
   runFoldsAfterLatestRunChange,
   toggleRunFold,
-} from "@t3tools/client-runtime/work-log/run-folds";
-import { resolveWorkGroupScrollAnchor } from "@t3tools/client-runtime/work-log/scroll-anchor";
-import type { WorkflowOpening } from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@t3tools/client/work-log/run-folds";
+import { resolveWorkGroupScrollAnchor } from "@t3tools/client/work-log/scroll-anchor";
+import type { WorkflowOpening } from "@t3tools/client/state/subagentRuntime";
 import { flushSync } from "react-dom";
 import { observeResize } from "~/lib/observeResize";
 import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
@@ -117,7 +117,7 @@ import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection
 import type { ShortcutMatchContext } from "~/keybindings";
 import { type AssistantCitationRequest } from "./AssistantCitationSource";
 import { useAssistantCitationTarget } from "./useAssistantCitationTarget";
-import { worktreeSetupAgentStarted } from "@t3tools/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import { resolveCitationPhase, type CitedHistory } from "./citationProcedure";
 import {
   resolveTimelineIsAtEnd,

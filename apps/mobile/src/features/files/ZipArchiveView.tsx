@@ -3,30 +3,30 @@ import {
   downloadWithRetry,
   filePreviewResponseSize,
   readFilePreviewSize,
-} from "@t3tools/client-runtime/file-preview";
+} from "@t3tools/client/file-preview";
 import { FilePasswordPrompt } from "./FilePasswordPrompt";
 import {
   markedTextEnglish,
   type MarkedText,
   errorDisplayMessage,
   Marked,
-} from "@t3tools/client-runtime/errors";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
+} from "@t3tools/client/errors";
+import { formatAttachmentSize } from "@t3tools/client/state/attachments";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,
   ARCHIVE_MAX_BYTES,
   boundedZip,
-} from "@t3tools/client-runtime/zip/bounded-zip";
-import { isZipError } from "@t3tools/client-runtime/zip/error";
-import { zipErrorText } from "@t3tools/client-runtime/zip/error-messages";
+} from "@t3tools/client/zip/bounded-zip";
+import { isZipError } from "@t3tools/client/zip/error";
+import { zipErrorText } from "@t3tools/client/zip/error-messages";
 import {
   buildZipTree,
   flattenZipTree,
   zipFolderLabel,
   type ZipEntry,
   type ZipTreeRow,
-} from "@t3tools/client-runtime/zip/tree";
+} from "@t3tools/client/zip/tree";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
 import {

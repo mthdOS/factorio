@@ -1,4 +1,4 @@
-import { fitImageAttachmentSize } from "@t3tools/client-runtime/image-attachment-size";
+import { fitImageAttachmentSize } from "@t3tools/client/image-attachment-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,

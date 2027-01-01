@@ -1,4 +1,4 @@
-import type { resolveUserMessageDelivery } from "@t3tools/client-runtime/user-message";
+import type { resolveUserMessageDelivery } from "@t3tools/client/user-message";
 import type { OrchestrationV2UserMessageInputIntent } from "@t3tools/contracts/orchestrationV2";
 import { mSource, msg } from "gt-react-native";
 

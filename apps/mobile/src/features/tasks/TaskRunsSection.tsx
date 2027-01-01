@@ -15,7 +15,7 @@ import * as Dialog from "../../components/ui/Dialog";
 import { Menu } from "../../components/ui/Menu";
 import { UpIcon } from "../../components/up-icons/UpIcon";
 import { cn } from "../../lib/cn";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { useServerConfigs } from "../../state/entities";
 import { useOpenThreadLink } from "../threads/useOpenThreadLink";
 import { modelSelectionLabel } from "../workers/modelLabel";

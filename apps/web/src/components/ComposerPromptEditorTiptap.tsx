@@ -3,10 +3,7 @@ import { useNativeFileDrag } from "../useNativeFileDrag";
 import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
 import { useAtomValue } from "@effect/atom-react";
 import { documentChipKindForFileName } from "~/pierre-icons";
-import {
-  isProviderSkillUserInvocable,
-  providerSkillHasFile,
-} from "@t3tools/client-runtime/providerSkills";
+import { isProviderSkillUserInvocable, providerSkillHasFile } from "@t3tools/client/providerSkills";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import {
   Extension,
@@ -81,19 +78,19 @@ import { preserveReadingPosition } from "~/lib/preserveReadingPosition";
 import {
   caretLineDirection,
   ComposerTextDirectionExtension,
-} from "@t3tools/client-runtime/composer-editor/text-direction";
+} from "@t3tools/client/composer-editor/text-direction";
 import {
   collapseShownMarkdownSource,
   ComposerMarkdownSourceExtension,
-} from "@t3tools/client-runtime/composer-editor/markdown-source";
+} from "@t3tools/client/composer-editor/markdown-source";
 import {
   inlineMarkdownUnitMarks,
   MARKDOWN_SOURCE_MARK,
-} from "@t3tools/client-runtime/composer-editor/rich-text";
+} from "@t3tools/client/composer-editor/rich-text";
 import {
   collectComposerPromptInlineTokens,
   selectionTouchesMentionBoundary,
-} from "@t3tools/client-runtime/composer-editor/mentions";
+} from "@t3tools/client/composer-editor/mentions";
 import {
   buildDocJson,
   ComposerBlockExtensions,
@@ -123,7 +120,7 @@ import {
   type RichDocMap,
   type RichRun,
   type SkillMeta,
-} from "@t3tools/client-runtime/composer-editor/rich-text-doc";
+} from "@t3tools/client/composer-editor/rich-text-doc";
 import {
   convertCodeFenceOnEnter,
   exitCodeBlockOnClosingFence,
@@ -131,15 +128,15 @@ import {
   indentCodeBlock,
   indentedNewlineInCodeBlock,
   selectionInOneCodeBlock,
-} from "@t3tools/client-runtime/composer-editor/code-block";
+} from "@t3tools/client/composer-editor/code-block";
 import {
   COMPOSER_UNDO_GROUP_DELAY,
   type ComposerChangeKind,
   groupUndoByChangeKind,
   markAsClipboardEdit,
   markAsCompositionReplace,
-} from "@t3tools/client-runtime/composer-editor/undo-grouping";
-import { collectInlineContextIds } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/undo-grouping";
+import { collectInlineContextIds } from "@t3tools/client/composer-editor/inline-context-references";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { isElementOfAnyWindow } from "~/lib/ownerWindow";
 import { isRichTextFormattingShortcut } from "~/keybindings";
@@ -160,8 +157,8 @@ import { HiddenThreadContext } from "./chat/backgroundThread";
 import {
   restoreComposerDraftEditorState,
   saveComposerDraftEditorState,
-} from "@t3tools/client-runtime/composer-editor/draft-history";
-import type { ComposerEditorMode } from "@t3tools/client-runtime/composer-editor/draft-history-cache";
+} from "@t3tools/client/composer-editor/draft-history";
+import type { ComposerEditorMode } from "@t3tools/client/composer-editor/draft-history-cache";
 import { ModelMentionChip, modelMentionKey, modelMentionKeysAtom } from "./chat/ModelMentionChip";
 import { useComposerRecipientChipNode } from "../composerRecipients/ComposerRecipientChip";
 import {
@@ -191,11 +188,11 @@ import {
   readPastedPlainText,
   readPastedComposerClipboard,
 } from "./composerInlineTokenPaste";
-import { didComposerSelectionChangeVisibly } from "@t3tools/client-runtime/composer-editor/selection";
+import { didComposerSelectionChangeVisibly } from "@t3tools/client/composer-editor/selection";
 import {
   captureComposerAttachmentInsertion,
   type ComposerAttachmentInsertion,
-} from "@t3tools/client-runtime/composer-editor/attachment-insertion";
+} from "@t3tools/client/composer-editor/attachment-insertion";
 import type { ComposerDraftContextRecords } from "./composerContextPresentation";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";
 

@@ -1,4 +1,4 @@
-import type { ReadAloudHighlight } from "@t3tools/client-runtime/read-aloud";
+import type { ReadAloudHighlight } from "@t3tools/client/read-aloud";
 import { fileLinkLabelParts } from "@t3tools/shared/fileLinks";
 import {
   readAloudFileParts,

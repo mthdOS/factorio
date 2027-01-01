@@ -1,9 +1,9 @@
 import { useNavigation, useRoute, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { EnvironmentId, ThreadId, type ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { DEFAULT_RUNTIME_MODE, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
-import { buildTraitsTriggerDisplay } from "@t3tools/client-runtime/model-traits";
+import { buildTraitsTriggerDisplay } from "@t3tools/client/model-traits";
 import { createAutosave } from "@t3tools/tasks-client/bots/botAutosave";
 import { isBotArchived } from "@t3tools/tasks-client/bots/bots";
 import { botWriteInput, DEFAULT_BOT_INSTRUCTIONS } from "@t3tools/tasks-client/bots/botForm";

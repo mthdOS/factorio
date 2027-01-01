@@ -1,4 +1,4 @@
-import { heldPullRequestListEntriesAtom } from "@t3tools/client-runtime/state/pull-requests";
+import { heldPullRequestListEntriesAtom } from "@t3tools/client/state/pull-requests";
 import {
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
@@ -6,25 +6,25 @@ import {
   rememberPullRequestHosts,
   resetPullRequestHosts,
   type PullRequestHostRead,
-} from "@t3tools/client-runtime/pull-request-list-merge";
+} from "@t3tools/client/pull-request-list-merge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import {
   applyPullRequestFilterChange,
   pullRequestMenuFilters,
-} from "@t3tools/client-runtime/pull-request-query";
-import { parsePullRequestReference } from "@t3tools/client-runtime/pull-request-link-input";
+} from "@t3tools/client/pull-request-query";
+import { parsePullRequestReference } from "@t3tools/client/pull-request-link-input";
 import { parsePullRequestAnchor } from "@t3tools/shared/pullRequestAnchor";
 import { Spinner } from "~/components/ui/spinner";
 import type { PullRequestSpeedActionResult } from "~/components/pullRequest/PullRequestSpeedActions";
 import { usePullRequestCloseBatch } from "~/components/pullRequest/usePullRequestActions";
 import { SidebarPointerSensor } from "~/components/Sidebar.pointer";
 import { resolveSidebarSweepKeys } from "~/components/Sidebar.logic";
-import { sortProjectsByGroupOrder } from "@t3tools/client-runtime/state/project-grouping";
+import { sortProjectsByGroupOrder } from "@t3tools/client/state/project-grouping";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
   PullRequestAction,

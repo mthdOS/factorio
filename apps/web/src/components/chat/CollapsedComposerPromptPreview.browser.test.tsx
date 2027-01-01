@@ -4,7 +4,7 @@ import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/baseSchem
 import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
 import { environmentContextRecord } from "@t3tools/shared/composerContextReferences";
 import { environmentContextReference } from "~/lib/composerContextRecords";
 import { composerContextRecordsFromDraft } from "../composerContextPresentation";

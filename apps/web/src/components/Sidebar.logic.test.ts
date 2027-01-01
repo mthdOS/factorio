@@ -1,10 +1,10 @@
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
-import { presentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadKey } from "@t3tools/client-runtime/state/entities";
+import { gtFallback } from "@t3tools/client/gtFallback";
+import { presentThreadShell } from "@t3tools/client/state/models";
+import { threadKey } from "@t3tools/client/state/entities";
 import {
   isThreadWorking as isSidebarThreadWorking,
   sortInboxThreadsByReturn,
-} from "@t3tools/client-runtime/state/thread-inbox";
+} from "@t3tools/client/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -12,7 +12,7 @@ import {
   hasUnseenCompletion,
   resolveThreadListStatus,
   shouldRecedeThreadListRow,
-} from "@t3tools/client-runtime/state/thread-status";
+} from "@t3tools/client/state/thread-status";
 import {
   shouldCreateNewThreadInCurrentProject,
   resolveScopedNewThreadProjectRef,
@@ -39,16 +39,13 @@ import {
   threadGroupDestinations,
   withoutRemovedCheckout,
 } from "./Sidebar.logic";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
 import {
   activeThreadSortKey,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@t3tools/client-runtime/state/thread-sort";
-import {
-  adjacentGroupMembers,
-  placePinnedGroups,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@t3tools/client/state/thread-sort";
+import { adjacentGroupMembers, placePinnedGroups } from "@t3tools/client/state/thread-groups";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 

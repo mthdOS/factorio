@@ -39,7 +39,7 @@ const mocks = vi.hoisted(() => ({
     ),
 }));
 
-vi.mock("@t3tools/client-runtime/state/runtime", async () => {
+vi.mock("@t3tools/client/state/runtime", async () => {
   const Effect = await import("effect/Effect");
   return {
     awaitAtomResult: (...args: ReadonlyArray<unknown>) =>

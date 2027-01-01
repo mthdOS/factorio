@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@t3tools/client-runtime/state/entities";
+import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client/environment";
+import { parseThreadKey, threadKey } from "@t3tools/client/state/entities";
 import {
   threadErrorText,
   threadFamilyRead,
   type ThreadSyncError,
   visibilityParentKey,
-} from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/threads";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ThreadFeedEntry } from "@t3tools/client-runtime/work-log/thread-feed";
+import type { ThreadFeedEntry } from "@t3tools/client/work-log/thread-feed";
 import type { MessageId } from "@t3tools/contracts/baseSchemas";
 
 // Longer than a turn takes to end once its last reply is done.

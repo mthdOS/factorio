@@ -107,7 +107,7 @@ const { selectAddedProjectInSidebar, useSidebarProjectScope } =
 const { useUiStateStore } = await import("../uiStateStore");
 const { useComposerDraftStore } = await import("../composerDraftStore");
 const { claimSidebarThreads } = await import("../product/sidebarThreadClaims");
-const { scopedThreadKey, scopeThreadRef } = await import("@t3tools/client-runtime/environment");
+const { scopedThreadKey, scopeThreadRef } = await import("@t3tools/client/environment");
 const { SIDEBAR_PROJECTS_OPEN_STORAGE_KEY, SidebarProjectsSection } =
   await import("./SidebarProjectsSection");
 const { SIDEBAR_THREADS_OPEN_STORAGE_KEY, SidebarThreadsSectionHeader, useSidebarThreadListShown } =

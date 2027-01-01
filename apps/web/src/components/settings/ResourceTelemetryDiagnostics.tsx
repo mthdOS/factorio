@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { ProcessSignalActions } from "./ProcessSignalActions";
 import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
 import type { BackgroundBooleanState } from "@t3tools/contracts/background";
@@ -32,10 +32,7 @@ import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { RegistryContext } from "@effect/atom-react";
 import { useContext, useRef, useState, type ReactNode } from "react";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import type { MessageResolver } from "../../i18n/messages";
 

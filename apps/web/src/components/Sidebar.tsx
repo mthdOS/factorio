@@ -29,17 +29,13 @@ import {
 } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import { restrictToFirstScrollableAncestor, restrictToVerticalAxis } from "@dnd-kit/modifiers";
-import {
-  canSnooze,
-  effectiveSnoozed,
-  threadWokeAt,
-} from "@t3tools/client-runtime/state/thread-settled";
+import { canSnooze, effectiveSnoozed, threadWokeAt } from "@t3tools/client/state/thread-settled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   inboxActiveOrder,
   isThreadWorking,
-} from "@t3tools/client-runtime/state/thread-inbox";
+} from "@t3tools/client/state/thread-inbox";
 import {
   createMemoizedSettledThreadSorter,
   deriveThreadListShelves,
@@ -49,12 +45,9 @@ import {
   canLeadThreadList,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
-} from "@t3tools/client-runtime/state/thread-list";
-import { activeSortKeys, sortSettledThreads } from "@t3tools/client-runtime/state/thread-sort";
-import {
-  pinnedThreadsByGroup,
-  threadGroupPinTargets,
-} from "@t3tools/client-runtime/state/thread-groups";
+} from "@t3tools/client/state/thread-list";
+import { activeSortKeys, sortSettledThreads } from "@t3tools/client/state/thread-sort";
+import { pinnedThreadsByGroup, threadGroupPinTargets } from "@t3tools/client/state/thread-groups";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -63,20 +56,17 @@ import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@t3tools/client/state/thread-search";
 import { foldSearchQuery, rankMessageMatches } from "@t3tools/shared/paletteSearch";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
-import {
-  threadRuntimeCanArchive,
-  type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/models";
+import { threadRuntimeCanArchive, type EnvironmentThreadShell } from "@t3tools/client/state/models";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@t3tools/client-runtime/environment";
-import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/environment";
+import { resolveListedAncestorThreadRef } from "@t3tools/client/state/threads";
 
 import { ChevronDownIcon, ListFilterIcon, PlusIcon, XIcon } from "lucide-react";
 import {
@@ -106,7 +96,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { isElectron } from "../env";
 import { groupIconColor } from "../projectIconColors";
 import {
@@ -126,7 +116,7 @@ import {
   pickableProjectGroups,
   projectDisplayNamesByKey,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
+} from "@t3tools/client/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
@@ -193,7 +183,7 @@ import {
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { canShareWithGuestAtom } from "./chat/guestShareAvailability";
 import { openGuestShareDialog } from "./chat/guestShareDialogState";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { threadCanStartHandoff } from "@t3tools/client/state/peerLinks";
 import { canMoveThreadWorkspace, openThreadWorkspaceDialog } from "../state/threadWorkspace";
 import { openThreadHandoffDialog, readCanMoveThreads } from "../state/threadHandoff";
 import {
@@ -279,7 +269,7 @@ import {
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { titleRegenerationToast } from "./threadTitleRegenerationToast";
 import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@t3tools/client/thread-reference";
 import { blockConfirmationShortcut, isInsideKeybindingCapture } from "../shortcuts/dispatcher";
 import { Button } from "./ui/button";
 import { SharedTooltipTrigger } from "./ui/shared-tooltip";

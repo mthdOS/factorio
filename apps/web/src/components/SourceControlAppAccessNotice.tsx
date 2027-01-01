@@ -2,7 +2,7 @@ import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 

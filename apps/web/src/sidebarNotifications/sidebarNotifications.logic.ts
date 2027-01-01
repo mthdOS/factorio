@@ -1,5 +1,5 @@
-import type { EnvironmentConnectionPresentation } from "@t3tools/client-runtime/connection";
-import { desktopTrackMismatchText } from "@t3tools/client-runtime/state/server";
+import type { EnvironmentConnectionPresentation } from "@t3tools/client/connection";
+import { desktopTrackMismatchText } from "@t3tools/client/state/server";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { DesktopUpdateState } from "@t3tools/contracts/ipc";
 import type { BackgroundNotice } from "@t3tools/contracts/server";

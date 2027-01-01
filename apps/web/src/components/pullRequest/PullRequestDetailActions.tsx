@@ -5,7 +5,7 @@ import type {
   PullRequestRef,
   PullRequestUpdateMethod,
 } from "@t3tools/contracts/pullRequest";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   CheckIcon,
   ChevronDownIcon,

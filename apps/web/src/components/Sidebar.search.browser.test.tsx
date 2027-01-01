@@ -22,7 +22,7 @@ vi.mock(import("../product/productEntry"), async () => ({
 vi.mock("~/environments/primary/auth", { spy: true });
 vi.mock("~/components/ThreadRouteView", () => ({ ThreadRouteView: () => null }));
 
-vi.mock("../../../../packages/client-runtime/src/connection/driver.ts", async (importOriginal) => {
+vi.mock("../../../../packages/client/src/connection/driver.ts", async (importOriginal) => {
   const [actual, { fakeDriver }, Layer] = await Promise.all([
     importOriginal<{ readonly ConnectionDriver: Context.Key<unknown, FakeDriver> }>(),
     import("../../test/fakeEnvironment"),

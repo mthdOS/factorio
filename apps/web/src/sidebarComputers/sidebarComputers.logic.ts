@@ -1,11 +1,11 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import {
   filterSidebarV2VisibleThreads,
   resolveThreadLastVisitedAt,
 } from "../components/Sidebar.logic";
-import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
+import { resolveThreadListStatus } from "@t3tools/client/state/thread-status";
 import type { RunCountGroup } from "../sidebarThreadRow/runCountBadge";
 import { THREAD_STATUS_LABELS } from "../sidebarThreadRow/ThreadStatusLabel";
 

@@ -10,7 +10,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
-import { sourceControlInstallHintText } from "../../../../packages/client-runtime/src/contractLabels.ts";
+import { sourceControlInstallHintText } from "../../../../packages/client/src/contractLabels.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";

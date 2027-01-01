@@ -1,4 +1,4 @@
-import type { AtomCommand } from "@t3tools/client-runtime/state/runtime";
+import type { AtomCommand } from "@t3tools/client/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,

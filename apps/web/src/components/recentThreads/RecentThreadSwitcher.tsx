@@ -1,15 +1,11 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import {
-  parseScopedThreadKey,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { threadKey } from "@t3tools/client-runtime/state/entities";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { threadSearchRecency } from "@t3tools/client-runtime/state/thread-search";
-import { threadWokeAt } from "@t3tools/client-runtime/state/thread-settled";
-import { resolveThreadActivityTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { movedThreadCopyKeys } from "@t3tools/client-runtime/state/threads";
+import { parseScopedThreadKey, scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
+import { threadKey } from "@t3tools/client/state/entities";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { threadSearchRecency } from "@t3tools/client/state/thread-search";
+import { threadWokeAt } from "@t3tools/client/state/thread-settled";
+import { resolveThreadActivityTimestamp } from "@t3tools/client/state/thread-sort";
+import { movedThreadCopyKeys } from "@t3tools/client/state/threads";
 import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
 import { isMacPlatform } from "@t3tools/shared/keybindings";
 import { threadRecentUse } from "@t3tools/shared/paletteSearch";

@@ -1,6 +1,6 @@
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import { createElement } from "react";
 import { create } from "react-test-renderer";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

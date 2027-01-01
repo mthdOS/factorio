@@ -1,4 +1,4 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { joinPath } from "@t3tools/shared/fileLinks";
 import {

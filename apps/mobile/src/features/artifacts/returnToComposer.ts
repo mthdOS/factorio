@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import { parseScopedThreadKey } from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey } from "@t3tools/client/environment";
 
 import { keepSidePanelClosedOnReturn } from "../side-panel/useReopenSidePanelOnReturn";
 import { useReturnToThread } from "../threads/thread-inspector-navigation";

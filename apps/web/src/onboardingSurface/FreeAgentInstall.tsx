@@ -1,12 +1,9 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { isProviderInstallActive } from "@t3tools/client-runtime/provider-install";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import { isProviderInstallActive } from "@t3tools/client/provider-install";
+import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

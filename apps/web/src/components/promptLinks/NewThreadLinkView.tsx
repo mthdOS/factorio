@@ -1,25 +1,19 @@
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
 import {
   canCreateProjectInEnvironment,
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryName,
   getCloneDirectoryPath,
-} from "@t3tools/client-runtime/operations/projects";
+} from "@t3tools/client/operations/projects";
 import {
   findPromptLinkProjects,
   findPromptLinkPullRequestThread,
   pickPromptLinkPullRequestThread,
   resolvePromptLinkModelSelection,
-} from "@t3tools/client-runtime/prompt-links";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/prompt-links";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   type NewThreadLink,

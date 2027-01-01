@@ -1,4 +1,4 @@
-import { pushHooksApprovalRows } from "@t3tools/client-runtime/state/thread-requests";
+import { pushHooksApprovalRows } from "@t3tools/client/state/thread-requests";
 import type { ProviderApprovalPushHooks } from "@t3tools/contracts/providerPolicy";
 import { useMessages } from "gt-react";
 

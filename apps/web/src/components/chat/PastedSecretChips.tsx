@@ -1,7 +1,4 @@
-import {
-  pastedSecretNameProblem,
-  secretRequestPrivacyNote,
-} from "@t3tools/client-runtime/secret-request";
+import { pastedSecretNameProblem, secretRequestPrivacyNote } from "@t3tools/client/secret-request";
 import type { SecretReference } from "@t3tools/contracts/secretReference";
 import { T, useGT, useMessages } from "gt-react";
 import {

@@ -1,11 +1,8 @@
 import { useMessages, msg } from "gt-react";
 
-import {
-  ConnectionBlockedError,
-  ConnectionTransientError,
-} from "@t3tools/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { ConnectionBlockedError, ConnectionTransientError } from "@t3tools/client/connection";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { RefObject } from "react";
@@ -52,7 +49,7 @@ import {
 import {
   collectInlineContextIds,
   formatInlineContextReference,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/inline-context-references";
 import { elementContextToPreviewAnnotation } from "../../lib/elementContext";
 import { orchestrationEnvironment } from "~/state/orchestration";
 import { pendingDraftWork } from "./pendingDraftWork";

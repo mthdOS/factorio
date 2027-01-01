@@ -8,14 +8,10 @@ import {
   workflowWithdrawal,
   type WorkflowBeat,
   type WorkflowRunNode,
-} from "@t3tools/client-runtime/workflows";
-import {
-  answeredAgo,
-  answeredByAgo,
-  answeredByYouAgo,
-} from "@t3tools/client-runtime/relative-time";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveLinkedThreadOpen } from "@t3tools/client-runtime/linked-thread";
+} from "@t3tools/client/workflows";
+import { answeredAgo, answeredByAgo, answeredByYouAgo } from "@t3tools/client/relative-time";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { resolveLinkedThreadOpen } from "@t3tools/client/linked-thread";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { WorkflowRunDetail } from "@t3tools/contracts/workflow";
@@ -23,7 +19,7 @@ import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { getMessages, useGT } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

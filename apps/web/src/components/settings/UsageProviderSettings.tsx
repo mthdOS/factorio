@@ -1,4 +1,4 @@
-import { usageSourceKindLabel } from "@t3tools/client-runtime/usage-sources";
+import { usageSourceKindLabel } from "@t3tools/client/usage-sources";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { UnifiedSettings } from "@t3tools/contracts/settings";
 import { T, useGT, useMessages, Var } from "gt-react";

@@ -1,4 +1,4 @@
-import { resolveQueuedEditExit } from "@t3tools/client-runtime/queued-run-edit";
+import { resolveQueuedEditExit } from "@t3tools/client/queued-run-edit";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
   ChatAttachment,
@@ -29,7 +29,7 @@ import {
   attachmentContextRecord,
   isSameComposerContextPayload,
 } from "../../lib/composerContextRecords";
-import { removeInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { removeInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
 
 export function isQueuedImageAttachment(
   attachment: ChatAttachment,

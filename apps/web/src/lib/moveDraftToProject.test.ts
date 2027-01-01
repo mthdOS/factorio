@@ -1,14 +1,10 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { pastedSecretReference } from "@t3tools/client-runtime/secret-request";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
+import { pastedSecretReference } from "@t3tools/client/secret-request";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/project-grouping";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { createModelSelection } from "@t3tools/shared/model";

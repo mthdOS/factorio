@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Schema from "effect/Schema";
 

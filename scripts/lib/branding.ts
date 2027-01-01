@@ -280,7 +280,7 @@ export const T3_MARKER =
  * "T3" alone as JSX text or a whole string in the clients and their shared data:
  * a tag, label or sample monogram the user sees.
  */
-const BARE_T3_FILE = /^(apps\/(web|mobile)\/src\/.+\.tsx?|packages\/client-runtime\/src\/.+\.ts)$/;
+const BARE_T3_FILE = /^(apps\/(web|mobile)\/src\/.+\.tsx?|packages\/client\/src\/.+\.ts)$/;
 const BARE_T3 = />\s*T3\s*<|(["'`])T3\1/;
 
 /** "T3" as a word anywhere in the clients' English catalogs ("Searched T3 tools"): all of it is UI copy. */
@@ -705,7 +705,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
   { path: "scripts/lib/public-config.ts", requires: ["applyUpcomputerEnvAliases("] },
   // Links that send users to a repository: stars, issues and help must reach ours.
   {
-    path: "packages/client-runtime/src/githubStarPrompt.ts",
+    path: "packages/client/src/githubStarPrompt.ts",
     requires: ["GITHUB_STAR_PROMPT_REPOSITORY = UPCOMPUTER_UPDATE_REPOSITORY"],
     forbids: ["pingdotgg/t3code"],
   },

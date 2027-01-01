@@ -16,7 +16,7 @@ concurrency:
 env:
   # The slowest packages outside the server and the web app: `Test Large Packages`
   # runs these and `Test` runs every other package, new ones included.
-  LARGE_TEST_PACKAGES: "@t3tools/mobile @t3tools/client-runtime @t3tools/tasks-server"
+  LARGE_TEST_PACKAGES: "@t3tools/mobile @t3tools/client @t3tools/tasks-server"
 
 jobs:
   # A pull request that changes only the website skips the product's build and

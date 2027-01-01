@@ -25,7 +25,7 @@ import {
   ToggleGroupItem,
 } from "../../../../../apps/web/src/components/ui/toggle-group.tsx";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { ProjectTile } from "../../ui/AgentTaskCard.tsx";
 import type { ScopedArtifact } from "../artifactData.ts";
 import { useArtifactProject } from "../artifactLists.ts";

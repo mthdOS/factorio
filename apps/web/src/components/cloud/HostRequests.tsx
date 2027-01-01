@@ -1,15 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import {
   hostRequestObservedLabel,
   verifiedHostRequestCode,
   type HostRequestDecision,
   managedRelaySessionAtom,
-} from "@t3tools/client-runtime/relay";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/relay";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { RelayHostRequest } from "@t3tools/contracts/relay";
 import { MonitorSmartphoneIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
@@ -20,11 +17,11 @@ import {
   useManagedRelayHostRequests,
   useHostRequestNotice,
 } from "../../cloud/managedRelayState";
-import { relayFailureReason } from "@t3tools/client-runtime/relay";
+import { relayFailureReason } from "@t3tools/client/relay";
 import { useClientSettings, useClientSettingsHydrated } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { ClerkUserProfileRow } from "../clerk/ClerkUserProfilePage";
 import { DialogWindow } from "../DialogWindow";
 import {

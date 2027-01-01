@@ -1,11 +1,11 @@
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   limitRecoveryOwnsSnooze,
   threadLimitNoticeResetAt,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@t3tools/client/state/thread-execution";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   CHATGPT_USAGE_LIMIT_CODE,

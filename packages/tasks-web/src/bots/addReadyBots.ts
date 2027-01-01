@@ -1,11 +1,8 @@
 import { useEffect, useEffectEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { scheduledTaskDefaultModel } from "@t3tools/client/scheduled-task-model";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { botWriteInput } from "@t3tools/tasks-client/bots/botForm";

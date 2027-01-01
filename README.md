@@ -115,7 +115,7 @@ worktrees, ports and test data.
 - `packages/contracts`: Shared Effect Schema contracts for provider events, the WebSocket
   protocol, settings and sessions.
 - `packages/shared`: Runtime utilities shared by server and clients.
-- `packages/client-runtime`: Client code shared by web and mobile.
+- `packages/client`: Client code shared by web and mobile.
 - `packages/effect-acp` and `packages/effect-codex-app-server`: Agent protocol clients.
 - `packages/provider-*`: Provider adapters.
 - `packages/source-control-*`: Git hosting integrations.

@@ -140,7 +140,7 @@ const TEST_CONFIG_PACKAGES = [
   "apps/mobile-nitro",
   "apps/server",
   "apps/web",
-  "packages/client-runtime",
+  "packages/client",
   "packages/tasks-web",
 ];
 
@@ -171,9 +171,9 @@ const RESTRICTED_IMPORT_PATHS = [
       "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
   },
   {
-    name: "@t3tools/client-runtime",
+    name: "@t3tools/client",
     message:
-      "Import from an explicit @t3tools/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @t3tools/client/* subpath. The package has no root export.",
   },
   {
     name: "@t3tools/contracts",
@@ -424,7 +424,7 @@ export const untranslatedCopy = {
     "apps/web/src/**",
     "apps/mobile/src/**",
     "apps/mobile-nitro/src/**",
-    "packages/client-runtime/src/**",
+    "packages/client/src/**",
   ],
   excludeFiles: [
     "**/*.{test,spec,story,bench}.{ts,tsx}",
@@ -432,7 +432,7 @@ export const untranslatedCopy = {
     "**/*.test-fixtures.ts",
     "**/{test-fixtures,*TestFixtures}.ts",
     "apps/mobile/src/features/development/**",
-    "packages/client-runtime/src/rpc/**",
+    "packages/client/src/rpc/**",
     // UpComputer: fixture states for UI captures and browser tests.
     "apps/web/src/uiStates/**",
   ],
@@ -982,13 +982,13 @@ export default defineConfig({
         rules: { "t3code/no-dom-test-environment": "error" },
       },
       {
-        files: ["packages/client-runtime/src/state/**", "apps/{web,mobile,desktop}/src/**"],
+        files: ["packages/client/src/state/**", "apps/{web,mobile,desktop}/src/**"],
         rules: { "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
         files: [
-          "packages/client-runtime/src/state/runtime.ts",
-          "packages/client-runtime/src/state/vcsAction.ts",
+          "packages/client/src/state/runtime.ts",
+          "packages/client/src/state/vcsAction.ts",
         ],
         rules: {
           "t3code/no-rpc-permission-bypass": [
@@ -1013,12 +1013,12 @@ export default defineConfig({
         rules: { "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: true }] },
       },
       {
-        files: ["packages/client-runtime/src/connection/outdatedHostUpdate.ts"],
+        files: ["packages/client/src/connection/outdatedHostUpdate.ts"],
         rules: { "t3code/no-rpc-permission-bypass": "off" },
       },
       {
         files: [
-          "packages/client-runtime/src/rpc/**",
+          "packages/client/src/rpc/**",
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
         ],
         rules: { "t3code/no-rpc-permission-bypass": "off" },
@@ -1084,8 +1084,8 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@t3tools/client-runtime",
-                    "@t3tools/client-runtime/*",
+                    "@t3tools/client",
+                    "@t3tools/client/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
@@ -1250,7 +1250,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @t3tools/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @t3tools/client/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",
@@ -1266,7 +1266,7 @@ export default defineConfig({
         // ESNext types allow APIs absent from Hermes; restrict shared client code, exempting Node tests.
         files: [
           "apps/mobile/src/**",
-          "packages/client-runtime/src/**",
+          "packages/client/src/**",
           "packages/contracts/src/**",
           "packages/shared/src/**",
         ],

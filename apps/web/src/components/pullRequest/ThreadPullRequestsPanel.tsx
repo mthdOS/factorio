@@ -1,4 +1,4 @@
-import { pullRequestInMergeQueue } from "@t3tools/client-runtime/state/pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
@@ -8,7 +8,7 @@ import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import {
   LINKED_PULL_REQUEST_SORTS,
   type LinkedPullRequestSort,
@@ -18,8 +18,8 @@ import {
   resolveThreadPullRequestChains,
   sortPullRequestListLines,
   visibleThreadPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@t3tools/client-runtime/thread-pull-request-compatibility";
+} from "@t3tools/client/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@t3tools/client/thread-pull-request-compatibility";
 import * as Schema from "effect/Schema";
 import {
   ArrowDownUpIcon,

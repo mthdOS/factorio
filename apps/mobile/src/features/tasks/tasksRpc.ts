@@ -1,11 +1,11 @@
-import { EnvironmentSupervisor } from "@t3tools/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentSupervisor } from "@t3tools/client/connection";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import {
   createCommandPermissions,
   createEnvironmentCommand,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { createTasksEnvironmentAccess } from "@t3tools/tasks-client/environmentAccess";
 import {

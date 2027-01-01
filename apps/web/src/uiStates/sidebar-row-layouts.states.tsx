@@ -2,7 +2,7 @@ import {
   resolveSidebarRowLayout,
   type SidebarRowLayout,
   type StoredSidebarRowLayout,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 import { GitRefName } from "@t3tools/contracts/baseSchemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { it, vi } from "vite-plus/test";

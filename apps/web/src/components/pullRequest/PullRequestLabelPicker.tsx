@@ -7,7 +7,7 @@ import { useState } from "react";
 
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   emptySelection,
   isSelected,
@@ -15,7 +15,7 @@ import {
   matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
-} from "@t3tools/client-runtime/pull-request-selection";
+} from "@t3tools/client/pull-request-selection";
 
 import { textDirection } from "~/textDirection";
 import { toastManager } from "../ui/toast";

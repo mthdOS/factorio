@@ -1,6 +1,6 @@
-import { promptLinkSourceControl } from "@t3tools/client-runtime/prompt-links";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { promptLinkSourceControl } from "@t3tools/client/prompt-links";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,

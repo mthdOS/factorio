@@ -1,7 +1,7 @@
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff-count";
 import { LegendList } from "@legendapp/list/react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { AppBar } from "../../components/ui/AppBar";

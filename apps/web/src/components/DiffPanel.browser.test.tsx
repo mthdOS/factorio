@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey } from "@t3tools/client/environment";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import {
   CheckpointRef,

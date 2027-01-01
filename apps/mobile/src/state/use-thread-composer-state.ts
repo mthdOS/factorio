@@ -1,5 +1,5 @@
 import { useComposerAttachmentActions } from "./use-composer-attachment-actions";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Effect from "effect/Effect";
 import * as Dialog from "../components/ui/Dialog";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
@@ -18,18 +18,18 @@ import {
 } from "@t3tools/contracts/providerPolicy";
 import { readEnvironmentScope } from "./session";
 import { useAtomValue } from "@effect/atom-react";
-import { compactBeforeSendTokens } from "@t3tools/client-runtime/state/context-window";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/shell";
+import { compactBeforeSendTokens } from "@t3tools/client/state/context-window";
+import { threadRuntimeIsActive } from "@t3tools/client/state/shell";
 import {
   runStopRequested,
   threadSteersDuringCompaction,
-} from "@t3tools/client-runtime/state/thread-workflows";
-import { resolvePendingHandoff } from "@t3tools/client-runtime/handoff";
+} from "@t3tools/client/state/thread-workflows";
+import { resolvePendingHandoff } from "@t3tools/client/handoff";
 import {
   announcedRun,
   isDetailBehindShell,
   offeredPromptSuggestion,
-} from "@t3tools/client-runtime/state/thread-activity-announcement";
+} from "@t3tools/client/state/thread-activity-announcement";
 import { orchestrationEnvironment } from "./orchestration";
 import { useEnvironmentQuery } from "./query";
 import {
@@ -42,20 +42,20 @@ import {
   deriveThreadActivityRun,
   deriveThreadStructureRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@t3tools/client/state/thread-execution";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
   type CodexFeedbackSubmission,
-} from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/threads";
 import {
   resolveThreadWorkingStartedAt,
   type ThreadStructure,
   type ThreadStructureVisibleTurnItem,
-} from "@t3tools/client-runtime/state/models";
-import { deriveThreadTitleSeed } from "@t3tools/client-runtime/operations";
+} from "@t3tools/client/state/models";
+import { deriveThreadTitleSeed } from "@t3tools/client/operations";
 import type { UpgradedLegacyContext } from "@t3tools/shared/composerContextLegacy";
 import { restoreAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
 import { trimMessageText } from "@t3tools/shared/model";
@@ -116,10 +116,10 @@ import {
   compactionBlocksSteering,
   resolveComposerDispatchMode,
   type ActiveTurnComposerAction,
-} from "@t3tools/client-runtime/state/composer-dispatch";
+} from "@t3tools/client/state/composer-dispatch";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { prepareTurnAttachments } from "../lib/attachmentUpload";
 import { DEFAULT_FOLLOW_UP_BEHAVIOR } from "../lib/followUpBehavior";
 import { mobilePreferencesAtom } from "./preferences";

@@ -8,7 +8,7 @@ const ROOTS = [
   "apps/web/src",
   "apps/mobile/src",
   "apps/mobile-nitro/src",
-  "packages/client-runtime/src",
+  "packages/client/src",
 ];
 const RULE = "no-untranslated-copy";
 // Split these one level deeper; they hold most of each app.

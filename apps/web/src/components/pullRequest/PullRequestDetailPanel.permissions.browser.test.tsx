@@ -1,7 +1,7 @@
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client-runtime/state/pull-requests";
-import { scopedProjectKey } from "@t3tools/client-runtime/environment";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client/state/pull-requests";
+import { scopedProjectKey } from "@t3tools/client/environment";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -28,7 +28,7 @@ const { command, executeQuery, newThread, permissions, prepareThread, reads, sho
   }),
 );
 
-vi.mock(import("@t3tools/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@t3tools/client/state/runtime"), async (original) => ({
   ...(await original()),
   executeAtomQuery: ((...args: unknown[]) => executeQuery(...args)) as never,
 }));

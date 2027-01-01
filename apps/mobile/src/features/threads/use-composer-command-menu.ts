@@ -1,4 +1,4 @@
-import { threadPullRequestKeyOf } from "@t3tools/client-runtime/thread-pull-requests";
+import { threadPullRequestKeyOf } from "@t3tools/client/thread-pull-requests";
 import * as Dialog from "../../components/ui/Dialog";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { COMPOSER_CONTEXT_MAX_RECORDS } from "@t3tools/contracts/composerContext";
@@ -10,10 +10,10 @@ import {
   matchComposerEnvironmentItems,
   matchComposerProjectItems,
   matchComposerThreadItems,
-} from "@t3tools/client-runtime/composerThreadItems";
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import type { ForkLatest } from "@t3tools/client-runtime/state/composer-dispatch";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+} from "@t3tools/client/composerThreadItems";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import type { ForkLatest } from "@t3tools/client/state/composer-dispatch";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
@@ -24,7 +24,7 @@ import {
   isInsideMarkdownCode,
   threadContextRecord,
 } from "@t3tools/shared/composerContextReferences";
-import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+import { pullRequestComposerContext } from "@t3tools/client/pull-request-agent-tasks";
 import {
   assistantCitationDraftWithinLimit,
   environmentComposerContext,
@@ -63,11 +63,11 @@ import {
   providerSkillSearchText,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@t3tools/client/providerSkills";
 import {
   formatComposerModelMention,
   rankComposerModelMentions,
-} from "@t3tools/client-runtime/composer-model-mentions";
+} from "@t3tools/client/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, useGT, useMessages } from "gt-react-native";
@@ -85,7 +85,7 @@ import type { ModelOption } from "../../lib/modelOptions";
 import type { MessageResolver } from "../../i18n/messages";
 import type { ComposerCommandItem } from "./ComposerCommandPopover";
 import { scoreSlashSkillQuery } from "./composerSlashSkillSearch";
-import { awaitAtomResult, settleAsyncResult } from "@t3tools/client-runtime/state/runtime";
+import { awaitAtomResult, settleAsyncResult } from "@t3tools/client/state/runtime";
 import * as Effect from "effect/Effect";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";

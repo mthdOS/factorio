@@ -1,4 +1,4 @@
-import { startSpeechSynthesis } from "@t3tools/client-runtime/voice-input";
+import { startSpeechSynthesis } from "@t3tools/client/voice-input";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts/readAloud";
 import { expect, it, vi } from "vite-plus/test";
@@ -54,7 +54,7 @@ vi.mock("../../state/preferences", () => ({ mobilePreferencesAtom: {} }));
 vi.mock("../../state/session", () => ({
   environmentSession: { preparedConnectionValueAtom: () => null },
 }));
-vi.mock("@t3tools/client-runtime/voice-input", () => ({
+vi.mock("@t3tools/client/voice-input", () => ({
   startSpeechSynthesis: vi.fn(() => ({ kind: "audio" })),
   getSpeechSynthesisTimings: vi.fn(() => ({ kind: "timings" })),
   getSpeechSynthesisModels: vi.fn((_prepared: unknown, provider: string) => ({

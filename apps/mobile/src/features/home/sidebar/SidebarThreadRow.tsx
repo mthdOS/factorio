@@ -1,13 +1,10 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
-import { canMarkThreadUnread } from "@t3tools/client-runtime/state/thread-selection";
-import { resolveThreadProjectIconStack } from "@t3tools/client-runtime/thread-project-icons";
-import type { SidebarRowLayout } from "@t3tools/client-runtime/thread-row-layout";
-import { threadChipCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { isScratchProject } from "@t3tools/client/state/projects";
+import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
+import { canMarkThreadUnread } from "@t3tools/client/state/thread-selection";
+import { resolveThreadProjectIconStack } from "@t3tools/client/thread-project-icons";
+import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
+import { threadChipCopyTarget } from "@t3tools/client/thread-reference";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
@@ -64,7 +61,7 @@ import {
   resolveThreadListProviderStack,
   resolveThreadListSnoozeMenuSelection,
   resolveThreadListSnoozePresets,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 import {
   canTurnThreadIntoProject,
   turnThreadIntoProject,

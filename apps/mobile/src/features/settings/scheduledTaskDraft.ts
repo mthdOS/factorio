@@ -20,7 +20,7 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
+} from "@t3tools/client/scheduled-task-webhook";
 
 export type ScheduleDraft = WebhookDedupeDraft & {
   readonly mode: "fixed_time" | "once" | "interval" | "webhook";

@@ -2,9 +2,9 @@ import {
   environmentWriteFailure,
   type MatrixEnvironment,
   writeToEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
-import { scopedSwitch, type SwitchTarget } from "@t3tools/client-runtime/scoped-switch";
-import type { AtomCommandResult } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/environment-matrix";
+import { scopedSwitch, type SwitchTarget } from "@t3tools/client/scoped-switch";
+import type { AtomCommandResult } from "@t3tools/client/state/runtime";
 import { useMessages } from "gt-react-native";
 import { useState } from "react";
 

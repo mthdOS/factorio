@@ -1,16 +1,16 @@
 import { useParams } from "@tanstack/react-router";
-import { scopedProjectKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
+import { scopedProjectKey, scopeProjectRef } from "@t3tools/client/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import {
   projectCloneDisplayName,
   type ProjectCloneSnapshot,
 } from "@t3tools/contracts/projectClone";
-import { projectCloneProgressSummary } from "@t3tools/client-runtime/contract-labels";
+import { projectCloneProgressSummary } from "@t3tools/client/contract-labels";
 import { useEffect, useRef } from "react";
 import { getMessages, useLocale, useMessages, msg } from "gt-react";
 

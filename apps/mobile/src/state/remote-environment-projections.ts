@@ -1,8 +1,5 @@
-import type {
-  EnvironmentPresentation,
-  PreparedConnection,
-} from "@t3tools/client-runtime/connection";
-import { connectionCatalogDisplayUrl } from "@t3tools/client-runtime/connection";
+import type { EnvironmentPresentation, PreparedConnection } from "@t3tools/client/connection";
+import { connectionCatalogDisplayUrl } from "@t3tools/client/connection";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Option from "effect/Option";

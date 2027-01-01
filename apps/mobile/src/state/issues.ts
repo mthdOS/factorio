@@ -4,7 +4,7 @@ import {
   createMergedIssueListAtoms,
   type IssueCandidatesTarget,
   type IssueListTarget,
-} from "@t3tools/client-runtime/state/issues";
+} from "@t3tools/client/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react-native";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";

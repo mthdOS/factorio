@@ -1,13 +1,13 @@
-import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import type { RuntimeSubagent } from "@t3tools/client-runtime/state/subagentRuntime";
+import type { ThreadStructure } from "@t3tools/client/state/models";
+import type { RuntimeSubagent } from "@t3tools/client/state/subagentRuntime";
 import {
   isSubagentShellActive,
   resolveOverviewSubagentStopTarget,
   resolveShellReconciledSubagentTiming,
   type OverviewSubagentStopTarget,
   type SubagentShellTimingSource,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { resolveActiveThreadRun } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@t3tools/client/state/thread-subagents";
+import { resolveActiveThreadRun } from "@t3tools/client/state/thread-workflows";
 import type { NodeId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   isOrchestrationV2WorkActive,

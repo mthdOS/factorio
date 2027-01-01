@@ -1,15 +1,15 @@
-import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import {
   setPendingUserInputCustomAnswer,
   type PendingUserInputDraftAnswer,
   type PendingUserInputQuestion,
-} from "@t3tools/client-runtime/state/pending-user-input";
+} from "@t3tools/client/state/pending-user-input";
 import {
   onThreadRequestsResolved,
   pruneResolvedUserInputDrafts,
   resolvedQuestionDraftKeys,
   userInputDraftKey,
-} from "@t3tools/client-runtime/state/thread-requests";
+} from "@t3tools/client/state/thread-requests";
 import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chatAttachment";
 import type { ThreadContextRecord } from "@t3tools/contracts/composerContext";

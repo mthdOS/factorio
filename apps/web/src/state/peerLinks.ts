@@ -4,12 +4,9 @@ import {
   linkedEnvironmentName,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@t3tools/client-runtime/link-request";
-import { linkBackOffer, type LinkBackOffer } from "@t3tools/client-runtime/link-batch";
-import {
-  createPeerLinkEnvironmentAtoms,
-  linkThroughRoutes,
-} from "@t3tools/client-runtime/state/peerLinks";
+} from "@t3tools/client/link-request";
+import { linkBackOffer, type LinkBackOffer } from "@t3tools/client/link-batch";
+import { createPeerLinkEnvironmentAtoms, linkThroughRoutes } from "@t3tools/client/state/peerLinks";
 import { AuthAccessReadScope, AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";

@@ -4,11 +4,11 @@ import {
   environmentAccessLists,
   isTailscaleHttpsEndpoint,
   selectPairingEndpoint,
-} from "@t3tools/client-runtime/environment-access";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+} from "@t3tools/client/environment-access";
+import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence } from "@t3tools/client/errors";
 import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { Fragment, type ReactNode, useState } from "react";
@@ -26,12 +26,12 @@ import type { DesktopServerExposureState, DesktopWslState } from "@t3tools/contr
 import { allowsPreviewTunnel, isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
 import type { AdvertisedEndpoint } from "@t3tools/contracts/remoteAccess";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
+import { orderPinnedEnvironmentsFirst } from "@t3tools/client/state/presentation";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { isPinnedSectionBoundary } from "../../hooks/useEnvironmentPin";

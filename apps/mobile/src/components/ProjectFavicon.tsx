@@ -4,7 +4,7 @@ import { AppText } from "./ui/AppText";
 import { Image } from "expo-image";
 import { memo, useLayoutEffect, useMemo, useState } from "react";
 import { View } from "react-native";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentProject } from "@t3tools/client/state/models";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProjectIconOverride } from "@t3tools/contracts/project";
 import {

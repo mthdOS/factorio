@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { msg, useGT, useMessages } from "gt-react";
 

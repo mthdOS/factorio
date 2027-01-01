@@ -1,4 +1,4 @@
-import type { ChildThreadApproval } from "@t3tools/client-runtime/state/thread-requests";
+import type { ChildThreadApproval } from "@t3tools/client/state/thread-requests";
 import { EnvironmentId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

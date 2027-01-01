@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
@@ -6,19 +6,16 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
-import {
-  deriveAvailableInstanceId,
-  deriveInstanceId,
-} from "@t3tools/client-runtime/provider-instance-ids";
-import { acpRegistryAgentConfig } from "@t3tools/client-runtime/acp-agents";
+import { deriveAvailableInstanceId, deriveInstanceId } from "@t3tools/client/provider-instance-ids";
+import { acpRegistryAgentConfig } from "@t3tools/client/acp-agents";
 import {
   NEW_PROVIDER_DEFINITIONS,
   newProviderInstance,
   newProviderInstanceId,
   newProviderInstanceIdProblem,
   takenProviderInstanceIds,
-} from "@t3tools/client-runtime/new-provider";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/new-provider";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
@@ -36,7 +33,7 @@ import {
 } from "../../hooks/useSettings";
 
 import { cn } from "../../lib/utils";
-import { managedInstanceLocks } from "@t3tools/client-runtime/provider-instance-settings";
+import { managedInstanceLocks } from "@t3tools/client/provider-instance-settings";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { Button } from "../ui/button";
@@ -50,7 +47,7 @@ import { providerClients } from "./providerDriverMeta";
 import { ProviderAccentColorPicker } from "./ProviderAccentColorPicker";
 import { SettingsGroup } from "./SettingsGroup";
 import { SettingsRow } from "./settingsLayout";
-import { deriveProviderSettingsFields } from "@t3tools/client-runtime/provider-settings-form";
+import { deriveProviderSettingsFields } from "@t3tools/client/provider-settings-form";
 import { ProviderSettingsForm } from "./ProviderSettingsForm";
 import { WizardPanel, WizardPopup, WizardHeader, WizardFooter } from "../ui/wizard";
 import {

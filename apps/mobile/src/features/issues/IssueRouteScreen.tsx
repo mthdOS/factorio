@@ -1,10 +1,10 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { issueEventSentence } from "@t3tools/client-runtime/issue-presentation";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { createIssueCommentPager } from "@t3tools/client-runtime/state/issues";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
-import { workflowRunsAboutIssue } from "@t3tools/client-runtime/workflows";
+import { issueEventSentence } from "@t3tools/client/issue-presentation";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { createIssueCommentPager } from "@t3tools/client/state/issues";
+import { visibleLinkedThreads } from "@t3tools/client/state/threads";
+import { workflowRunsAboutIssue } from "@t3tools/client/workflows";
 import type {
   IssueComment,
   IssueCommentAudience,
@@ -36,11 +36,7 @@ import { ScreenContent } from "../../components/ui/ScreenContent";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
 import { useComposerBottomInset } from "../../components/ComposerSurface";
 import { ANDROID_READING_MAX_WIDTH, CHAT_CONTENT_MAX_WIDTH } from "../../lib/layout";
-import {
-  closedAgo,
-  formatCompactRelativeTime,
-  openedAgo,
-} from "@t3tools/client-runtime/relative-time";
+import { closedAgo, formatCompactRelativeTime, openedAgo } from "@t3tools/client/relative-time";
 import { deriveBottomControlInsets, type NativeLayoutMetrics } from "../../lib/reserved-regions";
 import { NativeLayoutObserver } from "../../native/NativeLayoutObserver";
 import { useOpenThread } from "../threads/thread-inspector-navigation";

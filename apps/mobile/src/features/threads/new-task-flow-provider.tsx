@@ -1,6 +1,6 @@
 import { ActiveNewTaskContext, ActiveNewTaskEnvironmentContext } from "../../state/active-new-task";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { orderPinnedEnvironmentsFirst } from "@t3tools/client/state/presentation";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { mSource, msg, useMessages } from "gt-react-native";
 import { resolveNewThreadModelSelection } from "@t3tools/shared/usageLimits";
 import { normalizeSelectionOptions, trimMessageText } from "@t3tools/shared/model";
@@ -73,13 +73,10 @@ import {
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
 } from "../../state/use-remote-environment-registry";
-import { availableScratchWorkspaceRoot } from "@t3tools/client-runtime/operations/projects";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { readRefExists, type VcsRef } from "@t3tools/client-runtime/state/vcs";
+import { availableScratchWorkspaceRoot } from "@t3tools/client/operations/projects";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { EnvironmentProject } from "@t3tools/client/state/shell";
+import { readRefExists, type VcsRef } from "@t3tools/client/state/vcs";
 import {
   buildHomeProjectScopes,
   sortHomeProjectScopes,
@@ -115,7 +112,7 @@ import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
   type WorktreeRepositorySelection,
-} from "@t3tools/client-runtime/state/thread-repositories";
+} from "@t3tools/client/state/thread-repositories";
 
 type WorkspaceMode = "local" | "worktree";
 

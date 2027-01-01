@@ -12,8 +12,8 @@ import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 
 import { persistClientSettingsUpdate, useClientSettings } from "../../hooks/useSettings";
-import { derivePhysicalProjectKey } from "@t3tools/client-runtime/state/project-grouping";
-import { SCRATCH_PROJECT_TITLE } from "@t3tools/client-runtime/state/scratch-project-title";
+import { derivePhysicalProjectKey } from "@t3tools/client/state/project-grouping";
+import { SCRATCH_PROJECT_TITLE } from "@t3tools/client/state/scratch-project-title";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,

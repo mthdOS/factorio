@@ -33,7 +33,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import {
   alternateComposerDispatchAction,
   resolveComposerDispatchMode,
-} from "@t3tools/client-runtime/state/composer-dispatch";
+} from "@t3tools/client/state/composer-dispatch";
 
 interface PendingActionState {
   questionIndex: number;

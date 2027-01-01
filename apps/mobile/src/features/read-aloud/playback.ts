@@ -4,8 +4,8 @@ import {
   createReadAloudController,
   type SpeechPlayback,
   type SpokenWord,
-} from "@t3tools/client-runtime/read-aloud";
-import { speakSpeechMath } from "@t3tools/client-runtime/voice-input";
+} from "@t3tools/client/read-aloud";
+import { speakSpeechMath } from "@t3tools/client/voice-input";
 import { markdownMathRanges } from "@t3tools/shared/markdownMath";
 import { spokenWordAt, type SpeakMath } from "@t3tools/shared/read-aloud";
 import { getLocale, getMessages } from "gt-react-native";

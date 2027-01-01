@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { subagentCardDetail } from "@t3tools/client-runtime/state/subagent-display";
-import { presentPendingBackgroundWork } from "@t3tools/client-runtime/state/thread-execution";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { subagentCardDetail } from "@t3tools/client/state/subagent-display";
+import { presentPendingBackgroundWork } from "@t3tools/client/state/thread-execution";
 import {
   subagentThreadTarget,
   type SubagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { pullRequestAuthorPriority } from "@t3tools/client-runtime/thread-pull-requests";
-import { commandDisplayText } from "@t3tools/client-runtime/work-log/command-label";
+} from "@t3tools/client/state/thread-subagents";
+import { pullRequestAuthorPriority } from "@t3tools/client/thread-pull-requests";
+import { commandDisplayText } from "@t3tools/client/work-log/command-label";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import {

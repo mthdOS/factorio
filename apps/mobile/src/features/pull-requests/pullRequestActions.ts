@@ -1,11 +1,11 @@
 import {
   allowedPullRequestMergeMethods,
   type PullRequestActionSubject,
-} from "@t3tools/client-runtime/pull-request-actions";
+} from "@t3tools/client/pull-request-actions";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/source-control-clients";
 import type { PullRequestAction, PullRequestMergeMethod } from "@t3tools/contracts/pullRequest";
 import type { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
 import { mSource, msg, select } from "gt-react-native";

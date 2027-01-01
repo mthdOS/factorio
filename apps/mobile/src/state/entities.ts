@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deriveReportedModelSelection } from "@t3tools/client-runtime/state/thread-execution";
+import { deriveReportedModelSelection } from "@t3tools/client/state/thread-execution";
 
 import { appAtomRegistry } from "./atom-registry";
 import type {
   EnvironmentProject,
   EnvironmentThread,
   EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/state/shell";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
 import { allowsPreviewTunnel } from "@t3tools/contracts/managedPolicy";
 import type { ServerConfig } from "@t3tools/contracts/server";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { quietThreadShellList } from "@t3tools/client-runtime/state/threads";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { quietThreadShellList } from "@t3tools/client/state/threads";
 import {
   guessThreadLinkRef,
   hasThreadLinks,

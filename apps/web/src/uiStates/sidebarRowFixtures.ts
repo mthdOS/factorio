@@ -1,5 +1,5 @@
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { presentThreadShell, type EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
+import { presentThreadShell, type EnvironmentProject } from "@t3tools/client/state/shell";
 import {
   CommandId,
   EnvironmentId,

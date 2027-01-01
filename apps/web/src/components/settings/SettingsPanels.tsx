@@ -1,5 +1,5 @@
-import { scopedIdleCompaction } from "@t3tools/client-runtime/provider-advanced";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { scopedIdleCompaction } from "@t3tools/client/provider-advanced";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
@@ -34,10 +34,7 @@ import {
   type ResponseStreamingMode,
   type QuitConfirmationMode,
 } from "@t3tools/contracts/settings";
-import {
-  managedUpdatesDenial,
-  managedUpdatesMessage,
-} from "@t3tools/client-runtime/contract-labels";
+import { managedUpdatesDenial, managedUpdatesMessage } from "@t3tools/client/contract-labels";
 import { desktopDownloadPage, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
 import { createModelSelection, pickModelSelection } from "@t3tools/shared/model";
 import { resolvePastedPath } from "@t3tools/shared/path";
@@ -140,7 +137,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { isProductFeatureShown } from "../../product/productFlags";
 import { showsAutoSettleSettings } from "../../product/autoSettleSettings";

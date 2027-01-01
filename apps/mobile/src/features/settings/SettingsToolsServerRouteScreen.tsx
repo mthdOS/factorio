@@ -3,7 +3,7 @@ import {
   matrixStateLabel,
   needsAttention,
   sortMatrixEnvironments,
-} from "@t3tools/client-runtime/environment-matrix";
+} from "@t3tools/client/environment-matrix";
 import {
   addCopiedServer,
   addsWithoutForm,
@@ -29,7 +29,7 @@ import {
   type ToolRow,
   type ToolsEnvironment,
   writeToolAction,
-} from "@t3tools/client-runtime/tools-matrix";
+} from "@t3tools/client/tools-matrix";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";

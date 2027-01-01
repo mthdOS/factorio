@@ -1,4 +1,4 @@
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
 import { useMessages, T, Var, msg, useGT, useLocale } from "gt-react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

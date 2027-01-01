@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { type M, msg, T, useGT, useMessages, type Msg } from "gt-react";
 import { useId, useRef, useState } from "react";

@@ -1,4 +1,4 @@
-import { languageSearchTerms } from "@t3tools/client-runtime/locales";
+import { languageSearchTerms } from "@t3tools/client/locales";
 import { foldSearchQuery, rankSearchItems, scoreSearchTerms } from "@t3tools/shared/paletteSearch";
 import { mSource, msg, type Msg } from "gt-react-native";
 

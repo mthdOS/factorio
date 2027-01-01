@@ -1,11 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, usePreventRemove, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { threadErrorText } from "@t3tools/client-runtime/state/threads";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { threadErrorText } from "@t3tools/client/state/threads";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ThreadGuestShare } from "@t3tools/contracts/guestShare";
 import { msg, T, useGT, useMessages } from "gt-react-native";

@@ -2,7 +2,7 @@ import {
   ManagedRelay,
   type ManagedRelaySession,
   ManagedRelaySessionError,
-} from "@t3tools/client-runtime/relay";
+} from "@t3tools/client/relay";
 import type { RelayDeviceRegistrationRequest } from "@t3tools/contracts/relay";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";

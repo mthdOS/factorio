@@ -1,6 +1,6 @@
-import { CloudEnvironmentLinkError } from "@t3tools/client-runtime/cloud-link";
-import { EnvironmentRegistry } from "@t3tools/client-runtime/connection";
-import { request, runStream } from "@t3tools/client-runtime/rpc";
+import { CloudEnvironmentLinkError } from "@t3tools/client/cloud-link";
+import { EnvironmentRegistry } from "@t3tools/client/connection";
+import { request, runStream } from "@t3tools/client/rpc";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Effect from "effect/Effect";

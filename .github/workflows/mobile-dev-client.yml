@@ -20,7 +20,7 @@ on:
       - apps/mobile/**
       - apps/mobile-nitro/**
       - native/libghostty-vt/**
-      - packages/client-runtime/**
+      - packages/client/**
       - packages/contracts/**
       - packages/shared/**
       - assets/**

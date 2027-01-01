@@ -1,4 +1,4 @@
-import { translatableError, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { translatableError, thrownErrorMessage } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   type DeviceHostSummary,

@@ -1,8 +1,4 @@
-import {
-  markedTextEnglish,
-  type MarkedText,
-  thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
+import { markedTextEnglish, type MarkedText, thrownErrorMessage } from "@t3tools/client/errors";
 import type { AuthBrowserSessionResult, AuthSessionState } from "@t3tools/contracts/auth";
 import {
   EnvironmentHttpCommonError,

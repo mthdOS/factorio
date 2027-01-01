@@ -1,7 +1,4 @@
-import type {
-  EnvironmentProject,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/models";
+import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/models";
 import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2ShellThreadStatus } from "@t3tools/contracts/orchestrationV2";
 import { msg } from "gt-react";

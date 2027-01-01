@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPresentation } from "@t3tools/client-runtime/connection";
+import type { EnvironmentConnectionPresentation } from "@t3tools/client/connection";
 import type { HostPowerSnapshot } from "@t3tools/contracts/background";
 import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import {

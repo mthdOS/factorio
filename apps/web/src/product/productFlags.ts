@@ -1,4 +1,4 @@
-import { resolveThreadReferenceCopyTarget } from "@t3tools/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@t3tools/client/thread-reference";
 import {
   isProductKeybindingCommandShown,
   isProductRightPanelSurfaceShown,

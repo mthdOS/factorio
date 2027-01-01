@@ -1,5 +1,5 @@
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client-runtime/state/peerLinks";
+import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client/state/peerLinks";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Atom from "effect/reactivity/Atom";
 

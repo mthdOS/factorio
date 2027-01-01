@@ -1,6 +1,6 @@
 import { cn } from "../../lib/cn";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace-context";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import Animated from "react-native-reanimated";
 import { PR_ROW_LAYOUT } from "./pullRequestAnimations";

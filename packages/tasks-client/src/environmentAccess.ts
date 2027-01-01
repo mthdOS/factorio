@@ -1,7 +1,7 @@
 import { TASKS_RPC_METHODS } from "@t3tools/tasks-contracts/v1";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { describeError } from "@t3tools/client-runtime/errors";
-import { EnvironmentRpcUnavailableError, isRpcClientError } from "@t3tools/client-runtime/rpc";
+import { describeError } from "@t3tools/client/errors";
+import { EnvironmentRpcUnavailableError, isRpcClientError } from "@t3tools/client/rpc";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import * as Schema from "effect/Schema";
 

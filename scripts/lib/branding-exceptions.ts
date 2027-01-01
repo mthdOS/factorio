@@ -86,7 +86,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "The launchd label the background service is installed under (bootService.ts).",
   },
   {
-    path: "packages/client-runtime/src/appStore.ts",
+    path: "packages/client/src/appStore.ts",
     line: /PLAY_STORE_PAGE/,
     reason:
       "T3 Code's store listing, which the `appStores` product flag keeps the phone from opening.",
@@ -418,7 +418,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   },
   { path: "apps/web/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
   { path: "apps/mobile/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
-  { path: "packages/client-runtime/src/relay/", line: /T3 Chat/, reason: T3_CHAT },
+  { path: "packages/client/src/relay/", line: /T3 Chat/, reason: T3_CHAT },
   { path: "infra/relay/src/t3chat/", line: /T3 Chat/, reason: T3_CHAT },
   { path: "infra/relay/src/worker.ts", line: /"https:\/\/t3\.chat"/, reason: T3_CHAT },
   {

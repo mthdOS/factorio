@@ -3,11 +3,11 @@ import {
   canEditPullRequestChangeRequest,
   canEditPullRequestComment,
   canEditPullRequestMaintainerEdits,
-} from "@t3tools/client-runtime/pull-request-editing";
+} from "@t3tools/client/pull-request-editing";
 import {
   canReactPullRequestComment,
   canReactPullRequestDescription,
-} from "@t3tools/client-runtime/pull-request-reactions";
+} from "@t3tools/client/pull-request-reactions";
 import type { PullRequestComment, PullRequestDetail } from "@t3tools/contracts/pullRequest";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { composerPullRequests } from "../../state/pull-requests";

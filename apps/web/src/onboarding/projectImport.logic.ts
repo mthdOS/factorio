@@ -1,7 +1,7 @@
 import {
   findProjectByPath,
   normalizeProjectPathForComparison,
-} from "@t3tools/client-runtime/state/projects";
+} from "@t3tools/client/state/projects";
 import type { AgentSessionProjectCandidate } from "@t3tools/contracts/agentSessions";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 

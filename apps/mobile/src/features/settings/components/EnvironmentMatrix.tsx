@@ -8,7 +8,7 @@ import {
   type MatrixState,
   matrixState,
   matrixStateLabel,
-} from "@t3tools/client-runtime/environment-matrix";
+} from "@t3tools/client/environment-matrix";
 import { type Msg, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { useWindowDimensions, View } from "react-native";

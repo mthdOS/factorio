@@ -14,7 +14,7 @@ import type {
   TaskAutomationUpsertInput,
   TaskChange,
 } from "@t3tools/tasks-contracts/v1";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence } from "@t3tools/client/errors";
 
 import type { TasksWebRpcClient } from "../rpc/index.ts";
 import { reuseRows } from "../state/recent.ts";

@@ -3,7 +3,7 @@ import type {
   SidebarRowLayout,
   SidebarRowLine,
   SidebarRowToken,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 
 import { useIssuesShown } from "../issuesSetting/issuesShown";
 import { useSubagentsShown } from "../subagentsSetting/subagentsShown";

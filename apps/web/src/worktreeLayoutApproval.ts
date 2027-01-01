@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
+import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthFilesystemReadScope, AuthTerminalOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type { WorktreeLayoutCommand } from "@t3tools/contracts/workspaceFolders";

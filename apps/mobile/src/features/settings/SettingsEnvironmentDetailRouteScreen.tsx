@@ -1,7 +1,7 @@
-import { providerStatusText } from "@t3tools/client-runtime/provider-status-text";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { isProviderCheckPending } from "@t3tools/client-runtime/state/provider-instance-display";
-import { serverUpdateFailureText, splitMoreInfoLink } from "@t3tools/client-runtime/state/server";
+import { providerStatusText } from "@t3tools/client/provider-status-text";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
+import { serverUpdateFailureText, splitMoreInfoLink } from "@t3tools/client/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -9,8 +9,8 @@ import { useNavigation, type StaticScreenProps } from "@react-navigation/native"
 import { AuthProvidersManageScope, AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@t3tools/client-runtime/contract-labels";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { managedUpdatesDenial } from "@t3tools/client/contract-labels";
 import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";

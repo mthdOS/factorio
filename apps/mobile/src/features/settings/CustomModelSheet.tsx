@@ -18,7 +18,7 @@ import {
   withOption,
   withOptionPreset,
   withoutOption,
-} from "@t3tools/client-runtime/custom-model-editor";
+} from "@t3tools/client/custom-model-editor";
 import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import type { ServerProviderModel } from "@t3tools/contracts/server";
 import type { CustomModelDefinition } from "@t3tools/shared/model";

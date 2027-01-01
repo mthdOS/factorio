@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { videoMimeType } from "@t3tools/shared/video";
 import { T, useGT, useMessages } from "gt-react-native";
 import { Modal, Pressable, View } from "react-native";

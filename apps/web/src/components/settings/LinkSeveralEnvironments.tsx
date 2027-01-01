@@ -6,8 +6,8 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@t3tools/client-runtime/link-batch";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/link-batch";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Result from "effect/Result";

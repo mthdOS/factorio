@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@t3tools/client-runtime/device/hub-access";
-import { isMarked } from "@t3tools/client-runtime/errors";
+import type { DeviceHubAccess } from "@t3tools/client/device/hub-access";
+import { isMarked } from "@t3tools/client/errors";
 import type { DevicePlatform } from "@t3tools/contracts/device";
 import type { PlatformOSType } from "react-native";
 

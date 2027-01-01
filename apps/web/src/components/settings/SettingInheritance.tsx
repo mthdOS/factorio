@@ -1,4 +1,4 @@
-import { idleCompactionModeLabel } from "@t3tools/client-runtime/contract-labels";
+import { idleCompactionModeLabel } from "@t3tools/client/contract-labels";
 import type { WorktreeSubmodules } from "@t3tools/contracts/environment";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import {

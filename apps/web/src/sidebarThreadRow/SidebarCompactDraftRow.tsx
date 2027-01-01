@@ -1,6 +1,6 @@
-import type { SidebarRowLayout, SidebarRowToken } from "@t3tools/client-runtime/thread-row-layout";
+import type { SidebarRowLayout, SidebarRowToken } from "@t3tools/client/thread-row-layout";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import { artifactLinksToPlainText } from "@t3tools/tasks-contracts/v1";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";

@@ -1,4 +1,4 @@
-import type { AccessSettingsEnvironment } from "@t3tools/client-runtime/access-settings";
+import type { AccessSettingsEnvironment } from "@t3tools/client/access-settings";
 import { AuthRelayReadScope } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";

@@ -1,4 +1,4 @@
-import { PrimaryConnectionTarget } from "@t3tools/client-runtime/connection";
+import { PrimaryConnectionTarget } from "@t3tools/client/connection";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   DEFAULT_READ_ALOUD_SETTINGS,

@@ -10,7 +10,7 @@ import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchest
 import {
   derivePendingThreadRequests,
   makeThreadRequestsResolvedAnnouncer,
-} from "@t3tools/client-runtime/state/thread-requests";
+} from "@t3tools/client/state/thread-requests";
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -24,7 +24,7 @@ import { act, fakeTimers, render } from "../../../test/render";
 import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { threadContextReference } from "../../lib/composerContextRecords";
-import { formatInlineContextReference } from "@t3tools/client-runtime/composer-editor/inline-context-references";
+import { formatInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
 import { questionAttachmentDraftId } from "../../questionAttachments";
 import { makeThreadProjectionFixture } from "../../test-fixtures";
 import { ComposerPendingUserInputPanel } from "./ComposerPendingUserInputPanel";

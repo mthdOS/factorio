@@ -1,5 +1,5 @@
-import { threadKey } from "@t3tools/client-runtime/state/entities";
-import { holdThreadWindowView } from "@t3tools/client-runtime/state/threads";
+import { threadKey } from "@t3tools/client/state/entities";
+import { holdThreadWindowView } from "@t3tools/client/state/threads";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useEffect } from "react";
 

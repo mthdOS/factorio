@@ -2,7 +2,7 @@ import {
   connectionRoutes,
   type ConnectionRoute,
   type ConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   REMOTE_CAPABLE_EDITOR_IDS,

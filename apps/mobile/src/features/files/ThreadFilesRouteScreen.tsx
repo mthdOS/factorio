@@ -1,7 +1,7 @@
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { projectEntryPath, projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
+import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
 import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { resolveFilesystemReadAccess } from "@t3tools/client-runtime/state/filesystem";
+import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
 import { environmentSession } from "../../state/session";
 import {
   StackActions,
@@ -28,7 +28,7 @@ import {
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
 } from "@t3tools/shared/filePreview";
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+import { mediaFileReference } from "@t3tools/client/media-reference";
 
 import { ScreenContent } from "../../components/ui/ScreenContent";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";

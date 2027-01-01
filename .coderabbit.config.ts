@@ -64,7 +64,7 @@ const DOC_RULES = [
   },
   {
     files: "docs/internals/09_connection-runtime.md",
-    applyTo: "packages/client-runtime/src/**/*.ts",
+    applyTo: "packages/client/src/**/*.ts",
     instructions:
       "Hold connection, sync, and cache changes to docs/internals/09_connection-runtime.md.",
   },
@@ -93,7 +93,7 @@ const DOC_RULES = [
   {
     files: "docs/internals/14_i18n.md",
     applyTo:
-      "{apps/web/src,apps/mobile/src,apps/desktop/src,packages/client-runtime/src,packages/shared/src}/**/*.{ts,tsx}",
+      "{apps/web/src,apps/mobile/src,apps/desktop/src,packages/client/src,packages/shared/src}/**/*.{ts,tsx}",
     instructions:
       "Hold user-facing copy and translations to the rules in docs/internals/14_i18n.md.",
   },
@@ -120,9 +120,9 @@ const DOC_RULES = [
   {
     files: "docs/internals/18_client-parity.md",
     applyTo:
-      "{apps/web/src,apps/desktop/src,apps/mobile/src,apps/mobile-nitro/src,packages/client-runtime/src,packages/contracts/src}/**/*.{ts,tsx}",
+      "{apps/web/src,apps/desktop/src,apps/mobile/src,apps/mobile-nitro/src,packages/client/src,packages/contracts/src}/**/*.{ts,tsx}",
     instructions:
-      "Hold client and contract changes to docs/internals/18_client-parity.md: a new feature ships on web/desktop, apps/mobile and apps/mobile-nitro in the same PR; a change to an existing feature reaches every client that has it, unless the PR's Surfaces section names a reason that page lists (never a follow-up, 'deferred', 'later' or 'separate PR'); shared non-rendering logic lives in packages/client-runtime; user-triggered capabilities reach an MCP tool.",
+      "Hold client and contract changes to docs/internals/18_client-parity.md: a new feature ships on web/desktop, apps/mobile and apps/mobile-nitro in the same PR; a change to an existing feature reaches every client that has it, unless the PR's Surfaces section names a reason that page lists (never a follow-up, 'deferred', 'later' or 'separate PR'); shared non-rendering logic lives in packages/client; user-triggered capabilities reach an MCP tool.",
   },
   {
     files: "AGENTS.md",

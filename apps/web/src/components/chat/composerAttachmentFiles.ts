@@ -9,11 +9,11 @@ import {
   type IndirectUploadRoute,
   isDirectUploadConnection,
   type PreparedConnection,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import {
   directFileAttachmentUploadBytes,
   uploadTooLargeMessage,
-} from "@t3tools/client-runtime/state/attachments";
+} from "@t3tools/client/state/attachments";
 import { mSource, msg } from "gt-react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";

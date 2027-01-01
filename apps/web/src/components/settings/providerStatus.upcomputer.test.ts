@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { providerAuthLabel } from "@t3tools/client-runtime/provider-status";
+import { providerAuthLabel } from "@t3tools/client/provider-status";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 

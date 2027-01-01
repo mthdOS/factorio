@@ -1,6 +1,6 @@
 import { msg, useMessages } from "gt-react";
 
-import { type ThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
+import { type ThreadListStatus } from "@t3tools/client/state/thread-status";
 import { resolveSidebarV2TopStatus, type ThreadTopStatusKind } from "./topStatus";
 import { cn } from "../lib/utils";
 

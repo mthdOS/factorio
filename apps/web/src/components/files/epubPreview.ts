@@ -1,4 +1,4 @@
-import { resolveEpubLocation } from "@t3tools/client-runtime/preview/epub-location";
+import { resolveEpubLocation } from "@t3tools/client/preview/epub-location";
 import { trimAsciiWhitespace } from "@t3tools/contracts/baseSchemas";
 import { scriptNumber } from "@t3tools/shared/scriptNumber";
 import { sha1 } from "@noble/hashes/legacy";

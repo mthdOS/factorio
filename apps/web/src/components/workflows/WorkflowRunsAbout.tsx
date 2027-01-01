@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { readWorkflowQuestion } from "@t3tools/client-runtime/workflows";
+import { readWorkflowQuestion } from "@t3tools/client/workflows";
 import type { WorkflowRunsAboutInput } from "@t3tools/contracts/workflow";
 import { Link } from "@tanstack/react-router";
 import { useGT } from "gt-react";

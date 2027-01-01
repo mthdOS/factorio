@@ -1,5 +1,5 @@
-import { settleFormSave, startFormSave } from "@t3tools/client-runtime/environment-form";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
+import { settleFormSave, startFormSave } from "@t3tools/client/environment-form";
+import type { ProvidersEnvironment } from "@t3tools/client/providers-matrix";
 import {
   buildTextGeneratorRows,
   hasTextGeneratorInput,
@@ -14,7 +14,7 @@ import {
   type TextGeneratorRow,
   textGeneratorView,
   toggleTextGeneratorEnvironment,
-} from "@t3tools/client-runtime/text-generators";
+} from "@t3tools/client/text-generators";
 import type { TextGeneratorConfig } from "@t3tools/contracts/settings";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";

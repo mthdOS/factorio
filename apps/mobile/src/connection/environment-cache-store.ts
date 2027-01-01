@@ -9,8 +9,8 @@ import {
   makeThreadCacheWriteOrder,
   storedThreadIsOlderThan,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
+} from "@t3tools/client/platform";
+import { decodeStoredShellSnapshot } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { VcsListRefsResult } from "@t3tools/contracts/git";
 import { ServerConfig, ServerProviders } from "@t3tools/contracts/server";

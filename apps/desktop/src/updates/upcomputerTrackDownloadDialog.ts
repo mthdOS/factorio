@@ -10,7 +10,7 @@ import { m } from "../i18n/messages.ts";
 
 /**
  * App menu answer for a build off its saved update track. Up.computer has no in-app track switch,
- * so it offers the saved track's download page. The text repeats client-runtime's
+ * so it offers the saved track's download page. The text repeats client's
  * `upcomputerTrackDownloadText` because the desktop catalog only extracts desktop sources.
  */
 export const showUpcomputerTrackDownloadDialog = Effect.fn(

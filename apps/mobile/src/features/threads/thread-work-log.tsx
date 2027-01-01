@@ -18,7 +18,7 @@ import {
 import {
   getQuestionAnswerHistory,
   userInputRequestQuestions,
-} from "@t3tools/client-runtime/work-log/user-input";
+} from "@t3tools/client/work-log/user-input";
 import * as Haptics from "expo-haptics";
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { Image } from "expo-image";
@@ -63,8 +63,8 @@ import type { ServerSettings } from "@t3tools/contracts/settings";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as DateTime from "effect/DateTime";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { workspacePreparationRetryRunIds } from "@t3tools/client-runtime/state/turn-item-presentation";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { workspacePreparationRetryRunIds } from "@t3tools/client/state/turn-item-presentation";
 import { serverEnvironment } from "../../state/server";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -77,7 +77,7 @@ import { highlightCommand, type HighlightedLines, withTokenStarts } from "../../
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@t3tools/client-runtime/work-log/command-label";
+} from "@t3tools/client/work-log/command-label";
 
 import { AppText as Text, type AppTextProps } from "../../components/ui/AppText";
 import { T3Wordmark } from "../../components/T3Wordmark";
@@ -93,7 +93,7 @@ import {
   type ThreadFeedStreamingTextSource,
   type WorkRowCopyRequest,
   workEntryRowLabel,
-} from "@t3tools/client-runtime/work-log/thread-feed";
+} from "@t3tools/client/work-log/thread-feed";
 import {
   isJsonToolText,
   threadReadTarget,
@@ -101,7 +101,7 @@ import {
   toolCallLines,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@t3tools/client-runtime/work-log/item-detail";
+} from "@t3tools/client/work-log/item-detail";
 import { useTurnItemDetail } from "../../state/queries";
 import {
   resolveThreadWorkGroupInitialScroll,
@@ -113,8 +113,8 @@ import {
   type ToolGroupSummaryKind,
   workEntryViewedImageDimensions,
   workEntryViewedImagePath,
-} from "@t3tools/client-runtime/work-log/presentation";
-import { notificationChildThreadId } from "@t3tools/client-runtime/state/thread-execution";
+} from "@t3tools/client/work-log/presentation";
+import { notificationChildThreadId } from "@t3tools/client/state/thread-execution";
 import type { FilePreviewSource } from "../../components/ui/FilePreviewModal";
 import { FilePreviewGallery } from "../../components/ui/FilePreviewGallery";
 import { ThreadMarkdownImage } from "./ThreadMarkdownImage";

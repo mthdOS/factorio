@@ -108,7 +108,7 @@ vi.mock("../../components/ui/Button", () => ({
 vi.mock("../read-aloud/playback", () => ({
   readAloudController: { subscribe: () => () => {}, getSnapshot: () => mocks.playback, stop() {} },
 }));
-vi.mock("@t3tools/client-runtime/voice-input", () => ({
+vi.mock("@t3tools/client/voice-input", () => ({
   getSpeechSynthesisModels: () => "catalog",
   getCloudSpeechKeys: () => "keys",
   setCloudSpeechKey: () => "key",

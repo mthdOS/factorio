@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
 
 import { ProviderInstanceIcon } from "../components/chat/ProviderInstanceIcon";
 import { useComposerDraftStore } from "../composerDraftStore";

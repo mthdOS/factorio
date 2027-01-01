@@ -1,4 +1,4 @@
-import type { OptimisticProjectFile } from "@t3tools/client-runtime/state/projects";
+import type { OptimisticProjectFile } from "@t3tools/client/state/projects";
 import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ProjectReadFileError, type ProjectReadFileResult } from "@t3tools/contracts/project";

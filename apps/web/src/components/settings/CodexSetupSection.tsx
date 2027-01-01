@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
@@ -15,19 +15,19 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import {
   isProviderInstallActive,
   managedCodexStatus,
   managedCodexUpdateAvailable,
-} from "@t3tools/client-runtime/provider-install";
+} from "@t3tools/client/provider-install";
 import {
   CHATGPT_METHOD,
   chatGptSignInHint,
   chatGptSignOutWarning,
   OTHER_CHATGPT_ACCOUNT_METHOD,
   savedChatGptAccounts,
-} from "@t3tools/client-runtime/chatgpt-accounts";
+} from "@t3tools/client/chatgpt-accounts";
 import { codexAuthHandoffUrl } from "@t3tools/shared/codexAuthHandoff";
 import { providerAuthReturnUrl } from "@t3tools/shared/providerAuthReturnUrl";
 import { CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
@@ -56,12 +56,12 @@ import { Input } from "../ui/input";
 import { RedactedSensitiveText } from "./RedactedSensitiveText";
 import { SettingsRow } from "./settingsLayout";
 import { AddCodexAccountDialog } from "./AddCodexAccountDialog";
-import { managedInstanceLocks } from "@t3tools/client-runtime/provider-instance-settings";
+import { managedInstanceLocks } from "@t3tools/client/provider-instance-settings";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { ManagedControl } from "../ManagedPolicy";
 import { OpenAI } from "../Icons";
 import { getOnboardingProviderState } from "../../onboarding/providerReadiness.logic";
-import { getProviderSummary } from "@t3tools/client-runtime/provider-status";
+import { getProviderSummary } from "@t3tools/client/provider-status";
 import {
   isLocalConnection,
   prefersClientCallback,

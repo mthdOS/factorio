@@ -1,8 +1,5 @@
-import {
-  managedNightlyDeniedMessage,
-  managedUpdatesDenial,
-} from "@t3tools/client-runtime/contract-labels";
-import type { ServerUpdateState } from "@t3tools/client-runtime/state/server";
+import { managedNightlyDeniedMessage, managedUpdatesDenial } from "@t3tools/client/contract-labels";
+import type { ServerUpdateState } from "@t3tools/client/state/server";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ServerSelfUpdateCapability } from "@t3tools/contracts/environment";
 import type { DesktopUpdateChannel } from "@t3tools/contracts/ipc";
@@ -11,7 +8,7 @@ import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
 import { compareSemverVersions } from "@t3tools/shared/semver";
-import { formatConjunctionList } from "@t3tools/client-runtime/list-format";
+import { formatConjunctionList } from "@t3tools/client/list-format";
 import { getLocale, type M, mSource, msg, plural, part } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
@@ -23,7 +20,7 @@ import {
 import {
   countUpdatedProviders,
   type ProviderUpdateRunOutcome,
-} from "@t3tools/client-runtime/provider-update-all";
+} from "@t3tools/client/provider-update-all";
 import type { ServerUpdateOutcome, ServerUpdateTarget } from "../ServerUpdateAction";
 
 export interface UpdateEverythingMachine {

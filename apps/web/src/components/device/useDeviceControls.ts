@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { DeviceHubAccess } from "@t3tools/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@t3tools/client/state/deviceHubAccess";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { DeviceActionInput, DeviceSummary } from "@t3tools/contracts/device";
 import { useRef, useState } from "react";

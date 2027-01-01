@@ -14,8 +14,8 @@ import {
   type VoiceInputFailure,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@t3tools/client-runtime/voice-input";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/voice-input";
+import type { PreparedConnection } from "@t3tools/client/connection";
 import type {
   SpeechTranscriptionOptions,
   SpeechStreamText,
@@ -29,7 +29,7 @@ import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "./appleSpeech"
 import { createBrowserPcmCapture } from "./browserPcmCapture";
 import { runEnvironmentSpeech } from "./runEnvironmentSpeech";
 import { msg } from "gt-react";
-import { messageFromError, translatableMessage } from "@t3tools/client-runtime/errors";
+import { messageFromError, translatableMessage } from "@t3tools/client/errors";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 

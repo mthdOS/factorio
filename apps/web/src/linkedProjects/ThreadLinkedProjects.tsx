@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { isScratchProject } from "@t3tools/client/state/projects";
 import { T, useGT } from "gt-react";
 import { LinkIcon } from "lucide-react";
 

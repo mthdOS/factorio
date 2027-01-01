@@ -1,6 +1,6 @@
 import { deriveRevertTurnCountByUserMessageId } from "../session-logic";
-import { findRevertCheckpoint } from "@t3tools/client-runtime/state/thread-checkpoints";
-import { rewindFileRestore } from "@t3tools/client-runtime/state/thread-repositories";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
+import { rewindFileRestore } from "@t3tools/client/state/thread-repositories";
 import { rewindToMessage } from "./chat/chatViewSend";
 import * as session from "../state/session";
 import {
@@ -55,7 +55,7 @@ import { deriveProviderInstanceEntries } from "../providerInstances";
 import {
   ensureInlineContextReferences,
   formatInlineContextReference,
-} from "@t3tools/client-runtime/composer-editor/inline-context-references";
+} from "@t3tools/client/composer-editor/inline-context-references";
 import * as Option from "effect/Option";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

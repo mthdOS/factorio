@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   PullRequestOperationError,
   type PullRequestDiffResult,

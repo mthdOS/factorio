@@ -4,10 +4,7 @@ import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { ConnectionTraceId } from "./ConnectionTraceId";
 import { useAuth } from "@clerk/expo";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import {
-  hasSavedBearerRoute,
-  type EnvironmentConnectionPhase,
-} from "@t3tools/client-runtime/connection";
+import { hasSavedBearerRoute, type EnvironmentConnectionPhase } from "@t3tools/client/connection";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
   EnvironmentMachineKind,
@@ -23,7 +20,7 @@ import { EnvironmentMachineSymbol } from "../../components/EnvironmentMachineSym
 import { ThemedSwitch } from "../../components/ui/ThemedSwitch";
 import { cn } from "../../lib/cn";
 import { copyTextWithHaptic } from "../../lib/copyTextWithHaptic";
-import type { MarkedText } from "@t3tools/client-runtime/errors";
+import type { MarkedText } from "@t3tools/client/errors";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 import { serverEnvironment } from "../../state/server";
 import { environmentPresentations } from "../../state/presentation";

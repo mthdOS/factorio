@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionSummary } from "@t3tools/client-runtime/state/presentation";
+import type { EnvironmentConnectionSummary } from "@t3tools/client/state/presentation";
 import { ProjectId, type EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { onlyChoice, tagSearch } from "@t3tools/tasks-client/filterChoice";
 import type { TaskListQuery } from "@t3tools/tasks-client/state/taskListStore";

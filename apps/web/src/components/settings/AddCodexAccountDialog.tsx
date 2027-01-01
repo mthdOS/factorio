@@ -1,4 +1,4 @@
-import { newChatGptAccount, newChatGptAccountId } from "@t3tools/client-runtime/new-provider";
+import { newChatGptAccount, newChatGptAccountId } from "@t3tools/client/new-provider";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ProviderDriverKind, type ProviderInstanceId } from "@t3tools/contracts/providerInstance";

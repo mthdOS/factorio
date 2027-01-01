@@ -1,4 +1,4 @@
-import { ThreadSwipePreferences } from "@t3tools/client-runtime/state/thread-list";
+import { ThreadSwipePreferences } from "@t3tools/client/state/thread-list";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import { IssueInvolvement, IssueListSort, IssueListState } from "@t3tools/contracts/issue";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
@@ -12,17 +12,14 @@ import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import { SavedViewIdentity } from "@t3tools/client-runtime/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client-runtime/search-query-history";
-import {
-  PullRequestListControls,
-  PullRequestSavedView,
-} from "@t3tools/client-runtime/pull-request-list";
-import { ReviewPromptHistory } from "@t3tools/client-runtime/app-store";
+import { SavedViewIdentity } from "@t3tools/client/saved-views";
+import { readSearchQueryHistory } from "@t3tools/client/search-query-history";
+import { PullRequestListControls, PullRequestSavedView } from "@t3tools/client/pull-request-list";
+import { ReviewPromptHistory } from "@t3tools/client/app-store";
 import {
   HostPressureDismissal,
   type HostPressureDismissals,
-} from "@t3tools/client-runtime/host-pressure-dismissals";
+} from "@t3tools/client/host-pressure-dismissals";
 import type { AndroidNavigationStyle } from "../lib/androidNavigationStyle";
 import type { MobileFontId, MobileMonoFontId } from "../lib/fontFamilies";
 import type { ComposerEnterBehavior } from "../lib/composerEnterBehavior";

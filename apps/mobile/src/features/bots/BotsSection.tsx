@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";

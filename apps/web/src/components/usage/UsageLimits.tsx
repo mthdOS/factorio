@@ -9,8 +9,8 @@ import {
 import { ServerProvider } from "@t3tools/contracts/server";
 import { UsageProviderKind } from "@t3tools/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import { resetCreditFailureText } from "@t3tools/client-runtime/state/usage";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { resetCreditFailureText } from "@t3tools/client/state/usage";
 import {
   type LimitPace,
   paceOf,

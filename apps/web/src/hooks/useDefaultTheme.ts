@@ -1,7 +1,7 @@
 import {
   newestAgentSidebarRowLayout,
   sidebarRowLayoutEditedAt,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 
 import { leaveNewYearTheme } from "../newYearTheme/newYearTheme";
 import { appAtomRegistry } from "../rpc/atomRegistry";

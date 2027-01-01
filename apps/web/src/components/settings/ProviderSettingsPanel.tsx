@@ -1,5 +1,5 @@
-import { backgroundActivityOverrideSettings } from "@t3tools/client-runtime/provider-advanced";
-import { isProviderUpdateActive } from "@t3tools/client-runtime/provider-update";
+import { backgroundActivityOverrideSettings } from "@t3tools/client/provider-advanced";
+import { isProviderUpdateActive } from "@t3tools/client/provider-update";
 import { SettingsGroup } from "./SettingsGroup";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acpRegistry";
@@ -19,12 +19,12 @@ import { type ServerProvider, resolveEnvironmentMachineKind } from "@t3tools/con
 import { resolveProviderInstanceEnabled, type UnifiedSettings } from "@t3tools/contracts/settings";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@t3tools/client-runtime/connection";
+import { connectionStatusTitle } from "@t3tools/client/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@t3tools/client-runtime/errors";
+} from "@t3tools/client/errors";
 import {
   buildProviderInstanceOverridePatch,
   canManageProviderAccount,
@@ -46,12 +46,12 @@ import {
   settleProviderInstanceSave,
   withCodexSetupMode,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
+} from "@t3tools/client/provider-instance-settings";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
@@ -134,7 +134,7 @@ import { UsageProviderSettings } from "./UsageProviderSettings";
 import { ProviderSetupSection, readAntigravityAuthMethod } from "./ProviderSetupSection";
 import { ProviderAuthenticationSection } from "./ProviderAuthenticationSection";
 import { CodexSetupSection, CodexManagedRuntimeFields } from "./CodexSetupSection";
-import { getProviderStatusKey } from "@t3tools/client-runtime/provider-status";
+import { getProviderStatusKey } from "@t3tools/client/provider-status";
 import { providerClients } from "./providerDriverMeta";
 import { useSearchableSetting } from "./settingsSearch";
 import { CompactIdleThreadsRow } from "./SettingsPanels";

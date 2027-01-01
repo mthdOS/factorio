@@ -1,5 +1,5 @@
-import { isScratchProject } from "@t3tools/client-runtime/state/projects";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { isScratchProject } from "@t3tools/client/state/projects";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
 
@@ -8,7 +8,7 @@ import { NoProjectIcon, ProjectRowIcon } from "../sidebarProjects/sidebarProject
 import { useProjects, useServerConfigs } from "../state/entities";
 import type { SidebarThreadSummary } from "../types";
 import { useSidebarProjectScope } from "../sidebarProjects/sidebarProjectScope";
-import { resolveThreadProjectIconStack } from "@t3tools/client-runtime/thread-project-icons";
+import { resolveThreadProjectIconStack } from "@t3tools/client/thread-project-icons";
 
 // One project index for every row, rebuilt only when the project list changes.
 const projectIndexes = new WeakMap<

@@ -5,9 +5,9 @@ import {
   comparePullRequestsByRecency,
   mergePullRequestLists,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client-runtime/pull-request-list-merge";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-import { pullRequestMergeReadinessTier } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/pull-request-list-merge";
+import { toSortableTimestamp } from "@t3tools/client/state/thread-sort";
+import { pullRequestMergeReadinessTier } from "@t3tools/client/thread-pull-requests";
 import { matchesPullRequestQuery } from "@t3tools/shared/pullRequestComposerTrigger";
 import { describe, expect, it, vi } from "vite-plus/test";
 

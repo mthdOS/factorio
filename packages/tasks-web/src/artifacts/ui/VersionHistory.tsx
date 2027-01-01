@@ -5,7 +5,7 @@ import type { ArtifactVersionInfo } from "@t3tools/tasks-contracts/v1";
 import { Button } from "../../../../../apps/web/src/components/ui/button.tsx";
 import { SharedTooltipTrigger } from "../../../../../apps/web/src/components/ui/shared-tooltip.tsx";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import {
   artifactStore,
   type ScopedArtifact,

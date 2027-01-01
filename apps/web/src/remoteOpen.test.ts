@@ -3,7 +3,7 @@ import {
   RelayConnectionTarget,
   SshConnectionProfile,
   SshConnectionTarget,
-} from "@t3tools/client-runtime/connection";
+} from "@t3tools/client/connection";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { buildRemoteOpenUrl } from "@t3tools/contracts/editor";
 import * as Option from "effect/Option";

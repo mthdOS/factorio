@@ -1,4 +1,4 @@
-import { describeError, plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { describeError, plainErrorSentence } from "@t3tools/client/errors";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CopyIcon } from "lucide-react";
 import { createElement, useState, type ReactNode } from "react";
 import { msg, useGT } from "gt-react";

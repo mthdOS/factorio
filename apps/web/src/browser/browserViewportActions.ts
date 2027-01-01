@@ -1,5 +1,5 @@
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { PreviewViewportSetting } from "@t3tools/contracts/preview";
 import * as Schema from "effect/Schema";

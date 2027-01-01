@@ -5,7 +5,7 @@ import { isModelCostUnknown, type ModelTotals } from "@t3tools/shared/usageMerge
 import {
   mergeAnsweredUsage,
   type EnvironmentUsageStatus,
-} from "@t3tools/client-runtime/state/usage-selection";
+} from "@t3tools/client/state/usage-selection";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import { Button } from "../ui/button";
 import {

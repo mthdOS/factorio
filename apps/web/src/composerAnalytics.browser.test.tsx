@@ -1,9 +1,5 @@
-import {
-  scopedThreadKey,
-  scopeProjectRef,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
 import { ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
 import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chatAttachment";
@@ -41,7 +37,7 @@ import {
 import { openApp as bootApp } from "../test/openApp";
 
 // oxlint-disable-next-line t3code/no-mock-soup-in-tests -- the socket is the only fake layer; the app has no other seam for it
-vi.mock("../../../packages/client-runtime/src/connection/driver.ts", async (importOriginal) => {
+vi.mock("../../../packages/client/src/connection/driver.ts", async (importOriginal) => {
   const [actual, { fakeDriver }, Layer] = await Promise.all([
     importOriginal<{ readonly ConnectionDriver: Context.Key<unknown, FakeDriver> }>(),
     import("../test/fakeEnvironment"),

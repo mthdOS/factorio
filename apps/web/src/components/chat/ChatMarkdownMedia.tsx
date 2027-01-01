@@ -1,5 +1,5 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import { mediaFileReference, mediaUrlReference } from "@t3tools/client-runtime/media-reference";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { mediaFileReference, mediaUrlReference } from "@t3tools/client/media-reference";
 import type {
   AssetImageDimensions,
   AssetResource,

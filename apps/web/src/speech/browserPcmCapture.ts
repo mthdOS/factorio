@@ -5,16 +5,12 @@ import {
   type VoiceStreamingSession,
   type VoiceInputFailure,
   type VoiceTranscriptionOptions,
-} from "@t3tools/client-runtime/voice-input";
+} from "@t3tools/client/voice-input";
 import * as Schema from "effect/Schema";
 import { requestMicrophone } from "./requestMicrophone";
 import workletUrl from "./pcmWorklet.ts?worker&url";
 import { msg } from "gt-react";
-import {
-  messageFromError,
-  translatableError,
-  translatableMessage,
-} from "@t3tools/client-runtime/errors";
+import { messageFromError, translatableError, translatableMessage } from "@t3tools/client/errors";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 

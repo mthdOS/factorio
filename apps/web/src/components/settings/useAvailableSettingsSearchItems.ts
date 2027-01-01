@@ -1,5 +1,5 @@
 import { useMessages } from "gt-react";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
 import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
@@ -12,7 +12,7 @@ import { usePeerLinkHosts } from "~/state/peerLinks";
 import { useEnvironmentQuery } from "~/state/query";
 import { useEnvironmentScope } from "~/state/session";
 import { isWslSettingsRowVisible } from "./ConnectionsSettings.logic";
-import { isProviderSettingsEnvironmentAvailable } from "@t3tools/client-runtime/provider-instance-settings";
+import { isProviderSettingsEnvironmentAvailable } from "@t3tools/client/provider-instance-settings";
 import { isProductSettingsSearchItemVisible } from "../../product/productFlags";
 import {
   filterAvailableSettingsSearchItems,

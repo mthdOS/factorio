@@ -1,6 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { plainErrorSentence } from "@t3tools/client/errors";
+import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useGT } from "gt-react-native";
 import { useState } from "react";

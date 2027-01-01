@@ -1,16 +1,10 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import {
-  formatFilePathForClipboard,
-  type MediaActionId,
-} from "@t3tools/client-runtime/media-actions";
-import {
-  mediaReferenceFileName,
-  type MediaReference,
-} from "@t3tools/client-runtime/media-reference";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { previewFileMimeType } from "@t3tools/client-runtime/state/attachments";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media-actions";
+import { mediaReferenceFileName, type MediaReference } from "@t3tools/client/media-reference";
+import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { previewFileMimeType } from "@t3tools/client/state/attachments";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import {
   AuthFilesystemReadScope,

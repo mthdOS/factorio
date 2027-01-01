@@ -5,7 +5,7 @@ import type { DesktopUpdateState } from "@t3tools/contracts/ipc";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { BackgroundNotice, ServerProvider } from "@t3tools/contracts/server";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
-import * as ThreadUndo from "@t3tools/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@t3tools/client/state/thread-undo";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { vi } from "vite-plus/test";
 import { create } from "zustand";

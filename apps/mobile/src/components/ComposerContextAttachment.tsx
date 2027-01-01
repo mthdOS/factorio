@@ -1,8 +1,8 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@t3tools/client/errors";
 import { useMessages, T, useGT } from "gt-react-native";
 
 import { Button } from "./ui/Button";
-import { settlePromise, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Dialog from "./ui/Dialog";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";

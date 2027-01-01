@@ -4,7 +4,7 @@ import {
   canImportAcpSession,
   createAcpSessionList,
   needsAcpSessionImport,
-} from "@t3tools/client-runtime/acp-sessions";
+} from "@t3tools/client/acp-sessions";
 import type { AcpRegistrySession } from "@t3tools/contracts/acpRegistry";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";

@@ -1,7 +1,4 @@
-import {
-  type LinkedThreadOpen,
-  resolveLinkedThreadOpen,
-} from "@t3tools/client-runtime/linked-thread";
+import { type LinkedThreadOpen, resolveLinkedThreadOpen } from "@t3tools/client/linked-thread";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { useConnectedEnvironmentIds, useEnvironmentLabel } from "../../state/environments";

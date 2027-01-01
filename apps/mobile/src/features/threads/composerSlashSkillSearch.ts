@@ -1,5 +1,5 @@
 import type { ServerProviderSkill } from "@t3tools/contracts/server";
-import { providerSkillSearchText } from "@t3tools/client-runtime/providerSkills";
+import { providerSkillSearchText } from "@t3tools/client/providerSkills";
 import { scoreQueryMatch } from "@t3tools/shared/searchRanking";
 
 /** Lower is better; `null` when the skill does not match. */

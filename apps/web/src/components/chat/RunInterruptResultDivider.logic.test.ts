@@ -1,4 +1,4 @@
-import { gtFallback } from "@t3tools/client-runtime/gtFallback";
+import { gtFallback } from "@t3tools/client/gtFallback";
 import { describe, expect, it } from "vite-plus/test";
 
 import { runInterruptResultPresentation as presentWith } from "./RunInterruptResultDivider.logic";

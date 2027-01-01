@@ -1,4 +1,4 @@
-import { summarizeHostStorage } from "@t3tools/client-runtime/host-storage";
+import { summarizeHostStorage } from "@t3tools/client/host-storage";
 import type { HostPowerSnapshot } from "@t3tools/contracts/background";
 import type { HostPressure, HostResourcesSnapshot } from "@t3tools/contracts/resourceTelemetry";
 import { T, plural, part, useGT } from "gt-react";

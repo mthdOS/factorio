@@ -13,14 +13,10 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { type M, msg } from "gt-react";
 
-import type { ConnectionTarget } from "@t3tools/client-runtime/connection";
+import type { ConnectionTarget } from "@t3tools/client/connection";
 
 import { tunnelsEnvironmentLoopback } from "../browser/browserTargetResolver";
-import {
-  translatableError,
-  markedTextEnglish,
-  type MarkedText,
-} from "@t3tools/client-runtime/errors";
+import { translatableError, markedTextEnglish, type MarkedText } from "@t3tools/client/errors";
 import { environmentAtomList } from "./environmentAtomList";
 import { environmentSession } from "./session";
 

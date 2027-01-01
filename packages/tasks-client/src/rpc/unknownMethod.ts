@@ -1,4 +1,4 @@
-import { describeError } from "@t3tools/client-runtime/errors";
+import { describeError } from "@t3tools/client/errors";
 
 /**
  * A server without a method, such as another computer on an older version, rejects the call as

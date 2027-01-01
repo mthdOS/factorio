@@ -10,15 +10,12 @@ import {
   ProviderDriverKind,
 } from "@t3tools/contracts/providerInstance";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   acpRegistrySearchInput,
   isConfiguredAcpRegistryAgent,
   isFirstClassAcpAgent,
-} from "@t3tools/client-runtime/acp-agents";
+} from "@t3tools/client/acp-agents";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, useState } from "react";

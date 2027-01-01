@@ -8,8 +8,8 @@ import {
 import { useCanGoBack, useLocation, useNavigate } from "@tanstack/react-router";
 import { ArchiveIcon, ArrowLeftIcon, InfoIcon, XIcon } from "lucide-react";
 import { n as gtN, part, plural, useGT, useMessages } from "gt-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { describeError } from "@t3tools/client-runtime/errors";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { describeError } from "@t3tools/client/errors";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ModelSelection } from "@t3tools/contracts/modelSelection";
 import { DEFAULT_RUNTIME_MODE, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
@@ -84,7 +84,7 @@ import {
 } from "../../../../apps/web/src/components/ui/tooltip.tsx";
 import { toastManager } from "../../../../apps/web/src/components/ui/toast.tsx";
 import { useExperimentalFeatureRpcPermission } from "../../../../apps/web/src/extensionApi.ts";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { ensureLocalApi } from "../../../../apps/web/src/localApi.ts";
 import { cn, randomUUID } from "../../../../apps/web/src/lib/utils.ts";
 import { readTasksWebClient } from "../environmentApi.ts";

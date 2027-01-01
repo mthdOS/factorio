@@ -1,6 +1,6 @@
 import { hydratePartialDiff } from "@pierre/diffs";
 import { parsePatchFiles } from "@pierre/diffs/utils/parsePatchFiles";
-import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+import { pullRequestComposerContext } from "@t3tools/client/pull-request-agent-tasks";
 import {
   formatComposerContextReference,
   projectComposerContextForProvider,

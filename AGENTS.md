@@ -52,7 +52,7 @@ The most common defect in this repo is a change that works on the path you teste
 
 - **Entry points.** Chat view, Settings, command palette, and keybindings. Fixing one is not fixing the feature.
 - **Clients.** Web and desktop (wraps web, adds Electron shell/IPC). `apps/mobile` is upstream's React Native app with our iOS identity, and the mobile client we ship. `apps/mobile-nitro` is upstream's Nitro UI client that will supersede it; we do not ship it yet, so our own features need only `apps/mobile`. Upstream's parity rules are in [18_client-parity.md](docs/internals/18_client-parity.md).
-- **Shared logic.** Non-rendering logic goes in `packages/client-runtime`, never a new copy in an app, even if only one client uses it today. Before fixing such logic in one app, search the other apps and `client-runtime` for a copy and fix every copy, or replace them with the shared version.
+- **Shared logic.** Non-rendering logic goes in `packages/client`, never a new copy in an app, even if only one client uses it today. Before fixing such logic in one app, search the other apps and `client` for a copy and fix every copy, or replace them with the shared version.
 - **Providers.** Every provider adapter needs a decision, even if the decision is "not supported here".
 - **Agents.** Capabilities a user triggers are service methods reachable by MCP tools and scheduled tasks, not inline handler code. A new field on a user command reaches the matching MCP tool's input too.
 - **Contracts.** Wire changes go in `packages/contracts` so server, web, mobile, and desktop follow.
@@ -123,7 +123,7 @@ Most code changes do not need an internal documentation change. Agents can read 
 - `packages/tasks-*` - tasks, task agents, bots and the planner. `packages/computer-use-*` - computer use. `infra/relay` - UpComputer Connect.
 - `packages/contracts` - Effect/Schema wire contracts plus small derived helpers. No heavy runtime logic.
 - `packages/shared` - shared runtime utils, subpath exports, no barrel.
-- `packages/client-runtime` - client connection and domain state shared by web and mobile.
+- `packages/client` - client connection and domain state shared by web and mobile.
 - `.repos/` - vendored read-only references. Never edit or import from them (`vpr sync:repos` updates them; if sparse-checked-out, read via `git show origin/main:.repos/<path>`).
 
 ### Internal docs by area

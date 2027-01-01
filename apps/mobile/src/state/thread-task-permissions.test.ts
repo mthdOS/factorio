@@ -18,11 +18,11 @@ import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import {
   v2Now,
   v2Projection,
-} from "../../../../packages/client-runtime/src/state/orchestrationV2TestFixtures";
+} from "../../../../packages/client/src/state/orchestrationV2TestFixtures";
 import type { DraftComposerImageAttachment } from "../lib/composerImages";
 import type { QueuedRunEdit } from "./queued-run-edit";
-import type { PendingThreadRequests } from "@t3tools/client-runtime/state/thread-requests";
-import { sendApprovalFeedback } from "@t3tools/client-runtime/state/thread-requests";
+import type { PendingThreadRequests } from "@t3tools/client/state/thread-requests";
+import { sendApprovalFeedback } from "@t3tools/client/state/thread-requests";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
@@ -104,8 +104,8 @@ vi.mock("gt-react-native", async (importOriginal) => {
     useMessages: () => gt.mSource,
   };
 });
-vi.mock("@t3tools/client-runtime/state/context-window", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/context-window")>()),
+vi.mock("@t3tools/client/state/context-window", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@t3tools/client/state/context-window")>()),
   compactBeforeSendTokens: (input: { readonly selection: ModelSelection; readonly now: string }) =>
     input.selection.model === state.compactModel && input.now >= state.compactDueAt
       ? 248_000
@@ -274,7 +274,7 @@ import {
   questionAttachmentPreparationAtom,
 } from "./question-attachments";
 import { appendComposerDraftText, composerDraftsAtom } from "./use-composer-drafts";
-import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client-runtime/state/thread-requests";
+import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client/state/thread-requests";
 
 const NO_SIDE_CHATS = { startSideChat: async () => false };
 

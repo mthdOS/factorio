@@ -1,4 +1,4 @@
-import type { LinkedThreadTarget } from "@t3tools/client-runtime/linked-thread";
+import type { LinkedThreadTarget } from "@t3tools/client/linked-thread";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 
 /** A linked environment's thread as a right panel tab, read through `viaEnvironmentId`. */

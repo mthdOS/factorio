@@ -20,8 +20,8 @@ async function loadModules(context: { onTestFinished: (fn: () => Promise<void>) 
         // gt-react 12 serves Node its server entry, which has no setLocale or getLocale.
         "gt-react": "gt-react/testing",
         "~": NodeURL.fileURLToPath(new URL("../../../../apps/web/src", import.meta.url)),
-        "@t3tools/client-runtime/environment": NodeURL.fileURLToPath(
-          new URL("../../../../packages/client-runtime/src/environment/index.ts", import.meta.url),
+        "@t3tools/client/environment": NodeURL.fileURLToPath(
+          new URL("../../../../packages/client/src/environment/index.ts", import.meta.url),
         ),
         "@t3tools/shared": NodeURL.fileURLToPath(
           new URL("../../../../packages/shared/src", import.meta.url),

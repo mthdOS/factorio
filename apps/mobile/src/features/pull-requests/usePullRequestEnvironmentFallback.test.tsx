@@ -1,5 +1,5 @@
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
+import type { EnvironmentProject } from "@t3tools/client/state/models";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

@@ -9,8 +9,8 @@ import type { ServerProvider } from "@t3tools/contracts/server";
 import {
   resolveSubagentMetadata,
   subagentCardPreview,
-} from "@t3tools/client-runtime/state/subagent-display";
-import { formatSelectedEffort } from "@t3tools/client-runtime/state/thread-execution";
+} from "@t3tools/client/state/subagent-display";
+import { formatSelectedEffort } from "@t3tools/client/state/thread-execution";
 import { resolveSelectableModel } from "@t3tools/shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";

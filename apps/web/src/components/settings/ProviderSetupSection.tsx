@@ -1,15 +1,12 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import {
-  providerRuntimeState,
-  vendorInstallerNote,
-} from "@t3tools/client-runtime/provider-install";
+} from "@t3tools/client/state/runtime";
+import { providerRuntimeState, vendorInstallerNote } from "@t3tools/client/provider-install";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";

@@ -13,15 +13,15 @@ import {
   type GitActionRequestInput,
   requiresDefaultBranchConfirmation,
   resolveQuickAction,
-} from "@t3tools/client-runtime/state/vcs";
+} from "@t3tools/client/state/vcs";
 import {
   linkedPullRequestMenuTitle,
   selectInlineLinkedPullRequests,
   threadPullRequestKeyOf,
-} from "@t3tools/client-runtime/thread-pull-requests";
+} from "@t3tools/client/thread-pull-requests";
 import { useNavigation } from "@react-navigation/native";
-import { compactBranchLabel, resolveCheckoutBranch } from "@t3tools/client-runtime/checkout-branch";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { compactBranchLabel, resolveCheckoutBranch } from "@t3tools/client/checkout-branch";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,7 +1,7 @@
 import { T, useGT, useLocale, useMessages } from "gt-react";
-import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import type { SidebarRowLayout, SidebarRowToken } from "@t3tools/client-runtime/thread-row-layout";
+import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
+import type { SidebarRowLayout, SidebarRowToken } from "@t3tools/client/thread-row-layout";
 import type { EnvironmentMachineKind, ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
 import type { ProjectIconColor } from "@t3tools/contracts/project";
@@ -29,10 +29,7 @@ import {
   resolveSidebarRowAccessibility,
   resolveThreadLastVisitedAt,
 } from "../components/Sidebar.logic";
-import {
-  hasUnseenCompletion,
-  resolveThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-status";
+import { hasUnseenCompletion, resolveThreadListStatus } from "@t3tools/client/state/thread-status";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../components/ui/tooltip";
 import { contextMenuSourceOf } from "../contextMenuSource";
 import { cn } from "../lib/utils";
@@ -42,7 +39,7 @@ import {
   SIDEBAR_LIST_ROW_SPACING,
 } from "../sidebarMetrics/sidebarMetrics";
 import { useThreadSelectionStore } from "../threadSelectionStore";
-import { relativeTimeElapsedMs } from "@t3tools/client-runtime/relative-time";
+import { relativeTimeElapsedMs } from "@t3tools/client/relative-time";
 import type { SidebarThreadSummary } from "../types";
 import { useUiStateStore } from "../uiStateStore";
 import {

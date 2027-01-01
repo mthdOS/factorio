@@ -4,7 +4,7 @@ import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,
   providerSkillSearchText,
-} from "@t3tools/client-runtime/providerSkills";
+} from "@t3tools/client/providerSkills";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,

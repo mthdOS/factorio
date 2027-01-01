@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import type {
@@ -11,7 +11,7 @@ import {
   type SnapShotShortcut,
 } from "@t3tools/contracts/settings";
 import { PlayIcon } from "lucide-react";
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
+import { settlePromise } from "@t3tools/client/state/runtime";
 import * as Cause from "effect/Cause";
 import { useContext, useRef, useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";

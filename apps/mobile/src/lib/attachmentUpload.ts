@@ -1,13 +1,13 @@
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+import { ConnectionTransientError } from "@t3tools/client/connection";
+import { resolveAssetUrl } from "@t3tools/client/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client-runtime/state/attachments";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/attachments";
+import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { msg } from "gt-react-native";
-import { translatableDetail, translatableError } from "@t3tools/client-runtime/errors";
+import { translatableDetail, translatableError } from "@t3tools/client/errors";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
@@ -36,7 +36,7 @@ import { uuidv4 } from "./uuid";
 import {
   attachmentUploadError,
   type AttachmentUploadError,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@t3tools/client/state/attachment-uploads";
 
 export type UploadedMobileAttachment =
   | UploadChatImageAttachment

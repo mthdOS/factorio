@@ -2,7 +2,7 @@ import {
   environmentFormProblem,
   settleFormSave,
   startFormSave,
-} from "@t3tools/client-runtime/environment-form";
+} from "@t3tools/client/environment-form";
 import {
   addProviderTo,
   applyNewProviderInstance,
@@ -34,13 +34,13 @@ import {
   updateNewProvider,
   updateNewProviderSecret,
   updateNewProviderText,
-} from "@t3tools/client-runtime/new-provider";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { type ProviderSecretSetting } from "@t3tools/client-runtime/provider-secret-forms";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@t3tools/client/new-provider";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
+import { type ProviderSecretSetting } from "@t3tools/client/provider-secret-forms";
+import type { ProvidersEnvironment } from "@t3tools/client/providers-matrix";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { acpAgentChoices, acpAgentSearchKey } from "@t3tools/client-runtime/acp-agents";
+import { acpAgentChoices, acpAgentSearchKey } from "@t3tools/client/acp-agents";
 import type { AcpRegistrySearchAgent } from "@t3tools/contracts/acpRegistry";
 import { useAtomValue } from "@effect/atom-react";
 import { useDebouncedValue } from "../../state/queries";

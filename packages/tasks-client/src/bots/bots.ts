@@ -1,4 +1,4 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import type { ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { Bot, TaskAgent } from "@t3tools/tasks-contracts/v1";
 

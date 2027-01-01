@@ -1,11 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ResourceTelemetryProcess } from "@t3tools/contracts/resourceTelemetry";

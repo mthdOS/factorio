@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   resolveOverviewSubagentStopTarget,
   type OverviewSubagentStopTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@t3tools/client/state/thread-subagents";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type {

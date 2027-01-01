@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client/environment";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 
 import { useThreadShell } from "../../../../apps/web/src/state/entities.ts";
 import { threadFamilies } from "../../../../apps/web/src/state/threads.ts";
 import { appAtomRegistry } from "../../../../apps/web/src/rpc/atomRegistry.ts";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 
 /**
  * A thread's shell, also when the shell leaves it out: idle task-agent threads are not in it.

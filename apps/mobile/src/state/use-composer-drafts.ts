@@ -1,5 +1,5 @@
-import { leadingBoundary } from "@t3tools/client-runtime/composer-editor/inline-context-references";
-import { withoutVoiceReferences } from "@t3tools/client-runtime/user-message";
+import { leadingBoundary } from "@t3tools/client/composer-editor/inline-context-references";
+import { withoutVoiceReferences } from "@t3tools/client/user-message";
 import { useAtomValue } from "@effect/atom-react";
 import { getMessages, msg } from "gt-react-native";
 
@@ -40,16 +40,13 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Option from "effect/Option";
-import { lazyScopedThreadKeySet, parseScopedThreadKey } from "@t3tools/client-runtime/environment";
-import type {
-  EnvironmentShellState,
-  EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+import { lazyScopedThreadKeySet, parseScopedThreadKey } from "@t3tools/client/environment";
+import type { EnvironmentShellState, EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   mergeSavedDraftAttachments,
   readSavedDrafts,
   UnreadableSavedDraft,
-} from "@t3tools/client-runtime/state/saved-drafts";
+} from "@t3tools/client/state/saved-drafts";
 import { draftModelPickMatchesThread } from "@t3tools/shared/model";
 
 import { writeFileAtomically } from "../lib/atomic-file";

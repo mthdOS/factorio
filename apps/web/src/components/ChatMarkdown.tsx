@@ -1,6 +1,6 @@
-import { projectPanelPath } from "@t3tools/client-runtime/project-entry-path";
-import type { ProviderMentionSkill } from "@t3tools/client-runtime/providerSkills";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import type { ProviderMentionSkill } from "@t3tools/client/providerSkills";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
 import {
@@ -63,11 +63,8 @@ import {
   TriangleAlertIcon,
   type LucideIcon,
 } from "lucide-react";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { scopedThreadKey } from "@t3tools/client/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
@@ -76,9 +73,9 @@ import { codexArtifactTemplatePresentationLabel } from "@t3tools/shared/codexArt
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@t3tools/client-runtime/markdown-images";
-import { mediaUrlReference } from "@t3tools/client-runtime/media-reference";
-import { markdownFileResource } from "@t3tools/client-runtime/media-source";
+} from "@t3tools/client/markdown-images";
+import { mediaUrlReference } from "@t3tools/client/media-reference";
+import { markdownFileResource } from "@t3tools/client/media-source";
 import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@t3tools/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
@@ -171,7 +168,7 @@ import { resolveRemoteOpenState, useRemoteOpenResolution } from "../remoteOpen";
 import { rightPanelHostRef, startPanelOpen, useRightPanelStore } from "../rightPanelStore";
 import { FileLinkOpenerContext } from "./files/fileLinkOpener";
 import { useDiffPanelStore } from "../diffPanelStore";
-import { findLatestTurnChangingFile } from "@t3tools/client-runtime/state/thread-checkpoints";
+import { findLatestTurnChangingFile } from "@t3tools/client/state/thread-checkpoints";
 import { useOpenIssueLink } from "../lib/openIssueLink";
 import { useIssuesShown } from "../issuesSetting/issuesShown";
 import {
@@ -203,13 +200,10 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@t3tools/client-runtime/change-request-links";
-import {
-  mayContainStandaloneIssueLink,
-  resolveIssueLinkTarget,
-} from "@t3tools/client-runtime/issue-links";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@t3tools/client/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@t3tools/client/change-request-links";
+import { mayContainStandaloneIssueLink, resolveIssueLinkTarget } from "@t3tools/client/issue-links";
+import { sourceControlClients } from "@t3tools/client/source-control-clients";
 import {
   pullRequestLinkPanelTarget,
   startDeferredChangeRequestLinkOpen,
@@ -242,7 +236,7 @@ import {
 } from "./chat/markdownIslands";
 import type { Element as HastElement } from "hast";
 import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
+import { collectComposerModelMentions } from "@t3tools/client/composer-model-mentions";
 import {
   splitMarkdownStreamBlocks,
   type MarkdownStreamBlocks,

@@ -7,8 +7,8 @@ import type {
 } from "@t3tools/contracts/orchestrationV2";
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
 import { type TimestampFormat } from "@t3tools/contracts/settings";
-import { deadlineStore } from "@t3tools/client-runtime/clock";
-import { limitRecoveryOwnsSnooze } from "@t3tools/client-runtime/state/thread-execution";
+import { deadlineStore } from "@t3tools/client/clock";
+import { limitRecoveryOwnsSnooze } from "@t3tools/client/state/thread-execution";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,

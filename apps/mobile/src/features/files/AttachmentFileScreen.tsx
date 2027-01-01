@@ -4,7 +4,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import {
   clampFileAttachmentUploadBytes,
   formatAttachmentSize,
-} from "@t3tools/client-runtime/state/attachments";
+} from "@t3tools/client/state/attachments";
 import { useFormattingLocale } from "../../i18n/formattingLocale";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

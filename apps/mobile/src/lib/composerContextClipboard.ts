@@ -1,6 +1,6 @@
 import { requireNativeModule } from "expo";
 import { getMessages, msg } from "gt-react-native";
-import { translatableError } from "@t3tools/client-runtime/errors";
+import { translatableError } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -21,8 +21,8 @@ import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
 } from "@t3tools/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
+import { resolveAssetUrl } from "@t3tools/client/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";

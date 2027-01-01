@@ -4,7 +4,7 @@ import {
   type AssistantCitation,
   isTaskOutputCitation,
 } from "@t3tools/contracts/assistantCitations";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+import { scopedThreadKey } from "@t3tools/client/environment";
 import { isTaskTitleCitation } from "@t3tools/shared/taskTitleCitation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { T, useGT } from "gt-react-native";

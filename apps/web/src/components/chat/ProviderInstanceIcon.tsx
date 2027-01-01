@@ -6,7 +6,7 @@ import {
   providerInstanceGlyphs,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@t3tools/client-runtime/state/provider-instance-display";
+} from "@t3tools/client/state/provider-instance-display";
 
 import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
 import {

@@ -10,7 +10,7 @@ import {
 } from "react";
 import { ArrowLeftIcon, GripVerticalIcon, MoreHorizontalIcon, XIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import {
   DEFAULT_TASK_STATUS,
   sameTaskStatus,
@@ -114,7 +114,7 @@ import { pickerProjectFor, pickerProjects, sameProjectGroup } from "./taskProjec
 import { ListEmptyState } from "./ListEmptyState.tsx";
 import { useTaskArrivals } from "./taskArrivals.ts";
 import "./taskArrival.css";
-import { plainErrorSentence } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence } from "@t3tools/client/errors";
 
 /** Rows a status group shows at first, and how many more each "Show more" adds. */
 const GROUP_FIRST_ROWS = 20;

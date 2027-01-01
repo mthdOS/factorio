@@ -1,18 +1,18 @@
 import { textDirection } from "~/textDirection";
-import { providerStatusText } from "@t3tools/client-runtime/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider-status-text";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ProviderAuthState, ProviderInstallState } from "@t3tools/contracts/providerSetup";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { ServerSettings } from "@t3tools/contracts/settings";
-import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client-runtime/state/provider-instance-display";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/provider-instance-display";
+import { thrownErrorMessage } from "@t3tools/client/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import { vendorInstallerNote } from "@t3tools/client-runtime/provider-install";
+} from "@t3tools/client/state/runtime";
+import { vendorInstallerNote } from "@t3tools/client/provider-install";
 import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
 import type * as Atom from "effect/reactivity/Atom";
 import { type M, msg, T, useGT, useMessages } from "gt-react";

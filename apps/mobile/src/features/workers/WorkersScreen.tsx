@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { isBotAgent } from "@t3tools/tasks-client/bots/bots";
 import type { TaskAgent } from "@t3tools/tasks-contracts/v1";

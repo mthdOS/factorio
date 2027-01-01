@@ -51,12 +51,12 @@ const TEST_ONLY_DEPS = {
   // order to test where results land.
   "@t3tools/evals": [
     "t3",
-    "@t3tools/client-runtime",
+    "@t3tools/client",
     "@t3tools/mobile",
     "@t3tools/mobile-nitro",
     "@t3tools/web",
   ],
-  "@t3tools/provider-pi": ["@t3tools/client-runtime"],
+  "@t3tools/provider-pi": ["@t3tools/client"],
   "@t3tools/scripts": [
     "@t3tools/desktop",
     "@t3tools/mobile",
@@ -95,7 +95,7 @@ const SITE = /^apps\/marketing\/((src|public)\/|(astro\.config\.mjs|tweets\.md)$
 const OWN_TEST_JOB = new Set(["t3", "@t3tools/web", "@t3tools/monorepo"]);
 // Packages whose `test` task lives in vite.config.ts (for Vite+ caching) rather than package.json scripts.
 const VITE_TASK_TEST_PACKAGES = new Set([
-  "@t3tools/client-runtime",
+  "@t3tools/client",
   "@t3tools/contracts",
   "@t3tools/desktop",
   "@t3tools/evals",

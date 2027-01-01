@@ -123,7 +123,7 @@ export default defineConfig({
           moduleSideEffects: [
             { test: /[\\/]packages[\\/]contracts[\\/]src[\\/][^\\/]+\.ts$/, sideEffects: false },
             {
-              test: /[\\/]packages[\\/]client-runtime[\\/]src[\\/][^\\/]+[\\/]index\.ts$/,
+              test: /[\\/]packages[\\/]client[\\/]src[\\/][^\\/]+[\\/]index\.ts$/,
               sideEffects: false,
             },
           ],

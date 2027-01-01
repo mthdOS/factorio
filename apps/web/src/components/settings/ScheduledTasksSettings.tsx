@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
-import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@t3tools/client/errors";
+import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionStatusTitle } from "@t3tools/client-runtime/connection";
-import { isServerConfigPending } from "@t3tools/client-runtime/state/shared-settings";
-import { scheduledTaskDestinationRows } from "@t3tools/client-runtime/scheduled-task-destination";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { connectionStatusTitle } from "@t3tools/client/connection";
+import { isServerConfigPending } from "@t3tools/client/state/shared-settings";
+import { scheduledTaskDestinationRows } from "@t3tools/client/scheduled-task-destination";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
   getMessages,
@@ -73,33 +73,30 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@t3tools/client-runtime/scheduled-task-webhook";
-import {
-  nextLocalHour,
-  scheduleTimeZoneLabel,
-} from "@t3tools/client-runtime/scheduled-task-time-zone";
-import { scheduledTaskDefaultModel } from "@t3tools/client-runtime/scheduled-task-model";
+} from "@t3tools/client/scheduled-task-webhook";
+import { nextLocalHour, scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task-time-zone";
+import { scheduledTaskDefaultModel } from "@t3tools/client/scheduled-task-model";
 import {
   SCHEDULED_TASK_TEMPLATES,
   type ScheduledTaskTemplate,
-} from "@t3tools/client-runtime/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@t3tools/client-runtime/scheduled-task-worktree";
+} from "@t3tools/client/scheduled-task-templates";
+import { scheduledTaskWorktreeBaseRef } from "@t3tools/client/scheduled-task-worktree";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@t3tools/client-runtime/scheduled-task-send-mode";
+} from "@t3tools/client/scheduled-task-send-mode";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 
 import { useClientSettings, useEnvironmentSettings } from "../../hooks/useSettings";
 import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../modelSelection";
 import { providerInstanceEntriesFor } from "../../providerInstances";
 import { usePrimaryCloudLinkState } from "../../cloud/cloudLinkState";
 import { requestConfirmDialog } from "../../confirmDialog";
-import { webhookAddress } from "@t3tools/client-runtime/webhook-address";
+import { webhookAddress } from "@t3tools/client/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { ScheduledRelativeLabel } from "./ScheduledRelativeLabel";
@@ -118,8 +115,8 @@ import { buildThreadRouteParams } from "../../threadRoutes";
 import { linkedThreadRouteParams } from "../../linkedThreadSurface";
 import { useLinkedThreadOpen } from "../../state/linkedThreadView";
 import { useThreadTitle } from "../../state/threadTitles";
-import { threadReferenceRef } from "@t3tools/client-runtime/thread-origin";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { threadReferenceRef } from "@t3tools/client/thread-origin";
+import { scopeThreadRef } from "@t3tools/client/environment";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { usePaginatedBranches, useThreadSearch } from "../../state/queries";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../state/query";

@@ -1,4 +1,4 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import type { BotList } from "@t3tools/tasks-client/bots/botList";
@@ -23,7 +23,7 @@ import { scopedThreadKey } from "../../lib/scopedEntities";
 import {
   resolveThreadListRowStatus,
   threadHasUnseenCompletion,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 
 /** One computer's bots, or where its list stands. */
 export type BotSection =

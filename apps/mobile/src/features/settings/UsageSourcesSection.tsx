@@ -1,5 +1,5 @@
-import { settleFormSave, startFormSave } from "@t3tools/client-runtime/environment-form";
-import type { ProvidersEnvironment } from "@t3tools/client-runtime/providers-matrix";
+import { settleFormSave, startFormSave } from "@t3tools/client/environment-form";
+import type { ProvidersEnvironment } from "@t3tools/client/providers-matrix";
 import {
   addUsageSourceTo,
   buildUsageSourceRows,
@@ -11,7 +11,7 @@ import {
   usageSourceKindLabel,
   usageSourceLock,
   usageSourceView,
-} from "@t3tools/client-runtime/usage-sources";
+} from "@t3tools/client/usage-sources";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

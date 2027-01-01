@@ -5,7 +5,7 @@ import {
   type SidebarRowLayout,
   type SidebarRowToken,
   type SidebarRowVisibleLine,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@t3tools/client/thread-row-layout";
 import {
   DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
   type DefaultStoredSidebarRowLayout,

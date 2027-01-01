@@ -1,9 +1,6 @@
 import type { BotCharacterState } from "../../../../apps/web/src/components/bot-character-configurable/catalog.ts";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import {
-  hasUnseenCompletion,
-  resolveThreadListStatus,
-} from "@t3tools/client-runtime/state/thread-status";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
+import { hasUnseenCompletion, resolveThreadListStatus } from "@t3tools/client/state/thread-status";
 import { resolveSidebarV2TopStatus } from "../../../../apps/web/src/sidebarThreadRow/topStatus.ts";
 import {
   THREAD_STATUS_LABELS,

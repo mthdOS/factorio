@@ -7,7 +7,7 @@ import {
   ThreadId,
 } from "@t3tools/contracts/baseSchemas";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { isThreadWorking } from "@t3tools/client-runtime/state/thread-inbox";
+import { isThreadWorking } from "@t3tools/client/state/thread-inbox";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

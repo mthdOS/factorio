@@ -3,14 +3,14 @@ import {
   linkBackBlockLabel,
   linkBatchFailureLabel,
   linkWithMintedCode,
-} from "@t3tools/client-runtime/link-batch";
+} from "@t3tools/client/link-batch";
 import {
   ANOTHER_ADDRESS,
   type LinkPairingInput,
   linkPairing,
   staleLinkChoices,
   linkRequestFailureMessage,
-} from "@t3tools/client-runtime/link-request";
+} from "@t3tools/client/link-request";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PeerLinkSummary } from "@t3tools/contracts/peerLink";
@@ -18,8 +18,8 @@ import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { peerLinkHealth, type PeerLinkHealth } from "@t3tools/client-runtime/state/peerLinks";
+} from "@t3tools/client/state/runtime";
+import { peerLinkHealth, type PeerLinkHealth } from "@t3tools/client/state/peerLinks";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";

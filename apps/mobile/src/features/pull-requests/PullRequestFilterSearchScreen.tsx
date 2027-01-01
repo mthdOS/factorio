@@ -6,7 +6,7 @@ import {
   applyPullRequestFilterChange,
   parsePullRequestQuery,
   pullRequestMenuFilters,
-} from "@t3tools/client-runtime/pull-request-query";
+} from "@t3tools/client/pull-request-query";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
 import type {
   PullRequestFilterOptionKind,

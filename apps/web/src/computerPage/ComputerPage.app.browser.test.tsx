@@ -1,4 +1,4 @@
-import { serverUpdateStateAtom } from "@t3tools/client-runtime/state/server";
+import { serverUpdateStateAtom } from "@t3tools/client/state/server";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestrationV2";
@@ -28,7 +28,7 @@ import { openApp } from "../../test/openApp";
 // The whole app on the in-process environment of test/fakeEnvironment.ts: the page and the
 // sidebar's Computers section follow each other through the route and the stored pick.
 // oxlint-disable-next-line t3code/no-mock-soup-in-tests -- the socket is the only fake layer; the app has no other seam for it
-vi.mock("../../../../packages/client-runtime/src/connection/driver.ts", async (importOriginal) => {
+vi.mock("../../../../packages/client/src/connection/driver.ts", async (importOriginal) => {
   const [actual, { fakeDriver }, Layer] = await Promise.all([
     importOriginal<{ readonly ConnectionDriver: Context.Key<unknown, FakeDriver> }>(),
     import("../../test/fakeEnvironment"),

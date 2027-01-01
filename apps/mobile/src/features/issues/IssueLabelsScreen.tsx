@@ -7,8 +7,8 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@t3tools/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client-runtime/pull-request-selection";
+} from "@t3tools/client/issue-selection";
+import { isSelected, toggleSelection } from "@t3tools/client/pull-request-selection";
 import type { IssueLabelCandidate } from "@t3tools/contracts/issue";
 import { withTextDirectionMark } from "@t3tools/shared/textDirection";
 import { useMessages, msg, useGT } from "gt-react-native";

@@ -1,9 +1,5 @@
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import {
-  parseScopedThreadKey,
-  scopedThreadKey,
-  scopeThreadRef,
-} from "@t3tools/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../composerDraftStore";

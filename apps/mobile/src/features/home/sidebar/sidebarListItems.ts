@@ -1,5 +1,5 @@
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
-import { threadListRowsAreEqual } from "@t3tools/client-runtime/state/thread-list";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
+import { threadListRowsAreEqual } from "@t3tools/client/state/thread-list";
 import type { MessageResolver } from "../../../i18n/messages";
 
 import type { ThreadListRowItem as UpstreamRowItem } from "../../threads/threadList";

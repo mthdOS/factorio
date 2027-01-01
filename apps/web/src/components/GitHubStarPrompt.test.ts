@@ -200,7 +200,7 @@ vi.mock("../hooks/useSettings", () => ({
   },
 }));
 vi.mock("../state/sourceControl", () => ({ sourceControlEnvironment: sourceControlCommands }));
-vi.mock("@t3tools/client-runtime/state/runtime", () => ({
+vi.mock("@t3tools/client/state/runtime", () => ({
   runAtomCommand: async (
     _registry: unknown,
     command: unknown,

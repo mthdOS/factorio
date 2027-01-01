@@ -1,4 +1,4 @@
-import { managedRuntimeModeDenial } from "@t3tools/client-runtime/contract-labels";
+import { managedRuntimeModeDenial } from "@t3tools/client/contract-labels";
 import {
   clampManagedRuntimeMode,
   type ManagedPolicySummary,

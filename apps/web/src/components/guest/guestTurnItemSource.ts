@@ -1,7 +1,7 @@
 import {
   applyCommandOutputFrame,
   EMPTY_COMMAND_OUTPUT,
-} from "@t3tools/client-runtime/state/command-output";
+} from "@t3tools/client/state/command-output";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_ITEM_ROUTE,
@@ -20,7 +20,7 @@ import * as Stream from "effect/Stream";
 import * as Atom from "effect/reactivity/Atom";
 import { msg } from "gt-react";
 
-import { MarkedText, translatableMessage } from "@t3tools/client-runtime/errors";
+import { MarkedText, translatableMessage } from "@t3tools/client/errors";
 
 import type { TurnItemSource } from "../chat/timelineRowContext";
 

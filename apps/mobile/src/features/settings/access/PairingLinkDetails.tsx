@@ -4,19 +4,19 @@ import {
   type AccessEnvironment,
   grantedPermissionsLabel,
   openLinkLeft,
-} from "@t3tools/client-runtime/access-matrix";
-import { toServerClock } from "@t3tools/client-runtime/clock";
-import { createdPairingLinksAtom } from "@t3tools/client-runtime/created-pairing-links";
+} from "@t3tools/client/access-matrix";
+import { toServerClock } from "@t3tools/client/clock";
+import { createdPairingLinksAtom } from "@t3tools/client/created-pairing-links";
 import {
   type AccessPairingLink,
   selectPairingShareOption,
-} from "@t3tools/client-runtime/environment-access";
-import { qrCodePath } from "@t3tools/client-runtime/qr-code-path";
+} from "@t3tools/client/environment-access";
+import { qrCodePath } from "@t3tools/client/qr-code-path";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useGT, useMessages } from "gt-react-native";

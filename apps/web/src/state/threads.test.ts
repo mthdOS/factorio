@@ -5,15 +5,15 @@ import {
   RelayConnectionTarget,
   SshConnectionTarget,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@t3tools/client-runtime/state/connections";
-import { presentThreadShell } from "@t3tools/client-runtime/state/models";
-import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
+} from "@t3tools/client/connection";
+import type { EnvironmentCatalogState } from "@t3tools/client/state/connections";
+import { presentThreadShell } from "@t3tools/client/state/models";
+import { resolveThreadListStatus } from "@t3tools/client/state/thread-status";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   ThreadSyncError,
-} from "@t3tools/client-runtime/state/threads";
+} from "@t3tools/client/state/threads";
 import {
   EnvironmentId,
   MessageId,

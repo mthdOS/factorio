@@ -1,4 +1,4 @@
-import { createAppErrorReporter } from "@t3tools/client-runtime/ui-analytics";
+import { createAppErrorReporter } from "@t3tools/client/ui-analytics";
 
 export { createAppErrorReporter };
 

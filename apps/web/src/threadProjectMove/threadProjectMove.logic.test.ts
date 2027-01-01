@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
+import type { EnvironmentProject } from "@t3tools/client/state/models";
 import {
   EnvironmentId,
   ProjectId,

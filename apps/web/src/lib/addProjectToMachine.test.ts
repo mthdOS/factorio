@@ -12,7 +12,7 @@ const { clonesAtom, startReply, startHandled } = vi.hoisted(() => ({
   startHandled: { resolve: () => {} },
 }));
 
-vi.mock("@t3tools/client-runtime/state/runtime", async () => {
+vi.mock("@t3tools/client/state/runtime", async () => {
   const { AsyncResult } = await import("effect/reactivity");
   return {
     executeAtomQuery: vi.fn(),

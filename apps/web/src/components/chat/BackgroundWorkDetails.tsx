@@ -1,8 +1,8 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/shell";
-import type { CommandOutputView } from "@t3tools/client-runtime/state/command-output";
-import { commandDisplayText } from "@t3tools/client-runtime/work-log/command-label";
-import { formatSubagentDisplayTitle } from "@t3tools/client-runtime/state/subagent-display";
+import { scopeThreadRef } from "@t3tools/client/environment";
+import type { ThreadStructure } from "@t3tools/client/state/shell";
+import type { CommandOutputView } from "@t3tools/client/state/command-output";
+import { commandDisplayText } from "@t3tools/client/work-log/command-label";
+import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent-display";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2PendingBackgroundTask } from "@t3tools/contracts/orchestrationV2";
 import {

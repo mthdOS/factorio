@@ -4,7 +4,7 @@ import type { PullRequestDetail } from "@t3tools/contracts/pullRequest";
 import {
   pullRequestAgentThread,
   type PullRequestAgentTask,
-} from "@t3tools/client-runtime/pull-request-agent-tasks";
+} from "@t3tools/client/pull-request-agent-tasks";
 import { pullRequestAgentActions, pullRequestAgentThreadActions } from "./pullRequestAgentTasks";
 import type { PullRequestParams } from "./usePullRequestDiff";
 import { usePullRequestConnected } from "./usePullRequestConnected";

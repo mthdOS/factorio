@@ -1,8 +1,5 @@
-import { ConnectionOnboarding } from "@t3tools/client-runtime/connection";
-import {
-  createAtomCommandScheduler,
-  createRuntimeCommand,
-} from "@t3tools/client-runtime/state/runtime";
+import { ConnectionOnboarding } from "@t3tools/client/connection";
+import { createAtomCommandScheduler, createRuntimeCommand } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Effect from "effect/Effect";
 

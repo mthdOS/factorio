@@ -1,16 +1,13 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { cloudSpeechDisclosure } from "@t3tools/shared/speechCopy";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
-import { hasFeatureFlag } from "@t3tools/client-runtime/state/server";
-import {
-  configuredSecretSources,
-  secretRequestReference,
-} from "@t3tools/client-runtime/secret-request";
+import type { PreparedConnection } from "@t3tools/client/connection";
+import { hasFeatureFlag } from "@t3tools/client/state/server";
+import { configuredSecretSources, secretRequestReference } from "@t3tools/client/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@t3tools/client-runtime/voice-input";
+} from "@t3tools/client/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthProvidersManageScope,

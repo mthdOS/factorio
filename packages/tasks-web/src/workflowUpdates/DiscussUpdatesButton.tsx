@@ -1,4 +1,4 @@
-import { scopeProjectRef, scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { activeBots } from "@t3tools/tasks-client/bots/bots";
 import {

@@ -1,11 +1,11 @@
 import { environmentPresentations } from "../../../state/presentation";
 import { useAtomValue } from "@effect/atom-react";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
-import { toServerClock } from "@t3tools/client-runtime/clock";
+import { toServerClock } from "@t3tools/client/clock";
 import {
   createdPairingLinksAtom,
   rememberCreatedPairingLink,
-} from "@t3tools/client-runtime/created-pairing-links";
+} from "@t3tools/client/created-pairing-links";
 import {
   delegatableScopes,
   matchingPairingScopePreset,
@@ -14,13 +14,10 @@ import {
   pairingScopeHint,
   selectedPairingScopes,
   togglePairingScopeSelection,
-} from "@t3tools/client-runtime/environment-access";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { rereadAuthAccess } from "@t3tools/client-runtime/state/auth";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/environment-access";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { rereadAuthAccess } from "@t3tools/client/state/auth";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthGrantScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";

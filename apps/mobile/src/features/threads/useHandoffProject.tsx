@@ -1,8 +1,5 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
-import {
-  getCloneDirectoryName,
-  projectSubdirectory,
-} from "@t3tools/client-runtime/operations/projects";
+import { getCloneDirectoryName, projectSubdirectory } from "@t3tools/client/operations/projects";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,

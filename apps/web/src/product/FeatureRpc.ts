@@ -1,13 +1,13 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useAtomValue } from "@effect/atom-react";
-import { EnvironmentSupervisor } from "@t3tools/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentSupervisor } from "@t3tools/client/connection";
+import { EnvironmentRpcUnavailableError } from "@t3tools/client/rpc";
 import {
   createEnvironmentCommand,
   createCommandPermissions,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

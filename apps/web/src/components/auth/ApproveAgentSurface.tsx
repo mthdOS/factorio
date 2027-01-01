@@ -1,12 +1,12 @@
 import { useAuth, useClerk } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { managedRelaySessionAtom } from "@t3tools/client-runtime/relay";
+import { ConnectionTransientError } from "@t3tools/client/connection";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { managedRelaySessionAtom } from "@t3tools/client/relay";
 import {
   type ConnectMcpApprovalCall,
   ConnectMcpApprovalUnavailableError,
-} from "@t3tools/client-runtime/state/connectMcpApproval";
+} from "@t3tools/client/state/connectMcpApproval";
 import type { AuthMcpApprovalDetails } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as Result from "effect/Result";

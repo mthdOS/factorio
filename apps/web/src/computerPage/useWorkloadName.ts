@@ -1,4 +1,4 @@
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
 import { useGT } from "gt-react";
 
 import type { WorkloadRow } from "./useComputerActivity";

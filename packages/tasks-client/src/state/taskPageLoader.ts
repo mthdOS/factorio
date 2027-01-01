@@ -1,4 +1,4 @@
-import { EnvironmentRpcUnavailableError, isRpcClientError } from "@t3tools/client-runtime/rpc";
+import { EnvironmentRpcUnavailableError, isRpcClientError } from "@t3tools/client/rpc";
 import type {
   TaskChange,
   TaskId,

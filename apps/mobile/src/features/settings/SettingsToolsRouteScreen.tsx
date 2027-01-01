@@ -6,7 +6,7 @@ import {
   toolRowNote,
   toolsLoading,
   type ToolsEnvironment,
-} from "@t3tools/client-runtime/tools-matrix";
+} from "@t3tools/client/tools-matrix";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";

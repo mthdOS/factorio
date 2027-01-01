@@ -31,7 +31,7 @@ import {
 import { Switch } from "../../../../../apps/web/src/components/ui/switch.tsx";
 import { toastManager } from "../../../../../apps/web/src/components/ui/toast.tsx";
 import { Toggle } from "../../../../../apps/web/src/components/ui/toggle.tsx";
-import { formatRelativeTimeLabel } from "@t3tools/client-runtime/relative-time";
+import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { TaskPageLoader, type TaskPageLoadState } from "@t3tools/tasks-client/state/taskPageLoader";
 import {
   WEEKDAYS,

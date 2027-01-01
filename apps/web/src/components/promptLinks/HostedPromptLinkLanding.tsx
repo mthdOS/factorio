@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@t3tools/client-runtime/prompt-links";
+import { parseNewThreadLink } from "@t3tools/client/prompt-links";
 import {
   type LinkedPrompt,
   promptLinkAppPath,

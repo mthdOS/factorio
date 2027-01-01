@@ -1,5 +1,5 @@
 import type { EnvironmentSpeechStatus } from "@t3tools/contracts/speech";
-import { speechLanguageLabel } from "@t3tools/client-runtime/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
 import { effectiveSpeechLanguage } from "@t3tools/shared/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";

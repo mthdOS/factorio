@@ -17,7 +17,7 @@ import {
 } from "../../lib/attachmentDownload";
 import { tryOpenExternalUrl } from "../../lib/openExternalUrl";
 import { usePreviewPresentation } from "../../lib/previewPresentation";
-import { translatableError } from "@t3tools/client-runtime/errors";
+import { translatableError } from "@t3tools/client/errors";
 import { refreshAssetUrl } from "../../state/assets";
 import {
   filePreviewGallery,

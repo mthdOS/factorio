@@ -14,12 +14,12 @@ import {
   deviceRevocationCopy,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@t3tools/client-runtime/access-matrix";
+} from "@t3tools/client/access-matrix";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

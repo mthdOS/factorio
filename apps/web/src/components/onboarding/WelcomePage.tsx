@@ -1,4 +1,4 @@
-import { providerStatusText } from "@t3tools/client-runtime/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider-status-text";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -28,12 +28,9 @@ import {
 import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
 import { resolveProviderSignInCommand } from "@t3tools/shared/providerSignIn";
 import { vendorCliInstallCommand } from "@t3tools/shared/vendorCliInstall";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client-runtime/state/provider-instance-display";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { scopeProjectRef } from "@t3tools/client/environment";
+import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/provider-instance-display";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { Link, useBlocker } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -118,8 +115,8 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import {
   managedInstanceLocks,
   withProviderEnabled,
-} from "@t3tools/client-runtime/provider-instance-settings";
-import { getProviderSummary } from "@t3tools/client-runtime/provider-status";
+} from "@t3tools/client/provider-instance-settings";
+import { getProviderSummary } from "@t3tools/client/provider-status";
 import { AddProviderInstanceDialog } from "../settings/AddProviderInstanceDialog";
 import { useDesktopCliCommand } from "../settings/CliCommandSettingsRow";
 import { SetupTerminal } from "./SetupTerminal";
@@ -141,7 +138,7 @@ import { SidebarInset } from "../ui/sidebar";
 import { toastManager } from "../ui/toast";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { cn } from "../../lib/utils";
-import { formatCompactRelativeTime } from "@t3tools/client-runtime/relative-time";
+import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const AGENT_ONBOARDING_THREAD_ID = ThreadId.make("onboarding-agent-setup");

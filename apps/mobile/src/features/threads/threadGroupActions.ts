@@ -1,16 +1,13 @@
-import { groupDraft, threadGroupEdits } from "@t3tools/client-runtime/thread-group-editor";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import {
-  threadGroupEditTargets,
-  threadGroupName,
-} from "@t3tools/client-runtime/state/thread-groups";
+import { groupDraft, threadGroupEdits } from "@t3tools/client/thread-group-editor";
+import { errorDisplayMessage } from "@t3tools/client/errors";
+import { runAtomCommand } from "@t3tools/client/state/runtime";
+import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
+import { threadGroupEditTargets, threadGroupName } from "@t3tools/client/state/thread-groups";
 import {
   resolveThreadGroupHeadingAction,
   type ThreadGroupHeadingAction,
   type ThreadListGroupHeading,
-} from "@t3tools/client-runtime/state/thread-list";
+} from "@t3tools/client/state/thread-list";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ThreadGroup } from "@t3tools/contracts/orchestrationV2";
 import * as Cause from "effect/Cause";

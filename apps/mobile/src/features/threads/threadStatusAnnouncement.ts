@@ -1,4 +1,4 @@
-import type { ThreadActivitySnapshot } from "@t3tools/client-runtime/state/thread-activity-announcement";
+import type { ThreadActivitySnapshot } from "@t3tools/client/state/thread-activity-announcement";
 import type { RunId } from "@t3tools/contracts/baseSchemas";
 import type { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestrationV2";
 

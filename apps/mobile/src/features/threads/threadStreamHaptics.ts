@@ -1,5 +1,5 @@
-import { parseThreadKey, threadKey } from "@t3tools/client-runtime/state/entities";
-import type { EnvironmentThread } from "@t3tools/client-runtime/state/shell";
+import { parseThreadKey, threadKey } from "@t3tools/client/state/entities";
+import type { EnvironmentThread } from "@t3tools/client/state/shell";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

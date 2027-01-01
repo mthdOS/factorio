@@ -39,7 +39,7 @@ import { useHeldClientNotices } from "../../../../apps/web/src/sidebarNotificati
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@t3tools/client-runtime/state/project-grouping";
+} from "@t3tools/client/state/project-grouping";
 import { buildSidebarProjectSnapshots } from "../../../../apps/web/src/sidebarProjectGrouping.ts";
 import { orderItemsByPreferredIds } from "../../../../apps/web/src/components/Sidebar.logic.ts";
 

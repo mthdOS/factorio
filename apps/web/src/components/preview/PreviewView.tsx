@@ -1,8 +1,8 @@
-import { plainErrorSentence, thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { plainErrorSentence, thrownErrorMessage } from "@t3tools/client/errors";
 import type { MessageResolver } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { settlePromise } from "@t3tools/client-runtime/state/runtime";
+import { scopedThreadKey } from "@t3tools/client/environment";
+import { settlePromise } from "@t3tools/client/state/runtime";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import {
   DEFAULT_BROWSER_PROFILE_ID,
@@ -21,11 +21,8 @@ import {
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
 } from "@t3tools/contracts/preview";
-import { previewStreamDownloadUrl } from "@t3tools/client-runtime/preview/server-browser-stream";
-import {
-  isAtomCommandInterrupted,
-  squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
+import { previewStreamDownloadUrl } from "@t3tools/client/preview/server-browser-stream";
+import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   normalizePreviewUrl,
   isPreviewUrlNormalizationError,
@@ -127,7 +124,7 @@ import { useComposerHandleContext } from "~/composerHandleContext";
 import {
   fileAttachmentTooLargeMessage,
   uploadTooLargeMessage,
-} from "@t3tools/client-runtime/state/attachments";
+} from "@t3tools/client/state/attachments";
 import { observeResize } from "~/lib/observeResize";
 import { errorToastDescription } from "~/components/errors/ErrorDetails";
 import { useOwnerWindow } from "~/lib/ownerWindow";
