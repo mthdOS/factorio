@@ -1,0 +1,21 @@
+{
+  "name": "@t3tools/runner",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/loop.ts"
+  },
+  "scripts": {
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "@mthd/parade": "0.5.0",
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:"
+  }
+}

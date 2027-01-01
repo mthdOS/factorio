@@ -1,0 +1,7 @@
+{
+  "name": "@t3tools/models",
+  "private": true,
+  "scripts": {
+    "serve": "sh serve.sh"
+  }
+}
