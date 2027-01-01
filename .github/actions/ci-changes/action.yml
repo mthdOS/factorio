@@ -49,10 +49,6 @@ runs:
           # branch, so the diff is the PR's change. The commit names its parents even in a
           # shallow checkout that does not hold them.
           base=$(git cat-file commit HEAD | sed -n 's/^parent //p' | head -1)
-          # TEMPORARY, for measuring: compare with the commit before the PR's last one.
-          head=$(git cat-file commit HEAD | sed -n 's/^parent //p' | tail -1)
-          git fetch --quiet --no-tags --depth=1 origin "$head"
-          base=$(git cat-file commit "$head" | sed -n 's/^parent //p' | head -1)
           mode=()
         else
           base=$BEFORE_SHA
