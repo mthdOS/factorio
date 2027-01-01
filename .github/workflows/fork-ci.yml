@@ -1,4 +1,7 @@
 # The checks of pull requests and main. The job `CI` at the end is the one required check.
+# The tests that need no particular processor run on ARM machines, which are as free as the x86
+# ones and faster at them.
+#
 # GitHub runs at most 20 jobs at once for the organization, so a busy moment queues some.
 #
 # Each timeout is two to three times the job's normal duration. Only a maintainer may
@@ -154,11 +157,15 @@ jobs:
   # the last pattern matches every case that the others do not. The other tests are listed by
   # name because Vitest ignores --exclude for a config with projects.
   mobile:
-    name: Test Mobile
+    name: Test Mobile ${{ matrix.part }}
     needs: changes
     if: needs.changes.outputs.mobile == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     defaults:
       run:
         shell: bash
@@ -170,21 +177,26 @@ jobs:
       - uses: ./.github/actions/setup-tests
         with:
           install-args: --filter=@t3tools/mobile... --filter=@t3tools/monorepo --filter=@t3tools/scripts
-      - name: Test
+      - name: Test without the React Compiler, and part of it
+        if: matrix.part == 1
         run: |
           files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/reactCompilerCoverage\.test\.ts$')
           export files
           "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
             "Mobile" 'vp test run --project unit --project react $files' \
-            "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
-            "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'" \
             "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
+      - name: Test the React Compiler on features
+        if: matrix.part == 2
+        run: |
+          "$GITHUB_WORKSPACE/.github/scripts/run-parallel.sh" \
+            "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
+            "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'"
 
   client:
     name: Test Client
     needs: changes
     if: needs.changes.outputs.client == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v7
@@ -201,7 +213,7 @@ jobs:
     name: Test Tasks Server
     needs: changes
     if: needs.changes.outputs.tasks_server == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 3
     defaults:
       run:
@@ -227,25 +239,26 @@ jobs:
     name: Test Web ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 4
     strategy:
       fail-fast: false
       matrix:
         # The Test step names the number of shards too.
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-tests
         with:
           chromium: "true"
+          save-pnpm-store: ${{ matrix.shard == 1 }}
       - name: Test
         env:
           # Chromium crbug.com/530892387 (Vitest #12024): on Linux, 304 module responses leak
           # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
           # default. This threshold makes Vitest collect garbage after each file.
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
-        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/4
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/5
 
   # To cover another crate, add its directory to `crates`.
   rust:
@@ -280,7 +293,7 @@ jobs:
       fail-fast: false
       matrix:
         # The cache key and the Test step name the number of shards too.
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-tests
@@ -292,7 +305,7 @@ jobs:
       # files that pin them.
       - name: Resolve cache key
         id: key
-        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of10-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
+        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of12-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
 
       - name: Restore test results
         if: github.event_name == 'pull_request'
@@ -303,7 +316,7 @@ jobs:
           restore-keys: ${{ steps.key.outputs.prefix }}
 
       - name: Test
-        run: vp run test:cached -- --shard ${{ matrix.shard }}/10 --verify-hits 1 apps/server
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/12 --verify-hits 1 apps/server
 
       - name: Save test results
         if: ${{ !cancelled() }}
