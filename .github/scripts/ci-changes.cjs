@@ -22,6 +22,10 @@ const RUNS_EVERYTHING = [
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
   [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
+  // DesktopBackendQuit.test.ts imports a server fixture from here.
+  [/^apps\/server\/src\/resourceTelemetry\//, ["@t3tools/desktop"]],
+  // artifactIsolation.upcomputer.browser.test.tsx imports the mobile artifact page.
+  [/^apps\/mobile\/src\/features\/artifacts\//, ["@t3tools/web"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
   [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
   [/^native\/browser-secret\//, ["@t3tools/desktop"]],
@@ -32,9 +36,13 @@ const EXTRA_OWNERS = [
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 
-// These tests read other packages without declaring dependencies.
+// These packages' tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
+  t3: ["@t3tools/client"],
+  "@t3tools/computer-use-server": ["t3"],
   "@t3tools/provider-pi": ["@t3tools/client"],
+  "@t3tools/tasks-server": ["t3", "@t3tools/tasks-web"],
+  "@t3tools/tasks-web": ["@t3tools/web"],
   "@t3tools/scripts": [
     "@t3tools/desktop",
     "@t3tools/mobile",
@@ -65,7 +73,7 @@ const DESKTOP_LAUNCH = [
 ];
 
 // Website files that no product code or build reads. The only test that reads them scans the
-// repository for branding, which branding.yml also does. The site's package.json and
+// repository for branding, which CI also checks on every change. The site's package.json and
 // vite.config.ts are left out: `vp run` loads both for every package, and release smoke copies
 // the manifest.
 const SITE = /^apps\/marketing\/((src|public)\/|(astro\.config\.mjs|tweets\.md)$)/;
@@ -179,8 +187,10 @@ function decide(files, packages, full) {
       }
     }
     scriptsChanged = affected.has("@t3tools/scripts");
+    // Reading a package does not change the reader, so readers of readers stay unaffected.
+    const changed = new Set(affected);
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
-      if (deps.some((dep) => affected.has(dep))) affected.add(name);
+      if (deps.some((dep) => changed.has(dep))) affected.add(name);
     }
   }
 

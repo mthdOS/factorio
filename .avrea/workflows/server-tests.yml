@@ -1,0 +1,86 @@
+# The server tests, apart from .avrea/workflows/ci.yml because Avrea runs at most 10 jobs
+# of one run at once and these use all 10. Only a maintainer may raise a timeout.
+name: Server Tests
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+# Naming bash adds pipefail.
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: server-tests-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # See .github/scripts/ci-changes.cjs.
+  changes:
+    name: Changes
+    runs-on: avrea-ubuntu-24.04-1-vcpu
+    timeout-minutes: 2
+    outputs:
+      server: ${{ steps.detect.outputs.test_server }}
+      web: ${{ steps.detect.outputs.test_web }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: detect
+        uses: ./.github/actions/ci-changes
+
+  # apps/server sets `fileParallelism: false`: its test files must not share a machine with
+  # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
+  # apps/server/src/testUtils/shardWeights.json holds the durations that balance the shards.
+  #
+  # Each file is a cached task. A pull request replays a file's earlier result when nothing
+  # that the file read has changed, and runs one replayed file again to check the cache.
+  # main never restores the cache, so it runs every file and saves the results.
+  server:
+    name: Test Server ${{ matrix.shard }}
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
+    runs-on: avrea-ubuntu-24.04-${{ matrix.size }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        # The cache key and the Test step name the number of shards too.
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        # Larger runners when the web tests do not need the vCPUs.
+        size: ${{ fromJSON(needs.changes.outputs.web == 'true' && '["1-vcpu"]' || '["2-vcpu"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+
+      # The cache does not track the Node.js version or the browser, so the key names the
+      # files that pin them.
+      - name: Resolve cache key
+        id: key
+        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of10-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore test results
+        if: github.event_name == 'pull_request'
+        uses: avrea-com/cache/restore@v1
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ steps.key.outputs.prefix }}
+
+      - name: Test
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/10 --verify-hits 1 apps/server
+
+      - name: Save test results
+        if: ${{ !cancelled() }}
+        uses: avrea-com/cache/save@v1
+        with:
+          path: node_modules/.vite/task-cache
+          key: ${{ steps.key.outputs.prefix }}${{ github.run_id }}-${{ github.run_attempt }}

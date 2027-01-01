@@ -1,0 +1,52 @@
+# Measures the thread transfer budget for the comment that thread-transfer-report.yml
+# posts. That workflow needs a token that can write and the earlier results from main, so
+# both stay on GitHub Actions. .avrea/workflows/server-tests.yml enforces the budget.
+name: Transfer Budget
+
+on:
+  pull_request:
+    paths: &paths
+      - apps/server/**
+      - packages/**
+      - pnpm-lock.yaml
+      - .github/workflows/transfer-budget.yml
+  push:
+    branches:
+      - main
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: transfer-budget-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  measure:
+    name: Measure thread transfer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1
+        with:
+          node-version-file: package.json
+          cache: true
+          run-install: true
+
+      - name: Measure
+        env:
+          T3CODE_TRANSFER_BUDGET_RESULT_PATH: ${{ runner.temp }}/thread-transfer-result.json
+        run: vp run --filter t3 test benchmarks/transferBudgetV2.integration.test.ts
+
+      - name: Upload thread transfer result
+        uses: actions/upload-artifact@v7
+        with:
+          name: thread-transfer-results
+          path: ${{ runner.temp }}/thread-transfer-result.json
+          if-no-files-found: error
+          retention-days: 30
