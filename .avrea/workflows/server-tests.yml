@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# Naming bash adds pipefail.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: server-tests-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -23,6 +28,7 @@ jobs:
     timeout-minutes: 2
     outputs:
       server: ${{ steps.detect.outputs.test_server }}
+      web: ${{ steps.detect.outputs.test_web }}
     steps:
       - uses: actions/checkout@v7
       - id: detect
@@ -39,13 +45,15 @@ jobs:
     name: Test Server ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.server == 'true'
-    runs-on: avrea-ubuntu-24.04-1-vcpu
+    runs-on: avrea-ubuntu-24.04-${{ matrix.size }}
     timeout-minutes: 8
     strategy:
       fail-fast: false
       matrix:
         # The cache key and the Test step name the number of shards too.
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        # Larger runners when the web tests do not need the vCPUs.
+        size: ${{ fromJSON(needs.changes.outputs.web == 'true' && '["1-vcpu"]' || '["2-vcpu"]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup

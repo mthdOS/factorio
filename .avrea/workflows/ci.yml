@@ -36,12 +36,12 @@ jobs:
     outputs:
       build: ${{ steps.detect.outputs.build }}
       rust: ${{ steps.detect.outputs.rust }}
+      server: ${{ steps.detect.outputs.test_server }}
       web: ${{ steps.detect.outputs.test_web }}
       client: ${{ steps.select.outputs.client }}
       mobile: ${{ steps.select.outputs.mobile }}
       tasks_server: ${{ steps.select.outputs.tasks_server }}
       packages: ${{ steps.select.outputs.packages }}
-      web_size: ${{ steps.select.outputs.web_size }}
     steps:
       - uses: actions/checkout@v7
 
@@ -55,7 +55,6 @@ jobs:
         env:
           TEST: ${{ steps.detect.outputs.test }}
           TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
-          TEST_SERVER: ${{ steps.detect.outputs.test_server }}
         run: |
           own=(@t3tools/client @t3tools/mobile @t3tools/tasks-server)
           filters=()
@@ -78,13 +77,6 @@ jobs:
             echo "mobile=$(runs @t3tools/mobile)"
             echo "tasks_server=$(runs @t3tools/tasks-server)"
             echo "packages=${filters[*]}"
-            # The web tests get larger runners when neither the mobile nor the server tests
-            # need their part of the 64 vCPUs.
-            if [[ $(runs @t3tools/mobile) == true || $TEST_SERVER == true ]]; then
-              echo 'web_size=["4-vcpu"]'
-            else
-              echo 'web_size=["8-vcpu-16gb"]'
-            fi
           } | tee -a "$GITHUB_OUTPUT"
 
   # Checks that read the whole repository. They run for every change.
@@ -242,7 +234,8 @@ jobs:
       matrix:
         # The Test step names the number of shards too.
         shard: [1, 2, 3, 4]
-        size: ${{ fromJSON(needs.changes.outputs.web_size) }}
+        # Larger runners when neither the mobile nor the server tests need the vCPUs.
+        size: ${{ fromJSON((needs.changes.outputs.mobile == 'true' || needs.changes.outputs.server == 'true') && '["4-vcpu"]' || '["8-vcpu-16gb"]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
