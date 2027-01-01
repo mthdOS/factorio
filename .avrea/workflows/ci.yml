@@ -37,12 +37,7 @@ jobs:
       tasks_server: ${{ steps.select.outputs.tasks_server }}
       packages: ${{ steps.select.outputs.packages }}
     steps:
-      # The change is compared with its base commit, so it needs more than one commit. The
-      # runner starts with a copy of the repository, which makes the whole history cheap;
-      # that copy cannot serve a depth other than 0 or 1.
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
       - id: detect
         uses: ./.github/actions/ci-changes
@@ -200,7 +195,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
         with:
-          install-args: --filter=@t3tools/tasks-server... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+          install-args: --filter=@t3tools/tasks-server... --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts
       - name: Test
         run: |
           "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" \
@@ -219,6 +214,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # The Test step names the number of shards too.
         shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
@@ -231,7 +227,7 @@ jobs:
           # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
           # default. This threshold makes Vitest collect garbage after each file.
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
-        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/3
 
   # apps/server sets `fileParallelism: false`: its test files must not share a machine with
   # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
@@ -249,6 +245,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # The cache key and the Test step name the number of shards too.
         shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
       - uses: actions/checkout@v7
@@ -261,7 +258,7 @@ jobs:
       # files that pin them.
       - name: Resolve cache key
         id: key
-        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of${{ strategy.job-total }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
+        run: echo "prefix=server-tests-v1-${{ matrix.shard }}of18-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json') }}-" >> "$GITHUB_OUTPUT"
 
       - name: Restore test results
         if: github.event_name == 'pull_request'
@@ -272,7 +269,7 @@ jobs:
           restore-keys: ${{ steps.key.outputs.prefix }}
 
       - name: Test
-        run: vp run test:cached -- --shard ${{ matrix.shard }}/${{ strategy.job-total }} --verify-hits 1 apps/server
+        run: vp run test:cached -- --shard ${{ matrix.shard }}/18 --verify-hits 1 apps/server
 
       - name: Save test results
         if: ${{ !cancelled() }}

@@ -22,20 +22,19 @@ jobs:
       BUDGET: apps/server/src/provider/agentContextBudget.json
       ALLOW_INCREASE: ${{ contains(github.event.pull_request.labels.*.name, 'agent-context-increase') }}
     steps:
-      # The runner starts with a copy of the repository, which makes the whole history cheap.
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
 
+      # The checkout is the PR merged onto main; compare with that merge's main parent. A fresh
+      # fetch of main can be newer and lower, which reports the PR as growing what main just cut.
       - name: Compare with main
-        # HEAD is the PR merge commit; its first parent is the main it was built on. A freshly
-        # fetched main can hold lower values the PR never saw, which would read as growth.
         run: |
-          if ! git cat-file -e "HEAD^1:$BUDGET" 2>/dev/null; then
+          base=$(git cat-file commit HEAD | sed -n 's/^parent //p' | head -1)
+          git fetch --quiet --no-tags --depth=1 origin "$base"
+          if ! git cat-file -e "$base:$BUDGET" 2>/dev/null; then
             echo "main has no agent context budget yet."
             exit 0
           fi
-          git show "HEAD^1:$BUDGET" > "$RUNNER_TEMP/main.json"
+          git show "$base:$BUDGET" > "$RUNNER_TEMP/main.json"
           grown=$(jq -r --slurpfile main "$RUNNER_TEMP/main.json" '
             to_entries[]
             | select($main[0][.key] != null and .value > $main[0][.key])
