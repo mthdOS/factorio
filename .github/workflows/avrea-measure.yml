@@ -1,0 +1,154 @@
+name: Avrea measure (temporary)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: measure-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  LARGE_TEST_PACKAGES: "@t3tools/mobile @t3tools/client @t3tools/tasks-server"
+
+jobs:
+  checks:
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: nproc; lscpu | grep 'Model name'; free -g; df -h .; command -v cc c++ cargo pkg-config; dpkg -l libsecret-1-dev | tail -1
+      - uses: ./.avrea/actions/setup
+        with:
+          electron: "true"
+      - run: du -sh node_modules .git ~/.vite-plus
+      - run: time vp run knip:check
+      - run: time vp run html-render:generate --check
+      - run: time vpr check
+      - if: always()
+        run: time node scripts/check-branding.ts
+      - if: always()
+        run: time node scripts/release-smoke.ts
+
+  build:
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: time (sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config)
+      - uses: ./.avrea/actions/setup
+        with:
+          electron: "true"
+      - run: time vp run build:desktop
+      - run: node apps/desktop/scripts/verify-preload-bundle.mjs
+      - run: node apps/web/scripts/verify-eager-chunks.ts
+
+  packages:
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.avrea/actions/setup
+        with:
+          electron: "true"
+      - run: |
+          filters=()
+          for package in $LARGE_TEST_PACKAGES; do filters+=(--filter "!$package"); done
+          time vp run --parallel --concurrency-limit 4 --filter '!t3' --filter '!@t3tools/monorepo' --filter '!@t3tools/web' "${filters[@]}" test
+      - if: always()
+        run: vp run --last-details || true
+      - if: always()
+        run: du -sh node_modules/.vite/task-cache
+
+  large:
+    runs-on: avrea-ubuntu-24.04-16-vcpu
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+      - if: always()
+        run: time vp run --filter @t3tools/client test
+      - if: always()
+        run: time vp run --filter @t3tools/tasks-server test
+      - if: always()
+        run: time vp run --filter @t3tools/mobile test
+
+  web:
+    runs-on: avrea-ubuntu-24.04-8-vcpu
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+      - env:
+          VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
+        run: time vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+      - if: matrix.shard == 1
+        run: time vp run --filter @t3tools/web build
+      - if: matrix.shard == 1
+        run: time node apps/web/scripts/verify-built-boot.ts
+
+  server:
+    runs-on: avrea-ubuntu-24.04-2-vcpu
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+      - run: >-
+          time vp run --filter t3 test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+          --reporter=default --reporter=json --outputFile.json=${{ runner.temp }}/report.json
+      - if: always()
+        run: |
+          jq -r '.testResults[] | "W \((.endTime - .startTime) / 1000) \(.name | sub(".*/apps/server/"; ""))"' "$RUNNER_TEMP/report.json" | sort -k2 -n -r | head -12
+      - if: always()
+        uses: avrea-com/upload-artifact@v1
+        with:
+          name: server-test-report-${{ matrix.shard }}
+          path: ${{ runner.temp }}/report.json
+
+  cached:
+    needs: build
+    runs-on: avrea-ubuntu-24.04-2-vcpu
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+      - run: time vp run test:cached -- --shard 3/10 --verify-hits 1 apps/server
+      - if: always()
+        run: time vp run test:cached -- --shard 3/10 --verify-hits 1 apps/server
+      - if: always()
+        run: du -sh node_modules/.vite/task-cache
+
+  rust:
+    needs: build
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup show; cargo --version; cargo fmt --version
+      - run: |
+          for crate in resource-monitor kde-snap-shot hyprland-snap-shot; do
+            cargo fmt --manifest-path "native/$crate/Cargo.toml" -- --check
+            time cargo test --locked --manifest-path "native/$crate/Cargo.toml"
+          done
