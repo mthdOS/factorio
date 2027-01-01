@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 import { ProjectSnapshot } from "@t3tools/contracts/project";
-import type { PullRequestDetail } from "@t3tools/contracts/pullRequest";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { PullRequestDetail } from "@t3tools/contracts/pull-request";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -84,7 +84,7 @@ test(
     await browser.evaluate(
       async ({ environment, host, detailJson }) => {
         const { writePullRequestDetailSnapshot } = await import(
-          String("/src/components/pullRequest/pullRequestDetail.logic.ts")
+          String("/src/components/pull-request/detail/index.logic.ts")
         );
         const detail = JSON.parse(detailJson) as PullRequestDetail;
         writePullRequestDetailSnapshot(localStorage, environment, { ...detail, host }, detail);

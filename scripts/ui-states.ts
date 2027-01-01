@@ -5,13 +5,13 @@ import * as NodePath from "node:path";
 
 const root = NodePath.resolve(import.meta.dirname, "..");
 const webRoot = NodePath.join(root, "apps/web");
-const sheetDirectory = NodePath.join(webRoot, "src/uiStates");
+const sheetDirectory = NodePath.join(webRoot, "src/ui-states");
 const outputDirectory = NodePath.join(root, ".ui-states");
 const SHEET_SUFFIX = ".states.tsx";
 
 const HELP = `Usage: vp run ui-states [sheet] [--locale <locale>]
 
-Renders UI state sheets (apps/web/src/uiStates/<sheet>${SHEET_SUFFIX}) in headless
+Renders UI state sheets (apps/web/src/ui-states/<sheet>${SHEET_SUFFIX}) in headless
 Chromium with the app's CSS and theme, and writes <sheet>-dark.png and
 <sheet>-light.png to .ui-states/ (a sheet with densities writes
 <sheet>-<theme>-retina.png and -nonretina.png). Without a sheet it renders every sheet.
@@ -55,7 +55,7 @@ const result = NodeChildProcess.spawnSync(
     "run",
     "--project",
     "ui-states",
-    ...selected.map((sheet) => `src/uiStates/${sheet}${SHEET_SUFFIX}`),
+    ...selected.map((sheet) => `src/ui-states/${sheet}${SHEET_SUFFIX}`),
   ],
   {
     cwd: webRoot,

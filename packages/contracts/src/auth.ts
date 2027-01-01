@@ -7,8 +7,8 @@ import {
   ClientSurface,
   ClientWebDeployment,
   TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
-import { RuntimeMode } from "./providerPolicy.ts";
+} from "./base-schemas.ts";
+import { RuntimeMode } from "./provider/policy.ts";
 
 export const ServerAuthPolicy = Schema.Literals([
   "desktop-managed-local",

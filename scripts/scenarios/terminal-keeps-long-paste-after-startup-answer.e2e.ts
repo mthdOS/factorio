@@ -1,4 +1,4 @@
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@t3tools/contracts/base-schemas";
 import { DEFAULT_TERMINAL_ID } from "@t3tools/contracts/terminal";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";

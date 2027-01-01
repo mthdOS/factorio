@@ -13,7 +13,7 @@ await NodeFSP.writeFile(
   hookConfig,
   JSON.stringify({
     rootMarker: ".task-cache.json",
-    module: NodePath.join(root, "infra/task-cache/src/runHook.ts"),
+    module: NodePath.join(root, "infra/task-cache/src/run-hook.ts"),
   }),
 );
 const { endpoint } = JSON.parse(

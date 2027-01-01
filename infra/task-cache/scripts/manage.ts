@@ -16,7 +16,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { type CredentialRole, credentialKey, isCredentialName } from "../src/developerAuth.ts";
+import { type CredentialRole, credentialKey, isCredentialName } from "../src/developer-auth.ts";
 
 class ManagementError extends Schema.TaggedError<ManagementError>()("ManagementError", {
   message: Schema.String,

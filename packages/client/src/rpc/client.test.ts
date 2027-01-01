@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { RelayClientInstallProgressEvent } from "@t3tools/contracts/relayClient";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import type { RelayClientInstallProgressEvent } from "@t3tools/contracts/relay/client";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import type { ServerConfig, ServerLifecycleStreamEvent } from "@t3tools/contracts/server";
 import { describe, expect, it } from "@effect/vitest";
@@ -24,8 +24,8 @@ import {
   type SupervisorConnectionState,
 } from "../connection/model.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
-import * as RpcSession from "../rpc/session.ts";
-import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
+import * as RpcSession from "./session.ts";
+import type { WsRpcProtocolClient } from "./protocol.ts";
 import { runStream, subscribe, refreshVcsBranch } from "./client.ts";
 
 const TARGET = new PrimaryConnectionTarget({

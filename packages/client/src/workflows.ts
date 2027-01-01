@@ -1,7 +1,7 @@
 import { mSource, msg, part, plural } from "gt-i18n";
 import type { M } from "gt-i18n";
 import type { IssueRef } from "@t3tools/contracts/issue";
-import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
+import type { PullRequestRef } from "@t3tools/contracts/pull-request";
 import {
   WorkflowIssueAddress,
   WorkflowPullRequestAddress,
@@ -18,9 +18,9 @@ import {
 } from "@t3tools/contracts/workflow";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { markdownLinkDestinationScanner } from "@t3tools/shared/markdownLinks";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+import { markdownLinkDestinationScanner } from "@t3tools/shared/markdown/links";
+import { formatDuration } from "@t3tools/shared/orchestration/timing/copy";
+import { graphemeCutIndex } from "@t3tools/shared/string";
 import { isWebUrl, parseUrl } from "@t3tools/shared/url";
 
 export interface WorkflowQuestionChoice {

@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@t3tools/shared/Net";
-import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/productFlags";
+import * as NetService from "@t3tools/shared/net";
+import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
 
-import { makeCli } from "../binCli.ts";
+import { makeCli } from "../bin-cli.ts";
 
 const helpText = (args: ReadonlyArray<string>) =>
   Effect.gen(function* () {

@@ -3,7 +3,7 @@ import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
 import * as NodeURL from "node:url";
 
-import { applyUpcomputerEnvAliases } from "@t3tools/shared/upcomputerEnv";
+import { applyUpcomputerEnvAliases } from "@t3tools/shared/upcomputer/env";
 
 import { isEntrypoint } from "./entrypoint.ts";
 
@@ -11,8 +11,8 @@ import { isEntrypoint } from "./entrypoint.ts";
 const NodeSea = process.getBuiltinModule("node:sea");
 
 // Loads the CLI outside the launcher's module graph. Packaged builds embed it as a raw asset.
-async function loadCliMain(): Promise<typeof import("./binMain.ts")> {
-  if (!NodeSea?.isSea()) return import("./binMain.ts");
+async function loadCliMain(): Promise<typeof import("./bin-main.ts")> {
+  if (!NodeSea?.isSea()) return import("./bin-main.ts");
 
   // Keep the executable's module URL so the CLI finds the web client and native packages beside it.
   const require = NodeModule.createRequire(import.meta.url);
@@ -44,7 +44,7 @@ async function loadCliMain(): Promise<typeof import("./binMain.ts")> {
       };
     },
   });
-  return require(process.execPath) as typeof import("./binMain.ts");
+  return require(process.execPath) as typeof import("./bin-main.ts");
 }
 
 function ignoreOutputError(): void {}
@@ -76,7 +76,9 @@ if (
   // A service unit passes nothing, or on Windows the launcher's own flags; help and anything
   // else go through the full CLI.
   const launcher =
-    process.argv[2] === "__service-launcher" ? await import("./cli/serviceLauncher.ts") : undefined;
+    process.argv[2] === "__service-launcher"
+      ? await import("./cli/service/launcher.ts")
+      : undefined;
   const launcherOptions = launcher?.parseServiceLauncherArgs(process.argv.slice(3));
   if (launcher !== undefined && launcherOptions !== undefined) {
     await launcher.runServiceLauncherCli(launcherOptions);

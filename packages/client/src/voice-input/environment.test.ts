@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   type EnvironmentSpeechModel,

@@ -1,12 +1,12 @@
 import { startSpeechSynthesis } from "@t3tools/client/voice-input";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts/readAloud";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import { DEFAULT_READ_ALOUD_SETTINGS } from "@t3tools/contracts/read-aloud";
 import { expect, it, vi } from "vite-plus/test";
 import * as Speech from "expo-speech";
 import { AppState, Platform } from "react-native";
 import { createAudioPlayer, setAudioModeAsync, type AudioStatus } from "expo-audio";
 import { File } from "expo-file-system";
-import { acquireAudioSession, releaseAudioSession } from "../../lib/audioSession";
+import { acquireAudioSession, releaseAudioSession } from "../../lib/audio-session";
 import { readAloudController } from "./playback";
 
 vi.mock("react-native", () => ({
@@ -62,8 +62,8 @@ vi.mock("@t3tools/client/voice-input", () => ({
     provider,
   })),
 }));
-vi.mock("../voice-input/voiceDestination", async () => {
-  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@t3tools/contracts/readAloud");
+vi.mock("../voice-input/voice/destination", async () => {
+  const { EMPTY_SPEECH_SYNTHESIS_CATALOG } = await import("@t3tools/contracts/read-aloud");
   return {
     runSpeech: async (operation: { kind: string; provider?: string }) =>
       operation.kind === "catalog"

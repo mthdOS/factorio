@@ -18,7 +18,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts"],
-    setupFiles: ["./src/testing/initializeI18n.ts"],
+    setupFiles: ["./src/testing/initialize-i18n.ts"],
     // Tests render without a GTProvider; gt-react's testing entry needs none.
     alias: [
       {

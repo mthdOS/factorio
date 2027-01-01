@@ -4,18 +4,18 @@ import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
 import { layerRemoteHttpClient } from "@t3tools/client/rpc";
-import * as RelayTracing from "@t3tools/shared/relayTracing";
-import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
-import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
+import * as RelayTracing from "@t3tools/shared/relay/tracing";
+import * as PrimaryEnvironmentHttpClient from "../environments/primary/http/client";
+import * as PrimaryEnvironmentHttpLayer from "../environments/primary/http/layer";
 
 import * as Dpop from "../cloud/dpop";
-import * as ManagedRelayLayer from "../cloud/managedRelayLayer";
+import * as ManagedRelayLayer from "../cloud/managed/relay/layer";
 import {
   relayTracingConsent,
   resolveCloudPublicConfig,
   resolveRelayTracingConfig,
-} from "../cloud/publicConfig";
-import * as ClientTracer from "../observability/clientTracer";
+} from "../cloud/public-config";
+import * as ClientTracer from "../observability/client/tracer";
 
 function configuredRelayUrl(): string {
   return resolveCloudPublicConfig().relayUrl ?? "http://relay.invalid";

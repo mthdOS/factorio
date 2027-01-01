@@ -1,10 +1,10 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { PreviewTabId } from "@t3tools/contracts/preview";
-import type { PreviewAutomationRequest } from "@t3tools/contracts/previewAutomation";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { PreviewAutomationRequest } from "@t3tools/contracts/preview/automation";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -13,12 +13,12 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
-import { createPendingAttachmentId } from "../../../attachmentStore.ts";
+import { createPendingAttachmentId } from "../../../attachment/store.ts";
 import * as ServerConfig from "../../../config.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { liveThreadsLayer } from "../../McpToolAccess.testkit.ts";
-import * as PreviewAutomationBroker from "../../PreviewAutomationBroker.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { liveThreadsLayer } from "../../tool/access.testkit.ts";
+import * as PreviewAutomationBroker from "../../preview/automation-broker.ts";
 import { claimPreviewRecording, layerStandard } from "./handlers.ts";
 import { PreviewStandardToolkit } from "./tools.ts";
 

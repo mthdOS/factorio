@@ -2,7 +2,7 @@ import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
 } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Cause from "effect/Cause";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "@effect/vitest";

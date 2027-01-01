@@ -1,11 +1,11 @@
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
-import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extensionApi.ts";
+import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extension-api.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "./index.ts";
 
 it.effect(

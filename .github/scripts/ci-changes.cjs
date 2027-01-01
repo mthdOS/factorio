@@ -1,5 +1,5 @@
 // Unknown paths run every job; recognized packages pull in their dependents.
-// scripts/check-changed.ts shares these decisions so local checks match CI.
+// scripts/check/changed/index.ts shares these decisions so local checks match CI.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -14,7 +14,7 @@ const INERT = [
 
 // Shared test setup and vendored mobile dependencies affect every package.
 const RUNS_EVERYTHING = [
-  /^packages\/shared\/src\/(HostProcess|testing\/(longTempDir|providerEnv|gitEnv|gitRepositoryEnv))\.ts$/,
+  /^packages\/shared\/src\/(host\/process|testing\/(long\/temp-dir|provider-env|git\/(env|repository-env)))\.ts$/,
   /^apps\/mobile\/deps\//,
 ];
 
@@ -22,12 +22,12 @@ const RUNS_EVERYTHING = [
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
   [/^scripts\/lib\//, ["@t3tools/desktop", "@t3tools/mobile", "@t3tools/web", "t3"]],
-  // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
+  // scripts/build/desktop-artifact.ts reads the GNOME extension manifest.
   [/^apps\/desktop\/gnome-extension\//, ["@t3tools/scripts"]],
   [/^native\/browser-secret\//, ["@t3tools/desktop"]],
   [/^native\/kde-snap-shot\//, ["@t3tools/desktop"]],
   [/^native\/libghostty-vt\//, ["@t3tools/web"]],
-  // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
+  // apps/server/src/cloud/connect-reachability.test.ts checks the guide's headings.
   [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
 ];
 const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
@@ -47,21 +47,21 @@ const TEST_ONLY_DEPS = {
 const BUILD_ONLY_DEPS = { t3: ["@t3tools/web"] };
 
 const MOBILE_NATIVE =
-  /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
+  /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile\/native\/static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//s;
 
 // Startup, migration, settlement, and sidebar paths that decide whether an upgraded user's
-// threads show after launch. Build runs scripts/smoke-desktop-app.ts for them, so they do not
+// threads show after launch. Build runs scripts/smoke/desktop-app.ts for them, so they do not
 // first fail in the release launch check.
 const DESKTOP_LAUNCH = [
-  /^apps\/desktop\/src\/((main|boot|compileCache|serverCompileCache)\.ts$|(app|backend|window)\/)/,
-  /^apps\/desktop\/src\/electron\/(ElectronApp|ElectronProtocol|ElectronWindow)\.ts$/,
-  /^apps\/web\/src\/((main|AppRoot|appInit)\.tsx|(bootstrap|router)\.ts)$/,
+  /^apps\/desktop\/src\/((main|boot|compile-cache|server\/compile-cache)\.ts$|(app|backend|window)\/)/,
+  /^apps\/desktop\/src\/electron\/(app\/index|protocol|window)\.ts$/,
+  /^apps\/web\/src\/((main|app\/(root|init))\.tsx|(bootstrap|router)\.ts)$/,
   /^apps\/web\/src\/.*sidebar/is,
-  /^apps\/server\/src\/(bin|binMain|server|serverRuntimeStartup)\.ts$/,
-  /^apps\/server\/src\/persistence\/Migrations/,
-  /^apps\/server\/src\/orchestration-v2\/((ThreadSettlementService|ProjectionStore)\.ts$|legacy\/)/,
-  /^packages\/contracts\/src\/settings\.ts$/,
-  /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
+  /^apps\/server\/src\/(bin|bin-main|server|runtime\/startup)\.ts$/,
+  /^apps\/server\/src\/persistence\/migrations/,
+  /^apps\/server\/src\/orchestration-v2\/((thread\/settlement-service|projection\/store)\.ts$|legacy\/)/,
+  /^packages\/contracts\/src\/settings\/index\.ts$/,
+  /^scripts\/(smoke\/desktop-app\.ts|fixtures\/desktop-launch\/)/,
 ];
 
 // Website files that no product code or build reads. The only test that reads them scans the
@@ -128,7 +128,7 @@ function ownersOf(file, roots) {
   // A manifest can change dependencies or versions other packages read.
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
-  // scripts/build-desktop-artifact.test.ts reads the crates' sources.
+  // scripts/build/desktop-artifact.test.ts reads the crates' sources.
   if (RUST.test(file)) return ["@t3tools/scripts", ...extra];
 
   let end = file.lastIndexOf("/");

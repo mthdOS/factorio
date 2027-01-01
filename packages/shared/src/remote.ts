@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { UPCOMPUTER_PROTOCOL_SCHEME } from "./upcomputerIdentity.ts";
+import { UPCOMPUTER_PROTOCOL_SCHEME } from "./upcomputer/identity.ts";
 import { parseUrl } from "./url.ts";
 
 const PAIRING_TOKEN_PARAM = "token";

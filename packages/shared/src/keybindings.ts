@@ -1,4 +1,4 @@
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
+import { canonicalJsonDigest } from "@t3tools/contracts/canonical-digest";
 import {
   type KeybindingRule,
   type KeybindingShortcut,
@@ -26,7 +26,7 @@ export {
   type ShortcutEventLike,
   type ShortcutModifierStateLike,
   type ShortcutKeyboardLayoutMap,
-} from "./keybindingMatching.ts";
+} from "./keybinding-matching.ts";
 
 export const US_SHIFTED_TO_UNSHIFTED_KEYS: ReadonlyMap<string, string> = new Map([
   ["!", "1"],

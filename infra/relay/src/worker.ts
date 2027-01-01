@@ -12,33 +12,33 @@ import * as Redacted from "effect/Redacted";
 import * as Stream from "effect/Stream";
 import * as HttpMiddleware from "effect/http/HttpMiddleware";
 
-import * as AccountEmails from "./accounts/AccountEmails.ts";
-import * as AgentActivityPublisher from "./agentActivity/AgentActivityPublisher.ts";
-import * as ApnsDeliveries from "./agentActivity/ApnsDeliveries.ts";
-import * as ApnsDeliveryQueue from "./agentActivity/ApnsDeliveryQueue.ts";
-import * as FcmDeliveryQueueConsumer from "./agentActivity/FcmDeliveryQueueConsumer.ts";
-import * as FcmDeliveryQueueSender from "./agentActivity/FcmDeliveryQueueSender.ts";
-import { CloudMintKeyPair } from "./auth/CloudMintKeyPair.ts";
-import * as ClerkHttpClient from "./auth/ClerkHttpClient.ts";
-import * as IdentityProvider from "./auth/IdentityProvider.ts";
-import * as CloudflareApiPause from "./environments/CloudflareApiPause.ts";
-import * as RelayConfiguration from "./Config.ts";
-import * as DatabaseHealth from "./databaseHealth.ts";
-import * as RelayDb from "./db.ts";
+import * as AccountEmails from "./accounts/emails.ts";
+import * as AgentActivityPublisher from "./agent-activity/publisher.ts";
+import * as ApnsDeliveries from "./agent-activity/apns/deliveries.ts";
+import * as ApnsDeliveryQueue from "./agent-activity/apns/delivery/queue.ts";
+import * as FcmDeliveryQueueConsumer from "./agent-activity/fcm/delivery-queue/consumer.ts";
+import * as FcmDeliveryQueueSender from "./agent-activity/fcm/delivery-queue/sender.ts";
+import { CloudMintKeyPair } from "./auth/cloud-mint/key-pair.ts";
+import * as ClerkHttpClient from "./auth/clerk/http-client.ts";
+import * as IdentityProvider from "./auth/identity-provider.ts";
+import * as CloudflareApiPause from "./environments/cloudflare/api-pause.ts";
+import * as RelayConfiguration from "./config.ts";
+import * as DatabaseHealth from "./database-health.ts";
+import * as RelayDb from "./db/index.ts";
 import {
   MANAGED_ENDPOINT_ZONE_OWNER_STAGE,
   RELAY_WORKER_OBSERVABILITY,
-} from "./deploymentConfig.ts";
-import * as WebPushDeliveryQueueConsumer from "./agentActivity/WebPushDeliveryQueueConsumer.ts";
-import * as WebPushDeliveryQueueSender from "./agentActivity/WebPushDeliveryQueueSender.ts";
-import * as HostRequests from "./environments/HostRequests.ts";
-import * as ManagedEndpointProvider from "./environments/ManagedEndpointProvider.ts";
-import * as ManagedEndpointReleaseQueue from "./environments/ManagedEndpointReleaseQueue.ts";
-import * as ManagedTunnelBinding from "./environments/ManagedTunnelBinding.ts";
-import * as HookForwarder from "./hooks/HookForwarder.ts";
-import * as HookInbox from "./hooks/HookInbox.ts";
-import * as HookInboxObject from "./hooks/HookInboxObject.ts";
-import * as MobileTelemetry from "./mobileTelemetry/MobileTelemetry.ts";
+} from "./deployment-config.ts";
+import * as WebPushDeliveryQueueConsumer from "./agent-activity/web-push/delivery-queue/consumer.ts";
+import * as WebPushDeliveryQueueSender from "./agent-activity/web-push/delivery-queue/sender.ts";
+import * as HostRequests from "./environments/host-requests.ts";
+import * as ManagedEndpointProvider from "./environments/managed/endpoint/provider.ts";
+import * as ManagedEndpointReleaseQueue from "./environments/managed/endpoint/release-queue.ts";
+import * as ManagedTunnelBinding from "./environments/managed/tunnel/binding.ts";
+import * as HookForwarder from "./hooks/forwarder.ts";
+import * as HookInbox from "./hooks/inbox/index.ts";
+import * as HookInboxObject from "./hooks/inbox/object.ts";
+import * as MobileTelemetry from "./mobile-telemetry/index.ts";
 import * as Observability from "./observability.ts";
 import { RelayObservability } from "./observability.ts";
 import {

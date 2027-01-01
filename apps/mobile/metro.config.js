@@ -13,7 +13,7 @@ const licenseGeneratorSource = path.join(
   workspaceRoot,
   "scripts",
   "lib",
-  "third-party-licenses.ts",
+  "third/party-licenses.ts",
 );
 const escapedWorkspaceRoot = workspaceRoot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const generatedDeviceStreamRoot = path.join(__dirname, ".generated", "device-stream");
@@ -72,7 +72,7 @@ async function generateMobileThirdPartyLicenses() {
 
 async function prepareStreamScripts() {
   const { generateDeviceStreamScript, generatePreviewStreamScript } = await import(
-    pathToFileURL(path.join(__dirname, "scripts", "generate-device-stream.mts")).href
+    pathToFileURL(path.join(__dirname, "scripts", "generate/device-stream.mts")).href
   );
   const generateAll = () =>
     Promise.all([generateDeviceStreamScript(), generatePreviewStreamScript()]);
@@ -80,18 +80,15 @@ async function prepareStreamScripts() {
   if (process.env.NODE_ENV !== "production") {
     let rebuild = Promise.resolve();
     for (const [directory, files, generate] of [
+      ["apps/mobile/src/features/devices/stream", ["index.browser.ts"], generateDeviceStreamScript],
       [
-        "apps/mobile/src/features/devices",
-        ["device-stream.browser.ts"],
-        generateDeviceStreamScript,
-      ],
-      [
-        "apps/mobile/src/features/browser",
-        ["preview-stream.browser.ts"],
+        "apps/mobile/src/features/browser/preview/stream",
+        ["index.browser.ts"],
         generatePreviewStreamScript,
       ],
-      ["packages/client/src/device", ["stream.ts", "hubAccess.ts"], generateAll],
-      ["packages/client/src/preview", ["serverBrowserStream.ts"], generatePreviewStreamScript],
+      ["packages/client/src/device/stream", ["index.ts"], generateAll],
+      ["packages/client/src/device", ["hub-access.ts"], generateAll],
+      ["packages/client/src/preview/server", ["browser-stream.ts"], generatePreviewStreamScript],
     ]) {
       fs.watch(path.join(workspaceRoot, directory), { persistent: false }, (_event, filename) => {
         if (filename && !files.includes(String(filename))) return;

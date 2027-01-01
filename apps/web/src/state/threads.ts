@@ -19,8 +19,8 @@ import {
 import { isBranchPullRequestLinkedElsewhere } from "@t3tools/client/thread-pull-requests";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestrationV2";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
+import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestration/v2";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -29,10 +29,10 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import * as Stream from "effect/Stream";
 
 import { environmentCatalog } from "../connection/catalog";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { isDesktopLocalConnectionTarget } from "../connection/desktopLocal";
+import { appAtomRegistry } from "../rpc/atom-registry";
+import { isDesktopLocalConnectionTarget } from "../connection/desktop-local";
 import { connectionAtomRuntime } from "../connection/runtime";
-import { serverEnvironment } from "./server";
+import { serverEnvironment } from "./server/index";
 import { environmentShell } from "./shell";
 import { environmentPresentations } from "./presentation";
 

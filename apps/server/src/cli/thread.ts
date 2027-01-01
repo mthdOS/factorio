@@ -8,8 +8,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   OrchestratorMcpFailure,
   OrchestratorMcpThreadListResult,
@@ -22,10 +22,10 @@ import {
   type OrchestratorMcpThreadRun,
   type OrchestratorMcpThreadStatus,
   type OrchestratorMcpThreadTimelineItem,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import { ProjectTrackedFolders } from "@t3tools/contracts/project";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/productFlags";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
 import * as Console from "effect/Console";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -46,12 +46,12 @@ import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 
 import * as ServerConfig from "../config.ts";
-import { mcpToolSession, type McpToolSession } from "../mcp/AcpMcpStdioBridge.ts";
-import { isNativeMaintenanceCommand } from "../orchestration-v2/CommandPolicy.ts";
+import { mcpToolSession, type McpToolSession } from "../mcp/acp-mcp/stdio-bridge.ts";
+import { isNativeMaintenanceCommand } from "../orchestration-v2/command/policy.ts";
 import { expandHomePath } from "../os-jank.ts";
-import * as ProcessRunner from "../processRunner.ts";
-import { readLiveServerRuntimeState } from "../serverRuntimeState.ts";
-import { unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
+import * as ProcessRunner from "../process-runner.ts";
+import { readLiveServerRuntimeState } from "../runtime/state.ts";
+import { unsetInheritedRepositoryEnv } from "../vcs/process.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
 
 /**
@@ -298,7 +298,7 @@ export const withThreadTools = Effect.fn("cli.thread.withThreadTools")(function*
   }
   const origin = runtimeState.value.origin;
   // Loads the database code, which help and a stopped server never need.
-  const EnvironmentAuth = yield* Effect.promise(() => import("../auth/EnvironmentAuth.ts"));
+  const EnvironmentAuth = yield* Effect.promise(() => import("../auth/environment-auth/index.ts"));
   return yield* Effect.gen(function* () {
     const environmentAuth = yield* EnvironmentAuth.EnvironmentAuth;
     const issued = yield* Effect.acquireRelease(

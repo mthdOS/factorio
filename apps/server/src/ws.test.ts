@@ -2,14 +2,14 @@ import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import { WebSocket } from "@effect/platform-node/NodeWS";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Bind an isolated WebSocket negotiation fixture.
 import * as NodeHttp from "node:http";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import {
   defaultProviderContinuationIdentity,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
-import { fromRunner } from "@t3tools/provider-core/server/textGenerationOperations";
-import * as FeatureFlags from "@t3tools/shared/FeatureFlags";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenance/resolver";
+import { fromRunner } from "@t3tools/provider-core/server/text-generation/operations";
+import * as FeatureFlags from "@t3tools/shared/feature-flags";
 import { assert, it } from "@effect/vitest";
 import {
   AuthAccessReadScope,
@@ -32,14 +32,14 @@ import {
   TurnItemId,
   ProviderSessionId,
   RunId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import {
   ORCHESTRATION_PROTOCOL_VERSION,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
 } from "@t3tools/contracts/environment";
 import { GitManagerError } from "@t3tools/contracts/git";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2ThreadFamily,
@@ -54,10 +54,10 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/providerUsageLimits";
-import { CALM_HOST_PRESSURE } from "@t3tools/contracts/resourceTelemetry";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import type { UsageLimitSourceSnapshot } from "@t3tools/contracts/provider/usage-limits";
+import { CALM_HOST_PRESSURE } from "@t3tools/contracts/resource-telemetry";
 import {
   WS_METHODS,
   WsRpcGroup,
@@ -77,7 +77,7 @@ import {
   ServerSettingsUpdateResult,
   applyServerSettingsWirePatch,
 } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
@@ -111,49 +111,49 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   applyShellStreamEvents,
   mergeShellSnapshotProjects,
-} from "../../../packages/client/src/state/shellReducer.ts";
+} from "../../../packages/client/src/state/shell/reducer.ts";
 import * as Statement from "effect/sql/Statement";
 
-import { layerTestAnalytics, makeTestAnalytics } from "../testkit/AnalyticsFixtures.ts";
-import { AnalyticsService } from "./telemetry/AnalyticsService.ts";
+import { layerTestAnalytics, makeTestAnalytics } from "../testkit/analytics-fixtures.ts";
+import { AnalyticsService } from "./telemetry/analytics-service.ts";
 import {
   applyThreadStreamItem,
   initialThreadStreamState,
-} from "../../../packages/client/src/state/threadStream.ts";
-import * as EnvironmentTheme from "./environmentTheme.ts";
-import * as DirectEndpoints from "./environment/DirectEndpoints.ts";
-import * as EnvironmentAuth from "./auth/EnvironmentAuth.ts";
-import * as ManagedProjectFolders from "./project/ManagedProjectFolders.ts";
-import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
-import * as PairingGrantStore from "./auth/PairingGrantStore.ts";
-import * as RpcAuthorization from "./auth/RpcAuthorization.ts";
-import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
-import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
-import * as RemoteOpenTargets from "./environment/RemoteOpenTargets.ts";
-import * as ServerEnvironment from "./environment/ServerEnvironment.ts";
-import * as SessionStore from "./auth/SessionStore.ts";
-import * as UsageLimitSources from "./usage/UsageLimitSources.ts";
+} from "../../../packages/client/src/state/thread/stream.ts";
+import * as EnvironmentTheme from "./environment-theme.ts";
+import * as DirectEndpoints from "./environment/direct/endpoints.ts";
+import * as EnvironmentAuth from "./auth/environment-auth/index.ts";
+import * as ManagedProjectFolders from "./project/managed/project-folders.ts";
+import * as Orchestrator from "./orchestration-v2/orchestrator.ts";
+import * as PairingGrantStore from "./auth/pairing/grant-store.ts";
+import * as RpcAuthorization from "./auth/rpc-authorization.ts";
+import * as ProviderInstanceRegistry from "./provider/instance-registry/index.ts";
+import * as ProviderRegistry from "./provider/registry.ts";
+import * as RemoteOpenTargets from "./environment/remote/open-targets.ts";
+import * as ServerEnvironment from "./environment/index.ts";
+import * as SessionStore from "./auth/session-store.ts";
+import * as UsageLimitSources from "./usage/limit-sources.ts";
 import * as Keybindings from "./keybindings.ts";
-import * as EventLoopMonitor from "./observability/EventLoopMonitor.ts";
-import * as RpcInstrumentation from "./observability/RpcInstrumentation.ts";
-import * as HostResources from "./resourceTelemetry/HostResources.ts";
-import * as SecretResolver from "./secrets/SecretResolver.ts";
-import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usageLimits";
-import * as ServerSettings from "./serverSettings.ts";
+import * as EventLoopMonitor from "./observability/event/loop-monitor.ts";
+import * as RpcInstrumentation from "./observability/rpc-instrumentation.ts";
+import * as HostResources from "./resource-telemetry/host-resources.ts";
+import * as SecretResolver from "./secrets/resolver.ts";
+import { USAGE_LIMITS_COMMAND } from "@t3tools/shared/usage/limits";
+import * as ServerSettings from "./settings/index.ts";
 
-import { CodexProviderCapabilities } from "./orchestration-v2/Adapters/CodexAdapterSupport.ts";
-import * as CommandOutputHub from "./orchestration-v2/CommandOutputHub.ts";
-import * as ThreadManagement from "./orchestration-v2/ThreadManagementService.ts";
-import * as ThreadViewers from "./orchestration-v2/ThreadViewers.ts";
-import * as ProjectStore from "./orchestration-v2/ProjectStore.ts";
-import * as EventSink from "./orchestration-v2/EventSink.ts";
-import { projectIdentitiesDigest } from "./orchestration-v2/ShellStream.ts";
-import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
-import * as ExternalLauncher from "./process/externalLauncher.ts";
-import * as ProjectEnrichment from "./project/ProjectEnrichmentService.ts";
-import * as ProjectService from "./project/ProjectService.ts";
-import * as BackgroundNotices from "./background/BackgroundNotices.ts";
-import { makeMcpTestBaseLayer } from "../testkit/McpToolkitSupport.ts";
+import { CodexProviderCapabilities } from "./orchestration-v2/adapters/codex/support.ts";
+import * as CommandOutputHub from "./orchestration-v2/command/output-hub.ts";
+import * as ThreadManagement from "./orchestration-v2/thread/management-service.ts";
+import * as ThreadViewers from "./orchestration-v2/thread/viewers.ts";
+import * as ProjectStore from "./orchestration-v2/project/store.ts";
+import * as EventSink from "./orchestration-v2/event/sink.ts";
+import { projectIdentitiesDigest } from "./orchestration-v2/shell/stream.ts";
+import * as OrchestrationEventStore from "./persistence/orchestration/event-store.ts";
+import * as ExternalLauncher from "./process/external-launcher.ts";
+import * as ProjectEnrichment from "./project/enrichment-service.ts";
+import * as ProjectService from "./project/service.ts";
+import * as BackgroundNotices from "./background/notices.ts";
+import { makeMcpTestBaseLayer } from "../testkit/mcp/toolkit-support.ts";
 import {
   makeMessage,
   makeProviderSession,
@@ -162,7 +162,7 @@ import {
   messageUpdatedEvent,
   threadCreatedEvent,
   turnItemUpdatedEvent,
-} from "../testkit/PersistenceFixtures.ts";
+} from "../testkit/persistence/fixtures.ts";
 import {
   sameProvidersIgnoringCheckedAt,
   subscribeOrchestrationV2Shell,

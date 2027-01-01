@@ -1,30 +1,30 @@
-import { MessageId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { stableStringify } from "@t3tools/shared/relaySigning";
+import { MessageId } from "@t3tools/contracts/base-schemas";
+import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import { stableStringify } from "@t3tools/shared/relay/signing";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
 import type * as Tool from "effect/ai/Tool";
-import * as AssetSigner from "../../../assets/AssetSigner.ts";
-import * as PendingUploadOwners from "../../../assets/PendingUploadOwners.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as Upload from "../../../assets/AttachmentUpload.ts";
-import * as Claims from "../../../orchestration-v2/AttachmentClaims.ts";
-import * as ThreadMessageIntake from "../../../orchestration-v2/ThreadMessageIntake.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as AssetSigner from "../../../assets/signer.ts";
+import * as PendingUploadOwners from "../../../assets/pending/upload-owners.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as Upload from "../../../assets/attachment-upload.ts";
+import * as Claims from "../../../orchestration-v2/attachment-claims.ts";
+import * as ThreadMessageIntake from "../../../orchestration-v2/thread/message-intake.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import {
   isThreadManagementError,
   stableCommandId,
   threadManagementFailure,
-} from "../../OrchestratorMcpService.ts";
+} from "../../orchestrator-mcp/service.ts";
 import {
   assertSendableThread,
   dispatchFailure,
   newCommandId,
   readThread,
   unavailable,
-} from "../../threadAccess.ts";
+} from "../../thread/access.ts";
 import { AttachmentToolkit } from "./tools.ts";
 
 const attachmentSendIds = Effect.fn("mcp.attachmentSendIds")(function* (

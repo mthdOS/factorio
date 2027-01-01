@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import { withRelayClientTracing } from "@t3tools/shared/relay/tracing";
 import * as Effect from "effect/Effect";
 import * as Tracer from "effect/Tracer";
 // Load the runtime's module graph once at collection, outside the per-test timeout;
@@ -81,8 +81,8 @@ describe("web runtime relay telemetry policy", () => {
     vi.stubGlobal("fetch", fetchFn);
     // Re-import after setting runtime policy: static initialization creates the exporter layer.
     const { runtime: freshRuntime } = await import("./runtime");
-    const { setDelegate } = await import("../observability/clientTracer");
-    const publicConfig = await import("../cloud/publicConfig");
+    const { setDelegate } = await import("../observability/client/tracer");
+    const publicConfig = await import("../cloud/public-config");
     if ("server" in surface) publicConfig.setServerRelayTelemetry(surface.server);
     // Relay traces also need this device's own telemetry level.
     publicConfig.setClientTelemetryTier("tier" in surface ? surface.tier : "minimal");

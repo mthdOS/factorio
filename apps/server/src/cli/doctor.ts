@@ -9,15 +9,15 @@ import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 import * as Prompt from "effect/cli/Prompt";
 
-import * as BootService from "../cloud/bootService.ts";
+import * as BootService from "../cloud/boot-service.ts";
 import * as ServerConfig from "../config.ts";
-import * as DatabaseMaintenance from "../persistence/DatabaseMaintenance.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import * as ServerOwnership from "../serverOwnership.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
-import { readServerSettingsFileReport } from "../serverSettings.ts";
+import * as DatabaseMaintenance from "../persistence/database/maintenance.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import * as ServerOwnership from "../ownership.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
+import { readServerSettingsFileReport } from "../settings/index.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";
-import * as CliService from "./service.ts";
+import * as CliService from "./service/index.ts";
 
 const formatBytes = DatabaseMaintenance.formatDatabaseBytes;
 

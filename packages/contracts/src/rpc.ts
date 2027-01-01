@@ -4,14 +4,14 @@ import {
   OrchestrationV2SearchThreadResult,
   OrchestrationV2SearchThreadsInput,
   OrchestrationV2SearchThreadsResult,
-} from "./orchestrationV2.ts";
-import { OrchestrationDispatchCommandError } from "./orchestrationDispatch.ts";
+} from "./orchestration/v2/index.ts";
+import { OrchestrationDispatchCommandError } from "./orchestration/dispatch.ts";
 import {
   AgentMcpServers,
   AgentToolsList,
   AgentToolsListError,
   AgentToolsListInput,
-} from "./agentTools.ts";
+} from "./agent/tools.ts";
 import {
   McpAppCallToolInput,
   McpAppCallToolResult,
@@ -21,7 +21,7 @@ import {
   McpAppToolInfo,
   McpAppToolInfoInput,
   McpAppUpdateModelContextInput,
-} from "./mcpApps.ts";
+} from "./mcp-apps.ts";
 import {
   PeerLink,
   PeerLinkClientPairingInput,
@@ -40,14 +40,14 @@ import {
   PeerLinkSubscribeThreadInput,
   PeerLinkThreadItemInput,
   PeerLinkThreadReadError,
-} from "./peerLink.ts";
+} from "./peer-link.ts";
 import {
   ChatGptReconnectProfileInput,
   ChatGptReconnectProfile,
   ChatGptImportProfileInput,
   ChatGptHandoffInput,
   ChatGptHandoffState,
-} from "./providerSetup.ts";
+} from "./provider/setup.ts";
 import * as Schema from "effect/Schema";
 import * as Rpc from "effect/rpc/Rpc";
 import * as RpcGroup from "effect/rpc/RpcGroup";
@@ -60,9 +60,9 @@ import {
   ThreadId,
   TrimmedNonEmptyString,
   TurnItemId,
-} from "./baseSchemas.ts";
-import { SecretSourceCheckResult } from "./settingsSecretValue.ts";
-import { SecretReference } from "./secretReference.ts";
+} from "./base-schemas.ts";
+import { SecretSourceCheckResult } from "./settings/secret-value.ts";
+import { SecretReference } from "./secret/reference.ts";
 import {
   ProviderAuthCancelInput,
   ProviderAuthCompleteInput,
@@ -75,7 +75,7 @@ import {
   ProviderInstallState,
   ProviderSetupError,
   ProviderSetupInput,
-} from "./providerSetup.ts";
+} from "./provider/setup.ts";
 
 import {
   AcpRegistryAcceptUrlAuthInput,
@@ -101,7 +101,7 @@ import {
   AcpRegistrySearchResult,
   AcpRegistrySetProviderInput,
   AcpRegistrySetProviderResult,
-} from "./acpRegistry.ts";
+} from "./acp-registry.ts";
 import { ExternalLauncherError, LaunchEditorInput } from "./editor.ts";
 import {
   AuthAccessStreamError,
@@ -130,7 +130,7 @@ import {
   WorkspaceScanFoldersResult,
   WorkspaceTaskFolderInput,
   WorkspaceTaskFolderResult,
-} from "./workspaceFolders.ts";
+} from "./workspace-folders.ts";
 import {
   AgentSessionImportInput,
   AgentSessionImportProjectChangedError,
@@ -139,7 +139,7 @@ import {
   AgentSessionScanInput,
   AgentSessionScanResult,
   AgentSessionScanError,
-} from "./agentSessions.ts";
+} from "./agent/sessions.ts";
 import {
   AssetAccessError,
   AssetCreateUrlInput,
@@ -153,17 +153,17 @@ import {
   PersistChatAttachmentsError,
   PersistChatAttachmentsInput,
   PersistChatAttachmentsResult,
-} from "./chatAttachment.ts";
+} from "./chat-attachment.ts";
 import {
   OrchestrationGetFullThreadDiffError,
   OrchestrationGetTurnDiffError,
-} from "./checkpointDiff.ts";
+} from "./checkpoint-diff.ts";
 import {
   WorktreeSetupCancelInput,
   WorktreeSetupCancelResult,
   WorktreeSetupStreamEvent,
   WorktreeSetupSubscribeInput,
-} from "./worktreeSetup.ts";
+} from "./worktree/setup.ts";
 import {
   GitActionProgressEvent,
   VcsSwitchRefInput,
@@ -201,7 +201,7 @@ import {
   ReviewDiffPreviewResult,
 } from "./review.ts";
 import { KeybindingsConfigError } from "./keybindings.ts";
-import { OrchestrationSearchThreadsError } from "./threadSearch.ts";
+import { OrchestrationSearchThreadsError } from "./thread/search.ts";
 import {
   ProviderMcpSignInCompleteInput,
   ProviderMcpSignInCompleteResult,
@@ -218,8 +218,8 @@ import {
   ProviderUploadFeedbackError,
   ProviderUploadFeedbackInput,
   ProviderUploadFeedbackResult,
-} from "./provider.ts";
-import { ProviderInstanceId, ProviderInstanceMutation } from "./providerInstance.ts";
+} from "./provider/index.ts";
+import { ProviderInstanceId, ProviderInstanceMutation } from "./provider/instance.ts";
 import {
   IssueCandidates,
   IssueCandidatesInput,
@@ -253,8 +253,8 @@ import {
   GuestShareCreateError,
   GuestShareCreateInput,
   GuestShareCreateResult,
-} from "./guestShare.ts";
-import { PullRequestReviewGuideResult } from "./pullRequestReviewGuide.ts";
+} from "./guest/share.ts";
+import { PullRequestReviewGuideResult } from "./pull-request/review-guide.ts";
 import {
   PullRequestActionInput,
   PullRequestActivity,
@@ -301,12 +301,12 @@ import {
   PullRequestThreadResolutionInput,
   PullRequestUnavailableError,
   PullRequestUpdateInput,
-} from "./pullRequest.ts";
+} from "./pull-request/index.ts";
 import {
   RelayClientInstallFailedError,
   RelayClientInstallProgressEventSchema,
   RelayClientStatusSchema,
-} from "./relayClient.ts";
+} from "./relay/client.ts";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationGetWorkflowScriptError,
@@ -321,7 +321,7 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2ThreadHandoff,
   OrchestrationV2ThreadLaunchError,
-} from "./orchestrationV2.ts";
+} from "./orchestration/v2/index.ts";
 import {
   ProjectCreateNewInput,
   ProjectCreateNewResult,
@@ -345,7 +345,7 @@ import {
   ProjectWriteFileError,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "./project.ts";
+} from "./project/index.ts";
 import {
   TerminalAttachInput,
   TerminalObserveInput,
@@ -378,7 +378,7 @@ import {
   PreviewResizeInput,
   PreviewAdjustInput,
   PreviewSessionSnapshot,
-} from "./preview.ts";
+} from "./preview/index.ts";
 import {
   DeviceActionInput,
   DeviceCloseInput,
@@ -449,13 +449,13 @@ import {
   ResourceTelemetryHistoryInput,
   ResourceTelemetryRetryResult,
   ResourceTelemetrySnapshot,
-} from "./resourceTelemetry.ts";
+} from "./resource-telemetry.ts";
 import {
   UsageLimitSourceError,
   ProviderConsumeResetCreditInput,
   ProviderConsumeResetCreditResult,
-} from "./providerUsageLimits.ts";
-import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
+} from "./provider/usage-limits.ts";
+import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage/index.ts";
 import {
   StorageCleanupReport,
   DatabaseReclaimError,
@@ -467,7 +467,7 @@ import {
   ListTextGeneratorModelsInput,
   ListTextGeneratorModelsResult,
   TextGeneratorError,
-} from "./settings.ts";
+} from "./settings/index.ts";
 import {
   WorkflowAnswerInput,
   WorkflowRequestError,
@@ -502,7 +502,7 @@ import {
   ScheduledTaskSetEnabledInput,
   ScheduledTaskUpsertInput,
   ScheduledTaskMutationResult,
-} from "./scheduledTask.ts";
+} from "./scheduled-task.ts";
 import {
   HomeWidgetApplyEditsInput,
   HomeWidgetApplyEditsResult,
@@ -511,14 +511,14 @@ import {
   HomeWidgetError,
   HomeWidgetListInput,
   HomeWidgetListResult,
-} from "./homeWidget.ts";
+} from "./home-widget.ts";
 import {
   SecretRequestAnswerInput,
   SecretRequestError,
   SecretStorePastedInput,
   SecretStorePastedResult,
-} from "./secretRequest.ts";
-import { AgentFeedbackAnswerInput, AgentFeedbackRequestError } from "./agentFeedback.ts";
+} from "./secret/request.ts";
+import { AgentFeedbackAnswerInput, AgentFeedbackRequestError } from "./agent/feedback.ts";
 import {
   ProjectCloneActionInput,
   ProjectCloneActionResult,
@@ -526,7 +526,7 @@ import {
   ProjectCloneStartInput,
   ProjectCloneStartResult,
   ProjectCloneSubscribeInput,
-} from "./projectClone.ts";
+} from "./project/clone.ts";
 import {
   SourceControlCloneRepositoryInput,
   SourceControlCloneRepositoryResult,
@@ -545,9 +545,9 @@ import {
   SourceControlSignInInput,
   SourceControlSignInPrompt,
   SourceControlSignInResult,
-} from "./sourceControl.ts";
+} from "./source-control.ts";
 import { VcsError } from "./vcs.ts";
-import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
+import { Project, ProjectMutation, ProjectMutationError } from "./project/index.ts";
 
 export const WS_METHODS = {
   projectsListEntries: "projects.listEntries",

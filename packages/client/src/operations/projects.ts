@@ -1,5 +1,5 @@
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
-import type { CommandId, EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { CommandId, EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { FilesystemBrowseError } from "@t3tools/contracts/filesystem";
 import type { ProjectMutation, ProjectTrackedFolder } from "@t3tools/contracts/project";
 import type { ServerConfig } from "@t3tools/contracts/server";
@@ -8,13 +8,13 @@ import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   SourceControlProviderKind,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import {
   cloneUrlProtocol,
   cloneUrlRepositoryPath,
   isScpLikeCloneUrl,
   withoutScpQuery,
-} from "@t3tools/shared/cloneUrl";
+} from "@t3tools/shared/clone-url";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
@@ -37,11 +37,11 @@ import {
   resolveProjectPathForDispatch,
 } from "../state/projects.ts";
 import type { EnvironmentProject } from "../state/models.ts";
-import { sourceControlClients } from "../sourceControlClients.ts";
-import type { SourceControlDefinition } from "../sourceControlClients.ts";
+import { sourceControlClients } from "../source/control-clients.ts";
+import type { SourceControlDefinition } from "../source/control-clients.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import { sourceControlInstallHintText } from "../contractLabels.ts";
+import { sourceControlInstallHintText } from "../contract-labels.ts";
 
 export type AddProjectRemoteSource = SourceControlProviderKind | "url";
 

@@ -4,9 +4,9 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import { ProjectId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
+import * as HostProcess from "@t3tools/shared/host/process";
+import * as NetService from "@t3tools/shared/net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -21,11 +21,8 @@ import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
 import { vi } from "vite-plus/test";
 
-import type { McpToolSession } from "../mcp/AcpMcpStdioBridge.ts";
-import {
-  makePersistedServerRuntimeState,
-  persistServerRuntimeState,
-} from "../serverRuntimeState.ts";
+import type { McpToolSession } from "../mcp/acp-mcp/stdio-bridge.ts";
+import { makePersistedServerRuntimeState, persistServerRuntimeState } from "../runtime/state.ts";
 import {
   launchModelSelection,
   readLatestMessages,

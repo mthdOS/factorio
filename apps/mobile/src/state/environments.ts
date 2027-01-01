@@ -4,11 +4,11 @@ import {
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
 } from "@t3tools/client/connection";
-import type { ComposerEnvironmentCandidate } from "@t3tools/client/composerThreadItems";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ComposerEnvironmentCandidate } from "@t3tools/client/composer/thread-items";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { environmentPresentations } from "./presentation";
 
 export interface EnvironmentPresentation extends BaseEnvironmentPresentation {

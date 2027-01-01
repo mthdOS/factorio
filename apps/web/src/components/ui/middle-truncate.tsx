@@ -1,9 +1,9 @@
 import { graphemeBounds } from "@t3tools/shared/graphemes";
 import { type ClipboardEvent, type ComponentProps, useLayoutEffect, useRef } from "react";
 
-import { observeResize } from "~/lib/observeResize";
+import { observeResize } from "~/lib/observe/resize";
 import { cn } from "~/lib/utils";
-import { textDirection } from "~/textDirection";
+import { textDirection } from "~/text/direction";
 
 export function MiddleTruncate({
   value,

@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import { SecretProviderId } from "@t3tools/contracts/secretReference";
+import { SecretProviderId } from "@t3tools/contracts/secret/reference";
 import { SecretProviderKind } from "@t3tools/contracts/settings";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";

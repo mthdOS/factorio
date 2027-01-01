@@ -1,13 +1,13 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { PROVIDER_SIGN_IN_TOOL_NAME } from "@t3tools/shared/providerSignIn";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import { PROVIDER_SIGN_IN_TOOL_NAME } from "@t3tools/shared/provider/sign-in";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ProviderSignIn from "../../../provider/ProviderSignIn.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as ProviderSignIn from "../../../provider/sign-in.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 // Small models (OpenCode's free ones) pick tools by name and first sentence, so both say only the purpose.
 const ProviderSignInTool = Tool.make(PROVIDER_SIGN_IN_TOOL_NAME, {

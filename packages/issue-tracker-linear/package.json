@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./shared/issueUrl": "./src/shared/issueUrl.ts",
+    "./shared/issue-url": "./src/shared/issue-url.ts",
     "./server/driver": "./src/server/driver.ts"
   },
   "scripts": {

@@ -1,16 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useGT } from "gt-react";
 
-import { ProviderSettingsPanel } from "../components/settings/ProviderSettingsPanel";
-import {
-  SettingsLoadingNotice,
-  SettingsPageContainer,
-} from "../components/settings/settingsLayout";
-import { useSettingsScope } from "../components/settings/SettingsScopeContext";
+import { ProviderSettingsPanel } from "../components/settings/provider/panel";
+import { SettingsLoadingNotice, SettingsPageContainer } from "../components/settings/layout";
+import { useSettingsScope } from "../components/settings/scope/context";
 
 const decodeEnvironmentId = Schema.decodeUnknownOption(EnvironmentId);
 const decodeProviderInstanceId = Schema.decodeUnknownOption(ProviderInstanceId);

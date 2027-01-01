@@ -17,25 +17,25 @@ import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client/stat
 import { msg, useMessages } from "gt-react-native";
 import { useState } from "react";
 import type { AssetResource } from "@t3tools/contracts/assets";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { connectionAtomRuntime } from "../connection/runtime";
-import { projectFaviconDatabaseCache } from "../lib/projectFaviconDatabaseCache";
-import { type AssetUrlState, deriveAssetUrlState } from "./asset-url-state";
+import { projectFaviconDatabaseCache } from "../lib/project/favicon/database-cache";
+import { type AssetUrlState, deriveAssetUrlState } from "./asset/url-state";
 import { appAtomRegistry } from "./atom-registry";
-import { environmentProjectCloneListAtom } from "./projectClones";
+import { environmentProjectCloneListAtom } from "./project/clones";
 import { environmentSession, usePreparedConnection } from "./session";
 import { useEnvironmentConnection } from "./presentation";
-import { useEnvironmentQuery } from "./query";
-import { useAtomQueryRunner } from "./use-atom-query-runner";
+import { useEnvironmentQuery } from "./query/index";
+import { useAtomQueryRunner } from "./atom-query/use-runner";
 
-export type { AssetUrlFailureReason, AssetUrlState } from "./asset-url-state";
+export type { AssetUrlFailureReason, AssetUrlState } from "./asset/url-state";
 
 export const assetEnvironment = createAssetEnvironmentAtoms(connectionAtomRuntime);
 

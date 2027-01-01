@@ -1,6 +1,6 @@
 import "~/index.css";
 
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ArtifactId } from "@t3tools/tasks-contracts/v1";
 import {
   createMemoryHistory,
@@ -14,21 +14,18 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
-import {
-  artifactKey,
-  artifactTabTitles,
-} from "../../../../packages/tasks-web/src/artifacts/artifactTabs";
-import { ArtifactAutoOpen } from "../../../../packages/tasks-web/src/artifacts/ui/ArtifactAutoOpen";
+import { artifactKey, artifactTabTitles } from "../../../../packages/tasks-web/src/artifacts/tabs";
+import { ArtifactAutoOpen } from "../../../../packages/tasks-web/src/artifacts/ui/auto-open";
 import ArtifactsPanel, {
   ArtifactTabPanel,
-} from "../../../../packages/tasks-web/src/artifacts/ui/ArtifactsPanel";
-import ArtifactsRoute from "../../../../packages/tasks-web/src/artifacts/ui/ArtifactsRoute";
-import MarkdownEditor from "../../../../packages/tasks-web/src/markdown/MarkdownEditor";
-import { installFakeArtifactServer } from "../../test/fakeArtifactServer";
-import { ENVIRONMENT_ID, installFakeEnvironment } from "../../test/fakeEnvironment";
+} from "../../../../packages/tasks-web/src/artifacts/ui/panel";
+import ArtifactsRoute from "../../../../packages/tasks-web/src/artifacts/ui/route";
+import MarkdownEditor from "../../../../packages/tasks-web/src/markdown/editor/index";
+import { installFakeArtifactServer } from "../../test/fake/artifact-server";
+import { ENVIRONMENT_ID, installFakeEnvironment } from "../../test/fake/environment";
 import { render } from "../../test/render";
-import ChatMarkdown from "../components/ChatMarkdown";
-import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
+import ChatMarkdown from "../components/chat/markdown";
+import { selectThreadRightPanelState, useRightPanelStore } from "../right-panel/store";
 
 const environmentId = ENVIRONMENT_ID;
 

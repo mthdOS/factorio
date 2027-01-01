@@ -6,22 +6,22 @@ import {
   ProjectId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import {
   IssueTrackerKind,
   type IssueDetail,
   type IssueTrackerProjectBinding,
   type ThreadIssueLink,
 } from "@t3tools/contracts/issue";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
+import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { describe, expect, it } from "@effect/vitest";
 import {
   IssueTrackerError,
   type StandaloneIssueTrackerApi,
-} from "@t3tools/source-control-core/server/IssueTracker";
+} from "@t3tools/source-control-core/server/issue-tracker";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -30,18 +30,18 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import type * as Tool from "effect/ai/Tool";
 
-import * as McpToolkitSupport from "../../../../testkit/McpToolkitSupport.ts";
-import * as IssueService from "../../../issue/IssueService.ts";
-import * as IssueTrackerRegistry from "../../../issue/IssueTrackerRegistry.ts";
-import * as EventSink from "../../../orchestration-v2/EventSink.ts";
-import * as Orchestrator from "../../../orchestration-v2/Orchestrator.ts";
-import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
-import * as ThreadIssueService from "../../../orchestration-v2/ThreadIssueService.ts";
-import * as IssueTrackerBindings from "../../../persistence/IssueTrackerBindings.ts";
-import * as ProjectService from "../../../project/ProjectService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { idleThreadProjection, liveThreadShell } from "../../McpToolAccess.testkit.ts";
+import * as McpToolkitSupport from "../../../../testkit/mcp/toolkit-support.ts";
+import * as IssueService from "../../../issue/service.ts";
+import * as IssueTrackerRegistry from "../../../issue/tracker/registry.ts";
+import * as EventSink from "../../../orchestration-v2/event/sink.ts";
+import * as Orchestrator from "../../../orchestration-v2/orchestrator.ts";
+import * as ProjectStore from "../../../orchestration-v2/project/store.ts";
+import * as ThreadIssueService from "../../../orchestration-v2/thread/issue-service.ts";
+import * as IssueTrackerBindings from "../../../persistence/issue/tracker-bindings.ts";
+import * as ProjectService from "../../../project/service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { idleThreadProjection, liveThreadShell } from "../../tool/access.testkit.ts";
 import * as IssuesHandlers from "./handlers.ts";
 import { IssuesToolkit } from "./tools.ts";
 

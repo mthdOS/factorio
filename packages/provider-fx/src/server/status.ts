@@ -39,7 +39,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@t3tools/provider-core/server/snapshotProbe";
+} from "@t3tools/provider-core/server/snapshot/probe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",

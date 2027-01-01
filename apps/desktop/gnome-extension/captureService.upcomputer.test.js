@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { resolveLinuxDesktopEntryName } from "../src/app/DesktopEarlyElectronStartup.ts";
+import { resolveLinuxDesktopEntryName } from "../src/app/early/electron-startup.ts";
 import { CLIENT_NAMES } from "./captureService.js";
 
 it("accepts the D-Bus name each Up.computer build requests for capture", () => {

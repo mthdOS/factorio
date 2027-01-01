@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client/connection";
 import type { EnvironmentCatalogState } from "@t3tools/client/state/connections";
 import type { EnvironmentShellState } from "@t3tools/client/state/shell";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -15,8 +15,8 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   filterSidebarThreadsBySettledEnvironment,
   resolveSidebarListVisibility,
-} from "../components/Sidebar.logic";
-import { resolveHomeWithoutDraft } from "../scratchHomeDraft";
+} from "../components/sidebar/index.logic";
+import { resolveHomeWithoutDraft } from "../scratch/home-draft";
 import { createWorkspaceAtoms } from "./workspace";
 
 const LOCAL = EnvironmentId.make("local");

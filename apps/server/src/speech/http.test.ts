@@ -11,19 +11,19 @@ import {
   AuthSettingsWriteScope,
   type AuthEnvironmentScope,
 } from "@t3tools/contracts/auth";
-import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
+import { AuthSessionId } from "@t3tools/contracts/base-schemas";
 import {
   EnvironmentInternalError,
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentVoiceHttpApi,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import {
   SpeechSynthesisError,
   EMPTY_SPEECH_SYNTHESIS_CATALOG,
   SPEECH_SYNTHESIS_MAX_TEXT,
   type SpeechSynthesisCatalog,
-} from "@t3tools/contracts/readAloud";
+} from "@t3tools/contracts/read-aloud";
 import {
   CloudSpeechError,
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
@@ -43,27 +43,27 @@ import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import type * as NetAddress from "effect/net/NetAddress";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
-import * as SpeechCleanupTagger from "./cleanup/CleanupTagger.ts";
-import * as SpeechModelStore from "./SpeechModelStore.ts";
-import * as SpeechService from "./SpeechService.ts";
-import * as CloudSpeech from "./CloudSpeech.ts";
-import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
-import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
-import * as ServerSettings from "../serverSettings.ts";
-import * as TextGeneration from "../textGeneration/TextGeneration.ts";
-import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
-import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
-import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
-import * as VcsProcess from "../vcs/VcsProcess.ts";
+import * as SpeechCleanupTagger from "./cleanup/tagger.ts";
+import * as SpeechModelStore from "./model/store.ts";
+import * as SpeechService from "./service.ts";
+import * as CloudSpeech from "./cloud-speech.ts";
+import * as LocalSpeechSynthesis from "./local/synthesis/index.ts";
+import * as SpeechSynthesisStreams from "./synthesis/streams.ts";
+import * as ServerSettings from "../settings/index.ts";
+import * as TextGeneration from "../text-generation/index.ts";
+import * as ProviderInstallationGate from "../provider/installation/gate.ts";
+import * as ProviderInstanceRegistry from "../provider/instance-registry/index.ts";
+import * as ProviderRegistry from "../provider/registry.ts";
+import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
+import * as VcsDriverRegistry from "../vcs/driver/registry.ts";
+import * as VcsProcess from "../vcs/process.ts";
 import { speechHttpApiLayer } from "./http.ts";
-import * as MathSpeech from "./MathSpeech.ts";
-import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
+import * as MathSpeech from "./math-speech.ts";
+import * as OpenRouterSignIn from "./open-router/sign-in.ts";
+import * as ServerEnvironment from "../environment/index.ts";
 
 const decodeSessionId = Schema.decodeUnknownSync(AuthSessionId);
 const decodeInternalError = Schema.decodeUnknownEffect(EnvironmentInternalError);

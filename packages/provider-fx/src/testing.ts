@@ -8,4 +8,4 @@ export {
   FX_ACP_CANCEL_BEHAVIOR,
   FX_SUPPORTED_RUNTIME_MODES,
   makeFxAcpRuntime,
-} from "./server/acpSupport.ts";
+} from "./server/acp-support.ts";

@@ -7,9 +7,9 @@ import {
   ProviderTurnId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
+} from "@t3tools/contracts/base-schemas";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import { ProviderSetupError } from "@t3tools/contracts/provider/setup";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -24,8 +24,8 @@ import {
   ContextHandoffBudgetError,
   ContextHandoffBackgroundWorkError,
 } from "./failure.ts";
-import * as IdAllocator from "./IdAllocator.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "./id-allocator.ts";
+import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
 
 it("redacts credentials and URL secrets from provider failures", () => {
   const failure = makeProviderFailure({

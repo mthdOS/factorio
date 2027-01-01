@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import {
   IssueTrackerKind,
   type IssueComment,
@@ -20,7 +20,7 @@ import {
   mergeIssueListPage,
   type IssueListTarget,
 } from "./issues.ts";
-import { EnvironmentQueryStore } from "./queryPersistence.ts";
+import { EnvironmentQueryStore } from "./query-persistence.ts";
 
 function entry(overrides: Partial<IssueListEntry> & { key: string }): IssueListEntry {
   return {

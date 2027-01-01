@@ -19,8 +19,8 @@ import { AVAILABLE_CONNECTION_STATE } from "@t3tools/client/connection";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
-import { serverEnvironment } from "./server";
+import { primaryEnvironmentIdAtom } from "./primary-environment";
+import { serverEnvironment } from "./server/index";
 
 export const environmentProjects = createEnvironmentProjectAtoms({
   catalogValueAtom: environmentCatalog.catalogValueAtom,

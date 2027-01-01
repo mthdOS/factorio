@@ -1,12 +1,12 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@t3tools/shared/toolOutput";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@t3tools/shared/tool/output";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 // Claude 5.1+ returns text written before a tool call only as a short summary; tool input arrives intact.
 // It affects only the caller's thread, so read-only sandboxes and plan mode may use it.

@@ -9,16 +9,16 @@ import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
 import type { OtlpEndpointSource } from "@t3tools/contracts/server";
-import { sweepStalePendingAttachments } from "./attachmentStore.ts";
-import { markNoCopyOnWrite } from "./noCopyOnWrite.ts";
+import { sweepStalePendingAttachments } from "./attachment/store.ts";
+import { markNoCopyOnWrite } from "./no-copy/on-write.ts";
 import {
   DEFAULT_SIGNAL_EXPORT,
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
 } from "@t3tools/shared/observability";
-import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
-import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/releaseResource";
+import * as OtelEnvironment from "@t3tools/shared/otel-environment";
+import { type ReleaseChannel, releaseResourceAttributes } from "@t3tools/shared/release-resource";
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.

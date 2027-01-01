@@ -6,7 +6,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { appliedAtInstall } from "../../instructionUpdates/instructionUpdateRules.ts";
+import { appliedAtInstall } from "../../instruction-updates/rules.ts";
 
 /**
  * Each install's decision on every instruction update, and its mode. A new

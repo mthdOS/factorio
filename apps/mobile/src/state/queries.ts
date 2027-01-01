@@ -6,8 +6,8 @@ import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@t3tools/shared/composerPullRequestMatches";
-import { foldPullRequestCompletionSearch } from "@t3tools/shared/pullRequestComposerTrigger";
+} from "@t3tools/shared/composer/pull/request-matches";
+import { foldPullRequestCompletionSearch } from "@t3tools/shared/pull-request/composer-trigger";
 import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
 import { environmentSession } from "./session";
 import { useEnvironmentConnection } from "./presentation";
@@ -16,10 +16,10 @@ import {
   type EnvironmentId,
   type ProjectId,
   trimAsciiWhitespace,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type { VcsListRefsInput, VcsListRefsResult, VcsRef } from "@t3tools/contracts/git";
-import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestrationV2";
-import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
+import type { OrchestrationV2ProjectedTurnItem } from "@t3tools/contracts/orchestration/v2";
+import type { ThreadPullRequestLink } from "@t3tools/contracts/thread/pull-request";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -30,8 +30,8 @@ import {
   type ThreadSearchResultsState,
   type ThreadSearchScope,
 } from "@t3tools/client/state/thread-search";
-import { messageSearchTokens } from "@t3tools/shared/paletteSearch";
-import { normalizeThreadSearchQuery } from "@t3tools/shared/String";
+import { messageSearchTokens } from "@t3tools/shared/palette-search";
+import { normalizeThreadSearchQuery } from "@t3tools/shared/string";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { turnItemDetailRevision } from "@t3tools/client/work-log/item-detail";
@@ -44,15 +44,15 @@ import { appAtomRegistry } from "./atom-registry";
 import { orchestrationEnvironment } from "./orchestration";
 import { olderSettledThreads, threadFamilies } from "./threads";
 import { projectEnvironment } from "./projects";
-import { useEnvironmentQuery } from "./query";
+import { useEnvironmentQuery } from "./query/index";
 import { msg, useMessages } from "gt-react-native";
 import { vcsEnvironment } from "./vcs";
-import { composerPullRequests } from "./pull-requests";
+import { composerPullRequests } from "./pull/requests";
 import {
   buildCheckpointDiffTargets,
   type CheckpointDiffTarget,
 } from "@t3tools/client/state/threads";
-import { normalizeComposerPathSearchQuery } from "./queryTargets";
+import { normalizeComposerPathSearchQuery } from "./query/targets";
 
 const COMPOSER_PATH_SEARCH_DEBOUNCE_MS = 200;
 const COMPOSER_PATH_SEARCH_LIMIT = 20;

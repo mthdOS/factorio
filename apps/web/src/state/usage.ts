@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { AuthProvidersManageScope, AuthDiagnosticsReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { UsageProviderKind, UsageSummaryInput } from "@t3tools/contracts/usage";
 import { refreshUsage, usageSummaryInput } from "@t3tools/client/state/usage";
 import {
@@ -12,14 +12,14 @@ import * as Atom from "effect/reactivity/Atom";
 import { msg, mSource, useLocale, useMessages } from "gt-react";
 import { useState } from "react";
 
-import type { MergedUsage } from "@t3tools/shared/usageMerge";
+import type { MergedUsage } from "@t3tools/shared/usage/merge";
 import {
   selectEnvironmentUsage,
   type EnvironmentUsageStatus,
 } from "@t3tools/client/state/usage-selection";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { appAtomRegistry } from "../rpc/atom-registry";
 import { environmentPresentations } from "./presentation";
-import { serverEnvironment } from "./server";
+import { serverEnvironment } from "./server/index";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "./session";
 
 const usageByWindowAtom = Atom.family((windowKey: string) =>

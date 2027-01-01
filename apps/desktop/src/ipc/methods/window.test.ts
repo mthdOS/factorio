@@ -1,8 +1,8 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import type { ManagedPolicyLimits } from "@t3tools/contracts/managedPolicy";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { ManagedPolicyFileError } from "@t3tools/shared/managedPolicyFile";
+import type { ManagedPolicyLimits } from "@t3tools/contracts/managed-policy";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { ManagedPolicyFileError } from "@t3tools/shared/managed/policy-file";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
@@ -21,18 +21,18 @@ vi.mock("electron", () => ({
   BrowserWindow: { fromWebContents: ownerWindow },
 }));
 
-import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
-import * as DesktopBackendConfiguration from "../../backend/DesktopBackendConfiguration.ts";
-import * as DesktopBackendManager from "../../backend/DesktopBackendManager.ts";
-import * as DesktopBackendPool from "../../backend/DesktopBackendPool.ts";
-import * as DesktopAppSettings from "../../settings/DesktopAppSettings.ts";
-import * as DesktopShellEnvironment from "../../shell/DesktopShellEnvironment.ts";
-import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
-import * as DesktopWslEnvironment from "../../wsl/DesktopWslEnvironment.ts";
-import * as ElectronDialog from "../../electron/ElectronDialog.ts";
-import * as ElectronWindow from "../../electron/ElectronWindow.ts";
+import * as DesktopEnvironment from "../../app/environment.ts";
+import * as DesktopBackendConfiguration from "../../backend/configuration.ts";
+import * as DesktopBackendManager from "../../backend/manager.ts";
+import * as DesktopBackendPool from "../../backend/pool.ts";
+import * as DesktopAppSettings from "../../settings/app-settings.ts";
+import * as DesktopShellEnvironment from "../../shell/environment.ts";
+import * as DesktopManagedPolicy from "../../app/managed-policy.ts";
+import * as DesktopWslEnvironment from "../../wsl/environment.ts";
+import * as ElectronDialog from "../../electron/dialog.ts";
+import * as ElectronWindow from "../../electron/window.ts";
 import * as IpcChannels from "../channels.ts";
-import * as DesktopIpc from "../DesktopIpc.ts";
+import * as DesktopIpc from "../index.ts";
 import {
   getLocalEnvironmentBootstraps,
   installRelayTelemetryEnabled,

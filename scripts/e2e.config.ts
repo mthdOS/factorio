@@ -3,7 +3,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { mobile, type DeviceProvider } from "@e2e-dev/mobile";
 import { web } from "@e2e-dev/web";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { createAgentDeviceClient } from "agent-device";
 import type { E2EConfig } from "e2e";
 import * as Effect from "effect/Effect";
@@ -90,7 +90,7 @@ const simlock = (device: string): DeviceProvider => {
     request.log(`preparing the ${platform} dev client`);
     yield* run(
       resolved.node,
-      ["scripts/mobile-native-client.ts", "ensure", platform, "--prepare"],
+      ["scripts/mobile/native/client.ts", "ensure", platform, "--prepare"],
       {
         cwd: APP_DIR,
       },

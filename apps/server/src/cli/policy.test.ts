@@ -6,11 +6,8 @@ import * as Layer from "effect/Layer";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import {
-  makePersistedServerRuntimeState,
-  PersistedServerRuntimeState,
-} from "../serverRuntimeState.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import { makePersistedServerRuntimeState, PersistedServerRuntimeState } from "../runtime/state.ts";
 import { describeRunningServer } from "./policy.ts";
 
 const encodeState = Schema.encodeEffect(Schema.fromJsonString(PersistedServerRuntimeState));

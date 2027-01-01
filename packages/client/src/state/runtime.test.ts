@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PreviewEvent } from "@t3tools/contracts/preview";
 import type { ReviewDiffPreviewInput, ReviewDiffPreviewResult } from "@t3tools/contracts/review";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
@@ -41,9 +41,9 @@ import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import { EnvironmentRpcUnavailableError } from "../rpc/client.ts";
 import type * as RpcSession from "../rpc/session.ts";
 import { createReviewEnvironmentAtoms } from "./review.ts";
-import { createPreviewEnvironmentAtoms } from "./preview.ts";
-import type { QueryPersistence } from "./queryPersistence.ts";
-import { createTerminalEnvironmentAtoms } from "./terminal.ts";
+import { createPreviewEnvironmentAtoms } from "./preview/index.ts";
+import type { QueryPersistence } from "./query-persistence.ts";
+import { createTerminalEnvironmentAtoms } from "./terminal/index.ts";
 import {
   atomCommandFailureMessage,
   createAtomCommandScheduler,

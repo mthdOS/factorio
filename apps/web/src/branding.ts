@@ -1,5 +1,5 @@
 import type { DesktopAppBranding } from "@t3tools/contracts/ipc";
-import { UPCOMPUTER_PRODUCT_NAME, UPCOMPUTER_SITE_URL } from "@t3tools/shared/upcomputerIdentity";
+import { UPCOMPUTER_PRODUCT_NAME, UPCOMPUTER_SITE_URL } from "@t3tools/shared/upcomputer/identity";
 import { formatAppDisplayName, resolveHostedAppChannelLabel } from "./branding.logic";
 
 function readInjectedDesktopAppBranding(): DesktopAppBranding | null {

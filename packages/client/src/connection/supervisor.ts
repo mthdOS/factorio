@@ -1,7 +1,7 @@
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { msg } from "gt-i18n";
 import { translatableDetail } from "../errors/translatable.ts";
-import { withRelayClientTracing } from "@t3tools/shared/relayTracing";
+import { withRelayClientTracing } from "@t3tools/shared/relay/tracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -35,7 +35,7 @@ import {
 } from "./model.ts";
 import * as RpcSession from "../rpc/session.ts";
 import type { ConnectionPersistenceError } from "../platform/persistence.ts";
-import { safeErrorLogAttributes } from "../errors/safeLog.ts";
+import { safeErrorLogAttributes } from "../errors/safe-log.ts";
 import { NETWORK_BLOCKING_HINT } from "../errors/network.ts";
 import * as ConnectionWakeups from "./wakeups.ts";
 import {

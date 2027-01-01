@@ -7,9 +7,9 @@ import type {
   EnvironmentThread,
   EnvironmentThreadShell,
 } from "@t3tools/client/state/shell";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
-import { allowsPreviewTunnel } from "@t3tools/contracts/managedPolicy";
+import { allowsPreviewTunnel } from "@t3tools/contracts/managed-policy";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { quietThreadShellList } from "@t3tools/client/state/threads";
@@ -19,8 +19,8 @@ import {
   threadLinkCandidates,
   threadLinkRefs,
   type ThreadLink,
-} from "@t3tools/shared/threadLinks";
-import { relabelThreadLinks } from "@t3tools/shared/threadLinksCopy";
+} from "@t3tools/shared/thread/links";
+import { relabelThreadLinks } from "@t3tools/shared/thread/links/copy";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

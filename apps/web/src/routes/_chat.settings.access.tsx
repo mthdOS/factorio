@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ConnectionsSettings } from "../components/settings/ConnectionsSettings";
+import { ConnectionsSettings } from "../components/settings/connections-settings";
 
 function SettingsAccessRoute() {
   return <ConnectionsSettings view="access" />;

@@ -1,11 +1,11 @@
 import { AuthMcpClientAccess } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ENVIRONMENT_NAME_MAX_LENGTH } from "@t3tools/contracts/environment";
 import {
   PeerLinkError,
   peerLinkFailureKind,
   type PeerLinkSummary,
-} from "@t3tools/contracts/peerLink";
+} from "@t3tools/contracts/peer-link";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -22,16 +22,16 @@ import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
+import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import { resolveServerEnvironmentLabel } from "../environment/ServerEnvironmentLabel.ts";
-import * as PeerLinks from "../peer/PeerLinks.ts";
-import * as ServerSettings from "../serverSettings.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import { resolveServerEnvironmentLabel } from "../environment/label.ts";
+import * as PeerLinks from "../peer/links.ts";
+import * as ServerSettings from "../settings/index.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import * as SqlitePersistence from "../persistence/sqlite.ts";
 import { expandHomePath } from "../os-jank.ts";
-import * as ProcessRunner from "../processRunner.ts";
+import * as ProcessRunner from "../process-runner.ts";
 import {
   authLocationFlags,
   baseDirFlag,

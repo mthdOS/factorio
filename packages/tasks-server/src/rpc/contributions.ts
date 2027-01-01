@@ -28,24 +28,17 @@ import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { defineNamespacedRpcContribution } from "../../../../apps/server/src/extensionApi.ts";
-import {
-  nextAgentArchivedAt,
-  releasedRunId,
-  TaskAgentService,
-} from "../agents/TaskAgentService.ts";
-import { makeFirstUseRecorder } from "../telemetry/firstUse.ts";
-import {
-  armAutomationSchedule,
-  normalizeAutomationTemplate,
-} from "../automations/automationWrites.ts";
-import { BotService } from "../bots/BotService.ts";
-import { InboxProject } from "../inbox/InboxProject.ts";
-import { InstructionUpdatesService } from "../instructionUpdates/InstructionUpdatesService.ts";
-import { TaskRepository } from "../persistence/TaskRepository.ts";
-import { TaskScheduleService } from "../schedule/TaskScheduleService.ts";
-import { TaskPromptSettingsStore } from "../persistence/TaskPromptSettingsStore.ts";
-import { setTasksArchived } from "../taskArchive.ts";
+import { defineNamespacedRpcContribution } from "../../../../apps/server/src/extension-api.ts";
+import { nextAgentArchivedAt, releasedRunId, TaskAgentService } from "../agents/task/service.ts";
+import { makeFirstUseRecorder } from "../telemetry/first-use.ts";
+import { armAutomationSchedule, normalizeAutomationTemplate } from "../automations/writes.ts";
+import { BotService } from "../bots/service.ts";
+import { InboxProject } from "../inbox/project.ts";
+import { InstructionUpdatesService } from "../instruction-updates/service.ts";
+import { TaskRepository } from "../persistence/task/repository/index.ts";
+import { TaskScheduleService } from "../schedule/task/service.ts";
+import { TaskPromptSettingsStore } from "../persistence/task/prompt/settings-store.ts";
+import { setTasksArchived } from "../task-archive.ts";
 
 const isTaskError = Schema.is(TaskError);
 

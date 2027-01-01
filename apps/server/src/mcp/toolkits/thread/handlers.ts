@@ -5,38 +5,38 @@ import {
   type RuntimeRequestId,
   type RunId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2Command,
-} from "@t3tools/contracts/orchestrationV2";
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import type { ProviderUserInputAnswers } from "@t3tools/contracts/providerPolicy";
+} from "@t3tools/contracts/orchestration/v2";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import type { ProviderUserInputAnswers } from "@t3tools/contracts/provider/policy";
 import { INDEFINITE_SNOOZE_UNTIL } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { modelSelectionCommandType } from "@t3tools/shared/model";
-import { topOfPinnedRunOrderKey } from "@t3tools/shared/pinOrderKey";
+import { topOfPinnedRunOrderKey } from "@t3tools/shared/pin/order-key";
 
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import {
   dispatchFailure,
   newCommandId,
   readCaller,
   readThread,
   unavailable,
-} from "../../threadAccess.ts";
-import { providerOptionDescriptors, refuseAgentModePick } from "../../delegatedTaskModes.ts";
-import { firstLineTitle } from "../../firstLineTitle.ts";
-import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
-import type * as ThreadManagement from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as ThreadMessageIntake from "../../../orchestration-v2/ThreadMessageIntake.ts";
-import * as ThreadSearch from "../../../orchestration-v2/ThreadSearch.ts";
-import * as ScheduledTasks from "../../../scheduledTasks/ScheduledTaskService.ts";
-import { queuedRunsInDeliveryOrder } from "../../../orchestration-v2/QueuedRunOrder.ts";
-import { rejectionText } from "../../../orchestration-v2/runOutput.ts";
+} from "../../thread/access.ts";
+import { providerOptionDescriptors, refuseAgentModePick } from "../../delegated/task-modes.ts";
+import { firstLineTitle } from "../../first/line-title.ts";
+import * as ProviderRegistry from "../../../provider/registry.ts";
+import type * as ThreadManagement from "../../../orchestration-v2/thread/management-service.ts";
+import * as ThreadMessageIntake from "../../../orchestration-v2/thread/message-intake.ts";
+import * as ThreadSearch from "../../../orchestration-v2/thread/search.ts";
+import * as ScheduledTasks from "../../../scheduled-tasks/service.ts";
+import { queuedRunsInDeliveryOrder } from "../../../orchestration-v2/queued/run-order.ts";
+import { rejectionText } from "../../../orchestration-v2/run/output.ts";
 import { ThreadToolkit } from "./tools.ts";
 
 function cutQueuedText(text: string, limit: number) {

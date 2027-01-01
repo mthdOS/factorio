@@ -1,5 +1,5 @@
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { act, createElement } from "react";
 import { create } from "react-test-renderer";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -11,15 +11,15 @@ const chunk = vi.hoisted(() => {
   return { loaded, load };
 });
 
-vi.mock("./bots/Bots.tsx", () => chunk.loaded);
-vi.mock("./bots/botMenu.ts", () => chunk.loaded);
+vi.mock("./bots/index.tsx", () => chunk.loaded);
+vi.mock("./bots/menu.ts", () => chunk.loaded);
 
-import { claimedSidebarThreadKeys } from "../../../apps/web/src/product/sidebarThreadClaims.ts";
+import { claimedSidebarThreadKeys } from "../../../apps/web/src/product/sidebar/thread-claims.ts";
 import {
   removeLocalStorageItem,
   writeLocalStorageValue,
-} from "../../../apps/web/src/hooks/useLocalStorage.ts";
-import { BOT_CHATS_STORAGE_KEY, BotChats } from "./bots/rememberedBotChats.ts";
+} from "../../../apps/web/src/hooks/local/use-storage.ts";
+import { BOT_CHATS_STORAGE_KEY, BotChats } from "./bots/remembered/bot-chats.ts";
 import { TASKS_WEB_FEATURE } from "./feature.tsx";
 
 describe("the sidebar's Bots section", () => {

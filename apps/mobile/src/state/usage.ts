@@ -1,5 +1,5 @@
 import { AuthProvidersManageScope, AuthDiagnosticsReadScope } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   USAGE_CONTRACT_VERSION,
   type UsageAccessRequest,
@@ -16,14 +16,14 @@ import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
 } from "@t3tools/client/state/usage-access";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usageMerge";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usage/merge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { mSource, msg, useMessages } from "gt-react-native";
 import { use, useCallback, useMemo } from "react";
 
-import { useAtomValueWhileVisible } from "../features/home/home-route-visibility";
-import { NativeWorkspaceTabActivityContext } from "../native/v5-workspace-context";
+import { useAtomValueWhileVisible } from "../features/home/route/visibility";
+import { NativeWorkspaceTabActivityContext } from "../native/v5/workspace-context";
 import { appAtomRegistry } from "./atom-registry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";

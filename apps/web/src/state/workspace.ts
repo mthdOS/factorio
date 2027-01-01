@@ -4,13 +4,13 @@ import {
   enabledEnvironmentIds,
 } from "@t3tools/client/state/connections";
 import type { EnvironmentShellState } from "@t3tools/client/state/shell";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../connection/catalog";
-import { serverEnvironment } from "./server";
+import { serverEnvironment } from "./server/index";
 import { environmentShell, expectsPrimaryEnvironment, hasPrimaryEnvironment } from "./shell";
 
 /**

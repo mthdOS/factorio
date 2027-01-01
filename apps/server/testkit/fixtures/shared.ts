@@ -1,7 +1,7 @@
 import { assert } from "@effect/vitest";
-import { CommandId, MessageId, ProjectId, ThreadId } from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import { CommandId, MessageId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
+import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2Command,
@@ -12,13 +12,13 @@ import {
   type OrchestrationV2TurnItem,
   type OrchestrationV2UserMessageInputIntent,
   type ProviderReplayTranscript,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId, type ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId, type ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type {
   ProviderInteractionMode,
   ProviderUserInputAnswers,
   RuntimeMode,
-} from "@t3tools/contracts/providerPolicy";
+} from "@t3tools/contracts/provider/policy";
 import type * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
@@ -26,9 +26,9 @@ import * as Predicate from "effect/Predicate";
 import type {
   OrchestratorV2ScenarioResult,
   OrchestratorV2ScenarioStep,
-} from "../OrchestratorScenario.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type { RuntimePolicyV2Override } from "../../src/orchestration-v2/RuntimePolicy.ts";
+} from "../orchestrator-scenario.ts";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import type { RuntimePolicyV2Override } from "../../src/orchestration-v2/runtime/policy.ts";
 
 export const SIMPLE_PROMPT = "Respond with the following text: fixture simple ok";
 export const MULTI_TURN_FIRST_PROMPT = "Respond with exactly: first fixture turn complete";

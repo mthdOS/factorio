@@ -5,21 +5,21 @@ import type {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type {
   ChatFileAttachment as ContractChatFileAttachment,
   ChatImageAttachment as ContractChatImageAttachment,
   ChatUnknownAttachment as ContractChatUnknownAttachment,
-} from "@t3tools/contracts/chatAttachment";
+} from "@t3tools/contracts/chat-attachment";
 import type {
   OrchestrationV2Actor,
   OrchestrationV2CreationSource,
   OrchestrationV2PlanArtifact,
   OrchestrationV2UserMessageInputIntent,
   OrchestrationV2LinkedSender,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type { ProjectScript as ContractProjectScript } from "@t3tools/contracts/project";
-import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
@@ -77,14 +77,14 @@ export function isVideoAttachment(attachment: ChatFileAttachment): boolean {
 
 export interface ChatMessage {
   readonly context?:
-    | import("@t3tools/contracts/composerContext").OrchestrationMessageContext
+    | import("@t3tools/contracts/composer-context").OrchestrationMessageContext
     | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant" | "system";
   readonly text: string;
   readonly attachments?: ReadonlyArray<ChatAttachment> | undefined;
   readonly mediaSizes?:
-    | import("@t3tools/contracts/orchestrationV2").OrchestrationV2MessageMediaSizes
+    | import("@t3tools/contracts/orchestration/v2").OrchestrationV2MessageMediaSizes
     | undefined;
   readonly runId: RunId | null;
   readonly streaming: boolean;
@@ -93,7 +93,7 @@ export interface ChatMessage {
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
   readonly linkedSender?: OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@t3tools/contracts/orchestrationV2").OrchestrationV2IdleCompaction;
+  readonly idleCompaction?: import("@t3tools/contracts/orchestration/v2").OrchestrationV2IdleCompaction;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly inputIntent?: OrchestrationV2UserMessageInputIntent | undefined;

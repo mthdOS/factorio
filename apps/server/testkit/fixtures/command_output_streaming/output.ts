@@ -1,8 +1,8 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestrationV2";
-import { normalizeTerminalOutput, terminalOutputPlainText } from "@t3tools/shared/terminalOutput";
+import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestration/v2";
+import { normalizeTerminalOutput, terminalOutputPlainText } from "@t3tools/shared/terminal/output";
 
-import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
+import type { OrchestratorV2ScenarioResult } from "../../orchestrator-scenario.ts";
 import {
   assertBaseProjection,
   assertSemanticProjectionIntegrity,

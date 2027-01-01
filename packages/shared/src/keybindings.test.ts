@@ -1,4 +1,4 @@
-import { canonicalJsonDigest } from "@t3tools/contracts/canonicalDigest";
+import { canonicalJsonDigest } from "@t3tools/contracts/canonical-digest";
 import {
   MAX_KEYBINDINGS_COUNT,
   type KeybindingRule,

@@ -4,19 +4,19 @@
   "type": "module",
   "exports": {
     "./shared/definition": "./src/shared/definition.ts",
-    "./shared/threadPullRequests": "./src/shared/threadPullRequests.ts",
-    "./server/diffFileRevisions": "./src/server/diffFileRevisions.ts",
+    "./shared/thread/pull-requests": "./src/shared/thread/pull-requests.ts",
+    "./server/diff/file-revisions": "./src/server/diff/file-revisions.ts",
     "./server/discovery": "./src/server/discovery.ts",
     "./server/driver": "./src/server/driver.ts",
-    "./server/mergeMessage": "./src/server/mergeMessage.ts",
-    "./server/pullRequestUtils": "./src/server/pullRequestUtils.ts",
-    "./server/pullRequestChecks": "./src/server/pullRequestChecks.ts",
-    "./server/IssueTracker": "./src/server/IssueTracker.ts",
-    "./server/IssueTrackerHost": "./src/server/IssueTrackerHost.ts",
-    "./server/PullRequestProvider": "./src/server/PullRequestProvider.ts",
-    "./server/SourceControlHost": "./src/server/SourceControlHost.ts",
-    "./server/SourceControlProvider": "./src/server/SourceControlProvider.ts",
-    "./server/SourceControlRateLimit": "./src/server/SourceControlRateLimit.ts"
+    "./server/merge-message": "./src/server/merge-message.ts",
+    "./server/pull-request/utils": "./src/server/pull-request/utils.ts",
+    "./server/pull-request/checks": "./src/server/pull-request/checks.ts",
+    "./server/issue-tracker": "./src/server/issue-tracker/index.ts",
+    "./server/issue-tracker/host": "./src/server/issue-tracker/host.ts",
+    "./server/pull-request/provider": "./src/server/pull-request/provider.ts",
+    "./server/source-control/host": "./src/server/source-control/host.ts",
+    "./server/source-control/provider": "./src/server/source-control/provider.ts",
+    "./server/source-control/rate-limit": "./src/server/source-control/rate-limit.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

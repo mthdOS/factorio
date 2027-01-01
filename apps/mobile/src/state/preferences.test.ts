@@ -4,7 +4,7 @@ import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { vi } from "vite-plus/test";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { RegistryContext } from "@effect/atom-react";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -27,8 +27,8 @@ vi.mock("../lib/runtime", async () => {
 });
 
 import { createMobilePreferencesState } from "./preferences";
-import { useAtomCommand } from "./use-atom-command";
-import * as MobilePreferences from "../persistence/mobile-preferences";
+import { useAtomCommand } from "./atom/use-command";
+import * as MobilePreferences from "../persistence/preferences";
 
 function makePreferencesState(
   service: Omit<MobilePreferences.MobilePreferencesStore["Service"], "update"> &

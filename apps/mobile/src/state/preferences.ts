@@ -4,7 +4,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import * as MobilePreferences from "../persistence/mobile-preferences";
+import * as MobilePreferences from "../persistence/preferences";
 import * as Runtime from "../lib/runtime";
 import { appAtomRegistry } from "./atom-registry";
 

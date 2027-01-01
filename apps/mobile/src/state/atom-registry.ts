@@ -3,7 +3,7 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import {
   disposeOnFoundationReplace,
   type FoundationHotModule,
-} from "../lib/foundation-fast-refresh";
+} from "../lib/foundation/fast-refresh";
 
 declare const module: { readonly hot?: FoundationHotModule } | undefined;
 

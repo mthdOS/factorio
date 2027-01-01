@@ -1,10 +1,10 @@
 import { assert, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import { LEGACY_TASK_PROMPT_SETTINGS } from "@t3tools/tasks-contracts/v1";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extensionApi.ts";
+import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extension-api.ts";
 import { PREVIOUS_DEFAULTS as BEFORE_25 } from "./025_UpdateDefaultQueuePrompts.ts";
 import { PREVIOUS_DEFAULTS as BEFORE_26 } from "./026_UpdateDefaultRunStartPrompts.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "./index.ts";

@@ -33,20 +33,20 @@ credential, or authorization behavior.
 
 - [`alchemy.run.ts`](./alchemy.run.ts) defines the deployed Alchemy stack.
 - [`src/worker.ts`](./src/worker.ts) wires Cloudflare bindings, runtime layers, queues, and HTTP APIs.
-- [`src/http/Api.ts`](./src/http/Api.ts) contains the relay HTTP handlers and authentication
+- [`src/http/api.ts`](./src/http/api.ts) contains the relay HTTP handlers and authentication
   boundaries.
 - [`src/environments`](./src/environments) contains environment linking, credentials, endpoint
   provisioning, and connection flows.
-- [`src/agentActivity`](./src/agentActivity) contains mobile device registration, activity state,
+- [`src/agent-activity`](./src/agentActivity) contains mobile device registration, activity state,
   APNs and FCM delivery, and queue processing.
 - [`src/auth`](./src/auth) contains relay token and DPoP proof handling.
 - [`src/persistence/schema.ts`](./src/persistence/schema.ts) defines persisted relay state. Keep
   schema and migration changes together.
 
 Shared request and response schemas live in
-[`packages/contracts/src/relay.ts`](../../packages/contracts/src/relay.ts). Shared client-side relay
+[`packages/contracts/src/relay/index.ts`](../../packages/contracts/src/relay/index.ts). Shared client-side relay
 calls live in
-[`packages/client/src/relay/managedRelay.ts`](../../packages/client/src/relay/managedRelay.ts).
+[`packages/client/src/relay/managed-relay/index.ts`](../../packages/client/src/relay/managed-relay/index.ts).
 
 ## Working Locally
 
@@ -61,11 +61,11 @@ vp test run
 To run a smaller test set while iterating:
 
 ```sh
-vp test run stories/AuthAndLinking.story.ts
+vp test run stories/auth/and-linking.story.ts
 ```
 
 Story suites (`stories/*.story.ts`) boot the real relay runtime (`src/runtime.ts`) via
-`testkit/story/Story.ts` against migrated in-memory Postgres (`PGlite`) and real SQLite
+`testkit/story/index.ts` against migrated in-memory Postgres (`PGlite`) and real SQLite
 `HookInboxStore`, faking only external boundaries (`IdentityProvider`, Cloudflare,
 APNs/FCM/T3 Chat/Axiom HTTP).
 
@@ -119,7 +119,7 @@ Cloudflare state (`alchemy.run.ts`), so its deploy needs no AWS account.
 
 The `prod` Alchemy stage owns the retained PlanetScale database and is the shared hosted relay for
 stable and nightly clients. Up.computer runs it as `upcomputerrelay`, a single `PS_5` node on AWS
-ARM in `eu-central` (Frankfurt), set in [`src/db.ts`](./src/db.ts). Every other stage references
+ARM in `eu-central` (Frankfurt), set in [`src/db/index.ts`](./src/db/index.ts). Every other stage references
 that database and provisions an isolated PlanetScale branch and runtime role for local development,
 so deploy `prod` before creating developer stages:
 
@@ -137,7 +137,7 @@ DNS-safe sanitization as Alchemy physical resource names, so `prod` uses
 `<stage>-<digest>.<RELAY_TUNNEL_ZONE_NAME>`. `RELAY_DOMAIN` remains available as an explicit API
 domain override.
 
-The stack's `PublishClientConfig` action ([`src/clientConfig.ts`](./src/clientConfig.ts)) writes the
+The stack's `PublishClientConfig` action ([`src/client-config.ts`](./src/client-config.ts)) writes the
 deployed relay URL and tracing configuration into the repository-root `.env`, so subsequent source
 builds point at the relay that was just deployed without copying values manually. It runs only when
 one of those outputs changed, and `T3CODE_RELAY_CLIENT_CONFIG_ENV` redirects it to another file.

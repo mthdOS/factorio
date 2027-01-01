@@ -1,4 +1,4 @@
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
+import { writeFakeCli } from "@t3tools/provider-testing/fake-cli";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 

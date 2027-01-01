@@ -6,10 +6,10 @@ import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";
 
-import * as ForgejoCli from "./ForgejoCli.ts";
-import * as ForgejoIssueTracker from "./ForgejoIssueTracker.ts";
-import * as ForgejoPullRequestProvider from "./ForgejoPullRequestProvider.ts";
-import * as ForgejoSourceControlProvider from "./ForgejoSourceControlProvider.ts";
+import * as ForgejoCli from "./forgejo/cli.ts";
+import * as ForgejoIssueTracker from "./forgejo/issue/tracker.ts";
+import * as ForgejoPullRequestProvider from "./forgejo/pull/request/provider.ts";
+import * as ForgejoSourceControlProvider from "./forgejo/source/control-provider.ts";
 
 const services = ForgejoCli.layer;
 

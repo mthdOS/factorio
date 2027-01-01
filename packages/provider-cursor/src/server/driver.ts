@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError } from "@t3tools/contracts/providerSetup";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
+import { ProviderSetupError } from "@t3tools/contracts/provider/setup";
 import type { ServerProviderModel } from "@t3tools/contracts/server";
 import { CursorSettings } from "../settings.ts";
 import type { SDKModel } from "@cursor/sdk";
@@ -10,42 +10,42 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
-import { cursorRateModel } from "./accountUsage.ts";
-import { readCursorUsageLimits } from "./usageLimits.ts";
+import { cursorRateModel } from "./account/usage.ts";
+import { readCursorUsageLimits } from "./usage-limits.ts";
 
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@t3tools/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import type { CursorAdapterDriverEnv } from "./adapter.ts";
+} from "@t3tools/provider-core/server/lazy-adapter";
+import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
+import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import type { CursorAdapterDriverEnv } from "./adapter/index.ts";
 import { CursorProviderCapabilities } from "./capabilities.ts";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { buildInitialCursorProviderSnapshot, checkCursorProviderStatus } from "./status.ts";
-import * as CursorSdkCatalog from "./CursorSdkCatalog.ts";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
+import * as CursorSdkCatalog from "./cursor/sdk/catalog.ts";
+import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
-import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenanceResolver";
+import { withInstanceIdentity } from "@t3tools/provider-core/server/instance/identity";
+import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenance/resolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
-import { DEFAULT_CURSOR_API_ENDPOINT } from "./apiKey.ts";
-import { readCursorEnabledPlugins } from "./enabledPlugins.ts";
+} from "@t3tools/provider-core/server/snapshot/settings";
+import { DEFAULT_CURSOR_API_ENDPOINT } from "./api-key.ts";
+import { readCursorEnabledPlugins } from "./enabled-plugins.ts";
 import { probeCursorSkills } from "./skills.ts";
 import { makeCursorAuth } from "./auth.ts";
-import * as CursorCredentialStore from "./credentialStore.ts";
-import * as CursorAgentSdk from "./CursorAgentSdk.ts";
-import * as CursorSdk from "./CursorSdk.ts";
-import * as CursorUsageAccounts from "./CursorUsageAccounts.ts";
+import * as CursorCredentialStore from "./credential-store.ts";
+import * as CursorAgentSdk from "./cursor/agent-sdk/index.ts";
+import * as CursorSdk from "./cursor/sdk/index.ts";
+import * as CursorUsageAccounts from "./cursor/usage-accounts.ts";
 
 const decodeCursorSettings = Schema.decodeSync(CursorSettings);
 const isSdkRunnerError = Schema.is(CursorAgentSdk.CursorAgentSdkRunnerError);
@@ -200,7 +200,7 @@ export const CursorDriver: ProviderDriver<
       driver: DRIVER_KIND,
       getCapabilities: () => Effect.succeed(CursorProviderCapabilities),
       planSelectionTransition: () => Effect.succeed(turnScopedSelectionTransition()),
-      loadModule: () => import("./adapter.ts"),
+      loadModule: () => import("./adapter/index.ts"),
       create: ({ makeCursorAdapter }) =>
         makeCursorAdapter({
           instanceId,
@@ -239,7 +239,7 @@ export const CursorDriver: ProviderDriver<
     });
     const textGeneration = yield* makeLazyProviderTextGeneration({
       driver: DRIVER_KIND,
-      load: Effect.promise(() => import("./textGeneration.ts")).pipe(
+      load: Effect.promise(() => import("./text-generation.ts")).pipe(
         Effect.flatMap(({ makeCursorTextGeneration }) =>
           makeCursorTextGeneration(
             effectiveConfig,

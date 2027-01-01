@@ -6,7 +6,7 @@ import {
 import type { T3Highlights } from "@t3tools/mobile-highlights-native";
 import { NitroModules } from "react-native-nitro-modules";
 
-import { highlightLanguageId } from "./highlightLanguage";
+import { highlightLanguageId } from "./highlight-language";
 import { HIGHLIGHTS_THEME_STYLES } from "./highlights.generated";
 
 export type HighlightScheme = "light" | "dark";

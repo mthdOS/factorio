@@ -189,7 +189,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
           targetCellHeight: 3,
           resizeMode: "both",
           // The embedded layout renders before first launch; publishing replaces it with stored props.
-          initialLayout: "./src/widgets/SubscriptionUsage.android.tsx",
+          initialLayout: "./src/widgets/subscription-usage/index.android.tsx",
         },
       },
       {
@@ -201,7 +201,7 @@ const widgetsPlugin: NonNullable<ExpoConfig["plugins"]>[number] = [
           supportedFamilies: ["systemSmall", "systemMedium", "accessoryRectangular"],
           // Embeds the layout so the gallery preview and a new widget render
           // before the app has run once; the app replaces it on publish.
-          initialLayout: "./src/widgets/AgentActivityWidget.tsx",
+          initialLayout: "./src/widgets/agent-activity/widget.tsx",
         },
       },
     ],
@@ -381,7 +381,7 @@ const config: ExpoConfig = {
     "expo-sqlite",
     ...(isIosPersonalTeamBuild
       ? [sharingPlugin]
-      : ["./plugins/withShareExtensionDisplayName.cjs", sharingPlugin]),
+      : ["./plugins/share-extension/display/with-name.cjs", sharingPlugin]),
     [
       "expo-notifications",
       {
@@ -475,24 +475,24 @@ const config: ExpoConfig = {
         },
       },
     ],
-    "./plugins/withIosCocoaPodsUuidCache.cjs",
+    "./plugins/ios-cocoa/pods-uuid/with-cache.cjs",
     // Compile out the unused pedometer to avoid an iOS motion purpose string.
     ["expo-sensors", { motionPermission: false }],
     // Mods run in reverse order; expo-widgets must create and wipe the target before assets are added.
-    ...(!isIosPersonalTeamBuild ? ["./plugins/withWidgetLogoAsset.cjs", widgetsPlugin] : []),
-    "./plugins/withAndroidNetworkSecurityConfig.cjs",
-    "./plugins/withAndroidOptionalHardwareFeatures.cjs",
-    "./plugins/withAndroidGradleHeap.cjs",
-    "./plugins/withAndroidInputBackground.cjs",
-    "./plugins/withAndroidModernPopupMenu.cjs",
-    "./plugins/withAndroidModernAlertDialog.cjs",
-    "./plugins/withAndroidCenteredSheets.cjs",
-    "./plugins/withAndroidPredictiveBackCompat.cjs",
+    ...(!isIosPersonalTeamBuild ? ["./plugins/widget-logo/with-asset.cjs", widgetsPlugin] : []),
+    "./plugins/android-network/security/with-config.cjs",
+    "./plugins/android-optional/hardware/with-features.cjs",
+    "./plugins/android-gradle/with-heap.cjs",
+    "./plugins/android-input/with-background.cjs",
+    "./plugins/android-modern/popup/with-menu.cjs",
+    "./plugins/android-modern/alert/with-dialog.cjs",
+    "./plugins/android-centered/with-sheets.cjs",
+    "./plugins/android-predictive/back/with-compat.cjs",
     // MainActivity mods run in reverse order; extend the tablet-orientation override.
-    "./plugins/withAndroidWindowDisplayMetrics.cjs",
-    "./plugins/withAndroidTabletOrientation.cjs",
-    "./plugins/withAndroidFreshLaunchIntent.cjs",
-    ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
+    "./plugins/android-window/display/with-metrics.cjs",
+    "./plugins/android-tablet/with-orientation.cjs",
+    "./plugins/android-fresh/launch/with-intent.cjs",
+    ...(isIosPersonalTeamBuild ? ["./plugins/without-ios/personal/team-capabilities.cjs"] : []),
   ],
   extra: {
     appVariant: APP_VARIANT,
@@ -521,7 +521,7 @@ const config: ExpoConfig = {
   },
   owner: "pingdotgg",
   experiments: {
-    // Metro only runs babel-plugin-react-compiler when this is set; see src/reactCompilerCoverage.test.ts.
+    // Metro only runs babel-plugin-react-compiler when this is set; see src/react/compiler-coverage.test.ts.
     reactCompiler: true,
   },
 };

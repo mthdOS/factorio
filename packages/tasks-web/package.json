@@ -24,32 +24,32 @@
       "import": "./src/artifacts/feature.tsx"
     },
     "./artifactFrame": {
-      "types": "./src/artifacts/ui/ArtifactFrame.tsx",
-      "import": "./src/artifacts/ui/ArtifactFrame.tsx"
+      "types": "./src/artifacts/ui/frame.tsx",
+      "import": "./src/artifacts/ui/frame.tsx"
     },
     "./artifactTabs": {
-      "types": "./src/artifacts/artifactTabs.ts",
-      "import": "./src/artifacts/artifactTabs.ts"
+      "types": "./src/artifacts/tabs.ts",
+      "import": "./src/artifacts/tabs.ts"
     },
     "./artifactLink": {
-      "types": "./src/artifacts/ui/ArtifactLinkChip.tsx",
-      "import": "./src/artifacts/ui/ArtifactLinkChip.tsx"
+      "types": "./src/artifacts/ui/link-chip.tsx",
+      "import": "./src/artifacts/ui/link-chip.tsx"
     },
     "./bots": {
-      "types": "./src/bots/Bots.tsx",
-      "import": "./src/bots/Bots.tsx"
+      "types": "./src/bots/index.tsx",
+      "import": "./src/bots/index.tsx"
     },
     "./openTask": {
-      "types": "./src/ui/openTask.ts",
-      "import": "./src/ui/openTask.ts"
+      "types": "./src/ui/open-task/index.ts",
+      "import": "./src/ui/open-task/index.ts"
     },
     "./planner": {
       "types": "./src/planner/index.ts",
       "import": "./src/planner/index.ts"
     },
-    "./workflowUpdates": {
-      "types": "./src/workflowUpdates/index.ts",
-      "import": "./src/workflowUpdates/index.ts"
+    "./workflow-updates": {
+      "types": "./src/workflow-updates/index.ts",
+      "import": "./src/workflow-updates/index.ts"
     }
   },
   "scripts": {

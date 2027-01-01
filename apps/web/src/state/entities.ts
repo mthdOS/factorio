@@ -20,28 +20,28 @@ import {
   type ThreadSyncError,
 } from "@t3tools/client/state/threads";
 import { arrayElementsEqual, parseThreadKey, threadKey } from "@t3tools/client/state/entities";
-import type { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ThreadIssueLink } from "@t3tools/contracts/issue";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread-checkpoints";
 import * as Atom from "effect/reactivity/Atom";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { appAtomRegistry } from "../rpc/atom-registry";
 import { environmentProjects } from "./projects";
 import { useEnvironmentQuery } from "./query";
 import { environmentPresentations } from "./presentation";
-import { environmentServerConfigsAtom, serverEnvironment } from "./server";
+import { environmentServerConfigsAtom, serverEnvironment } from "./server/index";
 import {
   allEnvironmentProjectSnapshotsReadyAtom,
   allEnvironmentShellsBootstrappedAtom,
 } from "./shell";
 import { environmentThreadDetails, environmentThreadShells, threadFamilies } from "./threads";
-import { waitForAtomValue } from "./waitForAtomValue";
+import { waitForAtomValue } from "./wait-for/atom-value";
 import {
   settledEnvironmentIdsAtom,
   type WorkspaceDelivery,

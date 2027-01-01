@@ -5,11 +5,11 @@ import type { DesktopBridge } from "@t3tools/contracts/ipc";
 import { defaultInclude, defineConfig } from "vite-plus";
 import { Rolldown } from "vite-plus/pack";
 
-import { isDesktopRuntimeExternalDependency } from "../../scripts/lib/desktop-external-packages.ts";
+import { isDesktopRuntimeExternalDependency } from "../../scripts/lib/desktop/external-packages.ts";
 import { loadRepoEnv } from "../../scripts/lib/public-config.ts";
 
 const repoEnv = loadRepoEnv();
-const domTests = ["src/preview/PickPreload.test.ts"];
+const domTests = ["src/preview/pick/preload.test.ts"];
 
 // Install only bundle externals; the server bundle already carries its dependency tree.
 const isMainProcessExternal = (id: string) =>
@@ -20,8 +20,8 @@ const shouldLaunchElectronAfterPack = process.env.T3CODE_DESKTOP_DEV === "1";
 const devElectronCommand =
   // oxlint-disable-next-line t3code/no-global-process-runtime -- Build config has no Effect runtime.
   NodeOS.platform() === "win32"
-    ? "node scripts/dev-electron.mjs"
-    : "exec node scripts/dev-electron.mjs";
+    ? "node scripts/dev/electron.mjs"
+    : "exec node scripts/dev/electron.mjs";
 const clerkPublishableKey = repoEnv.T3CODE_CLERK_PUBLISHABLE_KEY?.trim();
 const clerkJwtTemplate = repoEnv.T3CODE_CLERK_JWT_TEMPLATE?.trim();
 const relayUrl = repoEnv.T3CODE_RELAY_URL?.trim();
@@ -45,7 +45,7 @@ const rawAssets: Rolldown.Plugin = {
   },
 };
 
-const PAGE_WORLD_MODULE = /[\\/]src[\\/]preview[\\/]PageWorld\.ts$/;
+const PAGE_WORLD_MODULE = /[\\/]src[\\/]preview[\\/]page-world[\\/]index\.ts$/;
 
 /**
  * The preview preload passes `installPageWorld` to `contextBridge.executeInMainWorld`, which runs
@@ -72,29 +72,29 @@ export default defineConfig({
     tasks: {
       build: {
         command:
-          "node scripts/build-browser-secret.mjs && node scripts/build-apple-speech.mjs && node scripts/build-preview-annotation-css.mjs && vp pack",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && vp pack",
         dependsOn: ["t3#build"],
         cache: false,
       },
       // CI bundle jobs skip the Linux browser secret helper; packaging stages one per arch.
       "build:bundle": {
-        command: "node scripts/build-preview-annotation-css.mjs && vp pack",
+        command: "node scripts/build/preview/annotation-css.mjs && vp pack",
         dependsOn: ["t3#build"],
         cache: false,
       },
       dev: {
         command:
-          "node scripts/build-browser-secret.mjs && node scripts/build-apple-speech.mjs && node scripts/build-preview-annotation-css.mjs && cross-env T3CODE_DESKTOP_DEV=1 vp pack --watch",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && cross-env T3CODE_DESKTOP_DEV=1 vp pack --watch",
         dependsOn: ["t3#build"],
         cache: false,
       },
       "dev:bundle": {
         command:
-          "node scripts/build-browser-secret.mjs && node scripts/build-apple-speech.mjs && node scripts/build-preview-annotation-css.mjs && vp pack --watch",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && vp pack --watch",
         cache: false,
       },
       "dev:electron": {
-        command: "node scripts/dev-electron.mjs",
+        command: "node scripts/dev/electron.mjs",
         dependsOn: ["t3#build"],
         cache: false,
       },
@@ -121,7 +121,7 @@ export default defineConfig({
       inputOptions: {
         treeshake: {
           moduleSideEffects: [
-            { test: /[\\/]packages[\\/]contracts[\\/]src[\\/][^\\/]+\.ts$/, sideEffects: false },
+            { test: /[\\/]packages[\\/]contracts[\\/]src[\\/].+\.ts$/, sideEffects: false },
             {
               test: /[\\/]packages[\\/]client[\\/]src[\\/][^\\/]+[\\/]index\.ts$/,
               sideEffects: false,
@@ -147,14 +147,14 @@ export default defineConfig({
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
       define: publicConfigDefine,
-      entry: [
-        "src/app/DesktopWaylandOutputWorker.ts",
-        "src/backend/DesktopBackendRecoveryWorker.ts",
-        "src/electron/WindowsForegroundFocusWorker.ts",
-        "src/snapShot/GlobalShiftShortcutWorker.ts",
-        "src/snapShot/RegionSnapShotWorker.ts",
-        "src/snapShot/SnapShotAccessibilityWorker.ts",
-      ],
+      entry: {
+        "app/DesktopWaylandOutputWorker": "src/app/wayland/output-worker.ts",
+        "backend/DesktopBackendRecoveryWorker": "src/backend/recovery/worker.ts",
+        "electron/WindowsForegroundFocusWorker": "src/electron/windows-foreground/focus/worker.ts",
+        "snapShot/GlobalShiftShortcutWorker": "src/snapshot/global-shift/shortcut/worker.ts",
+        "snapShot/RegionSnapShotWorker": "src/snapshot/region-snapshot/worker.ts",
+        "snapShot/SnapShotAccessibilityWorker": "src/snapshot/accessibility/worker.ts",
+      },
       clean: false,
       deps: {
         alwaysBundle: (id) => !id.startsWith("node:") && !isMainProcessExternal(id),
@@ -169,7 +169,11 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: ["src/boot.ts", "src/compileCache.ts", "src/serverCompileCache.ts"],
+      entry: {
+        boot: "src/boot.ts",
+        compileCache: "src/compile-cache.ts",
+        serverCompileCache: "src/server/compile-cache.ts",
+      },
       clean: false,
       deps: {
         neverBundle: (id) => id === "./main.cjs" || id === "./compileCache.cjs",
@@ -194,10 +198,10 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: ["src/preview-pick-preload.ts"],
+      entry: { "preview-pick-preload": "src/preview/pick-preload.ts" },
       plugins: [pageWorldFunction()],
       deps: {
-        alwaysBundle: (id) => id === "@t3tools/shared/keybindingMatching",
+        alwaysBundle: (id) => id === "@t3tools/shared/keybinding-matching",
       },
     },
     {
@@ -206,7 +210,7 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: ["src/preview-pip-preload.ts"],
+      entry: { "preview-pip-preload": "src/preview/pip-preload.ts" },
     },
     {
       // Sandboxed preloads must be self-contained, without shared runtime chunks.
@@ -215,7 +219,7 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: ["src/mac-permission-preload.ts"],
+      entry: { "mac-permission-preload": "src/mac/permission-preload.ts" },
     },
   ],
   test: {
@@ -224,7 +228,7 @@ export default defineConfig({
     testTimeout: 15_000,
     // `require("electron")` downloads a missing binary, so concurrent workers race to
     // extract it into the same dist/. Install it once before any worker starts.
-    globalSetup: ["./scripts/ensure-electron-runtime.mjs"],
+    globalSetup: ["./scripts/ensure/electron-runtime.mjs"],
     projects: [
       {
         extends: true,
@@ -233,9 +237,9 @@ export default defineConfig({
           include: [...defaultInclude, "../../native/kde-snap-shot/src/*.test.ts"],
           exclude: ["**/node_modules/**", ...domTests],
           setupFiles: [
-            "../../packages/shared/src/testing/longTempDir.ts",
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/shared/src/testing/long/temp-dir.ts",
+            "../../packages/shared/src/testing/provider-env.ts",
+            "../../packages/shared/src/testing/git/env.ts",
           ],
         },
       },
@@ -247,8 +251,8 @@ export default defineConfig({
           // Guest preloads run in the page; these tests drive them against a DOM.
           environment: "jsdom",
           setupFiles: [
-            "../../packages/shared/src/testing/providerEnv.ts",
-            "../../packages/shared/src/testing/gitEnv.ts",
+            "../../packages/shared/src/testing/provider-env.ts",
+            "../../packages/shared/src/testing/git/env.ts",
           ],
         },
       },

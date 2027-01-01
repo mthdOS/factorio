@@ -1,4 +1,4 @@
-import { IsoDateTime, PositiveInt, TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
+import { IsoDateTime, PositiveInt, TrimmedNonEmptyString } from "@t3tools/contracts/base-schemas";
 import * as Schema from "effect/Schema";
 
 import { TaskId, TaskListItem, TaskRank } from "./tasks.ts";

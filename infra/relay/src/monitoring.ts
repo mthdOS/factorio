@@ -5,7 +5,7 @@ import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import { relayResourceNameForStage } from "./deploymentConfig.ts";
+import { relayResourceNameForStage } from "./deployment-config.ts";
 import { RelayDeploymentConfig } from "./zone.ts";
 
 const RUNBOOK_URL =

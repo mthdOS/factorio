@@ -9,12 +9,12 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Planetscale from "@alchemy.run/planetscale";
 
-import { PublishClientConfig } from "./src/clientConfig.ts";
-import { AnnotateDeploy } from "./src/deployAnnotation.ts";
-import * as RelayDb from "./src/db.ts";
+import { PublishClientConfig } from "./src/client-config.ts";
+import { AnnotateDeploy } from "./src/deploy-annotation.ts";
+import * as RelayDb from "./src/db/index.ts";
 import { MobileSourceMapsUploadCredentials, RelayObservability } from "./src/observability.ts";
-import { isPreviewStage } from "./src/previewStages.ts";
-import { PreviewTunnelSweep, PreviewTunnelSweepProvider } from "./src/previewTunnelSweep.ts";
+import { isPreviewStage } from "./src/preview/stages.ts";
+import { PreviewTunnelSweep, PreviewTunnelSweepProvider } from "./src/preview/tunnel-sweep.ts";
 import { ManagedEndpointZone, RelayApiZone, RelayDeploymentConfig } from "./src/zone.ts";
 import * as RelayWorker from "./src/worker.ts";
 

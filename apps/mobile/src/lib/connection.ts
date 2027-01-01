@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { type EnvironmentConnectionPhase } from "@t3tools/client/connection";
 
 export interface SavedRemoteConnection {

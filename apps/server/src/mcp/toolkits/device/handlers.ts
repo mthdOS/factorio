@@ -1,4 +1,4 @@
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import {
   type DeviceError,
   type DeviceHostId,
@@ -10,16 +10,16 @@ import {
   DeviceToolUnavailableError,
   LOCAL_DEVICE_HOST_ID,
 } from "@t3tools/contracts/device";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import * as DeviceService from "../../../device/DeviceService.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import { threadWorkspaceRoot } from "../../../project/threadWorkspaceRoot.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as DeviceService from "../../../device/service.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import { threadWorkspaceRoot } from "../../../project/thread-workspace/root.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import { DeviceScreenshotToolkit, DeviceStandardToolkit, DeviceToolkit } from "./tools.ts";
 
 function agentDeviceTargetArgs(device: DeviceSummary): ReadonlyArray<string> {

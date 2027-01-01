@@ -1,7 +1,7 @@
 // `test` for iOS scenarios: e2e's mobile test plus `t3`, which seeds state like the web one and
 // opens the dev client paired with the scenario's server.
 import { test as base } from "@e2e-dev/mobile";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
@@ -28,7 +28,7 @@ const devClientPath = Effect.gen(function* () {
   const path = yield* Path.Path;
   const prepared = yield* run(
     yield* HostProcess.ExecutablePath,
-    ["scripts/mobile-native-client.ts", "ensure", "ios", "--prepare"],
+    ["scripts/mobile/native/client.ts", "ensure", "ios", "--prepare"],
     { cwd: APP_DIR },
   );
   const { fingerprint } = yield* decodePrepared(prepared.stdout.trim().split("\n").at(-1) ?? "");

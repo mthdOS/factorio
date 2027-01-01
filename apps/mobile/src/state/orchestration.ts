@@ -2,7 +2,7 @@ import { createOrchestrationEnvironmentAtoms } from "@t3tools/client/state/orche
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";
-import { recordReviewTurnDiffAnswer } from "./reviewTurnDiffs";
+import { recordReviewTurnDiffAnswer } from "./review/turn-diffs";
 
 export const orchestrationEnvironment = createOrchestrationEnvironmentAtoms(connectionAtomRuntime, {
   shellState: environmentShell.stateValueAtom,

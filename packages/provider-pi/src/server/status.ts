@@ -1,6 +1,6 @@
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshot/probe";
 import type { CustomModelSetting } from "@t3tools/contracts/model";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/server";
 import type { PiSettings } from "../settings.ts";
 import { causeErrorTag } from "@t3tools/shared/observability";
@@ -23,7 +23,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcpInjection.ts";
+import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcp/injection.ts";
 import {
   makePiRpcConnection,
   PiRpcError,
@@ -31,7 +31,7 @@ import {
   piRecordField as recordField,
   piRecordString as recordString,
 } from "./rpc.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
 import {
   buildServerProvider,
   DEFAULT_TIMEOUT_MS,
@@ -42,12 +42,12 @@ import {
   spawnAndCollect,
   type ServerProviderDraft,
   VERSION_PROBE_TIMEOUT_MS,
-} from "@t3tools/provider-core/server/snapshotProbe";
+} from "@t3tools/provider-core/server/snapshot/probe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@t3tools/provider-core/server/maintenanceResolver";
-import { EMPTY_PI_MODEL_CAPABILITIES, piModelCapabilities } from "./modelCapabilities.ts";
+} from "@t3tools/provider-core/server/maintenance/resolver";
+import { EMPTY_PI_MODEL_CAPABILITIES, piModelCapabilities } from "./model-capabilities.ts";
 import {
   parsePiDiscoveredCommands,
   withPiBuiltinSlashCommands,

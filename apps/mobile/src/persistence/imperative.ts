@@ -1,18 +1,18 @@
 import * as Effect from "effect/Effect";
 
 import { runtime } from "../lib/runtime";
-import * as MobilePreferences from "./mobile-preferences";
-import * as MobileStorage from "./mobile-storage";
+import * as MobilePreferences from "./preferences";
+import * as MobileStorage from "./storage";
 
-export type { Preferences } from "./mobile-preferences";
-export type { AgentAwarenessRegistrationRecord, RecentThreadShortcut } from "./mobile-storage";
-export { MobilePreferencesLoadError, MobilePreferencesSaveError } from "./mobile-preferences";
+export type { Preferences } from "./preferences";
+export type { AgentAwarenessRegistrationRecord, RecentThreadShortcut } from "./storage";
+export { MobilePreferencesLoadError, MobilePreferencesSaveError } from "./preferences";
 export {
   MobileDeviceIdGenerationError,
   MobileStorageDecodeError,
   MobileStorageEncodeError,
-} from "./mobile-storage";
-export { MobileSecureStorageError } from "./mobile-secure-storage";
+} from "./storage";
+export { MobileSecureStorageError } from "./secure-storage";
 
 const runStorage = <A, E>(
   use: (storage: MobileStorage.MobileStorage["Service"]) => Effect.Effect<A, E>,

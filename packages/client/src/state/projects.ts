@@ -241,7 +241,7 @@ export function canNavigateUp(currentPath: string): boolean {
   return hasTrailingPathSeparator(currentPath) && getBrowseParentPath(currentPath) !== null;
 }
 
-export * from "./projectCommands.ts";
-export * from "./projectEntities.ts";
-export * from "./projectRemoval.ts";
-export * from "./projectTrackedFolders.ts";
+export * from "./project/commands.ts";
+export * from "./project/entities.ts";
+export * from "./project/removal.ts";
+export * from "./project/tracked-folders.ts";

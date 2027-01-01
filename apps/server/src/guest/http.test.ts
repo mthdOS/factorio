@@ -8,21 +8,21 @@ import {
   ProjectId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import {
   GUEST_HISTORY_ROUTE,
   GUEST_ROUTE_PREFIX,
   GUEST_SHARE_PARAM,
   guestSessionCookieName,
-} from "@t3tools/contracts/guestShare";
-import { GuestStreamEvent } from "@t3tools/contracts/guestStream";
+} from "@t3tools/contracts/guest/share";
+import { GuestStreamEvent } from "@t3tools/contracts/guest/stream";
 import {
   OrchestrationV2ThreadHistoryPage,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as RelayClient from "@t3tools/shared/relayClient";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as RelayClient from "@t3tools/shared/relay/client";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -31,25 +31,25 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as HttpRouter from "effect/http/HttpRouter";
 
-import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
-import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import * as ManagedEndpointRuntime from "../cloud/ManagedEndpointRuntime.ts";
-import * as RelayClientLedger from "../cloud/RelayClientLedger.ts";
+import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
+import * as ServerSecretStore from "../auth/secret-store.ts";
+import * as ManagedEndpointRuntime from "../cloud/managed/endpoint-runtime.ts";
+import * as RelayClientLedger from "../cloud/relay/client-ledger.ts";
 import * as ServerConfig from "../config.ts";
-import { CodexProviderCapabilities } from "../orchestration-v2/Adapters/CodexAdapterSupport.ts";
-import * as CommandOutputHub from "../orchestration-v2/CommandOutputHub.ts";
-import * as EffectOutbox from "../orchestration-v2/EffectOutbox.ts";
-import * as EventSink from "../orchestration-v2/EventSink.ts";
-import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
-import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import * as DocumentText from "../provider/DocumentText.ts";
-import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
-import * as ServerSettings from "../serverSettings.ts";
-import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
-import * as GuestShareService from "./GuestShareService.ts";
+import { CodexProviderCapabilities } from "../orchestration-v2/adapters/codex/support.ts";
+import * as CommandOutputHub from "../orchestration-v2/command/output-hub.ts";
+import * as EffectOutbox from "../orchestration-v2/effect/outbox.ts";
+import * as EventSink from "../orchestration-v2/event/sink.ts";
+import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
+import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
+import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-registry.ts";
+import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import * as DocumentText from "../provider/document-text.ts";
+import * as ProviderRegistry from "../provider/registry.ts";
+import * as ServerSettings from "../settings/index.ts";
+import * as AnalyticsService from "../telemetry/analytics-service.ts";
+import * as GuestShareService from "./share-service.ts";
 import * as GuestHttp from "./http.ts";
 
 const decodeGuestStreamEvent = Schema.decodeUnknownSync(

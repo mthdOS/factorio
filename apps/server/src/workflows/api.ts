@@ -8,9 +8,9 @@ export * as Schedule from "effect/Schedule";
 export * as Schema from "effect/Schema";
 
 export { daily, every, Tick, webhook, WebhookRequest } from "./triggers.ts";
-export { issues, pullRequests } from "./forgeApi.ts";
-export { cancel, runs, signal, signalAll, start, store, withdraw } from "./stepServices.ts";
-export { Issue, IssueDetail, PullRequest, PullRequestStanding } from "./WorkflowForge.ts";
+export { issues, pullRequests } from "./forge/api.ts";
+export { cancel, runs, signal, signalAll, start, store, withdraw } from "./step-services.ts";
+export { Issue, IssueDetail, PullRequest, PullRequestStanding } from "./forge/index.ts";
 export {
   invoke,
   skip,
@@ -24,4 +24,4 @@ export {
   within,
   workflow,
 } from "./workflow.ts";
-export { agent, ask } from "./workflowAgent.ts";
+export { agent, ask } from "./agent/index.ts";

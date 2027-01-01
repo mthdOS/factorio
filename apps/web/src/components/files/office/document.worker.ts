@@ -1,6 +1,6 @@
 // Adapted from opencode (MIT). Copyright (c) 2025 opencode. See LICENSE.opencode.
-import { openWordDocument, pageSize } from "./word-document";
-import type { WordMethods } from "./word-protocol";
+import { openWordDocument, pageSize } from "./word/document.logic";
+import type { WordMethods } from "./word/protocol";
 import { serveWorker, Transfer } from "./worker-rpc";
 
 // One worker holds one open Word document. The window terminates the worker when the document closes, which is the only

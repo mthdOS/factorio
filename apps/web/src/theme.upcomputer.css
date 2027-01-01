@@ -1,11 +1,11 @@
 /* Up.computer theme tokens that are not color roles. Colors live in the
- * palette (packages/shared/src/upcomputerTheme.ts); this file sets existing
+ * palette (packages/shared/src/upcomputer/theme.ts); this file sets existing
  * upstream variables, scoped to the theme id so upstream themes and the stock
  * look stay untouched, and the composer tokens below. */
 
 /* The composer look of the `composerFooter` and `composerContextRow`
- * surfaces (`composerFooter/composerLookStyles.ts`,
- * `composerContextRow/contextRowStyles.ts`), which read every color from
+ * surfaces (`composer-footer/composer/look/styles.ts`,
+ * `composer-context-row/context-row/styles.ts`), which read every color from
  * here. Any theme derives them from its own tokens, as upstream's composer
  * does: the card is the raised surface in dark (upstream's
  * `--chat-composer-glass-surface`), separators and the send button are the
@@ -84,8 +84,8 @@ html[data-theme-id="upcomputer"] {
 }
 
 /* Sidebar vibrancy, with V1's values. The macOS desktop window paints native
- * vibrancy behind the page (`apps/desktop/src/window/UpcomputerWindowVibrancy.ts`),
- * and `sidebarVibrancy/sidebarVibrancy.ts` marks the document there. Only with
+ * vibrancy behind the page (`apps/desktop/src/window/upcomputer/window-vibrancy.ts`),
+ * and `sidebar-vibrancy/index.ts` marks the document there. Only with
  * this theme, and only while the app's sidebar is mounted, the page lets it show
  * through the sidebar: html and body drop their opaque chrome (the boot script
  * and the theme set it inline, hence `!important`), and the sidebar wears V1's

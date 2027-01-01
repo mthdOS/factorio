@@ -1,6 +1,6 @@
 import { expect, it } from "@effect/vitest";
-import { MessageId, RunId } from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestrationV2";
+import { MessageId, RunId } from "@t3tools/contracts/base-schemas";
+import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestration/v2";
 
 import { normalizeAnswerKeys, queueEntry } from "./handlers.ts";
 

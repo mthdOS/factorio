@@ -175,7 +175,7 @@ jobs:
           if [[ "${GITHUB_EVENT_NAME}" == "schedule" || ( "${GITHUB_EVENT_NAME}" == "workflow_dispatch" && "${DISPATCH_CHANNEL:-stable}" == "nightly" ) ]]; then
             nightly_date="$(date -u -d "$NIGHTLY_DATE" +%Y%m%d)"
 
-            node scripts/resolve-nightly-release.ts \
+            node scripts/resolve/nightly-release.ts \
               --date "$nightly_date" \
               --run-number "$NIGHTLY_RUN_NUMBER" \
               --sha "$NIGHTLY_SHA" \
@@ -217,12 +217,12 @@ jobs:
           fi
 
       - name: Check Up.computer branding
-        run: node scripts/check-branding.ts
+        run: node scripts/check/branding.ts
 
       - id: previous_tag
         name: Resolve previous release tag
         run: |
-          node scripts/resolve-previous-release-tag.ts \
+          node scripts/resolve/previous/release-tag.ts \
             --channel "${{ steps.release_meta.outputs.release_channel }}" \
             --current-tag "${{ steps.release_meta.outputs.tag }}" \
             --github-output
@@ -451,7 +451,7 @@ jobs:
           cat "$config_path" >> "$GITHUB_ENV"
 
       - name: Align package versions to release version
-        run: node scripts/update-release-package-versions.ts "${{ needs.preflight.outputs.version }}"
+        run: node scripts/update-release/package-versions.ts "${{ needs.preflight.outputs.version }}"
 
       - name: Install Spectre-mitigated MSVC libs
         if: matrix.platform == 'win' && steps.resource_monitor_cache.outputs.cache-hit != 'true'
@@ -699,14 +699,14 @@ jobs:
           cp "native/resource-monitor/target/${{ matrix.rust_target }}/release/t3-resource-monitor" \
             "$monitor_dir/linux-${{ matrix.arch }}/"
 
-          node apps/server/scripts/cli.ts build-exe --verbose
-          node scripts/build-cli-archive.ts \
+          node apps/server/scripts/cli/index.ts build-exe --verbose
+          node scripts/build/cli-archive.ts \
             --platform linux \
             --arch "${{ matrix.arch }}" \
             --version "$RELEASE_VERSION" \
             --resource-monitor-dir "$monitor_dir" \
             --output-dir release-cli
-          node scripts/smoke-cli-archive.ts --archive release-cli/* --expect-version "$RELEASE_VERSION"
+          node scripts/smoke/cli-archive.ts --archive release-cli/* --expect-version "$RELEASE_VERSION"
 
       - name: Upload server archive
         if: matrix.platform == 'linux' && needs.preflight.outputs.release_channel == 'nightly'
@@ -808,7 +808,7 @@ jobs:
           for x64_manifest in release-assets/*-mac-x64.yml; do
             arm64_manifest="${x64_manifest%-x64.yml}.yml"
             if [[ -f "$arm64_manifest" ]]; then
-              node scripts/merge-update-manifests.ts --platform mac "$arm64_manifest" "$x64_manifest"
+              node scripts/merge/update-manifests.ts --platform mac "$arm64_manifest" "$x64_manifest"
               rm -f "$x64_manifest"
             fi
           done
@@ -830,7 +830,7 @@ jobs:
       #       fi
 
       #       found_windows_manifest=true
-      #       node scripts/merge-update-manifests.ts --platform win \
+      #       node scripts/merge/update-manifests.ts --platform win \
       #         "$arm64_manifest" \
       #         "$x64_manifest" \
       #         "$output_manifest"
@@ -955,7 +955,7 @@ jobs:
           cat "$config_path" >> "$GITHUB_ENV"
 
       - name: Align package versions to release version
-        run: node scripts/update-release-package-versions.ts "${{ needs.preflight.outputs.version }}"
+        run: node scripts/update-release/package-versions.ts "${{ needs.preflight.outputs.version }}"
 
       - name: Refresh release lockfile
         run: vp install --lockfile-only --ignore-scripts
@@ -1167,7 +1167,7 @@ jobs:
           DISCORD_MENTION_ROLE_ID: ${{ secrets.DISCORD_RELEASE_NIGHTLY_ROLE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
         run: |
-          node scripts/notify-discord-release.ts prerelease \
+          node scripts/notify/discord-release.ts prerelease \
             --role-id "$DISCORD_MENTION_ROLE_ID" \
             --release-name "${{ needs.preflight.outputs.release_name }}" \
             --release-version "${{ needs.preflight.outputs.version }}" \
@@ -1182,7 +1182,7 @@ jobs:
           DISCORD_MENTION_ROLE_ID: ${{ secrets.DISCORD_RELEASE_LATEST_ROLE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
         run: |
-          node scripts/notify-discord-release.ts latest \
+          node scripts/notify/discord-release.ts latest \
             --role-id "$DISCORD_MENTION_ROLE_ID" \
             --release-name "${{ needs.preflight.outputs.release_name }}" \
             --release-version "${{ needs.preflight.outputs.version }}" \

@@ -33,4 +33,4 @@ jobs:
           node-version-file: package.json
 
       - name: Check branding
-        run: node scripts/check-branding.ts
+        run: node scripts/check/branding.ts

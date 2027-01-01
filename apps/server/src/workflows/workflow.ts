@@ -26,7 +26,7 @@ import {
   type InStep,
   KeyValues,
   Runs,
-} from "./stepServices.ts";
+} from "./step-services.ts";
 import {
   checkTriggers,
   type OpenedTrigger,
@@ -34,16 +34,16 @@ import {
   type Trigger,
   type WebhookTrigger,
 } from "./triggers.ts";
-import type { WorkflowAgents } from "./WorkflowAgents.ts";
+import type { WorkflowAgents } from "./agents.ts";
 import {
   type SubjectInput,
   subjectReference,
   plainForge,
   unavailable,
   WorkflowForge,
-} from "./WorkflowForge.ts";
-import { subjectSet } from "./runReferences.ts";
-import * as WorkflowStore from "./WorkflowStore.ts";
+} from "./forge/index.ts";
+import { subjectSet } from "./run-references.ts";
+import * as WorkflowStore from "./store.ts";
 import { withoutRoutineSpans } from "@t3tools/shared/observability";
 
 /** A step that could not be completed. Its run is paused until someone resumes it. */

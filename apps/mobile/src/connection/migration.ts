@@ -11,7 +11,7 @@ import {
   EMPTY_CONNECTION_CATALOG_DOCUMENT,
   registerConnectionInCatalog,
 } from "@t3tools/client/platform";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

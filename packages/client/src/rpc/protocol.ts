@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as RpcClient from "effect/rpc/RpcClient";
 
-import { WsRpcClientGroup } from "./clientGroup.ts";
+import { WsRpcClientGroup } from "./group.ts";
 
 export const makeWsRpcProtocolClient = RpcClient.make(WsRpcClientGroup);
 type RpcClientFactory = typeof makeWsRpcProtocolClient;

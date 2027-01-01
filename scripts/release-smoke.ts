@@ -242,7 +242,7 @@ try {
   NodeChildProcess.execFileSync(
     process.execPath,
     [
-      NodePath.resolve(repoRoot, "scripts/update-release-package-versions.ts"),
+      NodePath.resolve(repoRoot, "scripts/update-release/package-versions.ts"),
       "9.9.9-smoke.0",
       "--root",
       tempRoot,
@@ -273,7 +273,7 @@ try {
   const nightlyReleaseMetadata = NodeChildProcess.execFileSync(
     process.execPath,
     [
-      NodePath.resolve(repoRoot, "scripts/resolve-nightly-release.ts"),
+      NodePath.resolve(repoRoot, "scripts/resolve/nightly-release.ts"),
       "--date",
       "20260413",
       "--run-number",
@@ -321,7 +321,7 @@ try {
   NodeChildProcess.execFileSync(
     process.execPath,
     [
-      NodePath.resolve(repoRoot, "scripts/merge-release-update-manifests.ts"),
+      NodePath.resolve(repoRoot, "scripts/merge/release/update-manifests.ts"),
       NodePath.resolve(tempRoot, "release-assets"),
     ],
     {

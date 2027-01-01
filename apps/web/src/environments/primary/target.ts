@@ -4,7 +4,7 @@ import {
 } from "@t3tools/contracts/ipc";
 import * as Schema from "effect/Schema";
 
-import { isLocalEnvironmentDisabled } from "../../localEnvironment";
+import { isLocalEnvironmentDisabled } from "../../local/environment";
 import { msg } from "gt-react";
 import { markedTextEnglish, type MarkedText } from "@t3tools/client/errors";
 

@@ -1,7 +1,7 @@
 import { createEnvironmentProjectAtoms } from "@t3tools/client/state/projects";
 import { createProjectEnvironmentAtoms } from "@t3tools/client/state/projects";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentSnapshotAtom } from "./shell";
 import { serverEnvironment } from "./server";

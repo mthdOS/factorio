@@ -2,8 +2,8 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SchemaTransformation from "effect/SchemaTransformation";
 
-import { ThreadId, TrimmedNonEmptyString, TrimmedString } from "./baseSchemas.ts";
-import { SettingsSecretValue } from "./settingsSecretValue.ts";
+import { ThreadId, TrimmedNonEmptyString, TrimmedString } from "./base-schemas.ts";
+import { SettingsSecretValue } from "./settings/secret-value.ts";
 
 export const DevicePlatform = Schema.Literals(["ios", "android"]);
 export type DevicePlatform = typeof DevicePlatform.Type;

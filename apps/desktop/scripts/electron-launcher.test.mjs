@@ -4,7 +4,7 @@ import * as NodeOS from "node:os";
 
 import { assert, it } from "vite-plus/test";
 
-import { devAppPattern } from "./dev-app-cleanup.ts";
+import { devAppPattern } from "./dev/app-cleanup.ts";
 import { makeDevelopmentEnvironmentScript } from "./electron-launcher.mjs";
 
 it

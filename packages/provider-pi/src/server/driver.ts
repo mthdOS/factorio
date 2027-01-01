@@ -1,5 +1,5 @@
 // User-wide ~/.pi/agent state makes continuation identity use default instance grouping.
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { PiSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
@@ -9,16 +9,16 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@t3tools/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@t3tools/provider-core/server/lazy-adapter";
+import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import { piUsageReader, type PiUsageReaderEnv } from "./usage.ts";
 import { PiMaintenanceResolver } from "./maintenance.ts";
-import type { PiAdapterDriverEnv } from "./adapter.ts";
+import type { PiAdapterDriverEnv } from "./adapter/index.ts";
 import { PiProviderCapabilities } from "./capabilities.ts";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import {
@@ -27,25 +27,25 @@ import {
   discoverPiCommandsForCwd,
   enrichPiSnapshot,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
-import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshotProbe";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshot/probe";
+import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
+import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
+import * as HostProcess from "@t3tools/shared/host/process";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@t3tools/provider-core/server/maintenance/resolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
+} from "@t3tools/provider-core/server/snapshot/settings";
 
 const decodePiSettings = Schema.decodeSync(PiSettings);
 
@@ -134,7 +134,7 @@ export const PiDriver: ProviderDriver<PiSettings, PiDriverEnv, PiUsageReaderEnv>
       driver: DRIVER_KIND,
       getCapabilities: () => Effect.succeed(PiProviderCapabilities),
       planSelectionTransition: () => Effect.succeed(turnScopedSelectionTransition()),
-      loadModule: () => import("./adapter.ts"),
+      loadModule: () => import("./adapter/index.ts"),
       create: ({ PiAdapterDriver }) =>
         PiAdapterDriver.create({
           instanceId,
@@ -147,7 +147,7 @@ export const PiDriver: ProviderDriver<PiSettings, PiDriverEnv, PiUsageReaderEnv>
     });
     const textGeneration = yield* makeLazyProviderTextGeneration({
       driver: DRIVER_KIND,
-      load: Effect.promise(() => import("./textGeneration.ts")).pipe(
+      load: Effect.promise(() => import("./text-generation.ts")).pipe(
         Effect.flatMap(({ makePiTextGeneration }) =>
           makePiTextGeneration(effectiveConfig, processEnv, host.compatibility),
         ),

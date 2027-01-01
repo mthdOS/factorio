@@ -1,4 +1,4 @@
-import { routineSpan } from "@t3tools/shared/routineSpan";
+import { routineSpan } from "@t3tools/shared/routine-span";
 import { msg } from "gt-i18n";
 import {
   MarkedText,
@@ -12,12 +12,12 @@ import {
   authScopeRequiredResponse,
   type AuthEnvironmentScope,
 } from "@t3tools/contracts/auth";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   clientRpcRequiredScopes,
   type ClientGuardedRpcTag,
-} from "@t3tools/contracts/clientRpcPermissions";
-import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/client/rpc-permissions";
+import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestration/v2";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -30,8 +30,8 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as RpcClientError from "effect/rpc/RpcClientError";
 
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
-import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
-import type { RpcSession } from "../rpc/session.ts";
+import type { WsRpcProtocolClient } from "./protocol.ts";
+import type { RpcSession } from "./session.ts";
 
 export class EnvironmentRpcUnavailableError extends Schema.TaggedError<EnvironmentRpcUnavailableError>()(
   "EnvironmentRpcUnavailableError",

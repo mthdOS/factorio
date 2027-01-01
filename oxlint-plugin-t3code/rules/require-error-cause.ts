@@ -1,7 +1,7 @@
 // Adapted from anti-slop's `require-cause-when-narrowing` (https://github.com/K-Mistele/anti-slop, MIT).
 import { defineRule, type ESTree } from "@oxlint/plugins";
 
-import { effectCallName, effectMemberName, previousPipeStep } from "../effectImports.ts";
+import { effectCallName, effectMemberName, previousPipeStep } from "../effect-imports.ts";
 
 const REPLACING_OPERATORS = new Set(["mapError", "catch", "catchCause", "orElse"]);
 const TAP_OPERATORS = new Set(["tapError", "tapCause"]);

@@ -1,25 +1,25 @@
 import { mSource, msg, type M } from "gt-i18n";
 import { errorDisplayMessage, translatableMessage } from "../errors/translatable.ts";
-import type { QueryPersistence } from "./queryPersistence.ts";
-import { createCommandPermissions } from "./commandPermissions.ts";
-export { createCommandPermissions } from "./commandPermissions.ts";
-import { followStreamInEnvironment } from "./environmentStreams.ts";
-import * as EnvironmentSessions from "./environmentSessions.ts";
+import type { QueryPersistence } from "./query-persistence.ts";
+import { createCommandPermissions } from "./command/permissions.ts";
+export { createCommandPermissions } from "./command/permissions.ts";
+import { followStreamInEnvironment } from "./environment/streams.ts";
+import * as EnvironmentSessions from "./environment/sessions.ts";
 import {
   connectionChanges,
   type EnvironmentConnection,
   INITIAL_SESSION_GENERATION,
   nextSessionGeneration,
   type SessionGeneration,
-} from "./environmentSessions.ts";
-import { reuseUnchanged } from "./serverConfigProjection.ts";
-export { runStreamInEnvironment, followStreamInEnvironment } from "./environmentStreams.ts";
+} from "./environment/sessions.ts";
+import { reuseUnchanged } from "./server/config-projection.ts";
+export { runStreamInEnvironment, followStreamInEnvironment } from "./environment/streams.ts";
 import {
   EnvironmentId,
   type EnvironmentId as EnvironmentIdType,
-} from "@t3tools/contracts/baseSchemas";
-import type { ClientGuardedRpcTag } from "@t3tools/contracts/clientRpcPermissions";
-import { OrchestrationV2DispatchCommandError } from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/base-schemas";
+import type { ClientGuardedRpcTag } from "@t3tools/contracts/client/rpc-permissions";
+import { OrchestrationV2DispatchCommandError } from "@t3tools/contracts/orchestration/v2";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

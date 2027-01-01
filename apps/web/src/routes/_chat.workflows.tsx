@@ -1,9 +1,9 @@
 import { graphemePrefix } from "@t3tools/shared/graphemes";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { readWorkflowPane } from "../components/workflows/workflowPane.logic";
-import { WorkflowsPage, type WorkflowsSearch } from "../components/workflows/WorkflowsPage";
+import { readWorkflowPane } from "../components/workflows/pane.logic";
+import { WorkflowsPage, type WorkflowsSearch } from "../components/workflows/page";
 
 const PARAM_MAX = 200;
 

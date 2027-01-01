@@ -5,11 +5,11 @@ import {
   MODEL_SLUG_ALIASES_BY_PROVIDER,
   ModelCapabilities,
 } from "@t3tools/contracts/model";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { copySorted } from "./Array.ts";
+import { copySorted } from "./array.ts";
 
 const DEFAULT_PROVIDER_DRIVER_KIND = ProviderDriverKind.make("codex");
 

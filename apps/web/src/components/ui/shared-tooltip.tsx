@@ -20,7 +20,7 @@ import {
   trackSafePolygon,
   type SafePolygonLeaveEvent,
   type SafePolygonSide,
-} from "~/lib/safePolygon";
+} from "~/lib/safe-polygon";
 
 import {
   Tooltip,

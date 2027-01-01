@@ -21,42 +21,42 @@ import {
   type ExperimentalWebNotificationCardProps,
   type ExperimentalWebThreadAccessoryProps,
   type ExperimentalWebThreadRowAccessoryProps,
-} from "../../../apps/web/src/product/WebFeature.ts";
+} from "../../../apps/web/src/product/feature/index.ts";
 import { TasksWebRpcGroup } from "@t3tools/tasks-client/rpc";
-import { RememberedBotChatsHold } from "./bots/rememberedBotChats.ts";
-import { TASK_TAB_FAMILY, taskTabTitles } from "./ui/taskTabTitles.ts";
+import { RememberedBotChatsHold } from "./bots/remembered/bot-chats.ts";
+import { TASK_TAB_FAMILY, taskTabTitles } from "./ui/task/tab-titles.ts";
 
 const LazyNavigationRunCounts = lazy(() =>
-  import("./ui/TaskNavigationRunCounts.tsx").then((module) => ({
+  import("./ui/task/navigation/run-counts.tsx").then((module) => ({
     default: module.TaskNavigationRunCounts,
   })),
 );
 const LazyTaskReminderNotifications = lazy(() =>
-  import("./planner/reminders/TaskReminderNotifications.tsx").then((module) => ({
+  import("./planner/reminders/task/reminder-notifications.tsx").then((module) => ({
     default: module.TaskReminderNotifications,
   })),
 );
 const LazyThreadRunCounts = lazy(() =>
-  import("./ui/TaskThreadRunCounts.tsx").then((module) => ({
+  import("./ui/task/thread/run-counts.tsx").then((module) => ({
     default: module.TaskThreadRunCounts,
   })),
 );
 const LazyThreadSeen = lazy(() =>
-  import("./ui/TaskThreadRunCounts.tsx").then((module) => ({
+  import("./ui/task/thread/run-counts.tsx").then((module) => ({
     default: module.TaskThreadSeen,
   })),
 );
 // The thread menu asks synchronously, so its bot module loads with the Bots section, which
 // every sidebar shows. Until then the menu simply has no bot entry.
-let botMenu: typeof import("./bots/botMenu.ts") | undefined;
+let botMenu: typeof import("./bots/menu.ts") | undefined;
 const LazySidebarBots = lazy(() =>
-  Promise.all([import("./bots/Bots.tsx"), import("./bots/botMenu.ts")]).then(([bots, menu]) => {
+  Promise.all([import("./bots/index.tsx"), import("./bots/menu.ts")]).then(([bots, menu]) => {
     botMenu = menu;
     return { default: bots.SidebarBots };
   }),
 );
 // The composer's `@` asks synchronously too; an open composer loads this module and the list.
-let botRecipients: typeof import("./bots/botRecipients.ts") | undefined;
+let botRecipients: typeof import("./bots/recipients.ts") | undefined;
 function subscribeBotRecipients(
   environmentId: ExperimentalWebThreadAccessoryProps["environmentId"],
   onChange: () => void,
@@ -66,7 +66,7 @@ function subscribeBotRecipients(
   }
   let stop: (() => void) | undefined;
   let stopped = false;
-  void import("./bots/botRecipients.ts").then((module) => {
+  void import("./bots/recipients.ts").then((module) => {
     botRecipients = module;
     if (stopped) return;
     stop = module.subscribeBotRecipients(environmentId, onChange);
@@ -99,11 +99,11 @@ export function useBotChatName(thread: ExperimentalWebThreadAccessoryProps | nul
   );
 }
 const LazyBotHeader = lazy(() =>
-  import("./bots/Bots.tsx").then((module) => ({ default: module.BotHeader })),
+  import("./bots/index.tsx").then((module) => ({ default: module.BotHeader })),
 );
 
 const LazyBotEmptyChat = lazy(() =>
-  import("./bots/BotEmptyChat.tsx").then((module) => ({ default: module.BotEmptyChat })),
+  import("./bots/empty-chat.tsx").then((module) => ({ default: module.BotEmptyChat })),
 );
 
 /** A bot's chat before its first message. Every other chat keeps the host's empty state. */
@@ -116,7 +116,7 @@ function BotEmptyChatSlot(props: ExperimentalWebEmptyChatProps) {
 }
 
 const LazyBotMentionNotificationCard = lazy(() =>
-  import("./bots/BotMentionNotificationCard.tsx").then((module) => ({
+  import("./bots/mention/notification-card.tsx").then((module) => ({
     default: module.BotMentionNotificationCard,
   })),
 );
@@ -130,7 +130,7 @@ function BotMentionNotificationCardSlot(props: ExperimentalWebNotificationCardPr
 }
 
 const LazyArchivedBots = lazy(() =>
-  import("./bots/botArchive.tsx").then((module) => ({ default: module.ArchivedBotsSection })),
+  import("./bots/archive.tsx").then((module) => ({ default: module.ArchivedBotsSection })),
 );
 
 /** Archived bots in Settings, Archive, and the page's empty state. */
@@ -217,7 +217,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/instructions",
       order: 40,
       icon: MessageSquareTextIcon,
-      load: () => import("./settings/InstructionsSettingsPage.tsx"),
+      load: () => import("./settings/instructions/page.tsx"),
     },
   ],
   rightPanelSurfaces: [
@@ -228,7 +228,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       description: msg("Your tasks and routines, with the week on top."),
       shortcut: "K",
       icon: CalendarDaysIcon,
-      load: () => import("./ui/TasksPanel.tsx"),
+      load: () => import("./ui/tasks/panel/index.tsx"),
     },
     // One entry per list, each without the planner's header. Letters free of core's.
     {
@@ -238,7 +238,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "Y",
       icon: UserIcon,
       load: () =>
-        import("./ui/TasksPanel.tsx").then((module) => ({ default: module.MyTasksPanel })),
+        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.MyTasksPanel })),
     },
     {
       id: "tasks.workers",
@@ -247,7 +247,9 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "W",
       icon: BotIcon,
       load: () =>
-        import("./ui/TasksPanel.tsx").then((module) => ({ default: module.WorkerTasksPanel })),
+        import("./ui/tasks/panel/index.tsx").then((module) => ({
+          default: module.WorkerTasksPanel,
+        })),
     },
     {
       id: "tasks.automations",
@@ -257,7 +259,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "U",
       icon: CalendarClockIcon,
       load: () =>
-        import("./ui/TasksPanel.tsx").then((module) => ({
+        import("./ui/tasks/panel/index.tsx").then((module) => ({
           default: module.AutomationsEntryPanel,
         })),
     },
@@ -268,7 +270,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "R",
       icon: RepeatIcon,
       load: () =>
-        import("./ui/TasksPanel.tsx").then((module) => ({ default: module.RoutinesPanel })),
+        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.RoutinesPanel })),
     },
   ],
   // A task as a tab of its own, opened from Tasks.
@@ -280,17 +282,17 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       subscribeTitles: taskTabTitles.subscribe,
       icon: SquareCheckIcon,
       load: () =>
-        import("./ui/TasksPanel.tsx").then((module) => ({ default: module.TaskTabPanel })),
+        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.TaskTabPanel })),
     },
   ],
   routes: [
-    { id: "planner", path: "/planner", load: () => import("./ui/PlannerRoute.tsx") },
-    { id: "tasks", path: "/tasks", load: () => import("./ui/TasksRoute.tsx") },
-    { id: "workers", path: "/workers", load: () => import("./ui/AgentsRoute.tsx") },
-    { id: "agents", path: "/agents", load: () => import("./ui/AgentsRedirectRoute.tsx") },
-    { id: "bots", path: "/bots", load: () => import("./bots/BotPage.tsx") },
+    { id: "planner", path: "/planner", load: () => import("./ui/planner-route.tsx") },
+    { id: "tasks", path: "/tasks", load: () => import("./ui/tasks/route.tsx") },
+    { id: "workers", path: "/workers", load: () => import("./ui/agents/route.tsx") },
+    { id: "agents", path: "/agents", load: () => import("./ui/agents/redirect-route.tsx") },
+    { id: "bots", path: "/bots", load: () => import("./bots/page.tsx") },
     // Automations are a section of Tasks; old links redirect there.
-    { id: "automations", path: "/automations", load: () => import("./ui/AutomationsRoute.tsx") },
+    { id: "automations", path: "/automations", load: () => import("./ui/automations/route.tsx") },
   ],
   navigation: [
     {

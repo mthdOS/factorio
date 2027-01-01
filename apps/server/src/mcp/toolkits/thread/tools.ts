@@ -8,41 +8,41 @@ import {
   NonNegativeInt,
   PositiveInt,
   ProjectId,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   OrchestrationV2ThreadForkSourcePoint,
   OrchestrationV2ContextTransfer,
   OrchestrationV2DispatchCommandResult,
   ThreadGroup,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import {
   OrchestratorMcpEnvironmentTarget,
   OrchestratorMcpFailure,
   OrchestratorMcpModelSelection,
   clampedPositiveInt,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import {
   RuntimeMode,
   ProviderInteractionMode,
   ProviderUserInputAnswers,
-} from "@t3tools/contracts/providerPolicy";
-import { ScheduledTask } from "@t3tools/contracts/scheduledTask";
+} from "@t3tools/contracts/provider/policy";
+import { ScheduledTask } from "@t3tools/contracts/scheduled-task";
 import {
   OrchestrationSearchThreadsInput,
   OrchestrationThreadSearchMatch,
-} from "@t3tools/contracts/threadSearch";
+} from "@t3tools/contracts/thread/search";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as ThreadSearch from "../../../orchestration-v2/ThreadSearch.ts";
-import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
-import * as ScheduledTaskService from "../../../scheduledTasks/ScheduledTaskService.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as ThreadSearch from "../../../orchestration-v2/thread/search.ts";
+import * as ProviderRegistry from "../../../provider/registry.ts";
+import * as ScheduledTaskService from "../../../scheduled-tasks/service.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const ThreadOrganizeTool = Tool.make("t3_thread_organize", {
   description:

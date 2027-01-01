@@ -20,9 +20,9 @@ import {
   type EnvironmentId,
   type ThreadId,
   type TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type { VcsListRefsResult, VcsRef } from "@t3tools/contracts/git";
-import type { OrchestrationV2GetTurnItemResult } from "@t3tools/contracts/orchestrationV2";
+import type { OrchestrationV2GetTurnItemResult } from "@t3tools/contracts/orchestration/v2";
 import {
   ProjectSearchContentsError,
   PROJECT_SEARCH_CONTENTS_QUERY_MAX_LENGTH,
@@ -30,8 +30,8 @@ import {
   type ProjectEntry,
   type ProjectEntryKind,
 } from "@t3tools/contracts/project";
-import { messageSearchTokens } from "@t3tools/shared/paletteSearch";
-import { normalizeThreadSearchQuery } from "@t3tools/shared/String";
+import { messageSearchTokens } from "@t3tools/shared/palette-search";
+import { normalizeThreadSearchQuery } from "@t3tools/shared/string";
 import { mergeBranchRefPages, type VcsRefTarget } from "@t3tools/client/state/vcs";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
@@ -42,11 +42,11 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useEffect, useState } from "react";
 
 import type { MessageResolver } from "../i18n/messages";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { appAtomRegistry } from "../rpc/atom-registry";
 import { useFilesystemReadAccess } from "./filesystem";
 import { orchestrationEnvironment } from "./orchestration";
 import { olderSettledThreads, threadFamilies } from "./threads";
-import { isPaginatedBranchesNextPagePending } from "./paginatedBranches";
+import { isPaginatedBranchesNextPagePending } from "./paginated-branches";
 import { projectContentSearch, projectEnvironment } from "./projects";
 import { useEnvironmentQuery } from "./query";
 import { vcsEnvironment } from "./vcs";

@@ -1,9 +1,9 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import * as Effect from "effect/Effect";
 
-import * as ProviderSignIn from "../../../provider/ProviderSignIn.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
+import * as ProviderSignIn from "../../../provider/sign-in.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
 import { ProviderToolkit } from "./tools.ts";
 
 const FAILURE_CODES = {

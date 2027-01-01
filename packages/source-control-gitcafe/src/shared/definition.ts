@@ -1,6 +1,6 @@
 import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

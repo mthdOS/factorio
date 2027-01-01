@@ -1,11 +1,11 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
-import { htmlRenderMarkdown } from "@t3tools/shared/htmlRender";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
+import { htmlRenderMarkdown } from "@t3tools/shared/html-render";
 import * as Effect from "effect/Effect";
 
-import * as HtmlRender from "../../../htmlRender/HtmlRender.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { loadCaller } from "../../threadAccess.ts";
+import * as HtmlRender from "../../../html-render/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { loadCaller } from "../../thread/access.ts";
 import { HtmlPreviewToolkit, HtmlRenderToolkit, type HtmlToolkit } from "./tools.ts";
 
 const INVALID_PAGE_ERRORS = new Set([

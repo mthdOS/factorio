@@ -27,12 +27,12 @@ import * as GlobalFlag from "effect/cli/GlobalFlag";
 import * as CliError from "effect/cli/CliError";
 
 import * as ServerConfig from "../config.ts";
-import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
+import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import { expandHomePath } from "../os-jank.ts";
-import { runExperimentalFeatureMigrations } from "../product/FeatureMigrations.ts";
-import { ServerProduct } from "../product/ServerProduct.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
-import { openZipArchive } from "../zipArchive.ts";
+import { runExperimentalFeatureMigrations } from "../product/feature/migrations.ts";
+import { ServerProduct } from "../product/index.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
+import { openZipArchive } from "../zip-archive.ts";
 import { resolveCliAuthConfig } from "./config.ts";
 
 const userError = (message: string) => new CliError.UserError({ cause: message });
@@ -163,7 +163,7 @@ const importWandeCommand = Command.make("import-wande", {
       }
 
       const tables = yield* readSnapshot(path.resolve(yield* expandHomePath(flags.snapshot)));
-      const { layerProjectOffline } = yield* Effect.promise(() => import("./projectOffline.ts"));
+      const { layerProjectOffline } = yield* Effect.promise(() => import("./project/offline.ts"));
       const runtime = WandeImportServicesLive.pipe(
         Layer.provideMerge(ProjectStore.layer),
         Layer.provideMerge(

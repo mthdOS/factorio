@@ -8,12 +8,12 @@
       "import": "./src/v1/index.ts"
     },
     "./v1/rpc": {
-      "types": "./src/v1/rpc.ts",
-      "import": "./src/v1/rpc.ts"
+      "types": "./src/v1/rpc/index.ts",
+      "import": "./src/v1/rpc/index.ts"
     },
-    "./artifactDocument": {
-      "types": "./src/artifactDocument.ts",
-      "import": "./src/artifactDocument.ts"
+    "./artifact/document": {
+      "types": "./src/artifact/document.ts",
+      "import": "./src/artifact/document.ts"
     }
   },
   "scripts": {

@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as HostProcess from "@t3tools/shared/host/process";
+import * as NetService from "@t3tools/shared/net";
+import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
@@ -16,12 +16,12 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
 import * as TestConsole from "effect/testing/TestConsole";
 
-import * as BootService from "../cloud/bootService.ts";
+import * as BootService from "../cloud/boot-service.ts";
 import { doctorCommand, runDoctor } from "./doctor.ts";
-import { DatabaseMaintenance } from "../persistence/DatabaseMaintenance.ts";
-import * as ProcessRunner from "../processRunner.ts";
-import { acquireServerOwnership } from "../serverOwnership.ts";
-import { makePersistedServerRuntimeState } from "../serverRuntimeState.ts";
+import { DatabaseMaintenance } from "../persistence/database/maintenance.ts";
+import * as ProcessRunner from "../process-runner.ts";
+import { acquireServerOwnership } from "../ownership.ts";
+import { makePersistedServerRuntimeState } from "../runtime/state.ts";
 
 const makeBootServiceLayer = (stateDir: string, calls: Array<string>) =>
   Layer.unwrap(

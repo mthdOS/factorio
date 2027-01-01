@@ -1,18 +1,18 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 
-import * as PeerForwarding from "../../../peer/PeerForwarding.ts";
-import * as PeerLinkRequests from "../../../peer/PeerLinkRequests.ts";
-import * as PeerLinks from "../../../peer/PeerLinks.ts";
-import * as RemoteDelegation from "../../../peer/RemoteDelegation.ts";
-import * as ThreadHandoff from "../../../peer/handoff/ThreadHandoff.ts";
-import { readCaller } from "../../threadAccess.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import * as ToolFailures from "../../ToolFailures.ts";
-import * as OrchestratorMcpService from "../../OrchestratorMcpService.ts";
-import * as ThreadMetadataMcpService from "../../ThreadMetadataMcpService.ts";
+import * as PeerForwarding from "../../../peer/forwarding.ts";
+import * as PeerLinkRequests from "../../../peer/link/requests.ts";
+import * as PeerLinks from "../../../peer/links.ts";
+import * as RemoteDelegation from "../../../peer/remote/delegation.ts";
+import * as ThreadHandoff from "../../../peer/handoff/thread-handoff.ts";
+import { readCaller } from "../../thread/access.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import * as ToolFailures from "../../tool/failures.ts";
+import * as OrchestratorMcpService from "../../orchestrator-mcp/service.ts";
+import * as ThreadMetadataMcpService from "../../thread/metadata/mcp-service.ts";
 
 // A linked machine with Thread groups on answers with groups; this machine's setting still decides.
 const groupsHidden = Effect.map(

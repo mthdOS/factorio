@@ -5,13 +5,13 @@ import * as ManagedRuntime from "effect/ManagedRuntime";
 import { layerRemoteHttpClient } from "@t3tools/client/rpc";
 
 import * as Dpop from "../features/cloud/dpop";
-import * as ManagedRelayLayer from "../features/cloud/managedRelayLayer";
-import { resolveCloudPublicConfig } from "../features/cloud/publicConfig";
+import * as ManagedRelayLayer from "../features/cloud/managed-relay/layer";
+import { resolveCloudPublicConfig } from "../features/cloud/public-config";
 import * as Tracing from "../features/observability/tracing";
-import * as NativeWebSocket from "../native/nativeWebSocket";
+import * as NativeWebSocket from "../native/websocket";
 import * as Persistence from "../persistence/layer";
-import { disposeOnFoundationReplace, type FoundationHotModule } from "./foundation-fast-refresh";
-import { isProtectedDataAvailableSync, whenProtectedDataAvailable } from "./protectedData";
+import { disposeOnFoundationReplace, type FoundationHotModule } from "./foundation/fast-refresh";
+import { isProtectedDataAvailableSync, whenProtectedDataAvailable } from "./protected-data";
 
 declare const module: { readonly hot?: FoundationHotModule } | undefined;
 

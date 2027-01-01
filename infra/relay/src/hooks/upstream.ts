@@ -9,7 +9,7 @@ import * as HttpMethod from "effect/http/HttpMethod";
 import * as HttpTraceContext from "effect/http/HttpTraceContext";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import { withoutRedirects } from "../environments/EnvironmentConnector.ts";
+import { withoutRedirects } from "../environments/connector.ts";
 
 const RELAY_DELIVERY_ID_HEADER = "x-t3-relay-delivery-id";
 const RELAY_RECEIVED_AT_HEADER = "x-t3-relay-received-at";

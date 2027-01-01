@@ -7,12 +7,12 @@ import { runAtomCommand } from "@t3tools/client/state/runtime";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { projectFaviconCache } from "../assets/projectFaviconCache";
+import { appAtomRegistry } from "../rpc/atom-registry";
+import { projectFaviconCache } from "../assets/project/favicon-cache";
 import { isElectron } from "../env";
-import { subscribeDocumentReturn } from "../lib/documentActivity";
-import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
-import { environmentProjectClonesAtom } from "./projectClones";
+import { subscribeDocumentReturn } from "../lib/document-activity";
+import { primaryEnvironmentIdAtom } from "./primary-environment";
+import { environmentProjectClonesAtom } from "./project-clones";
 import { environmentSession } from "./session";
 
 const localMediaEnvironment = Atom.make((get) => {

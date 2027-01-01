@@ -1,18 +1,18 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import {
   DEFAULT_STORED_SIDEBAR_ROW_LAYOUT,
   SIDEBAR_ROW_LAYOUT_GUIDE,
   sidebarRowLayoutProblem,
-} from "@t3tools/shared/sidebarRowLayout";
-import { THEME_GUIDE } from "@t3tools/shared/themeCss";
-import { MOBILE_THEME_IDS } from "@t3tools/shared/themePalettes";
+} from "@t3tools/shared/sidebar/row-layout";
+import { THEME_GUIDE } from "@t3tools/shared/theme/css";
+import { MOBILE_THEME_IDS } from "@t3tools/shared/theme/palettes";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";
-import * as EnvironmentTheme from "../../../environmentTheme.ts";
-import * as ThreadCommandExecutor from "../../../orchestration-v2/ThreadCommandExecutor.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { unavailable } from "../../threadAccess.ts";
+import * as EnvironmentTheme from "../../../environment-theme.ts";
+import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { unavailable } from "../../thread/access.ts";
 import { ThemeToolkit } from "./tools.ts";
 
 export const layer = McpToolAccess.toLayer(ThemeToolkit, {

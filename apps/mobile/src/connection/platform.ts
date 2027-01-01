@@ -18,12 +18,12 @@ import Constants from "expo-constants";
 import * as Network from "expo-network";
 import { AppState } from "react-native";
 
-import { authClientMetadata } from "../lib/authClientMetadata";
+import { authClientMetadata } from "../lib/auth/client-metadata";
 import * as Runtime from "../lib/runtime";
-import * as MobileStorage from "../persistence/mobile-storage";
+import * as MobileStorage from "../persistence/storage";
 import { appAtomRegistry } from "../state/atom-registry";
-import { mobileApplicationActiveWakeup } from "./app-state-wakeups";
-import * as EnvironmentOwnedDataCleanup from "./environment-owned-data-cleanup";
+import { mobileApplicationActiveWakeup } from "./app/state-wakeups";
+import * as EnvironmentOwnedDataCleanup from "./environment/owned/data-cleanup";
 import { createMobileNetworkState } from "./network-state";
 import * as ConnectionStorage from "./storage";
 

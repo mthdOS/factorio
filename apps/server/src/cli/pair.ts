@@ -1,15 +1,15 @@
 import { type AuthEnvironmentScope, AuthStandardClientScopes } from "@t3tools/contracts/auth";
-import { PortSchema } from "@t3tools/contracts/baseSchemas";
+import { PortSchema } from "@t3tools/contracts/base-schemas";
 import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
 } from "@t3tools/contracts/environment";
-import { resolveWorktreeT3Home } from "@t3tools/shared/devHome";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { formatHostForUrl, isWildcardHost } from "@t3tools/shared/hostClassification";
+import { resolveWorktreeT3Home } from "@t3tools/shared/dev/home";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { formatHostForUrl, isWildcardHost } from "@t3tools/shared/host/classification";
 import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
 import { buildPairingAppLink } from "@t3tools/shared/remote";
-import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
+import * as OtelEnvironment from "@t3tools/shared/otel-environment";
 import {
   buildTailscaleHttpsBaseUrl,
   DEFAULT_TAILSCALE_SERVE_PORT,
@@ -33,23 +33,23 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
+import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
 import * as ServerConfig from "../config.ts";
-import * as ManagedLimits from "../policy/managedLimits.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as ManagedLimits from "../policy/managed/limits.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
 import { resolveBaseDir } from "../os-jank.ts";
 import {
   type PersistedServerRuntimeState,
   isProcessAlive,
   readPersistedServerRuntimeState,
-} from "../serverRuntimeState.ts";
+} from "../runtime/state.ts";
 import {
   buildPairingUrl,
   isLoopbackHost,
   renderTerminalQrCode,
   resolveHeadlessConnectionString,
-} from "../startupAccess.ts";
-import { authScopesFlag } from "./authScopes.ts";
+} from "../startup/access.ts";
+import { authScopesFlag } from "./auth/scopes.ts";
 import { baseDirFlag, DurationFromString } from "./config.ts";
 import { hostShellWord, resolveHostCliCommand, resolveHostCliHint } from "./invocation.ts";
 

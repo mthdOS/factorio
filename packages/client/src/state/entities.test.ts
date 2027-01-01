@@ -6,8 +6,8 @@ import {
   RunId,
   RuntimeRequestId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/base-schemas";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -17,10 +17,10 @@ import {
   resolveThreadWorkingStartedAt,
   workingDurationShownMs,
 } from "./models.ts";
-import { v2Projection, v2ThreadShell } from "./orchestrationV2TestFixtures.ts";
-import { deriveLatestThreadRun, deriveThreadRuntime } from "./threadExecution.ts";
-import { isThreadWorking } from "./threadInbox.ts";
-import { derivePendingThreadRequests } from "./threadRequests.ts";
+import { v2Projection, v2ThreadShell } from "./orchestration/v2/test-fixtures.ts";
+import { deriveLatestThreadRun, deriveThreadRuntime } from "./thread/execution.ts";
+import { isThreadWorking } from "./thread/inbox.ts";
+import { derivePendingThreadRequests } from "./thread/requests.ts";
 
 const environmentId = EnvironmentId.make("environment-v2");
 

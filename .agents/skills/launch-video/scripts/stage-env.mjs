@@ -147,7 +147,7 @@ export async function startEnvironment(
     ...env,
   };
   const runner = (mode, extra) => [
-    "scripts/dev-runner.ts",
+    "scripts/dev/runner.ts",
     mode,
     "--home-dir",
     home,

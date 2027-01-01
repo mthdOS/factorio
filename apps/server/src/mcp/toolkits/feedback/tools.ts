@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import * as Schema from "effect/Schema";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
@@ -8,10 +8,10 @@ import {
   FeedbackAwaitingApproval,
   FeedbackInput,
   FeedbackSubmitResult,
-} from "../../../feedback/FeedbackReport.ts";
-import * as Feedback from "../../../feedback/FeedbackService.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+} from "../../../feedback/report.ts";
+import * as Feedback from "../../../feedback/service.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const shared = {
   failure: OrchestratorMcpFailure,

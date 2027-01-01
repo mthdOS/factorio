@@ -2,9 +2,9 @@ import { assert } from "@effect/vitest";
 import type {
   OrchestrationV2TurnItem,
   ProviderReplayTranscript,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 
-import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
+import type { OrchestratorV2ScenarioResult } from "../../orchestrator-scenario.ts";
 import {
   assertBaseProjection,
   assertRunOrdinals,

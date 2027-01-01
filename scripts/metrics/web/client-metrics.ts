@@ -10,8 +10,8 @@ import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { fromJsonStringPretty } from "@t3tools/shared/schemaJson";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { fromJsonStringPretty } from "@t3tools/shared/schema/json";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -101,7 +101,7 @@ const decodeFloors = decodeJson(Floors);
 const encodeFloors = Schema.encodeEffect(fromJsonStringPretty(Floors));
 
 /** The harness's own replay agent, so an older checkout still plays the bench recordings. */
-const REPLAY_AGENT = new URL("../../../apps/server/scripts/dev-replay-agent.ts", import.meta.url);
+const REPLAY_AGENT = new URL("../../../apps/server/scripts/dev/replay-agent.ts", import.meta.url);
 const VIEWPORT = { width: 1512, height: 900 };
 /** How long a switch is watched: probes read the frames and long frames in this window. */
 const SETTLE_MS = 1_600;

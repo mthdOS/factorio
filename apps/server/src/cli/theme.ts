@@ -9,13 +9,13 @@ import {
   EnvironmentThemeId,
   environmentThemeFileHasColors,
 } from "@t3tools/contracts/server";
-import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schemaJson";
-import { themeCssLoadsRemoteFiles } from "@t3tools/shared/themeCss";
+import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schema/json";
+import { themeCssLoadsRemoteFiles } from "@t3tools/shared/theme/css";
 import {
   BUILT_IN_THEME_IDS,
   UNPUBLISHABLE_THEME_IDS,
   UPCOMPUTER_THEME_ID,
-} from "@t3tools/shared/themePalettes";
+} from "@t3tools/shared/theme/palettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -29,9 +29,9 @@ import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 import { lock } from "proper-lockfile";
 
-import { writeFileStringAtomically } from "@t3tools/shared/atomicWrite";
+import { writeFileStringAtomically } from "@t3tools/shared/atomic-write";
 import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as ServerConfig from "../config.ts";
 import {
   acquireThemePublishLock,
@@ -40,9 +40,9 @@ import {
   MAX_THEME_FILE_BYTES,
   readPublishedThemes,
   readThemeFileGuarded,
-} from "../environmentTheme.ts";
+} from "../environment-theme.ts";
 import { expandHomePath, resolveBaseDir } from "../os-jank.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
 import { baseDirFlag } from "./config.ts";
 import { resolveHostCliHint } from "./invocation.ts";
 

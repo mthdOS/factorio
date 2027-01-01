@@ -10,7 +10,7 @@ import {
 
 import type { HsvColor } from "../../lib/color";
 import { cn } from "../../lib/utils";
-import { isPressMove } from "~/lib/pressPointer";
+import { isPressMove } from "~/lib/press-pointer";
 
 function clamp(value: number) {
   return Math.min(1, Math.max(0, value));

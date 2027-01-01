@@ -3,8 +3,8 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Layer from "effect/Layer";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
-import { ProviderSetupError, type ProviderAuthState } from "@t3tools/contracts/providerSetup";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
+import { ProviderSetupError, type ProviderAuthState } from "@t3tools/contracts/provider/setup";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -16,7 +16,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
 import { makeCursorAuth, type CursorAuthOptions } from "./auth.ts";
-import { loadCursorSdk } from "./sdk.ts";
+import { loadCursorSdk } from "./sdk/index.ts";
 
 const { InMemoryCredentialStore } = loadCursorSdk();
 

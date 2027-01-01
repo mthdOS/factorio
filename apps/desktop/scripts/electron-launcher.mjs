@@ -6,7 +6,7 @@ import * as NodeModule from "node:module";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
-import { ensureElectronRuntime } from "./ensure-electron-runtime.mjs";
+import { ensureElectronRuntime } from "./ensure/electron-runtime.mjs";
 
 const isDevelopment = Boolean(process.env.VITE_DEV_SERVER_URL);
 const __dirname = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));
@@ -15,8 +15,8 @@ const repoRoot = NodePath.resolve(desktopDir, "..", "..");
 const devBundleIdSuffix = NodePath.basename(repoRoot)
   .toLowerCase()
   .replaceAll(/[^a-z0-9]+/g, "");
-// Up.computer identity; scripts/check-branding.ts keeps these equal to
-// packages/shared/src/upcomputerIdentity.ts.
+// Up.computer identity; scripts/check/branding.ts keeps these equal to
+// packages/shared/src/upcomputer/identity.ts.
 const APP_DISPLAY_NAME = isDevelopment ? "Up.computer (Dev)" : "Up.computer (Alpha)";
 const APP_BUNDLE_ID = isDevelopment
   ? `computer.up.upcomputer.dev.${devBundleIdSuffix || "local"}`

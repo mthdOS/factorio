@@ -1,14 +1,14 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AcpRegistryOperationError } from "@t3tools/contracts/acpRegistry";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { AcpRegistryOperationError } from "@t3tools/contracts/acp-registry";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { ACP_EMPTY_OPTION_VALUE } from "@t3tools/provider-acp/server/sessionConfig";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
+import { ACP_EMPTY_OPTION_VALUE } from "@t3tools/provider-acp/server/session-config";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
 import { AcpRegistrySettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Clock from "effect/Clock";
@@ -21,8 +21,8 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
+import * as AcpRegistryRuntimeCoordinator from "./acp-registry/runtime-coordinator.ts";
+import * as AcpRegistrySupport from "./acp-registry/support.ts";
 import {
   AcpRegistryDriver,
   applyAcpRegistryLiveConfiguration,

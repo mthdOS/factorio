@@ -1,14 +1,14 @@
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as SplashScreen from "expo-splash-screen";
 import { Dimensions, Platform } from "react-native";
 
-import { environmentCatalog } from "./connection/catalog";
+import { environmentCatalog } from "./connection/catalog/index";
 import { prewarmDpopProofKeyPair } from "./features/cloud/dpop";
 import {
   disposeOnFoundationReplace,
   type FoundationHotModule,
-} from "./lib/foundation-fast-refresh";
+} from "./lib/foundation/fast-refresh";
 import { appAtomRegistry } from "./state/atom-registry";
 import { mobilePreferencesAtom } from "./state/preferences";
 import { shellCachesReadAtom } from "./state/shell";

@@ -1,14 +1,14 @@
 import {
   EnvironmentInternalError,
   EnvironmentRequestInvalidError,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import {
   type SpeechSynthesisProvider,
   type SpeechSynthesisRequest,
   SPEECH_SYNTHESIS_AUDIO_PATH,
   SpeechSynthesisError,
-} from "@t3tools/contracts/readAloud";
-import type { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
+} from "@t3tools/contracts/read-aloud";
+import type { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import {
   CloudSpeechError,
   OpenRouterSignInError,
@@ -34,12 +34,12 @@ import * as Schema from "effect/Schema";
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";
 import { translatableError } from "../errors/translatable.ts";
-import * as ManagedRelay from "../relay/managedRelay.ts";
+import * as ManagedRelay from "../relay/managed-relay/index.ts";
 import {
   makeEnvironmentHttpApiGroupClient,
   makeEnvironmentHttpApiUrlBuilder,
 } from "../rpc/http.ts";
-import { executeAuthenticatedEnvironmentHttpRequest } from "../state/environmentHttpAuth.ts";
+import { executeAuthenticatedEnvironmentHttpRequest } from "../state/environment/http-auth.ts";
 import { VoiceTranscriptionError } from "./transcription.ts";
 
 const INFERENCE_OR_DOWNLOAD_TIMEOUT_MS = 30 * 60_000;

@@ -5,7 +5,7 @@ import {
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";
-import { gitLabUploadApiUrl, parseGitLabUpload } from "./gitLabMedia.ts";
+import { gitLabUploadApiUrl, parseGitLabUpload } from "./gitlab-media.ts";
 
 const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 

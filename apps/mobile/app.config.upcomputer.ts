@@ -1,10 +1,10 @@
 import type { ExpoConfig } from "expo/config";
 
-import { rebrandLine } from "../../scripts/lib/branding.ts";
+import { rebrandLine } from "../../scripts/lib/branding/index.ts";
 import {
   UPCOMPUTER_APP_SCHEMES,
   type UpcomputerAppVariant,
-} from "./src/lib/upcomputerAppSchemes.ts";
+} from "./src/lib/upcomputer/app-schemes.ts";
 
 /**
  * Up.computer's identity on top of upstream's finished Expo config, so
@@ -106,7 +106,7 @@ type Plugin = NonNullable<ExpoConfig["plugins"]>[number];
 // bottom. The name is Android's branding image, which our own plugin adds.
 const ANDROID_SPLASH_BACKGROUND = { light: "#FCFCFC", dark: "#0A0A0A" } as const;
 const ANDROID_SPLASH_BRANDING_PLUGIN: Plugin = [
-  "./plugins/withUpcomputerAndroidSplashBranding.cjs",
+  "./plugins/upcomputer-android/splash/with-branding.cjs",
   {
     image: "./assets/upcomputer/android-splash-branding.png",
     darkImage: "./assets/upcomputer/android-splash-branding-dark.png",

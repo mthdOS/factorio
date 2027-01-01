@@ -2,7 +2,7 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 
@@ -61,7 +61,7 @@ test(
   WEB,
   async ({ t3, app, screen }) => {
     const replayAgent = await NodeFSP.readFile(
-      new URL("../../apps/server/scripts/dev-replay-agent.ts", import.meta.url),
+      new URL("../../apps/server/scripts/dev/replay-agent.ts", import.meta.url),
       "utf8",
     );
     const project = await t3.project("stars", {

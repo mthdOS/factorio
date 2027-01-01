@@ -21,12 +21,12 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import type {
   OrchestrationV2PendingRuntimeRequestSummary,
   OrchestrationV2ThreadShell,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -34,8 +34,8 @@ import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it } from "vite-plus/test";
 
-import { resolveBackgroundThreadRequest } from "../components/backgroundThreadAnnouncement";
-import { desktopLocalConnectionId } from "../connection/desktopLocal";
+import { resolveBackgroundThreadRequest } from "../components/background-thread/announcement";
+import { desktopLocalConnectionId } from "../connection/desktop-local";
 import { makeThreadProjectionFixture } from "../test-fixtures";
 import {
   createLocalKeepAliveEnvironmentIdsAtom,

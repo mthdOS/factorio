@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 
-import { SecretsSettingsPanel } from "../components/settings/SecretsSettings";
-import { useHasSecretProvidersEnvironment } from "../components/settings/useAvailableSettingsSearchItems";
+import { SecretsSettingsPanel } from "../components/settings/secrets-settings";
+import { useHasSecretProvidersEnvironment } from "../components/settings/available-settings/search/use-items";
 import { useEnvironments } from "../state/environments";
 
 export const Route = createFileRoute("/_chat/settings/secrets")({

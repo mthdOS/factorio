@@ -1,8 +1,8 @@
-import { TrimmedNonEmptyString } from "@t3tools/contracts/baseSchemas";
+import { TrimmedNonEmptyString } from "@t3tools/contracts/base-schemas";
 import {
   OrchestrationV2StopWorkflowInput,
   OrchestrationV2ForceStopThreadResult,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import {
   OrchestratorMcpCapabilitiesInput,
   OrchestratorMcpCapabilitiesResult,
@@ -41,26 +41,26 @@ import {
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitInput,
   OrchestratorMcpThreadWaitResult,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import {
   ThreadMetadataMcpUpdateInput,
   ThreadMetadataMcpUpdateResult,
-} from "@t3tools/contracts/threadMetadataMcp";
+} from "@t3tools/contracts/thread/metadata-mcp";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as PeerForwarding from "../../../peer/PeerForwarding.ts";
-import * as PeerLinkRequests from "../../../peer/PeerLinkRequests.ts";
-import * as PeerLinks from "../../../peer/PeerLinks.ts";
-import * as RemoteDelegation from "../../../peer/RemoteDelegation.ts";
-import * as ThreadHandoff from "../../../peer/handoff/ThreadHandoff.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as OrchestratorMcpService from "../../OrchestratorMcpService.ts";
-import * as ThreadMetadataMcpService from "../../ThreadMetadataMcpService.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as PeerForwarding from "../../../peer/forwarding.ts";
+import * as PeerLinkRequests from "../../../peer/link/requests.ts";
+import * as PeerLinks from "../../../peer/links.ts";
+import * as RemoteDelegation from "../../../peer/remote/delegation.ts";
+import * as ThreadHandoff from "../../../peer/handoff/thread-handoff.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as OrchestratorMcpService from "../../orchestrator-mcp/service.ts";
+import * as ThreadMetadataMcpService from "../../thread/metadata/mcp-service.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

@@ -3,12 +3,12 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import * as DesktopLifecycle from "../../app/DesktopLifecycle.ts";
-import * as DesktopAppSettings from "../../settings/DesktopAppSettings.ts";
-import * as DesktopWslBackend from "../../wsl/DesktopWslBackend.ts";
-import * as DesktopWslEnvironment from "../../wsl/DesktopWslEnvironment.ts";
+import * as DesktopLifecycle from "../../app/lifecycle.ts";
+import * as DesktopAppSettings from "../../settings/app-settings.ts";
+import * as DesktopWslBackend from "../../wsl/backend.ts";
+import * as DesktopWslEnvironment from "../../wsl/environment.ts";
 import * as IpcChannels from "../channels.ts";
-import { makeIpcMethod } from "../DesktopIpc.ts";
+import { makeIpcMethod } from "../index.ts";
 
 const readWslState: Effect.Effect<
   DesktopWslState,

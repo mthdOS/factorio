@@ -11,12 +11,12 @@ import { Platform } from "react-native";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";
 
-import type { FoundationHotModule } from "../lib/foundation-fast-refresh";
-import { hotSwappableAtomRuntime } from "../lib/hot-swappable-atom-runtime";
+import type { FoundationHotModule } from "../lib/foundation/fast-refresh";
+import { hotSwappableAtomRuntime } from "../lib/hot-swappable/atom-runtime";
 import * as Runtime from "../lib/runtime";
 import { appAtomRegistry } from "../state/atom-registry";
 import * as BackgroundActivity from "./background-activity";
-import { makeTasksSessionRpcClient } from "../features/tasks/tasksSessionRpc";
+import { makeTasksSessionRpcClient } from "../features/tasks/session-rpc";
 import * as ConnectionPlatform from "./platform";
 
 declare const module: { readonly hot?: FoundationHotModule } | undefined;

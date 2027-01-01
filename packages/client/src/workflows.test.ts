@@ -1,4 +1,4 @@
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
+import { ProjectId } from "@t3tools/contracts/base-schemas";
 import { IssueTrackerKind } from "@t3tools/contracts/issue";
 import {
   applyWorkflowRunsUpdate,

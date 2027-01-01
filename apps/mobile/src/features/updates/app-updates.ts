@@ -390,7 +390,7 @@ async function applyDeferredAppUpdateInstall(
 
 async function defaultConfirmInstallNow(): Promise<boolean> {
   const m = await getMessages();
-  const Dialog = await import("../../components/ui/Dialog");
+  const Dialog = await import("../../components/ui/dialog");
   return new Promise<boolean>((resolve) => {
     Dialog.alert(
       m(msg("Update ready")),
@@ -410,8 +410,8 @@ async function defaultConfirmInstallNow(): Promise<boolean> {
 
 async function defaultFlushPendingWrites(): Promise<void> {
   const results = await Promise.allSettled([
-    import("../../state/use-composer-drafts").then((drafts) => drafts.flushComposerDrafts()),
-    import("../../state/thread-outbox").then((outbox) => outbox.flushThreadOutbox()),
+    import("../../state/composer/use-drafts").then((drafts) => drafts.flushComposerDrafts()),
+    import("../../state/thread/outbox/index").then((outbox) => outbox.flushThreadOutbox()),
   ]);
   const failed = results.find(
     (result): result is PromiseRejectedResult => result.status === "rejected",

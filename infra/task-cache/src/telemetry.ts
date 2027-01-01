@@ -5,7 +5,7 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import type { MissReason, UploadFailure } from "./taskOutcomes.ts";
+import type { MissReason, UploadFailure } from "./task-outcomes.ts";
 
 // Only a bucket of the HTTP status leaves the machine, never the error text.
 function remoteFailure(error: unknown): UploadFailure {

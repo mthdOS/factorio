@@ -158,7 +158,7 @@ export class Device {
     await run(
       NodeProcess.execPath,
       [
-        NodePath.join(checkout, "scripts/mobile-native-client.ts"),
+        NodePath.join(checkout, "scripts/mobile/native/client.ts"),
         "ensure",
         this.pose.platform,
         "--session",

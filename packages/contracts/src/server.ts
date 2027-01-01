@@ -1,11 +1,11 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { AcpRegistryUrlAuthAction } from "./acpRegistry.ts";
+import { AcpRegistryUrlAuthAction } from "./acp-registry.ts";
 import {
   type EnvironmentMachineKind,
   ExecutionEnvironmentDescriptor,
   ServerSelfUpdateMethod,
-} from "./environment.ts";
+} from "./environment/index.ts";
 import { AuthClientPresentationMetadata, ServerAuthDescriptor } from "./auth.ts";
 import {
   ForwardCompatibleArray,
@@ -17,8 +17,8 @@ import {
   ProviderThreadId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
-import { canonicalJsonDigest } from "./canonicalDigest.ts";
+} from "./base-schemas.ts";
+import { canonicalJsonDigest } from "./canonical-digest.ts";
 import {
   KeybindingCommand,
   KeybindingValue,
@@ -26,19 +26,23 @@ import {
   ResolvedKeybindingsConfig,
 } from "./keybindings.ts";
 import { EditorId, FileManagerRevealKind, RemoteOpenTarget } from "./editor.ts";
-import { AppErrorReport } from "./errorTelemetry.ts";
-import { ManagedPolicySummary } from "./managedPolicy.ts";
-import { ModelCapabilities, ModelCapabilityProfiles, ProviderOptionDescriptor } from "./model.ts";
-import { RuntimeMode } from "./providerPolicy.ts";
-import { HostPressure } from "./resourceTelemetry.ts";
-import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
-import { ProviderInstallFailureReason } from "./providerSetup.ts";
+import { AppErrorReport } from "./error-telemetry.ts";
+import { ManagedPolicySummary } from "./managed-policy.ts";
+import {
+  ModelCapabilities,
+  ModelCapabilityProfiles,
+  ProviderOptionDescriptor,
+} from "./model/index.ts";
+import { RuntimeMode } from "./provider/policy.ts";
+import { HostPressure } from "./resource-telemetry.ts";
+import { ProviderDriverKind, ProviderInstanceId } from "./provider/instance.ts";
+import { ProviderInstallFailureReason } from "./provider/setup.ts";
 import {
   ServerProviderUsageLimits,
   type UsageLimitSourceSnapshot,
   UsageLimitSourceSnapshots,
-} from "./providerUsageLimits.ts";
-import { UsageLimitSourceId } from "./usageLimitSourceId.ts";
+} from "./provider/usage-limits.ts";
+import { UsageLimitSourceId } from "./usage/limit/source-id.ts";
 import {
   ServerSettings,
   ServerSettingsFullWire,
@@ -46,7 +50,7 @@ import {
   SparseServerSettings,
   TelemetryTier,
   decodeSparseServerSettings,
-} from "./settings.ts";
+} from "./settings/index.ts";
 import { DesktopUpdateChannelSchema } from "./ipc.ts";
 
 const KeybindingsMalformedConfigIssue = Schema.Struct({

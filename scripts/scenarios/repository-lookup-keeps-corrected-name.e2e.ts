@@ -86,8 +86,10 @@ test(
         .find(({ name }) => /\/\.vite\/deps\/react\.js(?:\?|$)/.test(name))?.name;
       if (!reactModule) throw new Error("The app's React module has not loaded");
       const { default: react } = await import(reactModule);
-      const { appAtomRegistry } = await import(String("/src/rpc/atomRegistry.ts"));
-      const { sourceControlEnvironment } = await import(String("/src/state/sourceControl.ts"));
+      const { appAtomRegistry } = await import(String("/src/rpc/atom-registry.ts"));
+      const { sourceControlEnvironment } = await import(
+        String("/src/state/source-control/index.ts")
+      );
       const environmentId = location.pathname.split("/")[1];
       const input = { provider: "github", repository: "example/slow" };
       const atom = sourceControlEnvironment.repository({ environmentId, input });

@@ -5,7 +5,7 @@ import {
   AssetWorkspaceAssetNotFoundError,
   AssetSigningKeyLoadError,
 } from "@t3tools/contracts/assets";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -27,10 +27,10 @@ import {
 import * as EnvironmentRegistry from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import { EnvironmentRpcUnavailableError } from "../rpc/client.ts";
-import { resolveMediaSource } from "../mediaSource.ts";
+import { resolveMediaSource } from "../media/source.ts";
 import type * as RpcSession from "../rpc/session.ts";
-import * as Story from "../../testkit/story/Story.ts";
-import { type HostRef, makeAtomRuntime } from "../../testkit/story/Runner.ts";
+import * as Story from "../../testkit/story/index.ts";
+import { type HostRef, makeAtomRuntime } from "../../testkit/story/runner.ts";
 import {
   AssetUrlMinter,
   assetUrlStateFromResult,

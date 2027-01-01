@@ -23,7 +23,7 @@ on:
       - packages/shared/**
       - assets/**
       - patches/**
-      - scripts/mobile-native-client.ts
+      - scripts/mobile/native/client.ts
       - package.json
       - bun.lock
       - bunfig.toml
@@ -31,7 +31,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/mobile-dev-client.yml
-      - scripts/mobile-native-client.ts
+      - scripts/mobile/native/client.ts
   workflow_dispatch:
     inputs:
       ref:
@@ -211,7 +211,7 @@ jobs:
         if: github.event_name == 'pull_request' || steps.login.outputs.ready == 'true'
         shell: bash # pipefail: a failed build fails the step through tee
         run: |
-          node scripts/mobile-native-client.ts ensure android --prepare --app "$APP" --abi "$ABI" ${EXPECTED_FINGERPRINT:+--expect-fingerprint "$EXPECTED_FINGERPRINT"} | tee "$RUNNER_TEMP/dev-client.log"
+          node scripts/mobile/native/client.ts ensure android --prepare --app "$APP" --abi "$ABI" ${EXPECTED_FINGERPRINT:+--expect-fingerprint "$EXPECTED_FINGERPRINT"} | tee "$RUNNER_TEMP/dev-client.log"
           result="$(tail -n 1 "$RUNNER_TEMP/dev-client.log")"
           echo "### $APP android dev client: \`$(jq -r '.source' <<<"$result")\` for fingerprint \`$(jq -r '.fingerprint' <<<"$result")\`" >> "$GITHUB_STEP_SUMMARY"
 
@@ -324,6 +324,6 @@ jobs:
         if: github.event_name == 'pull_request' || steps.login.outputs.ready == 'true'
         shell: bash # pipefail: a failed build fails the step through tee
         run: |
-          node scripts/mobile-native-client.ts ensure ios --prepare --app "$APP" ${EXPECTED_FINGERPRINT:+--expect-fingerprint "$EXPECTED_FINGERPRINT"} | tee "$RUNNER_TEMP/dev-client.log"
+          node scripts/mobile/native/client.ts ensure ios --prepare --app "$APP" ${EXPECTED_FINGERPRINT:+--expect-fingerprint "$EXPECTED_FINGERPRINT"} | tee "$RUNNER_TEMP/dev-client.log"
           result="$(tail -n 1 "$RUNNER_TEMP/dev-client.log")"
           echo "### $APP ios dev client: \`$(jq -r '.source' <<<"$result")\` for fingerprint \`$(jq -r '.fingerprint' <<<"$result")\`" >> "$GITHUB_STEP_SUMMARY"

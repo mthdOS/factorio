@@ -7,11 +7,11 @@ import {
   mcpClientScopes,
   type AuthEnvironmentScope,
 } from "@t3tools/contracts/auth";
-import type { DpopFailureReason } from "@t3tools/contracts/baseSchemas";
+import type { DpopFailureReason } from "@t3tools/contracts/base-schemas";
 import {
   EnvironmentHttpForbiddenError,
   EnvironmentScopeRequiredError,
-} from "@t3tools/contracts/environmentConnectHttp";
+} from "@t3tools/contracts/environment/connect-http";
 import {
   EnvironmentAuthInvalidError,
   EnvironmentConnectApprovalPendingError,
@@ -27,8 +27,8 @@ import {
   type EnvironmentInternalErrorReason,
   type EnvironmentRequestInvalidReason,
   type EnvironmentResourceNotFoundReason,
-} from "@t3tools/contracts/environmentHttp";
-import { parseOAuthScope } from "@t3tools/shared/oauthScope";
+} from "@t3tools/contracts/environment/http";
+import { parseOAuthScope } from "@t3tools/shared/oauth/scope";
 import { causeErrorTag } from "@t3tools/shared/observability";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -43,13 +43,13 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
-import * as EnvironmentAuth from "./EnvironmentAuth.ts";
-import * as SessionStore from "./SessionStore.ts";
-import { traceAuthenticatedRelayRequest, traceRelayRequest } from "../cloud/traceRelayRequest.ts";
+import * as EnvironmentAuth from "./environment-auth/index.ts";
+import * as SessionStore from "./session-store.ts";
+import { traceAuthenticatedRelayRequest, traceRelayRequest } from "../cloud/trace/relay-request.ts";
 import { deriveAuthClientMetadata } from "./utils.ts";
 import { checkRequestDpopProof } from "./dpop.ts";
-import { requestUrl } from "../requestUrl.ts";
-import * as PairingTelemetry from "../telemetry/PairingTelemetry.ts";
+import { requestUrl } from "../request-url.ts";
+import * as PairingTelemetry from "../telemetry/pairing-telemetry.ts";
 
 const CREDENTIAL_RESPONSE_HEADERS = {
   "cache-control": "no-store",

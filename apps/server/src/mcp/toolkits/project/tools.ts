@@ -7,13 +7,13 @@ import {
   ThreadId,
   RunId,
   ProjectId,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   OrchestrationV2DelegatedFrom,
   OrchestrationV2WorkflowOrigin,
   OrchestrationV2RunStatus,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import {
   clampedPositiveInt,
   OrchestratorMcpClientRequestId,
@@ -22,7 +22,7 @@ import {
   OrchestratorMcpModelSelection,
   OrchestratorMcpThreadImportInput,
   OrchestratorMcpThreadImportResult,
-} from "@t3tools/contracts/orchestratorMcp";
+} from "@t3tools/contracts/orchestrator-mcp";
 import {
   PROJECT_TRACKED_FOLDERS_MAX,
   Project,
@@ -30,19 +30,19 @@ import {
   ProjectUpdatePayload,
 } from "@t3tools/contracts/project";
 import { RepositoryIdentity } from "@t3tools/contracts/environment";
-import { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/providerPolicy";
+import { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/provider/policy";
 import {
   SourceControlCloneRepositoryInput,
   SourceControlCloneRepositoryResult,
-} from "@t3tools/contracts/sourceControl";
+} from "@t3tools/contracts/source-control";
 import * as FileSystem from "effect/FileSystem";
-import * as DocumentText from "../../../provider/DocumentText.ts";
+import * as DocumentText from "../../../provider/document-text.ts";
 import * as ServerConfig from "../../../config.ts";
-import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
-import * as ServerSettings from "../../../serverSettings.ts";
-import * as ThreadImportService from "../../../orchestration-v2/ThreadImportService.ts";
-import * as HandoffImport from "../../../peer/handoff/HandoffImport.ts";
-import * as ThreadLaunchService from "../../../orchestration-v2/ThreadLaunchService.ts";
+import * as ProviderRegistry from "../../../provider/registry.ts";
+import * as ServerSettings from "../../../settings/index.ts";
+import * as ThreadImportService from "../../../orchestration-v2/thread/import-service.ts";
+import * as HandoffImport from "../../../peer/handoff/import.ts";
+import * as ThreadLaunchService from "../../../orchestration-v2/thread/launch-service.ts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Schema from "effect/Schema";
@@ -50,13 +50,13 @@ import * as Struct from "effect/Struct";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
-import * as ProjectService from "../../../project/ProjectService.ts";
-import * as ProjectCloneTracker from "../../../project/ProjectCloneTracker.ts";
-import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
-import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
-import * as SourceControlRepositoryService from "../../../sourceControl/SourceControlRepositoryService.ts";
-import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
+import * as ProjectService from "../../../project/service.ts";
+import * as ProjectCloneTracker from "../../../project/clone-tracker.ts";
+import * as ManagedProjectFolders from "../../../project/managed/project-folders.ts";
+import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
+import * as SourceControlRepositoryService from "../../../source-control/repository-service.ts";
+import * as GitVcsDriver from "../../../vcs/git/driver/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
 
 const shared = {
   success: Project,

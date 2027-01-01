@@ -2,15 +2,15 @@
 import * as NodeCrypto from "node:crypto";
 import { makeVoiceDecoder, hasM4aHeader } from "@t3tools/shared/m4a";
 import { encodeSpeechWav } from "@t3tools/shared/speech";
-import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agentTools";
+import { mcpServerVariableRecord, type ResolvedMcpServer } from "@t3tools/contracts/agent/tools";
 import type {
   MessageId,
   ProviderThreadId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
-import type { ModelSelection } from "@t3tools/contracts/modelSelection";
+} from "@t3tools/contracts/base-schemas";
+import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
+import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import {
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ExecutionNode,
@@ -30,8 +30,8 @@ import {
   type OrchestrationV2UserInputQuestion,
   type OrchestrationV2WebSearchResult,
   parseGoalCommand,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/orchestration/v2";
+import type { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import {
   type ProviderApprovalDecision,
   type ProviderApprovalOption,
@@ -40,22 +40,22 @@ import {
   type ProviderUserInputAnswers,
   type RuntimeMode,
   isRuntimeModeAbove,
-} from "@t3tools/contracts/providerPolicy";
-import type { ThreadTokenUsageSnapshot, TurnTokenUsage } from "@t3tools/contracts/providerRuntime";
+} from "@t3tools/contracts/provider/policy";
+import type { ThreadTokenUsageSnapshot, TurnTokenUsage } from "@t3tools/contracts/provider/runtime";
 import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { AgentScope, AgentScopeThreadId } from "@t3tools/shared/AgentScope";
-import { parseGrepOutput } from "@t3tools/shared/grepOutput";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
+import { AgentScope, AgentScopeThreadId } from "@t3tools/shared/agent/scope";
+import { parseGrepOutput } from "@t3tools/shared/grep-output";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/html-render";
 import {
   modelSelectionsEqual,
   SLASH_COMMAND_PATTERN,
   trimMessageText,
 } from "@t3tools/shared/model";
-import { looksLikeInterimNarration } from "@t3tools/shared/orchestrationV2Timeline";
-import { isSubstantiveReply } from "@t3tools/shared/turnFoldReplies";
-import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import { looksLikeInterimNarration } from "@t3tools/shared/orchestration/v2/timeline";
+import { isSubstantiveReply } from "@t3tools/shared/turn/fold-replies";
+import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/node/runtime";
+import { resolveT3McpToolId } from "@t3tools/shared/t3-mcp/tool-presentation";
 import {
   compactDynamicToolOutput,
   compactT3McpToolOutput,
@@ -63,7 +63,7 @@ import {
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@t3tools/shared/tool/output";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
@@ -96,17 +96,17 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@t3tools/shared/toolActivity";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
+} from "@t3tools/shared/tool/activity";
+import { viewedImagePreviewPath } from "@t3tools/shared/media-preview";
+import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
-} from "@t3tools/provider-core/server/promptSuggestion";
-import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+} from "@t3tools/provider-core/server/prompt-suggestion";
+import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcp-over/acp-bridge.ts";
+import { mcpToolPresentation } from "@t3tools/provider-core/server/mcp/tool-presentation";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
+import * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -130,7 +130,7 @@ import {
   type AcpAgentTerminalState,
   type AcpSessionModeState,
   type AcpToolCallState,
-} from "./runtimeModel.ts";
+} from "./runtime-model.ts";
 import {
   acpClientExecuteDisposition,
   acpMcpToolApprovalElicitationDisposition,
@@ -140,25 +140,25 @@ import {
   type AcpPermissionDisposition,
   makeAcpClientPolicyGrants,
   unknownRecord,
-} from "./clientPolicy.ts";
+} from "./client/policy.ts";
 import {
   parseElicitationForm,
   withOptionalChoices,
   type ElicitationQuestionForm,
-} from "./elicitationForm.ts";
+} from "./elicitation-form.ts";
 import {
   makeAcpClientTerminals,
   resolveEmbeddedTerminalContent,
   type AcpClientTerminals,
-} from "./clientTerminals.ts";
+} from "./client/terminals.ts";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
   acpChoiceId,
   ACP_SESSION_MODE_OPTION_ID,
   flattenSelectChoices,
-} from "./sessionConfig.ts";
-import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
+} from "./session-config.ts";
+import * as AcpSessionRuntime from "./acp/session-runtime.ts";
 import {
   mayContainT3PromptInstructions,
   startsWithT3PromptInstructions,
@@ -167,10 +167,10 @@ import {
   t3AcpInstructions,
   t3AcpPromptWithInstructions,
   type T3AcpInstructionState,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@t3tools/provider-core/server/orchestration-instructions";
+import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
@@ -179,18 +179,18 @@ import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
 } from "@t3tools/provider-core/server/failure";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+import { acpSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import {
   hasWavHeader,
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
+} from "@t3tools/provider-core/server/attachment-prompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@t3tools/provider-core/server/subagent-projection";
+import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 

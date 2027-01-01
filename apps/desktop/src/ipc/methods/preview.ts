@@ -2,11 +2,11 @@ import {
   BrowserImportResult,
   BrowserImportSource,
   DesktopPreviewImportCookiesInputSchema,
-} from "@t3tools/contracts/browserImport";
+} from "@t3tools/contracts/browser/import";
 import {
   DEFAULT_BROWSER_PROFILE_ID,
   INCOGNITO_BROWSER_PROFILE_ID,
-} from "@t3tools/contracts/browserProfile";
+} from "@t3tools/contracts/browser/profile";
 import {
   DesktopPreviewAnnotationSendEnabledInputSchema,
   DesktopPreviewAnnotationThemeInputSchema,
@@ -37,22 +37,22 @@ import {
   PreviewAnnotationSubmissionResultSchema,
 } from "@t3tools/contracts/ipc";
 import { PreviewForwardedShortcut, MAX_KEYBINDINGS_COUNT } from "@t3tools/contracts/keybindings";
-import { PreviewCaptureFailure } from "@t3tools/contracts/previewCapture";
+import { PreviewCaptureFailure } from "@t3tools/contracts/preview/capture";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 import * as NodeURL from "node:url";
 
-import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
-import * as ElectronWindow from "../../electron/ElectronWindow.ts";
-import * as BrowserImport from "../../preview/BrowserImport/BrowserImport.ts";
-import * as LoopbackTunnel from "../../preview/LoopbackTunnel.ts";
-import * as PreviewManager from "../../preview/Manager.ts";
-import { normalizeCaptureFailure } from "../../preview/captureErrors.ts";
-import * as DesktopClientSettings from "../../settings/DesktopClientSettings.ts";
-import { PREVIEW_WEBVIEW_PREFERENCES } from "../../preview/WebviewPreferences.ts";
+import * as DesktopEnvironment from "../../app/environment.ts";
+import * as ElectronWindow from "../../electron/window.ts";
+import * as BrowserImport from "../../preview/browser-import/index.ts";
+import * as LoopbackTunnel from "../../preview/loopback-tunnel.ts";
+import * as PreviewManager from "../../preview/manager.ts";
+import { normalizeCaptureFailure } from "../../preview/capture-errors.ts";
+import * as DesktopClientSettings from "../../settings/client-settings.ts";
+import { PREVIEW_WEBVIEW_PREFERENCES } from "../../preview/webview-preferences.ts";
 import * as IpcChannels from "../channels.ts";
-import * as DesktopIpc from "../DesktopIpc.ts";
+import * as DesktopIpc from "../index.ts";
 
 export const installPreviewEventForwarding = Effect.fn(
   "desktop.ipc.preview.installEventForwarding",

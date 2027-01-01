@@ -2,22 +2,22 @@
 
 import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import * as ByteSize from "effect/ByteSize";
-import { compareEntryNames, resolveEntryType } from "@t3tools/shared/directoryEntries";
+import { compareEntryNames, resolveEntryType } from "@t3tools/shared/directory-entries";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import {
   SKILL_MENTION_PATTERN,
   SKILL_TRAILING_BOUNDARY,
-} from "@t3tools/shared/composerInlineTokens";
-import { SCRIPT_PUNCTUATION } from "@t3tools/shared/markdownLinks";
-import { routineSpan } from "@t3tools/shared/routineSpan";
+} from "@t3tools/shared/composer/inline-tokens";
+import { SCRIPT_PUNCTUATION } from "@t3tools/shared/markdown/links";
+import { routineSpan } from "@t3tools/shared/routine-span";
 
-import { CURSOR_PUBLIC_MARKETPLACE, type CursorEnabledPlugin } from "./enabledPlugins.ts";
+import { CURSOR_PUBLIC_MARKETPLACE, type CursorEnabledPlugin } from "./enabled-plugins.ts";
 
 const FRONTMATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 const HAS_SKILL_MENTION_PATTERN = new RegExp(SKILL_MENTION_PATTERN.source, "u");

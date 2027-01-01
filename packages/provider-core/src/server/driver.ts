@@ -4,13 +4,13 @@ import type {
   AcpRegistryListProvidersResult,
   AcpRegistryOperationError,
   AcpRegistrySetProviderInput,
-} from "@t3tools/contracts/acpRegistry";
+} from "@t3tools/contracts/acp-registry";
 import type {
   ProviderDriverKind,
   ResolvedProviderInstanceEnvironment,
   ProviderInstanceId,
-} from "@t3tools/contracts/providerInstance";
-import type { ProviderConsumeResetCreditOutcome } from "@t3tools/contracts/providerUsageLimits";
+} from "@t3tools/contracts/provider/instance";
+import type { ProviderConsumeResetCreditOutcome } from "@t3tools/contracts/provider/usage-limits";
 import type {
   ProviderRuntimeModeLimit,
   ServerProvider,
@@ -21,12 +21,12 @@ import type * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import type * as Stream from "effect/Stream";
 
-import type * as ProviderAdapter from "./ProviderAdapter.ts";
+import type * as ProviderAdapter from "./provider/adapter.ts";
 import type { ProviderAuthController } from "./auth.ts";
 import type { ProviderDriverError } from "./errors.ts";
-import type { ManagedServerProvider } from "./snapshot.ts";
-import type { ProviderTextGeneration } from "./textGeneration.ts";
-import type { ProviderUsageReader } from "./usage.ts";
+import type { ManagedServerProvider } from "./snapshot/index.ts";
+import type { ProviderTextGeneration } from "./text-generation/index.ts";
+import type { ProviderUsageReader } from "./usage/index.ts";
 
 export interface ProviderDriverMetadata {
   readonly displayName: string;

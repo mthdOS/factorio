@@ -5,9 +5,9 @@ import {
   ProjectId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "@t3tools/contracts/baseSchemas";
-import { ModelSelection } from "@t3tools/contracts/modelSelection";
-import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/providerPolicy";
+} from "@t3tools/contracts/base-schemas";
+import { ModelSelection } from "@t3tools/contracts/model/selection";
+import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

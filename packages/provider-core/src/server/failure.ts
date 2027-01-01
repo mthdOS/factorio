@@ -7,7 +7,7 @@ import type {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
+} from "@t3tools/contracts/base-schemas";
 import { PROVIDER_DISPLAY_NAMES } from "@t3tools/contracts/model";
 import {
   GoogleAccountVerificationUrl,
@@ -15,14 +15,14 @@ import {
   type OrchestrationV2ProviderFailureClass,
   type OrchestrationV2ProviderRetry,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
-import type { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/orchestration/v2";
+import type { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import * as DateTime from "effect/DateTime";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 
-import * as IdAllocator from "./IdAllocator.ts";
-import type { ProviderAdapterFailureReason } from "./ProviderAdapter.ts";
+import * as IdAllocator from "./id-allocator.ts";
+import type { ProviderAdapterFailureReason } from "./provider/adapter.ts";
 import * as Schema from "effect/Schema";
 
 export class ContextHandoffBudgetError extends Schema.TaggedError<ContextHandoffBudgetError>()(

@@ -7,8 +7,8 @@ import type { FilesystemBrowseEntry } from "@t3tools/contracts/filesystem";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { request } from "../rpc/client.ts";
 import { foldSearchText } from "@t3tools/shared/path";
-import { scoreQueryMatch } from "@t3tools/shared/searchRanking";
-import { graphemeCutIndex } from "@t3tools/shared/String";
+import { scoreQueryMatch } from "@t3tools/shared/search-ranking";
+import { graphemeCutIndex } from "@t3tools/shared/string";
 import * as Atom from "effect/reactivity/Atom";
 
 import { mSource, msg } from "gt-i18n";

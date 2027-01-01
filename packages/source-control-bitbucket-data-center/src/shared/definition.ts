@@ -1,7 +1,7 @@
-import { TrimmedString } from "@t3tools/contracts/baseSchemas";
+import { TrimmedString } from "@t3tools/contracts/base-schemas";
 import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
-import { SettingsSecretValue } from "@t3tools/contracts/settingsSecretValue";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -27,7 +27,7 @@ import {
   parseWebPath,
   repositoryName,
   repositoryWebPath,
-} from "./repositoryAddress.ts";
+} from "./repository-address.ts";
 
 const KIND = SourceControlProviderKind.make("bitbucket-data-center");
 const CHANGE_REQUEST_PAGE = /^\/pull-requests\/(\d+)(?:\/|$)/u;

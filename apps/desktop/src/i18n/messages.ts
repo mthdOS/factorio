@@ -2,7 +2,7 @@ import { resolveLocale } from "@t3tools/client/locales";
 import * as Effect from "effect/Effect";
 import { initializeGT, setLocale } from "gt-i18n";
 
-import * as ElectronApp from "../electron/ElectronApp.ts";
+import * as ElectronApp from "../electron/app/index.ts";
 
 /**
  * `m` resolves a `msg()` message in the active UI language at call time. Pass numbers as strings

@@ -7,13 +7,13 @@
     "./settings": "./src/settings.ts",
     "./server": "./src/server.ts",
     "./testing": "./src/testing.ts",
-    "./server/CursorAgentSdk": "./src/server/CursorAgentSdk.ts",
-    "./server/CursorAgentSdkProcessRunner": "./src/server/CursorAgentSdkProcessRunner.ts",
-    "./server/worker": "./src/server/CursorAgentSdkWorker.ts",
-    "./server/accountUsage": "./src/server/accountUsage.ts",
-    "./server/CursorAccountReader": "./src/server/CursorAccountReader.ts",
-    "./server/CursorUsageAccounts": "./src/server/CursorUsageAccounts.ts",
-    "./server/CursorSdk": "./src/server/CursorSdk.ts"
+    "./server/cursor/agent-sdk": "./src/server/cursor/agent-sdk/index.ts",
+    "./server/cursor/agent-sdk/process-runner": "./src/server/cursor/agent-sdk/process-runner.ts",
+    "./server/worker": "./src/server/cursor/agent-sdk/worker/index.ts",
+    "./server/account/usage": "./src/server/account/usage.ts",
+    "./server/cursor/account-reader": "./src/server/cursor/account-reader.ts",
+    "./server/cursor/usage-accounts": "./src/server/cursor/usage-accounts.ts",
+    "./server/cursor/sdk": "./src/server/cursor/sdk/index.ts"
   },
   "dependencies": {
     "@cursor/sdk": "1.7.0",

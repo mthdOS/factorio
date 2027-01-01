@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 import { Platform } from "react-native";
-import { supportsAndroidAgentNotifications } from "./androidNotifications";
+import { supportsAndroidAgentNotifications } from "./android-notifications";
 
 export function supportsAgentAwarenessPush() {
   return Platform.OS === "android"

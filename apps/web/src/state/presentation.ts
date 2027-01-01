@@ -8,8 +8,8 @@ import {
   createEnvironmentSummaryAtoms,
 } from "@t3tools/client/state/presentation";
 import { createMcpFailuresAtom } from "@t3tools/client/tools-settings";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { HostPressure } from "@t3tools/contracts/resourceTelemetry";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import type { HostPressure } from "@t3tools/contracts/resource-telemetry";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -20,7 +20,7 @@ import {
   environmentServerConfigsAtom,
   providersByEnvironmentIgnoringCheckedAtAtom,
   serverEnvironment,
-} from "./server";
+} from "./server/index";
 import { expectsPrimaryEnvironment } from "./shell";
 
 const presentationConfigAtom = Atom.family((environmentId: EnvironmentId) =>

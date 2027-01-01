@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ProjectSearchEntriesInput } from "@t3tools/contracts/project";
 import { expect } from "e2e";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -92,7 +92,7 @@ test(
         citationReplied: Promise<void>;
         citationInput: ProjectSearchEntriesInput;
       };
-      const registryModule = "/src/rpc/atomRegistry.ts";
+      const registryModule = "/src/rpc/atom-registry.ts";
       const projectsModule = "/src/state/projects.ts";
       const reactModule = performance
         .getEntriesByType("resource")

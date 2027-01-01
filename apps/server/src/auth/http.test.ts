@@ -6,7 +6,7 @@ import {
   AuthEnvironmentBootstrapTokenType,
   AuthAccessTokenType,
 } from "@t3tools/contracts/auth";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -25,13 +25,13 @@ import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpRouter from "effect/http/HttpRouter";
 
 import * as ServerConfig from "../config.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as EnvironmentAuth from "./EnvironmentAuth.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as EnvironmentAuth from "./environment-auth/index.ts";
 import { makeDpopKey } from "./dpop.testkit.ts";
-import * as ServerSecretStore from "./ServerSecretStore.ts";
+import * as ServerSecretStore from "./secret-store.ts";
 import * as AuthHttp from "./http.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
 
 const DEV_TOKEN = "reusable-dev-auth-token-that-is-long-enough";
 class AuthTestApi extends HttpApi.make("environment").add(EnvironmentHttpApi.groups.auth) {}

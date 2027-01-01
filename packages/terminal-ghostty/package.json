@@ -5,9 +5,9 @@
   "exports": {
     "./core": "./src/core.ts",
     "./host": "./src/host.ts",
-    "./keyCodes": "./src/keyCodes.ts",
+    "./key-codes": "./src/key-codes.ts",
     "./links": "./src/links.ts",
-    "./promptHandoff": "./src/promptHandoff.ts",
+    "./prompt-handoff": "./src/prompt-handoff.ts",
     "./renderer": "./src/renderer.ts",
     "./runtime": "./src/runtime.ts",
     "./surface": "./src/surface.ts",

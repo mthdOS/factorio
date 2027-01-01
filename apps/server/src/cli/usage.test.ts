@@ -2,19 +2,19 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeWS from "@effect/platform-node/NodeWS";
 import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   CLIENT_CAPABILITIES_QUERY_PARAM,
   HTTP_USAGE_LIMIT_SOURCES_CAPABILITY,
   ORCHESTRATION_PROTOCOL_QUERY_PARAM,
   ORCHESTRATION_PROTOCOL_VERSION,
 } from "@t3tools/contracts/environment";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { ServerConfig } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { UsageDay, UsageTokenTotals, type UsageSummary } from "@t3tools/contracts/usage";
-import { UsageLimitSourceId } from "@t3tools/contracts/usageLimitSourceId";
-import * as NetService from "@t3tools/shared/Net";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import * as NetService from "@t3tools/shared/net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -24,8 +24,8 @@ import * as Schema from "effect/Schema";
 import * as TestConsole from "effect/testing/TestConsole";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
-import { runCliWith } from "../binCli.ts";
-import { redactServerSettingsForClient } from "../serverSettings.ts";
+import { runCliWith } from "../bin-cli.ts";
+import { redactServerSettingsForClient } from "../settings/index.ts";
 
 const encodeConfig = Schema.encodeSync(ServerConfig);
 const decodeClaims = Schema.decodeUnknownSync(

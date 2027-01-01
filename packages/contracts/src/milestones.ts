@@ -9,8 +9,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TrimmedNonEmptyString,
-} from "./baseSchemas.ts";
-import { ThreadPullRequestKey } from "./threadPullRequest.ts";
+} from "./base-schemas.ts";
+import { ThreadPullRequestKey } from "./thread/pull-request.ts";
 
 /**
  * Milestones are the coarse state changes worth telling someone about: a turn ended, an agent

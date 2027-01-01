@@ -1,15 +1,15 @@
 import { assert, it } from "@effect/vitest";
-import { ProjectId } from "@t3tools/contracts/baseSchemas";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import { ProjectId } from "@t3tools/contracts/base-schemas";
+import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import { TaskId } from "@t3tools/tasks-contracts/v1";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extensionApi.ts";
-import { TaskRepository } from "../TaskRepository.ts";
-import { TaskRepositoryLive } from "../TaskRepositoryLive.ts";
-import { TASK_RANK_STEP, encodeTaskRank } from "../taskRank.ts";
+import { runExperimentalFeatureMigrations } from "../../../../../apps/server/src/extension-api.ts";
+import { TaskRepository } from "../task/repository/index.ts";
+import { TaskRepositoryLive } from "../task/repository/live.ts";
+import { TASK_RANK_STEP, encodeTaskRank } from "../task/rank.ts";
 import { TasksNewestFirstMigration } from "./031_TasksNewestFirst.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "./index.ts";
 

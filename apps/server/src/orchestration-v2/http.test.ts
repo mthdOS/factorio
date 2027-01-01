@@ -12,8 +12,8 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts/baseSchemas";
-import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chatAttachment";
+} from "@t3tools/contracts/base-schemas";
+import { PROVIDER_SEND_TURN_MAX_FILE_BYTES } from "@t3tools/contracts/chat-attachment";
 import {
   ORCHESTRATION_PROTOCOL_HEADER,
   ORCHESTRATION_PROTOCOL_VERSION_TEXT,
@@ -22,7 +22,7 @@ import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import {
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
@@ -35,12 +35,12 @@ import {
   OrchestrationV2ThreadHistoryPage,
   OrchestrationV2TurnItem,
   OrchestrationV2ThreadTranscript,
-} from "@t3tools/contracts/orchestrationV2";
-import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/orchestration/v2";
+import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { expect, it } from "@effect/vitest";
-import { boundedSnapshotProjection } from "@t3tools/shared/orchestrationV2BoundedSnapshot";
-import { restoreHistoryPageBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
-import { threadTranscriptHeader } from "@t3tools/shared/threadTranscript";
+import { boundedSnapshotProjection } from "@t3tools/shared/orchestration/v2/bounded-snapshot";
+import { restoreHistoryPageBodies } from "@t3tools/shared/orchestration/v2/deduped-bodies";
+import { threadTranscriptHeader } from "@t3tools/shared/thread/transcript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -56,27 +56,27 @@ import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as SqlitePersistence from "../persistence/Sqlite.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as ServerSettings from "../settings/index.ts";
 
-import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
+import * as OrchestrationEventStore from "../persistence/orchestration/event-store.ts";
 import {
   type ProjectEnrichmentChange,
   ProjectEnrichmentService,
-} from "../project/ProjectEnrichmentService.ts";
+} from "../project/enrichment-service.ts";
 import * as OrchestrationHttp from "./http.ts";
-import { OrchestratorProjectionError } from "./Orchestrator.ts";
-import { EventSinkV2 } from "./EventSink.ts";
-import * as ProjectStore from "./ProjectStore.ts";
-import * as CommandReceiptStore from "./CommandReceiptStore.ts";
-import * as ThreadManagementService from "./ThreadManagementService.ts";
-import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
+import { OrchestratorProjectionError } from "./orchestrator.ts";
+import { EventSinkV2 } from "./event/sink.ts";
+import * as ProjectStore from "./project/store.ts";
+import * as CommandReceiptStore from "./command/receipt-store.ts";
+import * as ThreadManagementService from "./thread/management-service.ts";
+import * as ProviderAdapterRegistry from "./provider/adapter-registry.ts";
 import {
   encodeThreadHistoryCursor,
   THREAD_HISTORY_DETACH_MIN_ROWS,
-} from "./threadHistoryPaging.ts";
-import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
+} from "./thread/history-paging.ts";
+import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
 
 class TranscriptTestApi extends HttpApi.make("environment").add(
   EnvironmentHttpApi.groups.orchestration,

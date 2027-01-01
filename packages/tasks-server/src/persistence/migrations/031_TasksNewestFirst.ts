@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { centeredTaskRanks } from "../taskRank.ts";
+import { centeredTaskRanks } from "../task/rank.ts";
 
 /**
  * Migration 25 shipped with the rule that new tasks join the end of the

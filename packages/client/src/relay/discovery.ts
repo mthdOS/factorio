@@ -4,7 +4,7 @@ import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
 } from "@t3tools/contracts/relay";
-import { decodeRelayJwt } from "@t3tools/shared/relayJwt";
+import { decodeRelayJwt } from "@t3tools/shared/relay/jwt";
 import {
   RelayEnvironmentConnectScope,
   RelayEnvironmentStatusScope,
@@ -20,7 +20,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
-import * as ManagedRelay from "./managedRelay.ts";
+import * as ManagedRelay from "./managed-relay/index.ts";
 import * as ClientCapabilities from "../platform/capabilities.ts";
 import * as Connectivity from "../connection/connectivity.ts";
 import { mapManagedRelayError } from "../connection/errors.ts";

@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule } from "expo";
 import { AppState, Platform } from "react-native";
 
-import type { AndroidApkRelease } from "./android-update-version";
+import type { AndroidApkRelease } from "./version";
 
 /** modules/t3-apk-updater. Absent on iOS; unsupported in a Google Play build. */
 interface T3ApkUpdaterNative {

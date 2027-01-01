@@ -1,5 +1,5 @@
 import { WorkflowHook, WorkflowRunStatus } from "@t3tools/contracts/workflow";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -8,8 +8,8 @@ import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 
-import * as Workflows from "../workflows/Workflows.ts";
-import { WorkflowRun, WorkflowStep } from "../workflows/WorkflowStore.ts";
+import * as Workflows from "../workflows/workflows.ts";
+import { WorkflowRun, WorkflowStep } from "../workflows/store.ts";
 import { projectLocationFlags } from "./config.ts";
 import {
   jsonFlag,

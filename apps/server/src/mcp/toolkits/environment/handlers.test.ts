@@ -7,28 +7,28 @@ import {
   RunId,
   SecretRef,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestrationV2";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/base-schemas";
+import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestration/v2";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import * as McpToolkitSupport from "../../../../testkit/McpToolkitSupport.ts";
-import * as McpSignIn from "../../../mcpApps/McpSignIn.ts";
-import * as EventSink from "../../../orchestration-v2/EventSink.ts";
-import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
-import * as HostResources from "../../../resourceTelemetry/HostResources.ts";
-import * as NativeTelemetryClient from "../../../resourceTelemetry/NativeTelemetryClient.ts";
-import * as SecretRequests from "../../../secrets/SecretRequests.ts";
-import * as Settings from "../../../serverSettings.ts";
-import * as McpInvocationContext from "../../McpInvocationContext.ts";
-import * as McpSignInNotices from "../../McpSignInNotices.ts";
-import * as McpToolAccess from "../../McpToolAccess.ts";
-import { idleThreadProjection, liveThreadShell } from "../../McpToolAccess.testkit.ts";
+import * as McpToolkitSupport from "../../../../testkit/mcp/toolkit-support.ts";
+import * as McpSignIn from "../../../mcp-apps/mcp/sign-in.ts";
+import * as EventSink from "../../../orchestration-v2/event/sink.ts";
+import * as ProjectStore from "../../../orchestration-v2/project/store.ts";
+import * as HostResources from "../../../resource-telemetry/host-resources.ts";
+import * as NativeTelemetryClient from "../../../resource-telemetry/native/telemetry-client.ts";
+import * as SecretRequests from "../../../secrets/requests.ts";
+import * as Settings from "../../../settings/index.ts";
+import * as McpInvocationContext from "../../invocation-context.ts";
+import * as McpSignInNotices from "../../sign/in-notices.ts";
+import * as McpToolAccess from "../../tool/access.ts";
+import { idleThreadProjection, liveThreadShell } from "../../tool/access.testkit.ts";
 import * as EnvironmentHandlers from "./handlers.ts";
 import { EnvironmentToolkit } from "./tools.ts";
 

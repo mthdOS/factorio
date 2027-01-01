@@ -1,12 +1,12 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import type { AuthEnvironmentScope } from "@t3tools/contracts/auth";
-import { AuthSessionId } from "@t3tools/contracts/baseSchemas";
+import { AuthSessionId } from "@t3tools/contracts/base-schemas";
 import {
   EnvironmentAuthenticatedAuth,
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Etag from "effect/http/Etag";
@@ -16,7 +16,7 @@ import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import * as PreviewHttp from "./http.ts";
-import * as ThreadBrowser from "./ThreadBrowser.ts";
+import * as ThreadBrowser from "./thread-browser.ts";
 
 class PreviewTestApi extends HttpApi.make("environment").add(EnvironmentHttpApi.groups.preview) {}
 

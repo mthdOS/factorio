@@ -82,9 +82,9 @@ vi.mock("expo-sqlite", () => ({
   openDatabaseAsync: vi.fn(() => Promise.resolve(mocks.database)),
 }));
 
-import * as MobileDatabase from "../persistence/mobile-database";
-import * as MobilePreferences from "../persistence/mobile-preferences";
-import * as MobileSecureStorage from "../persistence/mobile-secure-storage";
+import * as MobileDatabase from "../persistence/database";
+import * as MobilePreferences from "../persistence/preferences";
+import * as MobileSecureStorage from "../persistence/secure-storage";
 
 // Provided per test, so each test gets a fresh store over the rows it sets up.
 const PreferencesLayer = MobilePreferences.layer.pipe(

@@ -2,7 +2,7 @@ import type { ThreadStructure, ThreadStructureRuntime } from "@t3tools/client/st
 import { mSource, msg, plural, part } from "gt-react";
 import { resolveThreadWorkingStartedAt } from "@t3tools/client/state/models";
 import type { AssetResource } from "@t3tools/contracts/assets";
-import type { RunId, ThreadId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import type { RunId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import type {
   OrchestrationV2Checkpoint,
   OrchestrationV2ExecutionNode,
@@ -11,18 +11,18 @@ import type {
   OrchestrationV2RunAttempt,
   OrchestrationV2TurnItem,
   OrchestrationV2RunStatus,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import type {
   ToolActivitySurface,
   ToolActivityIcon,
   ToolActivitySource,
-} from "@t3tools/contracts/providerRuntime";
+} from "@t3tools/contracts/provider/runtime";
 import { extractToolActivityPresentation } from "@t3tools/client/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@t3tools/shared/htmlRender";
+import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/tool/activity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/tool/activity/copy";
+import type { HtmlRenderReference } from "@t3tools/shared/html-render";
 import { turnItemDetailRevision } from "@t3tools/client/work-log/item-detail";
-import type { McpAppReference } from "@t3tools/shared/mcpApp";
+import type { McpAppReference } from "@t3tools/shared/mcp/app";
 import {
   homeWidgetIdFromToolItem,
   htmlRenderFromToolItem,
@@ -30,7 +30,7 @@ import {
   sentMessageFromToolItem,
   providerSignInFromToolItem,
   type ProviderSignInSurface,
-} from "@t3tools/shared/toolOutput";
+} from "@t3tools/shared/tool/output";
 import {
   contextCompactionLabel,
   providerErrorPresentation,
@@ -57,14 +57,14 @@ import {
   type SessionPhase,
   type TurnDiffSummary,
 } from "./types";
-import { isProductFeatureShown } from "./product/productFlags";
+import { isProductFeatureShown } from "./product/flags";
 import type { MessageResolver } from "./i18n/messages";
 import * as DateTime from "effect/DateTime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
 
 export { workEntryDisplayIndicatesToolFailure } from "@t3tools/client/work-log/presentation";
-import { nodesKeepTimelineAttempts } from "./timelineAttemptNodes";
+import { nodesKeepTimelineAttempts } from "./timeline/attempt-nodes";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -75,7 +75,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@t3tools/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@t3tools/contracts/provider/policy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

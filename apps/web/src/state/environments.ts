@@ -5,26 +5,26 @@ import {
   type EnvironmentPresentation as BaseEnvironmentPresentation,
 } from "@t3tools/client/connection";
 import { Discovery } from "@t3tools/client/relay";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { environmentCatalog } from "../connection/catalog";
-import { usePullRequestsShown } from "../product/productFlags";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { usePullRequestsShown } from "../product/flags";
+import { appAtomRegistry } from "../rpc/atom-registry";
 import {
   environmentPresentations,
   environmentSummaries,
   useEnvironmentPresentation,
 } from "./presentation";
-import { primaryEnvironmentIdAtom } from "./primaryEnvironment";
+import { primaryEnvironmentIdAtom } from "./primary-environment";
 import { relayEnvironmentDiscovery } from "./relay";
 import {
   providerUpdateCandidatesByEnvironmentAtom,
   providersByEnvironmentIgnoringCheckedAtAtom,
-} from "./server";
+} from "./server/index";
 import { usePreparedConnection } from "./session";
 
 export interface EnvironmentPresentation extends BaseEnvironmentPresentation {

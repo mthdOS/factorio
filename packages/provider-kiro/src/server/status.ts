@@ -1,10 +1,10 @@
-import { loadProviderModule } from "@t3tools/provider-core/server/lazyAdapter";
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { loadProviderModule } from "@t3tools/provider-core/server/lazy-adapter";
+import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshot/probe";
 import type { ModelCapabilities, ProviderOptionDescriptor } from "@t3tools/contracts/model";
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProviderAuth, ServerProviderModel } from "@t3tools/contracts/server";
 import type { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 import * as DateTime from "effect/DateTime";
@@ -28,7 +28,7 @@ import {
   type ServerProviderDraft,
   providerProbeEnvironment,
   spawnAndCollect,
-} from "@t3tools/provider-core/server/snapshotProbe";
+} from "@t3tools/provider-core/server/snapshot/probe";
 
 const KIRO_DRIVER_KIND = ProviderDriverKind.make("kiro");
 const KIRO_PRESENTATION = {
@@ -339,7 +339,7 @@ const probeKiroAgents = Effect.fn("KiroProvider.probeKiroAgents")(function* (
   settings: KiroSettings,
   environment: NodeJS.ProcessEnv,
 ) {
-  const { makeKiroAcpRuntime } = yield* loadProviderModule(() => import("./acpSupport.ts"));
+  const { makeKiroAcpRuntime } = yield* loadProviderModule(() => import("./acp-support.ts"));
   const runtime = yield* makeKiroAcpRuntime({
     settings,
     environment,

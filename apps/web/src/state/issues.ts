@@ -8,13 +8,13 @@ import {
 } from "@t3tools/client/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { IssueState, ThreadIssueLink } from "@t3tools/contracts/issue";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { useIssuesShown } from "../issuesSetting/issuesShown";
-import { appAtomRegistry } from "../rpc/atomRegistry";
+import { useIssuesShown } from "../issues-setting/issues-shown";
+import { appAtomRegistry } from "../rpc/atom-registry";
 import { environmentPresentations } from "./presentation";
 import { formatEnvironmentQueryError, useEnvironmentQueryData } from "./query";
 

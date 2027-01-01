@@ -1,0 +1,50 @@
+import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
+import { useMessages, useGT } from "gt-react";
+import { CheckIcon, CopyIcon } from "lucide-react";
+import { useRef } from "react";
+import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import {
+  ANCHORED_COPY_TOAST_TIMEOUT_MS,
+  showAnchoredCopyErrorToast,
+} from "../../ui/anchored/copy-toast";
+import { Button } from "../../ui/button";
+import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
+
+export function DiffFilePathCopyButton({
+  filePath,
+  workspaceRoot,
+}: {
+  filePath: string;
+  workspaceRoot: string | undefined;
+}) {
+  const m = useMessages();
+  const gt = useGT();
+  const ref = useRef<HTMLButtonElement>(null);
+  const { copyToClipboard, isCopied } = useCopyToClipboard<void>({
+    onError: (error) => showAnchoredCopyErrorToast(ref, error, m),
+    timeout: ANCHORED_COPY_TOAST_TIMEOUT_MS,
+  });
+
+  return (
+    <SharedTooltipTrigger
+      render={
+        <Button
+          ref={ref}
+          size="icon-micro"
+          variant="ghost-muted"
+          aria-label={isCopied ? gt`Copied` : gt`Copy file path`}
+          onClick={() =>
+            copyToClipboard(formatFilePathForClipboard(filePath, workspaceRoot), undefined)
+          }
+        />
+      }
+      label={
+        <>
+          <p>{isCopied ? gt`Copied` : gt`Copy path`}</p>
+        </>
+      }
+    >
+      {isCopied ? <CheckIcon className="size-3 text-success" /> : <CopyIcon className="size-3" />}
+    </SharedTooltipTrigger>
+  );
+}

@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
 import { collectComposerModelMentions } from "@t3tools/client/composer-model-mentions";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 
-import { buildEnrichedModelReferences } from "../lib/enrichedLinkPresentation";
-import type { SelectableMarkdownModel } from "../native/SelectableMarkdownText.types";
+import { buildEnrichedModelReferences } from "../lib/enriched/link-presentation";
+import type { SelectableMarkdownModel } from "../native/selectable/markdown-text.types";
 import { serverEnvironment } from "./server";
 
 const EMPTY_MODELS: ReadonlyArray<SelectableMarkdownModel> = [];

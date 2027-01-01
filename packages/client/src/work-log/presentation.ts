@@ -1,46 +1,46 @@
 import type { AssetImageDimensions, AssetResource } from "@t3tools/contracts/assets";
-import type { ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import {
   isOrchestrationV2WorkActive,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import {
   isToolLifecycleItemType,
   type RuntimeItemStatus,
   type ToolActivitySource,
   type ToolActivitySurface,
   type ToolActivityIcon,
-} from "@t3tools/contracts/providerRuntime";
+} from "@t3tools/contracts/provider/runtime";
 import type { ToolCallVisibility } from "@t3tools/contracts/settings";
 import {
   resolveT3McpSummaryAction,
   resolveT3McpToolDefinition,
   type T3McpToolDefinition,
   type T3McpToolSummaryAction,
-} from "@t3tools/shared/t3McpToolPresentation";
+} from "@t3tools/shared/t3-mcp/tool-presentation";
 import { classifyMarkdownImageSource } from "@t3tools/client/markdown-images";
 import { formatConjunctionList } from "@t3tools/client/list-format";
 import { resolveMediaSource } from "@t3tools/client/media-source";
 import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { viewedImageMarkdownSource } from "@t3tools/shared/markdownLinks";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import { formatTokens } from "@t3tools/shared/usageFormat";
+import { viewedImageMarkdownSource } from "@t3tools/shared/markdown/links";
+import { viewedImagePreviewPath } from "@t3tools/shared/media-preview";
+import { formatTokens } from "@t3tools/shared/usage/format";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   fileChangeOperation,
   formatSearchToolLabel,
-} from "@t3tools/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@t3tools/shared/toolOutput";
+} from "@t3tools/shared/tool/activity";
+import { toolOutputIndicatesFailure } from "@t3tools/shared/tool/output";
 
 import {
   summarizeT3ToolCalls,
   t3ToolOutcomeLabel,
   t3ToolResultIndicatesFailure,
   type T3ToolSummaryCall,
-} from "@t3tools/client/t3ToolSummary";
+} from "@t3tools/client/t3/tool-summary";
 import { mSource, msg, plural, part } from "gt-i18n";
-import { t3ToolSentence } from "./t3ToolSentences.ts";
+import { t3ToolSentence } from "./t3/tool-sentences.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -146,7 +146,7 @@ export function providerErrorPresentation(
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@t3tools/contracts/providerPolicy").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@t3tools/contracts/provider/policy").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;
@@ -276,7 +276,7 @@ function resolveT3McpToolPresentation(
       : null;
   const sentence = t3ToolSentence(definition.labels);
   const statusKey = t3ToolStatusKey(status);
-  // A tool added to the shared table after `t3ToolSentences.ts` was generated.
+  // A tool added to the shared table after `t3/tool-sentences.ts` was generated.
   const [action, running, completed] = definition.labels;
   const fallbackVerb =
     status === "inProgress"

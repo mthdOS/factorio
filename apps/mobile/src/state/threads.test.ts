@@ -4,20 +4,20 @@ import {
   MessageId,
   ProjectId,
   ThreadId,
-} from "@t3tools/contracts/baseSchemas";
-import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+} from "@t3tools/contracts/base-schemas";
+import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { appAtomRegistry } from "./atom-registry";
-import { pendingThreadCreationOutcomesAtom } from "./pending-thread-creation";
-import { threadOutboxManager } from "./thread-outbox";
-import type { QueuedThreadMessage } from "./thread-outbox-model";
+import { pendingThreadCreationOutcomesAtom } from "./pending/thread-creation";
+import { threadOutboxManager } from "./thread/outbox/index";
+import type { QueuedThreadMessage } from "./thread/outbox/model";
 import { startOpeningEnvironmentThread } from "./threads";
 
 const loads = vi.hoisted(() => [] as string[]);
 
 vi.mock("../connection/runtime", () => ({ connectionAtomRuntime: {} }));
-vi.mock("../connection/catalog", () => ({ environmentCatalog: {} }));
+vi.mock("../connection/catalog/index", () => ({ environmentCatalog: {} }));
 vi.mock("./shell", () => ({ environmentShell: {} }));
 vi.mock("@t3tools/client/state/threads", async (importOriginal) => {
   const { Atom } = await import("effect/reactivity");

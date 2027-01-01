@@ -11,7 +11,7 @@ import {
   AuthSessionState,
   sessionGrantsScope,
 } from "./auth.ts";
-import { EnvironmentAuthInvalidError } from "./environmentHttp.ts";
+import { EnvironmentAuthInvalidError } from "./environment/http.ts";
 
 describe("authorization grants", () => {
   it("decodes legacy review credentials without offering them in new grants", () => {

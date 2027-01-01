@@ -1,13 +1,13 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
-import { ThreadRouteView } from "../components/ThreadRouteView";
-import { GlobalVoiceInputIndicator } from "../components/chat/GlobalVoiceInputIndicator";
-import { isAppModalPage } from "../components/sidebar/mainAppLocation";
-import { SidebarInset } from "../components/ui/sidebar";
-import { resolveThreadRouteTarget } from "../threadRoutes";
-import { retainThreadFindForRoute } from "../components/chat/threadFindStore";
-import { ThreadLinkPrompt } from "../components/promptLinks/ThreadLinkPrompt";
-import { useShownThreadRouteTarget } from "../hooks/useShownThreadRouteTarget";
+import { ThreadRouteView } from "../components/thread/route-view";
+import { GlobalVoiceInputIndicator } from "../components/chat/global-voice/input-indicator";
+import { isAppModalPage } from "../components/sidebar/main/app-location";
+import { SidebarInset } from "../components/ui/sidebar/index";
+import { resolveThreadRouteTarget } from "../thread/routes";
+import { retainThreadFindForRoute } from "../components/chat/thread/find/store";
+import { ThreadLinkPrompt } from "../components/prompt-links/thread/link-prompt";
+import { useShownThreadRouteTarget } from "../hooks/shown-thread/route/use-target";
 
 function ChatRouteLayout() {
   // Render both routes here so draft promotion keeps the same ChatView mounted.

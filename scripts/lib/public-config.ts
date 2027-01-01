@@ -4,7 +4,7 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeUtil from "node:util";
 
-import { applyUpcomputerEnvAliases } from "@t3tools/shared/upcomputerEnv";
+import { applyUpcomputerEnvAliases } from "@t3tools/shared/upcomputer/env";
 
 export interface T3CodePublicConfig {
   readonly clerkPublishableKey: string | undefined;

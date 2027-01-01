@@ -4,7 +4,7 @@ import {
   HostedPairingRouteSurface,
   PairingPendingSurface,
   PairingRouteSurface,
-} from "../components/auth/PairingRouteSurface";
+} from "../components/auth/pairing/route-surface";
 
 export const Route = createFileRoute("/pair")({
   beforeLoad: async ({ context }) => {

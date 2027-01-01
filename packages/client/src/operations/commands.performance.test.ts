@@ -1,4 +1,4 @@
-import { CommandId, EnvironmentId, MessageId, TurnItemId } from "@t3tools/contracts/baseSchemas";
+import { CommandId, EnvironmentId, MessageId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2RpcSchemas,
@@ -6,7 +6,7 @@ import {
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@t3tools/contracts/orchestrationV2";
+} from "@t3tools/contracts/orchestration/v2";
 import { describe, expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -24,7 +24,7 @@ import {
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import type { WsRpcProtocolClient } from "../rpc/protocol.ts";
 import * as RpcSession from "../rpc/session.ts";
-import { v2Now, v2Projection, v2ThreadId } from "../state/orchestrationV2TestFixtures.ts";
+import { v2Now, v2Projection, v2ThreadId } from "../state/orchestration/v2/test-fixtures.ts";
 import { startThreadTurn } from "./commands.ts";
 
 const ROW_COUNT = 600;

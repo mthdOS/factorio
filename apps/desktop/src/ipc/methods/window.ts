@@ -14,53 +14,53 @@ import {
   type PickedThemeFile,
 } from "@t3tools/contracts/ipc";
 import { DatabaseMigrationProgress } from "@t3tools/contracts/server";
-import { PROJECT_FAVICON_EXTENSIONS } from "@t3tools/shared/projectFavicon";
+import { PROJECT_FAVICON_EXTENSIONS } from "@t3tools/shared/project/favicon";
 import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isRelayTracingEnabled } from "@t3tools/shared/otelEnvironment";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { isRelayTracingEnabled } from "@t3tools/shared/otel-environment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Ref from "effect/Ref";
-import * as DesktopState from "../../app/DesktopState.ts";
+import * as DesktopState from "../../app/state/index.ts";
 
-import * as DesktopBackendConfiguration from "../../backend/DesktopBackendConfiguration.ts";
-import * as DesktopBackendManager from "../../backend/DesktopBackendManager.ts";
-import * as DesktopBackendPool from "../../backend/DesktopBackendPool.ts";
-import * as DesktopLocalEnvironmentAuth from "../../backend/DesktopLocalEnvironmentAuth.ts";
-import * as DesktopClockFormat from "../../app/DesktopClockFormat.ts";
-import * as DesktopCustomFrontend from "../../app/DesktopCustomFrontend.ts";
-import * as DesktopEnvironment from "../../app/DesktopEnvironment.ts";
-import * as DesktopManagedPolicy from "../../app/DesktopManagedPolicy.ts";
-import * as DesktopPrimaryPaste from "../../app/DesktopPrimaryPaste.ts";
-import * as DesktopAppSettings from "../../settings/DesktopAppSettings.ts";
-import * as DesktopShellEnvironment from "../../shell/DesktopShellEnvironment.ts";
-import * as DesktopWslBackend from "../../wsl/DesktopWslBackend.ts";
-import * as DesktopWslEnvironment from "../../wsl/DesktopWslEnvironment.ts";
-import * as ElectronApp from "../../electron/ElectronApp.ts";
-import * as ElectronAudio from "../../electron/ElectronAudio.ts";
-import * as ElectronDialog from "../../electron/ElectronDialog.ts";
-import * as ElectronMenu from "../../electron/ElectronMenu.ts";
-import * as ElectronShell from "../../electron/ElectronShell.ts";
-import * as ElectronTheme from "../../electron/ElectronTheme.ts";
-import * as ElectronWindow from "../../electron/ElectronWindow.ts";
-import * as WslImagePaste from "../../window/WslImagePaste.ts";
-import * as DesktopWindow from "../../window/DesktopWindow.ts";
+import * as DesktopBackendConfiguration from "../../backend/configuration.ts";
+import * as DesktopBackendManager from "../../backend/manager.ts";
+import * as DesktopBackendPool from "../../backend/pool.ts";
+import * as DesktopLocalEnvironmentAuth from "../../backend/local/environment-auth.ts";
+import * as DesktopClockFormat from "../../app/clock-format.ts";
+import * as DesktopCustomFrontend from "../../app/custom-frontend.ts";
+import * as DesktopEnvironment from "../../app/environment.ts";
+import * as DesktopManagedPolicy from "../../app/managed-policy.ts";
+import * as DesktopPrimaryPaste from "../../app/primary-paste.ts";
+import * as DesktopAppSettings from "../../settings/app-settings.ts";
+import * as DesktopShellEnvironment from "../../shell/environment.ts";
+import * as DesktopWslBackend from "../../wsl/backend.ts";
+import * as DesktopWslEnvironment from "../../wsl/environment.ts";
+import * as ElectronApp from "../../electron/app/index.ts";
+import * as ElectronAudio from "../../electron/audio.ts";
+import * as ElectronDialog from "../../electron/dialog.ts";
+import * as ElectronMenu from "../../electron/menu.ts";
+import * as ElectronShell from "../../electron/shell.ts";
+import * as ElectronTheme from "../../electron/theme.ts";
+import * as ElectronWindow from "../../electron/window.ts";
+import * as WslImagePaste from "../../window/wsl/image-paste.ts";
+import * as DesktopWindow from "../../window/index.ts";
 import * as Electron from "electron";
 import { msg } from "gt-i18n";
-import * as MacPermissions from "../../permissions/MacPermissions.ts";
-import { safariPermissionCheck } from "../../preview/BrowserImport/SafariPermission.ts";
+import * as MacPermissions from "../../permissions/mac/permissions.ts";
+import { safariPermissionCheck } from "../../preview/browser-import/safari/permission.ts";
 import { m } from "../../i18n/messages.ts";
-import { pickCustomFrontend } from "../../window/DesktopFrontendPicker.ts";
+import { pickCustomFrontend } from "../../window/frontend/picker.ts";
 import * as IpcChannels from "../channels.ts";
-import * as DesktopIpc from "../DesktopIpc.ts";
+import * as DesktopIpc from "../index.ts";
 import {
   extractDistroFromUncPath,
   resolveWslPickFolderDefaultPath,
   wslUncPathToLinuxPath,
-} from "../../wsl/wslPathParsing.ts";
+} from "../../wsl/path-parsing.ts";
 
 const ContextMenuPosition = Schema.Struct({
   x: Schema.Number,

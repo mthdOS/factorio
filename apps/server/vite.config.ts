@@ -7,17 +7,17 @@ import { defineConfig, mergeConfig } from "vite-plus";
 
 import baseConfig from "../../vite.config.ts";
 import { loadRepoEnv } from "../../scripts/lib/public-config.ts";
-import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged-source-version.ts";
+import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged/source-version.ts";
 import rootPackageJson from "../../package.json" with { type: "json" };
 import packageJson from "./package.json" with { type: "json" };
-import { WeightedShardSequencer } from "./src/testUtils/weightedShardSequencer.ts";
+import { WeightedShardSequencer } from "./src/test-utils/weighted/shard-sequencer.ts";
 
 // NSIS install time tracks file count, not bytes.
-import { cliAssets } from "../../scripts/lib/cli-assets.ts";
+import { cliAssets } from "../../scripts/lib/cli/assets.ts";
 import {
   isExternalCliDependency,
   shouldBundleCliDependency,
-} from "../../scripts/lib/cli-external-packages.ts";
+} from "../../scripts/lib/cli/external-packages.ts";
 
 export { shouldBundleCliDependency };
 
@@ -99,7 +99,7 @@ export default mergeConfig(
     run: {
       tasks: {
         build: {
-          command: "node scripts/cli.ts build",
+          command: "node scripts/cli/index.ts build",
           dependsOn: ["@t3tools/web#build"],
           cache: false,
         },
@@ -146,7 +146,7 @@ export default mergeConfig(
       entry: packBootstrap
         ? ["src/bin.ts"]
         : packExecutable
-          ? ["src/binMain.ts"]
+          ? { binMain: "src/bin-main.ts" }
           : ["src/bin.ts", "src/claude-history-worker.ts", "src/server.ts"],
       outDir: packBootstrap ? "dist-exe" : packExecutable ? cliAssetDir : "dist",
       sourcemap: !packExecutable,
@@ -182,7 +182,7 @@ export default mergeConfig(
         // alwaysBundle=false has no opinion; neverBundle must retain transitive native acceleration.
         alwaysBundle: (id: string) => bundlesZod(id) || shouldBundleCliDependency(id),
         neverBundle: (id: string) =>
-          (packBootstrap && id === "./binMain.ts") ||
+          (packBootstrap && id === "./bin-main.ts") ||
           (isExternalCliDependency(id) && !bundlesZod(id)),
         onlyBundle: false,
       },
@@ -193,7 +193,10 @@ export default mergeConfig(
         __T3CODE_SERVER_ASSETS__: JSON.stringify(serverAssets),
         __T3CODE_PI_MCP_EXTENSION__: JSON.stringify(
           NodeFS.readFileSync(
-            new URL("../../packages/provider-pi/src/server/mcpExtension.ts", import.meta.url),
+            new URL(
+              "../../packages/provider-pi/src/server/mcp/extension/index.ts",
+              import.meta.url,
+            ),
             "utf8",
           ),
         ),
@@ -222,8 +225,8 @@ export default mergeConfig(
       fileParallelism: false,
       sequence: { sequencer: WeightedShardSequencer },
       setupFiles: [
-        "./src/testUtils/gitConfig.setup.ts",
-        "./src/testUtils/managedServiceEnv.setup.ts",
+        "./src/test-utils/git-config.setup.ts",
+        "./src/test-utils/managed/service-env.setup.ts",
       ],
       hookTimeout: 120_000,
       testTimeout: 120_000,

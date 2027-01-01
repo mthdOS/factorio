@@ -4,7 +4,7 @@ import { msg } from "gt-react";
 
 // The pure host module: the product entry imports this file while the
 // connection runtime is still initializing. The pages load on first visit.
-import { defineExperimentalWebFeature } from "../../../apps/web/src/product/WebFeature.ts";
+import { defineExperimentalWebFeature } from "../../../apps/web/src/product/feature/index.ts";
 
 /** The Browser Use and Computer Use settings sections. */
 export const COMPUTER_USE_WEB_FEATURE = defineExperimentalWebFeature({
@@ -18,7 +18,7 @@ export const COMPUTER_USE_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/browser-use",
       order: 10,
       icon: Globe2Icon,
-      load: () => import("./settings/BrowserUseSettingsPage.tsx"),
+      load: () => import("./settings/browser-use/settings-page.tsx"),
     },
     {
       id: "computer-use",
@@ -26,7 +26,7 @@ export const COMPUTER_USE_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/computer-use",
       order: 20,
       icon: MonitorCogIcon,
-      load: () => import("./settings/ComputerUseSettingsPage.tsx"),
+      load: () => import("./settings/computer-use/settings-page.tsx"),
     },
   ],
 });

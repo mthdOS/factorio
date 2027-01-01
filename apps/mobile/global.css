@@ -17,7 +17,7 @@
 
 /* ─── Typography ────────────────────────────────────────────────────── */
 @theme {
-  /* Defaults only: the font preference swaps these at runtime (src/lib/fontFamilies.ts). */
+  /* Defaults only: the font preference swaps these at runtime (src/lib/font-families.ts). */
   --font-sans: "DMSans-Regular";
   --font-medium: "DMSans-Medium";
   --t3-font-semibold: "DMSans-Bold";

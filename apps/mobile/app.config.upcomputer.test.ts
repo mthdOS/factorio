@@ -116,7 +116,7 @@ it.each([
       Array.isArray(plugin) ? plugin[0] : plugin,
     );
     // It must come before expo-splash-screen, which rewrites the splash style.
-    expect(pluginNames?.indexOf("./plugins/withUpcomputerAndroidSplashBranding.cjs")).toBe(
+    expect(pluginNames?.indexOf("./plugins/upcomputer-android/splash/with-branding.cjs")).toBe(
       (pluginNames?.indexOf("expo-splash-screen") ?? 0) - 1,
     );
     const ourAssets = JSON.stringify(config).match(/\.\/assets\/upcomputer\/[^"]+/g) ?? [];

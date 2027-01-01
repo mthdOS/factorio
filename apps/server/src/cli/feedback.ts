@@ -1,4 +1,4 @@
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -11,9 +11,9 @@ import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 
 import * as ServerConfig from "../config.ts";
-import { readFeedbackReports } from "../feedback/FeedbackList.ts";
-import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import * as ServerSettings from "../serverSettings.ts";
+import { readFeedbackReports } from "../feedback/list.ts";
+import * as ManagedPolicy from "../policy/managed/policy.ts";
+import * as ServerSettings from "../settings/index.ts";
 
 import {
   FEEDBACK_CLI_CLIENT_LABEL,
@@ -21,7 +21,7 @@ import {
   FeedbackInput,
   FeedbackOffError,
   FeedbackSubmitResult,
-} from "../feedback/FeedbackReport.ts";
+} from "../feedback/report.ts";
 import {
   authLocationFlags,
   type CliAuthLocationFlags,

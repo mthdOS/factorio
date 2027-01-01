@@ -3,13 +3,13 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./adapterContract": "./src/adapterContract.ts",
-    "./adapterHarness": "./src/adapterHarness.ts",
-    "./fakeCli": "./src/fakeCli.ts",
-    "./replayGate": "./src/replayGate.ts",
-    "./replayTranscript": "./src/replayTranscript.ts",
-    "./replayWorkspace": "./src/replayWorkspace.ts",
-    "./TestProviderHost": "./src/TestProviderHost.ts"
+    "./adapter/contract": "./src/adapter/contract.ts",
+    "./adapter/harness": "./src/adapter/harness.ts",
+    "./fake-cli": "./src/fake-cli.ts",
+    "./replay/gate": "./src/replay/gate.ts",
+    "./replay/transcript": "./src/replay/transcript.ts",
+    "./replay/workspace": "./src/replay/workspace.ts",
+    "./test/provider-host": "./src/test/provider-host.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

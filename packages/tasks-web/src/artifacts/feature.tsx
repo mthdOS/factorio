@@ -3,11 +3,11 @@ import { ShapesIcon } from "lucide-react";
 import { msg } from "gt-react";
 
 // As in the Tasks feature, nothing here may reach web state at module load.
-import { defineExperimentalWebFeature } from "../../../../apps/web/src/product/WebFeature.ts";
-import { ARTIFACT_TAB_FAMILY, artifactTabTitles } from "./artifactTabs.ts";
+import { defineExperimentalWebFeature } from "../../../../apps/web/src/product/feature/index.ts";
+import { ARTIFACT_TAB_FAMILY, artifactTabTitles } from "./tabs.ts";
 
 const LazyArtifactAutoOpen = lazy(() =>
-  import("./ui/ArtifactAutoOpen.tsx").then((module) => ({ default: module.ArtifactAutoOpen })),
+  import("./ui/auto-open.tsx").then((module) => ({ default: module.ArtifactAutoOpen })),
 );
 
 function AutoOpen() {
@@ -31,7 +31,7 @@ export const ARTIFACTS_WEB_FEATURE = defineExperimentalWebFeature({
       description: msg("Pages and documents your bots keep up to date."),
       shortcut: "I",
       icon: ShapesIcon,
-      load: () => import("./ui/ArtifactsPanel.tsx"),
+      load: () => import("./ui/panel.tsx"),
     },
   ],
   rightPanelTabFamilies: [
@@ -41,11 +41,10 @@ export const ARTIFACTS_WEB_FEATURE = defineExperimentalWebFeature({
       title: artifactTabTitles.read,
       subscribeTitles: artifactTabTitles.subscribe,
       icon: ShapesIcon,
-      load: () =>
-        import("./ui/ArtifactsPanel.tsx").then((module) => ({ default: module.ArtifactTabPanel })),
+      load: () => import("./ui/panel.tsx").then((module) => ({ default: module.ArtifactTabPanel })),
     },
   ],
-  routes: [{ id: "artifacts", path: "/artifacts", load: () => import("./ui/ArtifactsRoute.tsx") }],
+  routes: [{ id: "artifacts", path: "/artifacts", load: () => import("./ui/route.tsx") }],
   navigation: [
     { id: "artifacts", label: msg("Artifacts"), path: "/artifacts", order: 21, icon: ShapesIcon },
   ],

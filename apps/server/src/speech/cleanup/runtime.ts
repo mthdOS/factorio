@@ -9,7 +9,7 @@ import { type Asr, type Config, OUTPUTS, parseConfig, WIDTHS } from "./config.ts
 import { decodeLine, type Logits } from "./decode.ts";
 import { ProtectedTerms } from "./safety.ts";
 import { splitWhitespace } from "./text.ts";
-import { rawAsset } from "../../rawAsset.ts";
+import { rawAsset } from "../../raw-asset.ts";
 
 export const TOKENIZER = "tokenizer.json";
 export const RUNTIME = "runtime.json";

@@ -1,8 +1,8 @@
 import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
-import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestrationProject";
-import { OrchestrationV2ThreadBoundedSnapshot } from "@t3tools/contracts/orchestrationV2";
-import { dedupeHistoryPageBodies } from "@t3tools/shared/orchestrationV2DedupedBodies";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
+import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
+import { OrchestrationV2ThreadBoundedSnapshot } from "@t3tools/contracts/orchestration/v2";
+import { dedupeHistoryPageBodies } from "@t3tools/shared/orchestration/v2/deduped-bodies";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
@@ -20,11 +20,11 @@ import {
   failEnvironmentNotFound,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import { traceLocalHandlerWork } from "../cloud/traceRelayRequest.ts";
-import { matchesIfNoneMatch } from "../httpConditional.ts";
-import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
-import * as ProjectEnrichmentService from "../project/ProjectEnrichmentService.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import { matchesIfNoneMatch } from "../http/conditional.ts";
+import * as OrchestrationEventStore from "../persistence/orchestration/event-store.ts";
+import * as ProjectEnrichmentService from "../project/enrichment-service.ts";
 import {
   buildBoundedThreadProjection,
   decodeThreadHistoryCursor,
@@ -33,17 +33,17 @@ import {
   THREAD_HISTORY_PAGE_POLICY,
   OLDER_THREAD_USER_TURN_LIMIT,
   type DeferredWorkMode,
-} from "./threadHistoryPaging.ts";
-import * as ThreadManagementService from "./ThreadManagementService.ts";
-import * as ProjectStore from "./ProjectStore.ts";
+} from "./thread/history-paging.ts";
+import * as ThreadManagementService from "./thread/management-service.ts";
+import * as ProjectStore from "./project/store.ts";
 import {
   loadShellUnlessResumable,
   loadSubscriberShellSnapshot,
   projectIdentitiesDigest,
-} from "./ShellStream.ts";
-import { encodeThreadSnapshotBody } from "./threadSnapshotBody.ts";
-import { boundedSnapshotResponseFields } from "./ThreadStream.ts";
-import { compactHistoryPageForWire, projectThreadProjectionForWire } from "./WireProjection.ts";
+} from "./shell/stream.ts";
+import { encodeThreadSnapshotBody } from "./thread/snapshot-body.ts";
+import { boundedSnapshotResponseFields } from "./thread/stream.ts";
+import { compactHistoryPageForWire, projectThreadProjectionForWire } from "./wire-projection.ts";
 
 const isInvalidThreadHistoryCursorError = Schema.is(InvalidThreadHistoryCursorError);
 

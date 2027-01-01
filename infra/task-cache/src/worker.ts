@@ -4,12 +4,12 @@ import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
-import * as Admission from "./Admission.ts";
-import * as Cache from "./Cache.ts";
-import * as Cleanup from "./Cleanup.ts";
-import * as NativeClients from "./NativeClients.ts";
-import * as Savings from "./Savings.ts";
-import type { ProtocolBindings } from "./protocolTypes.ts";
+import * as Admission from "./admission.ts";
+import * as Cache from "./cache.ts";
+import * as Cleanup from "./cleanup.ts";
+import * as NativeClients from "./native-clients.ts";
+import * as Savings from "./savings.ts";
+import type { ProtocolBindings } from "./protocol-types.ts";
 import * as Resources from "./resources.ts";
 
 export class Worker extends Cloudflare.Worker<Worker, {}>()("Cache") {}

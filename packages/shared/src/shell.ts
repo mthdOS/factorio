@@ -14,8 +14,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { ShellEnvironmentPatch } from "@t3tools/contracts/resourceTelemetry";
-import * as HostProcess from "./HostProcess.ts";
+import type { ShellEnvironmentPatch } from "@t3tools/contracts/resource-telemetry";
+import * as HostProcess from "./host/process.ts";
 import * as Context from "effect/Context";
 import { routineSpan } from "./observability.ts";
 const SHELL_ENV_NAME_PATTERN = /^[A-Z0-9_]+$/;

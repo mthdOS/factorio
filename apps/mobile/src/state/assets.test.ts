@@ -1,5 +1,5 @@
 import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
-import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
@@ -35,12 +35,12 @@ vi.mock("./presentation", () => ({
     connection: { phase: state.phase, error: null },
   }),
 }));
-vi.mock("./query", () => ({
+vi.mock("./query/index", () => ({
   useEnvironmentQuery: () => ({ data: state.session, error: null }),
 }));
-vi.mock("./projectClones", () => ({ environmentProjectCloneListAtom: () => null }));
+vi.mock("./project/clones", () => ({ environmentProjectCloneListAtom: () => null }));
 vi.mock("../connection/runtime", () => ({ connectionAtomRuntime: {} }));
-vi.mock("../connection/catalog", () => ({
+vi.mock("../connection/catalog/index", () => ({
   environmentCatalog: { sessionGenerationAtom: () => null },
 }));
 vi.mock("@t3tools/client/state/assets", async (importOriginal) => ({
@@ -51,7 +51,7 @@ vi.mock("@t3tools/client/state/runtime", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/client/state/runtime")>()),
   executeAtomQuery: state.executeQuery,
 }));
-vi.mock("./use-atom-query-runner", () => ({ useAtomQueryRunner: () => state.mint }));
+vi.mock("./atom-query/use-runner", () => ({ useAtomQueryRunner: () => state.mint }));
 vi.mock("gt-react-native", async (importOriginal) => {
   const gt = await importOriginal<typeof import("gt-react-native")>();
   return { ...gt, useMessages: () => gt.mSource };

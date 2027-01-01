@@ -15,13 +15,13 @@ import {
   lastCell,
   parseRange,
   parseSpans,
-} from "./sheet-cells";
-import type { WorkbookView } from "../officePreviewProtocol";
-import { chartFonts, drawFrame, paintFrame } from "./sheet-frame";
-import { maximumColumnWidth, maximumRowHeight, minimumTrackSize } from "./sheet-sizing";
-import { sheetFonts } from "./sheet-fonts";
-import { frozenSize } from "./sheet-paint";
-import type { SheetLayout, SheetMethods, SheetTab } from "./sheet-protocol";
+} from "./sheet/cells";
+import type { WorkbookView } from "./preview/protocol";
+import { chartFonts, drawFrame, paintFrame } from "./sheet/frame";
+import { maximumColumnWidth, maximumRowHeight, minimumTrackSize } from "./sheet/sizing";
+import { sheetFonts } from "./sheet/fonts";
+import { frozenSize } from "./sheet/paint";
+import type { SheetLayout, SheetMethods, SheetTab } from "./sheet/protocol";
 import { serveWorker, Transfer } from "./worker-rpc";
 
 // One worker holds one open workbook: its engine, recalculation, display lists and the painting of its cells. The

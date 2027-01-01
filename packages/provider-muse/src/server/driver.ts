@@ -1,7 +1,7 @@
-import { ProviderDriverKind } from "@t3tools/contracts/providerInstance";
+import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@t3tools/shared/host/process";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -11,43 +11,43 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
-} from "@t3tools/provider-core/server/lazyAdapter";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { expandHomePath } from "@t3tools/provider-core/server/pathExpansion";
+} from "@t3tools/provider-core/server/lazy-adapter";
+import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
+import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { makeMuseEnvironment, MuseProviderCapabilities } from "./capabilities.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@t3tools/provider-core/server/managedProvider";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import type { ProviderUsageLimitsReport } from "@t3tools/provider-core/server/snapshot";
-import { makeUsageLimits } from "@t3tools/provider-core/server/usageLimits";
+import { makeUsageLimits } from "@t3tools/provider-core/server/usage/limits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
-import { museUsageReader } from "./usage.ts";
-import type * as MuseUsageHome from "./MuseUsageHome.ts";
+import { museUsageReader } from "./usage/index.ts";
+import type * as MuseUsageHome from "./muse/usage-home.ts";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
 } from "@t3tools/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
+import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@t3tools/provider-core/server/maintenance/resolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@t3tools/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
+} from "@t3tools/provider-core/server/snapshot/settings";
+import { withInstanceIdentity } from "@t3tools/provider-core/server/instance/identity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);
@@ -214,7 +214,7 @@ export const MuseDriver: ProviderDriver<
       driver: DRIVER_KIND,
       getCapabilities: () => Effect.succeed(MuseProviderCapabilities),
       planSelectionTransition: () => Effect.succeed(turnScopedSelectionTransition()),
-      loadModule: () => import("./adapter.ts"),
+      loadModule: () => import("./adapter/index.ts"),
       create: ({ makeMuseAdapter }) =>
         makeMuseAdapter({
           instanceId,
@@ -237,7 +237,7 @@ export const MuseDriver: ProviderDriver<
     });
     const textGeneration = yield* makeLazyProviderTextGeneration({
       driver: DRIVER_KIND,
-      load: Effect.promise(() => import("./textGeneration.ts")).pipe(
+      load: Effect.promise(() => import("./text-generation.ts")).pipe(
         Effect.flatMap(({ makeMuseTextGeneration }) =>
           makeMuseTextGeneration(effectiveConfig, {
             environment: processEnvironment,

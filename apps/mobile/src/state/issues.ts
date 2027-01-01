@@ -7,11 +7,11 @@ import {
 } from "@t3tools/client/state/issues";
 import { useAtomValue } from "@effect/atom-react";
 import { useMessages } from "gt-react-native";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";
-import { formatEnvironmentQueryError } from "./query";
+import { formatEnvironmentQueryError } from "./query/index";
 
 export const issueEnvironment = createIssueEnvironmentAtoms(connectionAtomRuntime);
 

@@ -6,7 +6,7 @@ import {
   type SpokenWord,
 } from "@t3tools/client/read-aloud";
 import { speakSpeechMath } from "@t3tools/client/voice-input";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+import { markdownMathRanges } from "@t3tools/shared/markdown/math";
 import { spokenWordAt, type SpeakMath } from "@t3tools/shared/read-aloud";
 import { getLocale, getMessages } from "gt-react-native";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -15,14 +15,14 @@ import { File, Paths } from "expo-file-system";
 import * as Speech from "expo-speech";
 import * as Option from "effect/Option";
 import { AppState, Platform } from "react-native";
-import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ReadAloudSettings } from "@t3tools/contracts/readAloud";
+import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import type { ReadAloudSettings } from "@t3tools/contracts/read-aloud";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { environmentSession } from "../../state/session";
-import { createAudioPlaybackSession, disposeAudioPlayer } from "../../lib/audioSession";
+import { createAudioPlaybackSession, disposeAudioPlayer } from "../../lib/audio-session";
 import { uuidv4 } from "../../lib/uuid";
-import { runSpeech } from "../voice-input/voiceDestination";
+import { runSpeech } from "../voice-input/voice/destination";
 
 function pauseInBackground(settings: ReadAloudSettings) {
   const shouldPause = !settings.backgroundPlayback && AppState.currentState !== "active";

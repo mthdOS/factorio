@@ -1,13 +1,13 @@
-import * as NetService from "@t3tools/shared/Net";
-import { isWildcardHost, normalizeHostname } from "@t3tools/shared/hostClassification";
+import * as NetService from "@t3tools/shared/net";
+import { isWildcardHost, normalizeHostname } from "@t3tools/shared/host/classification";
 import {
   OtlpHeadersFromString,
   OtlpProtocol,
   type SignalExport,
 } from "@t3tools/shared/observability";
-import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
-import { parsePersistedServerObservabilitySettings } from "@t3tools/shared/serverSettings";
-import { DesktopBackendBootstrap } from "@t3tools/contracts/desktopBootstrap";
+import * as OtelEnvironment from "@t3tools/shared/otel-environment";
+import { parsePersistedServerObservabilitySettings } from "@t3tools/shared/server-settings";
+import { DesktopBackendBootstrap } from "@t3tools/contracts/desktop/bootstrap";
 import * as Config from "effect/Config";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -24,14 +24,14 @@ import * as CliError from "effect/cli/CliError";
 
 import { isRemoteReachableHost } from "../auth/utils.ts";
 import { readBootstrapEnvelope } from "../bootstrap.ts";
-import { resolveServiceLauncherMode } from "../cloud/serviceLauncherClient.ts";
+import { resolveServiceLauncherMode } from "../cloud/service/launcher-client.ts";
 import * as ServerConfig from "../config.ts";
 import { expandHomePath, resolveBaseDir } from "../os-jank.ts";
-import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
-import { isServerOwnershipHeld } from "../serverOwnership.ts";
+import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
+import { isServerOwnershipHeld } from "../ownership.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
-import { baseDirFlag, devUrlFlag } from "./serverFlags.ts";
-export { baseDirFlag, sharedServerCommandFlags } from "./serverFlags.ts";
+import { baseDirFlag, devUrlFlag } from "./flags.ts";
+export { baseDirFlag, sharedServerCommandFlags } from "./flags.ts";
 
 export const traceFileConfig = Config.String("T3CODE_TRACE_FILE").pipe(
   Config.option,

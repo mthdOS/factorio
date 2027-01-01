@@ -9,23 +9,23 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@t3tools/contracts/environmentConnectHttp";
+} from "@t3tools/contracts/environment/connect-http";
 import {
   EnvironmentCloudEndpointUnavailableError,
   EnvironmentHttpApi,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import * as Effect from "effect/Effect";
 import * as HttpEffect from "effect/http/HttpEffect";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import { requireEnvironmentScope } from "../auth/http.ts";
-import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
-import * as ManagedLimits from "../policy/managedLimits.ts";
-import * as CloudLink from "./CloudLink.ts";
-import * as ConnectReachability from "./ConnectReachability.ts";
-import type { RelayRequestError } from "./relayResponse.ts";
-import { traceRelayRequest } from "./traceRelayRequest.ts";
+import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
+import * as ManagedLimits from "../policy/managed/limits.ts";
+import * as CloudLink from "./link/index.ts";
+import * as ConnectReachability from "./connect-reachability.ts";
+import type { RelayRequestError } from "./relay/response.ts";
+import { traceRelayRequest } from "./trace/relay-request.ts";
 
 const CLOUD_CREDENTIAL_RESPONSE_HEADERS = {
   "cache-control": "no-store",

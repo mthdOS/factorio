@@ -1,13 +1,13 @@
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 
-import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings";
-import { isEditableFocused } from "../lib/editableFocus";
-import { eventDocument } from "../lib/ownerWindow";
-import { isPreviewFocused } from "../lib/previewFocus";
-import { isTerminalFocused } from "../lib/terminalFocus";
-import { isModelPickerOpen } from "../modelPickerVisibility";
-import { appAtomRegistry } from "../rpc/atomRegistry";
-import { primaryServerKeybindingsAtom } from "../state/server";
+import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings/index";
+import { isEditableFocused } from "../lib/editable-focus";
+import { eventDocument } from "../lib/owner-window";
+import { isPreviewFocused } from "../lib/preview/focus";
+import { isTerminalFocused } from "../lib/terminal/focus";
+import { isModelPickerOpen } from "../model/picker-visibility";
+import { appAtomRegistry } from "../rpc/atom-registry";
+import { primaryServerKeybindingsAtom } from "../state/server/index";
 
 /** Return `false` to let the next scope handle the event. */
 export type CommandHandler = (event: KeyboardEvent) => boolean | void;

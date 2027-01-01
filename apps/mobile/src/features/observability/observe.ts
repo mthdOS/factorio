@@ -5,7 +5,7 @@ import {
   appErrorReporter,
   installUncaughtErrorTelemetry,
   type ErrorUtilsLike,
-} from "./uiAnalytics";
+} from "./ui-analytics/index";
 
 // Importing expo-observe installs its global JS error handler; reports leave only through the relay.
 const relayUrl: unknown = Constants.expoConfig?.extra?.relay?.url;

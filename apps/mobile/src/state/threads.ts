@@ -10,22 +10,22 @@ import {
   createThreadFamilyAtoms,
 } from "@t3tools/client/state/threads";
 import { createSteadyShellAtoms } from "@t3tools/client/state/shell";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentCatalog } from "../connection/catalog";
+import { environmentCatalog } from "../connection/catalog/index";
 import { connectionAtomRuntime } from "../connection/runtime";
-import { scopedThreadKey } from "../lib/scopedEntities";
+import { scopedThreadKey } from "../lib/scoped-entities";
 import { appAtomRegistry } from "./atom-registry";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import {
   pendingThreadCreationOutcomesAtom,
   selectThreadCreationDetail,
-} from "./pending-thread-creation";
+} from "./pending/thread-creation";
 import { serverEnvironment } from "./server";
 import { environmentShell } from "./shell";
 import { environmentPresentations } from "./presentation";
-import { threadOutboxManager } from "./thread-outbox";
+import { threadOutboxManager } from "./thread/outbox/index";
 
 export const threadFamilies = createThreadFamilyAtoms(
   connectionAtomRuntime,
@@ -53,7 +53,7 @@ export const environmentThreadShells = createEnvironmentThreadShellAtoms({
   hiddenThreadTagsAtom: serverEnvironment.hiddenThreadTagsAtom,
   threadGroupsEnabledAtom: serverEnvironment.threadGroupsEnabledAtom,
 });
-/** Counts the app's returns from the background; `App.tsx` adds them. */
+/** Counts the app's returns from the background; `app.tsx` adds them. */
 export const foregroundReturnsAtom = Atom.make(0).pipe(
   Atom.keepAlive,
   Atom.withLabel("mobile-foreground-returns"),

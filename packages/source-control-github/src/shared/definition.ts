@@ -1,5 +1,5 @@
 import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
-import { SourceControlProviderKind } from "@t3tools/contracts/sourceControl";
+import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -16,9 +16,9 @@ import {
   type SourceControlAppSignIn,
 } from "@t3tools/source-control-core/shared/definition";
 
-import { gitHubMediaUrl, gitHubRawFileUrl } from "./gitHubMedia.ts";
+import { gitHubMediaUrl, gitHubRawFileUrl } from "./github-media.ts";
 import { icon } from "./icon.ts";
-import { gitHubReferenceAutolinks } from "./referenceAutolinks.ts";
+import { gitHubReferenceAutolinks } from "./reference-autolinks.ts";
 
 const CHECKOUT_COMMAND = /^gh\s+(?:pr\s+(?:checkout|co)|co)\s+(.+)$/i;
 const CHANGE_REQUEST_REFERENCE =

@@ -7,11 +7,11 @@ import * as Layer from "effect/Layer";
 
 import { definition } from "../shared/definition.ts";
 
-import * as GitCafeApi from "./GitCafeApi.ts";
-import * as GitCafeCredentials from "./GitCafeCredentials.ts";
-import * as GitCafeIssueTracker from "./GitCafeIssueTracker.ts";
-import * as GitCafePullRequestProvider from "./GitCafePullRequestProvider.ts";
-import * as GitCafeSourceControlProvider from "./GitCafeSourceControlProvider.ts";
+import * as GitCafeApi from "./git-cafe/api.ts";
+import * as GitCafeCredentials from "./git-cafe/credentials.ts";
+import * as GitCafeIssueTracker from "./git-cafe/issue-tracker.ts";
+import * as GitCafePullRequestProvider from "./git-cafe/pull-request/provider.ts";
+import * as GitCafeSourceControlProvider from "./git-cafe/source/control-provider.ts";
 
 const services = GitCafeApi.layer.pipe(Layer.provideMerge(GitCafeCredentials.layer));
 

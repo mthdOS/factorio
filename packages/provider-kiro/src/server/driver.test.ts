@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { parsePermissionRequest } from "@t3tools/provider-acp/server/runtimeModel";
-import { kiroApprovalPresentation } from "./acpSupport.ts";
+import { parsePermissionRequest } from "@t3tools/provider-acp/server/runtime-model";
+import { kiroApprovalPresentation } from "./acp-support.ts";
 import { kiroAuthFromWhoami } from "./status.ts";
 
 describe("KiroDriver", () => {

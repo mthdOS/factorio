@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client/connection";
 import type { EnvironmentCatalogState } from "@t3tools/client/state/connections";
 import { EMPTY_SHELL_STATE, type EnvironmentShellState } from "@t3tools/client/state/shell";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

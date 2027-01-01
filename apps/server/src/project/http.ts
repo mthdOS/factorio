@@ -1,5 +1,5 @@
 import { AuthOrchestrationReadScope } from "@t3tools/contracts/auth";
-import { EnvironmentHttpApi } from "@t3tools/contracts/environmentHttp";
+import { EnvironmentHttpApi } from "@t3tools/contracts/environment/http";
 import { requiredScopesForProjectMutation } from "@t3tools/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
@@ -10,11 +10,11 @@ import {
   failEnvironmentInvalidRequest,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import { traceLocalHandlerWork } from "../cloud/traceRelayRequest.ts";
-import * as ServerRuntimeStartup from "../serverRuntimeStartup.ts";
-import * as ProjectCloneTracker from "./ProjectCloneTracker.ts";
-import * as ProjectService from "./ProjectService.ts";
-import { mutateProjectWithClone } from "./ProjectMutation.ts";
+import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import * as ServerRuntimeStartup from "../runtime/startup.ts";
+import * as ProjectCloneTracker from "./clone-tracker.ts";
+import * as ProjectService from "./service.ts";
+import { mutateProjectWithClone } from "./mutation.ts";
 
 const failProjectMutation = Effect.fn("environment.projects.failMutation")(function* (
   cause: ProjectService.ProjectServiceError | ServerRuntimeStartup.ServerRuntimeStartupError,

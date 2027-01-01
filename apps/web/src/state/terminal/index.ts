@@ -1,0 +1,8 @@
+import { createTerminalEnvironmentAtoms } from "@t3tools/client/state/terminal";
+
+import { connectionAtomRuntime } from "../../connection/runtime";
+import { terminalFirstAttachGrid } from "./spawn-gate.upcomputer";
+
+export const terminalEnvironment = createTerminalEnvironmentAtoms(connectionAtomRuntime, {
+  firstAttachGrid: terminalFirstAttachGrid,
+});

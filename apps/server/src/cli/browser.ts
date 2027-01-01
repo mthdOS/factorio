@@ -1,11 +1,11 @@
 import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
-import { ThreadId } from "@t3tools/contracts/baseSchemas";
-import { EnvironmentPreviewOpenUrl } from "@t3tools/contracts/environmentHttp";
+import { ThreadId } from "@t3tools/contracts/base-schemas";
+import { EnvironmentPreviewOpenUrl } from "@t3tools/contracts/environment/http";
 import type { BrowserLinkTarget } from "@t3tools/contracts/settings";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { UPCOMPUTER_HOME_DIRECTORY_NAME } from "@t3tools/shared/upcomputerIdentity";
+import * as HostProcess from "@t3tools/shared/host/process";
+import { UPCOMPUTER_HOME_DIRECTORY_NAME } from "@t3tools/shared/upcomputer/identity";
 import * as Console from "effect/Console";
-import { directoryCandidateNames } from "@t3tools/shared/directoryEntries";
+import { directoryCandidateNames } from "@t3tools/shared/directory-entries";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -20,13 +20,13 @@ import * as GlobalFlag from "effect/cli/GlobalFlag";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
+import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
 import * as ServerConfig from "../config.ts";
-import * as ExternalLauncher from "../process/externalLauncher.ts";
-import { AGENT_THREAD_ENV } from "../preview/PortScanner.ts";
-import * as PreviewBrowserHost from "../preview/PreviewBrowserHost.ts";
+import * as ExternalLauncher from "../process/external-launcher.ts";
+import { AGENT_THREAD_ENV } from "../preview/port-scanner.ts";
+import * as PreviewBrowserHost from "../preview/browser/host.ts";
 import { resolveBaseDir } from "../os-jank.ts";
-import { readLiveServerRuntimeState } from "../serverRuntimeState.ts";
+import { readLiveServerRuntimeState } from "../runtime/state.ts";
 import {
   authLocationFlags,
   baseDirFlag,
@@ -34,7 +34,7 @@ import {
   resolveCliAuthConfig,
 } from "./config.ts";
 import { resolveRootCliCommand } from "./invocation.ts";
-import { serverClient } from "./runningServer.ts";
+import { serverClient } from "./running-server.ts";
 import { ThreadServerNotRunningError } from "./thread.ts";
 
 export class BrowserSetupStepError extends Schema.TaggedError<BrowserSetupStepError>()(

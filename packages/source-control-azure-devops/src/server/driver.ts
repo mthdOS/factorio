@@ -7,11 +7,11 @@ import * as Layer from "effect/Layer";
 
 import { definition } from "../shared/definition.ts";
 
-import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
-import * as AzureDevOpsPullRequestCli from "./AzureDevOpsPullRequestCli.ts";
-import * as AzureDevOpsIssueTracker from "./AzureDevOpsIssueTracker.ts";
-import * as AzureDevOpsPullRequestProvider from "./AzureDevOpsPullRequestProvider.ts";
-import * as AzureDevOpsSourceControlProvider from "./AzureDevOpsSourceControlProvider.ts";
+import * as AzureDevOpsCli from "./azure/devops/cli.ts";
+import * as AzureDevOpsPullRequestCli from "./azure/devops/pull/request/cli.ts";
+import * as AzureDevOpsIssueTracker from "./azure/devops/issue/tracker.ts";
+import * as AzureDevOpsPullRequestProvider from "./azure/devops/pull/request/provider.ts";
+import * as AzureDevOpsSourceControlProvider from "./azure/devops/source/control-provider.ts";
 
 const services = AzureDevOpsPullRequestCli.layer.pipe(Layer.provideMerge(AzureDevOpsCli.layer));
 

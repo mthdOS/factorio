@@ -13,16 +13,16 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import { OpenCodeSettings } from "../settings.ts";
-import { loadOpenCode2Catalog } from "./openCode2Catalog.ts";
-import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
+import { loadOpenCode2Catalog } from "./opencode2-catalog.ts";
+import * as OpenCodeRuntime from "./opencode/runtime.ts";
+import * as OpenCodeServerOwner from "./opencode/owner.ts";
 import {
   checkOpenCodeProviderStatus,
   openCode2ProviderModels,
   type OpenCode2Model,
 } from "./status.ts";
-import * as OpenCode2Client from "./v2/OpenCode2Client.ts";
-import type { ProbedOpenCode } from "./versionProbe.ts";
+import * as OpenCode2Client from "./v2/opencode2/client/index.ts";
+import type { ProbedOpenCode } from "./version-probe.ts";
 
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 

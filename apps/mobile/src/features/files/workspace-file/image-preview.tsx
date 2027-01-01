@@ -1,0 +1,95 @@
+import { useGT } from "gt-react-native";
+import { useId, useState } from "react";
+import { Image, Pressable, View } from "react-native";
+
+import { useBarOverlap } from "../../../components/ui/bar/use-inset";
+import { FilePreviewLoading } from "../preview-feedback";
+import { EmptyState } from "../../../components/ui/empty-state";
+import {
+  FilePreviewModal,
+  type FilePreviewSource,
+} from "../../../components/ui/file-preview/modal";
+import { PresentationSource } from "../../../components/ui/native/presentation";
+import { useMediaActions } from "../../../state/media-actions";
+import { type MediaActionsSource } from "../../../lib/media-actions/source";
+import { MediaActionsMenu } from "../../../components/media/actions-menu";
+
+function ResolvedWorkspaceFileImagePreview(props: {
+  readonly accessibilityLabel: string;
+  readonly uri: string;
+  readonly actionsSource?: MediaActionsSource;
+}) {
+  const gt = useGT();
+  const barOverlap = useBarOverlap();
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<FilePreviewSource | null>(null);
+  const sourceIdentifier = useId();
+  const mediaActions = useMediaActions(props.actionsSource);
+  const imageSource = { uri: props.uri, cache: "force-cache" as const };
+
+  return (
+    <View className="relative flex-1 bg-subtle" style={{ marginTop: barOverlap }}>
+      <MediaActionsMenu media={mediaActions} style={{ flex: 1 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={gt`Open full-screen preview of ${{ name: props.accessibilityLabel }}`}
+          accessibilityHint={
+            mediaActions.actions.length > 0 ? gt`Touch and hold for media actions` : undefined
+          }
+          disabled={loadError !== null}
+          className="flex-1 p-4 active:bg-subtle-strong"
+          onPress={() =>
+            setPreview({
+              kind: "image",
+              uri: props.uri,
+              name: props.accessibilityLabel,
+              sourceIdentifier,
+              actionsSource: props.actionsSource,
+            })
+          }
+        >
+          <PresentationSource identifier={sourceIdentifier} style={{ flex: 1 }}>
+            <Image
+              accessible={false}
+              source={imageSource}
+              className="h-full w-full"
+              resizeMode="contain"
+              onLoadStart={() => setLoadError(null)}
+              onError={(event) => {
+                setLoadError(event.nativeEvent.error || gt`The image could not be rendered.`);
+              }}
+            />
+          </PresentationSource>
+        </Pressable>
+      </MediaActionsMenu>
+      {loadError !== null ? (
+        <View
+          pointerEvents="none"
+          className="absolute inset-0 items-center justify-center bg-card px-6"
+        >
+          <EmptyState title={gt`Image unavailable`} detail={loadError} />
+        </View>
+      ) : null}
+      <FilePreviewModal source={preview} onRequestClose={() => setPreview(null)} />
+    </View>
+  );
+}
+
+export function WorkspaceFileImagePreview(props: {
+  readonly accessibilityLabel: string;
+  readonly uri: string | null;
+  readonly actionsSource?: MediaActionsSource;
+}) {
+  const gt = useGT();
+  if (props.uri === null) {
+    return <FilePreviewLoading message={gt`Preparing image preview...`} background="card" />;
+  }
+
+  return (
+    <ResolvedWorkspaceFileImagePreview
+      accessibilityLabel={props.accessibilityLabel}
+      uri={props.uri}
+      actionsSource={props.actionsSource}
+    />
+  );
+}

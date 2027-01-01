@@ -8,9 +8,9 @@ import {
   EnvironmentAuthenticatedPrincipal,
   EnvironmentHttpApi,
   EnvironmentVoiceBodyLimit,
-} from "@t3tools/contracts/environmentHttp";
+} from "@t3tools/contracts/environment/http";
 import { TextGenerationError } from "@t3tools/contracts/git";
-import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@t3tools/contracts/readAloud";
+import { SpeechSynthesisError, type SpeechSynthesisCatalog } from "@t3tools/contracts/read-aloud";
 import { requiredScopesForServerSettingsPatch } from "@t3tools/contracts/settings";
 import type { EnvironmentSpeechModels } from "@t3tools/contracts/speech";
 import { hasM4aHeader } from "@t3tools/shared/m4a";
@@ -31,16 +31,16 @@ import {
   failEnvironmentInvalidRequest,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import * as SpeechPostProcessing from "./postProcessing.ts";
-import * as CloudSpeech from "./CloudSpeech.ts";
-import * as OpenRouterSignIn from "./OpenRouterSignIn.ts";
-import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
-import * as LocalSpeechSynthesis from "./LocalSpeechSynthesis.ts";
-import * as SpeechModelStore from "./SpeechModelStore.ts";
-import * as SpeechService from "./SpeechService.ts";
-import * as MathSpeech from "./MathSpeech.ts";
-import * as SpeechSynthesisStreams from "./synthesisStreams.ts";
-import { rawAsset } from "../rawAsset.ts";
+import * as SpeechPostProcessing from "./post-processing.ts";
+import * as CloudSpeech from "./cloud-speech.ts";
+import * as OpenRouterSignIn from "./open-router/sign-in.ts";
+import * as ServerEnvironment from "../environment/index.ts";
+import * as LocalSpeechSynthesis from "./local/synthesis/index.ts";
+import * as SpeechModelStore from "./model/store.ts";
+import * as SpeechService from "./service.ts";
+import * as MathSpeech from "./math-speech.ts";
+import * as SpeechSynthesisStreams from "./synthesis/streams.ts";
+import { rawAsset } from "../raw-asset.ts";
 
 const parseAudio = Option.liftThrowable(decodeSpeechUpload);
 const isTextGenerationError = Schema.is(TextGenerationError);

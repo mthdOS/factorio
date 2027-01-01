@@ -4,13 +4,13 @@ import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import * as Identity from "@t3tools/shared/upcomputerIdentity";
+import * as Identity from "@t3tools/shared/upcomputer/identity";
 
 import {
   createBuildConfig,
   resolveDesktopProductName,
   resolveMacMenuBarInfoPlistStrings,
-} from "./build-desktop-artifact.ts";
+} from "./build/desktop-artifact.ts";
 
 // Installed V1 apps auto-update into this build and keep their macOS
 // permissions only while these values stay exactly as V1 shipped them. The

@@ -276,7 +276,7 @@ test("a version override rewrites only the app version", () => {
 
 test("a release version bump rewrites only the version of each release manifest", () => {
   const listed = /releasePackageFiles = \[\n([^\]]+)\]/.exec(
-    read("../scripts/lib/tagged-source-version.ts"),
+    read("../scripts/lib/tagged/source-version.ts"),
   )[1];
   assert.deepEqual(
     RELEASE_PACKAGE_FILES,

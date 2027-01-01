@@ -8,14 +8,14 @@ import {
   AssetWorkspaceContextResolutionError,
 } from "@t3tools/contracts/assets";
 import { EnvironmentAuthorizationError } from "@t3tools/contracts/auth";
-import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
-import type { ProjectCloneSnapshot } from "@t3tools/contracts/projectClone";
-import { mediaMimeTypeFromExtension } from "@t3tools/shared/mediaPreview";
+import { EnvironmentId } from "@t3tools/contracts/base-schemas";
+import type { ProjectCloneSnapshot } from "@t3tools/contracts/project/clone";
+import { mediaMimeTypeFromExtension } from "@t3tools/shared/media-preview";
 import { isWindowsAbsolutePath } from "@t3tools/shared/path";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@t3tools/shared/projectFavicon";
+} from "@t3tools/shared/project/favicon";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -29,10 +29,10 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";
 import * as EnvironmentRegistry from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
-import type { ProjectFaviconCache, ProjectFaviconTarget } from "../projectFaviconCache.ts";
-import * as AssetUrlMinter from "./assetUrlMinter.ts";
-import { resolveAssetUrl } from "./assetUrlMinter.ts";
-import * as ProjectFaviconUrls from "./projectFaviconUrls.ts";
+import type { ProjectFaviconCache, ProjectFaviconTarget } from "../project/favicon-cache.ts";
+import * as AssetUrlMinter from "./asset/url-minter.ts";
+import { resolveAssetUrl } from "./asset/url-minter.ts";
+import * as ProjectFaviconUrls from "./project/favicon-urls.ts";
 import { createEnvironmentQueryAtomFamily, createRuntimeCommand } from "./runtime.ts";
 
 const ASSET_URL_REFRESH_INTERVAL_MS = 30 * 60_000;
@@ -516,6 +516,6 @@ export function createProjectFaviconUrlAtomFamily<R, E>(input: {
   );
 }
 
-export { resolveAssetUrl } from "./assetUrlMinter.ts";
-export * as AssetUrlMinter from "./assetUrlMinter.ts";
-export * as ProjectFaviconUrls from "./projectFaviconUrls.ts";
+export { resolveAssetUrl } from "./asset/url-minter.ts";
+export * as AssetUrlMinter from "./asset/url-minter.ts";
+export * as ProjectFaviconUrls from "./project/favicon-urls.ts";

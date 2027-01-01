@@ -13,8 +13,8 @@ if (
   Number(process.versions.node.split(".")[0]) >= 24
 ) {
   try {
-    const { patchNativeCli } = await import("./nativeHook.js");
-    const hookUrl = new URL("./nativeRunHook.js", import.meta.url).href;
+    const { patchNativeCli } = await import("./native-hook.js");
+    const hookUrl = new URL("./native-run-hook.js", import.meta.url).href;
     NodeModule.registerHooks({
       load(url, context, nextLoad) {
         const loaded = nextLoad(url, context);

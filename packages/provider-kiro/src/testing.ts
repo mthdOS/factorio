@@ -4,5 +4,5 @@ export {
   kiroAutopilotValue,
   kiroPermissionDisposition,
   makeKiroAcpRuntime,
-} from "./server/acpSupport.ts";
+} from "./server/acp-support.ts";
 export { checkKiroProviderStatus } from "./server/status.ts";
