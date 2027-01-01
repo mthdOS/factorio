@@ -4,7 +4,7 @@ import type { ThreadPullRequestLink } from "@t3tools/contracts/thread/pull-reque
 import { threadContextRecord } from "@t3tools/shared/composer/context/references";
 import { hostedThreadLink } from "@t3tools/shared/thread/links";
 
-import { resolveThreadCurrentPullRequestLink } from "./pull/requests.ts";
+import { resolveThreadCurrentPullRequestLink } from "./pull-requests/index.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

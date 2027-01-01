@@ -4,8 +4,8 @@ import { cdp, page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 
-import * as primaryAuth from "~/environments/primary/auth";
-import { useSearchQueryHistoryStore } from "~/search-query/history-store";
+import * as primaryAuth from "~/environments/auth";
+import { useSearchQueryHistoryStore } from "~/search-history";
 import {
   ENVIRONMENT_ID,
   installFakeEnvironment,
@@ -19,7 +19,7 @@ import { openApp } from "../../../test/open-app";
 vi.mock(import("../../product/entry"), async () => ({
   WEB_PRODUCT: (await import("../../product/index")).composeExperimentalWebFeatures([]),
 }));
-vi.mock("~/environments/primary/auth", { spy: true });
+vi.mock("~/environments/auth", { spy: true });
 vi.mock("~/components/thread/route-view", () => ({ ThreadRouteView: () => null }));
 
 vi.mock("../../../../../packages/client/src/connection/driver.ts", async (importOriginal) => {

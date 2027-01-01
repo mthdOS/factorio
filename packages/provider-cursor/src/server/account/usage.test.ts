@@ -13,7 +13,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as CursorAccountReader from "../cursor/account-reader.ts";
+import * as CursorAccountReader from "./reader.ts";
 
 import { makeCursorAccountUsageReader } from "./usage.ts";
 import type { CursorCredentialSource } from "./cache.ts";

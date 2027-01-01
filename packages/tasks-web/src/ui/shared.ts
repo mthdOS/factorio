@@ -32,7 +32,7 @@ export function tasksEnvironmentIds(
   return [...ids];
 }
 
-export { splitListInput } from "@t3tools/tasks-client/tags/suggestions";
+export { splitListInput } from "@t3tools/tasks-client/tag-suggestions";
 
 /** Identifies a task across environments; the Tasks route's `task` search param. */
 export function taskKey(task: {

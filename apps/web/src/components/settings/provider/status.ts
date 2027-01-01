@@ -1,8 +1,8 @@
-import { getProviderVersionLabel, type ProviderStatusKey } from "@t3tools/client/provider-status";
+import { getProviderVersionLabel, type ProviderStatusKey } from "@t3tools/client/provider/status";
 import {
   hasOneClickUpdateProviderCandidate,
   isProviderUpdateCandidate,
-} from "@t3tools/client/provider-update-all";
+} from "@t3tools/client/provider/update/all";
 import type {
   ServerProvider,
   ServerProviderCompatibilityAdvisory,

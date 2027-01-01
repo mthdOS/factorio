@@ -4,8 +4,8 @@ import type { ProviderInstanceEntry } from "../../../../provider/instances";
 import { type AppModelOption } from "../../../../model/selection";
 import { useGT, useMessages } from "gt-react";
 import { CircleAlertIcon } from "lucide-react";
-import { CompactComposerControlsMenu } from "../../compact-composer/controls-menu";
-import { ComposerControl } from "../control";
+import { CompactComposerControlsMenu } from "../compact-controls";
+import { ComposerControl } from "./base";
 import {
   ComposerFooterModeControls,
   ComposerModelPicker,
@@ -18,18 +18,18 @@ import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import { type ServerProvider, toTelemetryProvider } from "@t3tools/contracts/server";
 import type { EffortDisplay } from "@t3tools/contracts/settings";
 import { cn } from "~/lib/utils";
-import { resolveComposerTraitsInput } from "../provider-state";
-import { useApplyThreadModelPick } from "../../apply-thread/model/use-pick";
-import { useStableCallback } from "../../../../hooks/stable/use-callback";
+import { resolveComposerTraitsInput } from "../provider/state";
+import { useApplyThreadModelPick } from "../../model/apply-pick";
+import { useStableCallback } from "../../../../hooks/stable-callback";
 import {
   ComposerEffortColumn,
   ComposerPickerFooter,
   describeComposerEffort,
 } from "../model/effort";
-import type { useComposerProviderModel } from "../../composer-provider/use-model";
+import type { useComposerProviderModel } from "../provider/use-model";
 import type { ReactNode } from "react";
-import { useRecordClientEvent } from "../../../../hooks/record-client/use-event";
-import { UpComputerComposerFooter } from "../../../../composer-footer/upcomputer/composer-footer";
+import { useRecordClientEvent } from "../../../../hooks/client-event";
+import { UpComputerComposerFooter } from "../../../../composer/footer/index";
 import { resolveComposerControlsOwnership } from "./ownership";
 
 /**

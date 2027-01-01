@@ -12,14 +12,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { reportAtomCommandResult, settlePromise } from "@t3tools/client/state/runtime";
 import { AppText as Text } from "../../../components/ui/app/text";
-import { useRemoteConnections } from "../../../state/remote-environment/use-registry";
-import { CloudEnvironmentRows } from "../../connection/cloud/environment-rows";
+import { useRemoteConnections } from "../../../state/remote/use-registry";
+import { CloudEnvironmentRows } from "../../connection/cloud-rows";
 import { splitEnvironmentSections } from "../../connection/environment/sections";
-import { useConnectionController } from "../../connection/connection/use-controller";
+import { useConnectionController } from "../../connection/use-controller";
 import {
   ConnectionTracesSwitch,
   connectionTracesAvailable,
-} from "../../observability/connection/traces-switch";
+} from "../../observability/traces-switch";
 import { openAccount } from "../../layout/account-presentation";
 import { optOutOfConnectOnboarding } from "./opt-out";
 import { hasCloudPublicConfig } from "../public-config";

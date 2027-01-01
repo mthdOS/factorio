@@ -1,11 +1,11 @@
-import { useEnvironmentSymbol } from "../../../state/environment-symbol";
+import { useEnvironmentSymbol } from "../../../state/environment/symbol";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { msg, useGT, useMessages, plural, part, type Msg } from "gt-react-native";
 import type { ReactNode } from "react";
 import { Platform, ScrollView } from "react-native";
 import type { MenuProps } from "../../../components/ui/menu/index.types";
 import { ListFilterMenu } from "../../layout/workspace/list/filter-menu";
-import { useProjectsInSidebarOrder } from "../../home/projects-in/sidebar-order";
+import { useProjectsInSidebarOrder } from "../../home/project-order";
 import {
   DEFAULT_PR_LIST_CONTROLS,
   distinctIgnoringCase,

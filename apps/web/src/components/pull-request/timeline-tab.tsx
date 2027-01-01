@@ -3,8 +3,8 @@ import {
   pullRequestAnchorMatchesUrl,
   resolvePullRequestReviewAnchor,
 } from "@t3tools/shared/pull-request/anchor";
-import { holdLinkedNodeInView, holdScrollTop } from "./hold-linked/node/in-view";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { holdLinkedNodeInView, holdScrollTop } from "./hold-node";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { useAtomCommand } from "~/state/atom/use-command";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -38,7 +38,7 @@ import { useOpenLink } from "~/browser/open/use-link";
 import { useFormattingLocale } from "~/i18n/provider";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { RelativeTime } from "~/components/relative-time";
 
 import { Button } from "../ui/button";
@@ -56,7 +56,7 @@ import {
   type PullRequestTimelineEvent,
   type PullRequestTimelineThread,
 } from "./detail/index.logic";
-import { canEditPullRequestComment } from "@t3tools/client/pull-request-editing";
+import { canEditPullRequestComment } from "@t3tools/client/pull-request/editing";
 import { PullRequestMarkdown } from "./markdown/index";
 import { PullRequestMoreReplies } from "./more-replies";
 import { PullRequestMarkdownEditor } from "./markdown/editor";
@@ -64,9 +64,9 @@ import { PullRequestReactionBar } from "./reactions";
 import {
   newestPullRequestCommitTime,
   pullRequestReviewFreshness,
-} from "@t3tools/client/pull-request-reviewers";
-import { canReactPullRequestComment } from "@t3tools/client/pull-request-reactions";
-import { PullRequestResolveThreadButton } from "./resolve/thread-button";
+} from "@t3tools/client/pull-request/reviewers";
+import { canReactPullRequestComment } from "@t3tools/client/pull-request/reactions";
+import { PullRequestResolveThreadButton } from "./resolve-button";
 import {
   PullRequestActorAvatar,
   PullRequestDiffStat,

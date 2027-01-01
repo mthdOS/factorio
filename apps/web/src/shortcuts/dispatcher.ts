@@ -6,7 +6,7 @@ import { eventDocument } from "../lib/owner-window";
 import { isPreviewFocused } from "../lib/preview/focus";
 import { isTerminalFocused } from "../lib/terminal/focus";
 import { isModelPickerOpen } from "../model/picker-visibility";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { primaryServerKeybindingsAtom } from "../state/server/index";
 
 /** Return `false` to let the next scope handle the event. */

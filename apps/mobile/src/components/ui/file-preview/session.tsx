@@ -8,17 +8,17 @@ import { type M, getMessages, useMessages, msg, useGT } from "gt-react-native";
 import * as Dialog from "../dialog";
 import { useContext, useEffect, useEffectEvent, useState, type ComponentType } from "react";
 
-import { loadLocalAttachmentPreview } from "../../../lib/local/attachment-preview";
+import { loadLocalAttachmentPreview } from "../../../lib/attachment/local-preview";
 import {
   downloadAndShareAttachment,
   isFileResponseMismatch,
   nativeViewerErrorMessage,
   shareLocalAttachment,
 } from "../../../lib/attachment/download";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 import { usePreviewPresentation } from "../../../lib/preview-presentation";
 import { translatableError } from "@t3tools/client/errors";
-import { refreshAssetUrl } from "../../../state/assets";
+import { refreshAssetUrl } from "../../../state/assets/index";
 import {
   filePreviewGallery,
   filePreviewKey,
@@ -26,7 +26,7 @@ import {
   filePreviewSourceIdentifier,
 } from "../../../lib/file-preview/gallery";
 import { FilePreviewGallery } from "./gallery";
-import type { MediaActionsSource } from "../../../lib/media-actions/source";
+import type { MediaActionsSource } from "../../../lib/media/actions/source";
 import type {
   FilePreviewItem,
   FilePreviewModalProps,

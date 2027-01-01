@@ -8,15 +8,12 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  type PreviewPanelInlineSize,
-  usePreviewPanelInlineSize,
-} from "~/hooks/preview-panel/inline/use-size";
-import { RESIZABLE_WIDTH_PROPERTY } from "~/hooks/resizable/use-width";
+import { type PreviewPanelInlineSize, usePreviewPanelInlineSize } from "~/hooks/preview-size";
+import { RESIZABLE_WIDTH_PROPERTY } from "~/hooks/resize/width";
 import { canReturnFocusTo, workspaceAreaProps } from "../../../lib/workspace-focus";
 import { cn } from "~/lib/utils";
 
-import { RightPanelResizeHandle } from "../right-panel/resize-handle";
+import { RightPanelResizeHandle } from "../resize-handle";
 
 export type PreviewPanelMode = "inline" | "sheet" | "sidebar" | "embedded";
 

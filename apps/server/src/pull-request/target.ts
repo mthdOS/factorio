@@ -10,7 +10,7 @@ import { sourceControlDefinitions } from "../source-control/definitions.ts";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestsOf,
-} from "../source-control/thread/pull-requests.ts";
+} from "../source-control/thread-requests.ts";
 import { pullRequestSyncKey } from "./sync-key.ts";
 
 export interface PullRequestTarget {

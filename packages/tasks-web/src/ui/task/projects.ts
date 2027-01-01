@@ -1,4 +1,4 @@
-import type { SidebarProjectSnapshot } from "../../../../../apps/web/src/sidebar/project-grouping.ts";
+import type { SidebarProjectSnapshot } from "../../../../../apps/web/src/sidebar/projects/grouping.ts";
 import type { TasksWebProject } from "../shared.ts";
 
 /** A project in a task screen, as one member of the sidebar's project group. */

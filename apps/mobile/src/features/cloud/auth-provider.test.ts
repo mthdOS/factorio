@@ -1,7 +1,7 @@
 import { managedRelaySessionAtom } from "@t3tools/client/relay";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import {
   activateCloudRelayAccount,
   cloudAccountService,

@@ -10,7 +10,7 @@ import { resolveCloudPublicConfig } from "../features/cloud/public-config";
 import * as Tracing from "../features/observability/tracing";
 import * as NativeWebSocket from "../native/websocket";
 import * as Persistence from "../persistence/layer";
-import { disposeOnFoundationReplace, type FoundationHotModule } from "./foundation/fast-refresh";
+import { disposeOnFoundationReplace, type FoundationHotModule } from "./fast-refresh";
 import { isProtectedDataAvailableSync, whenProtectedDataAvailable } from "./protected-data";
 
 declare const module: { readonly hot?: FoundationHotModule } | undefined;

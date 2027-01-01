@@ -14,30 +14,33 @@ import { AppText as Text, AppTextInput as TextInput } from "../../../components/
 import { KeyboardSheetBody } from "../../../components/ui/keyboard/sheet-body";
 import { SheetHeader } from "../../../components/ui/sheet/header";
 import { ComposerAttachmentStrip } from "../../../components/composer/attachment-strip";
-import { ControlPill } from "../../../components/ui/control-pill";
+import { ControlPill } from "../../../components/ui/control/pill";
 import { cn } from "../../../lib/cn";
 import { ComposerAttachmentButton } from "../../threads/composer/attachment-button";
 import type {
   ComposerMediaSource,
   DraftComposerImageAttachment,
-} from "../../../lib/composer/images";
-import { convertPastedImagesToAttachments, pickComposerImages } from "../../../lib/composer/images";
+} from "../../../lib/composer/image/index";
+import {
+  convertPastedImagesToAttachments,
+  pickComposerImages,
+} from "../../../lib/composer/image/index";
 import { loadResizeImageAttachments } from "../../../state/preferences";
 import { useNativePaste } from "../../../lib/native/use-paste";
 import { scheduleUnusedComposerAttachmentCleanup } from "../../../state/composer/use-drafts";
-import { setPendingConnectionError } from "../../../state/remote-environment/use-registry";
-import { appendReviewCommentToDraft } from "../../../state/thread-composer/use-state";
+import { setPendingConnectionError } from "../../../state/remote/use-registry";
+import { appendReviewCommentToDraft } from "../../../state/thread/composer/use-state";
 import {
   clearReviewCommentTarget,
   reviewCommentComposerDraft,
   getReviewUnifiedLineNumber,
   getSelectedReviewCommentLines,
   useReviewCommentTarget,
-} from "./selection";
-import { useAppearanceCodeSurface } from "../../settings/appearance/appearance-code/use-surface";
+} from "./selection/index";
+import { useAppearanceCodeSurface } from "../../settings/appearance/code-surface";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import { changeTone, DiffTokenText, ReviewChangeBar } from "../diff/rendering";
-import { highlightReviewSelectedLines } from "../highlight-review/selected-lines";
+import { highlightReviewSelectedLines } from "../selected-lines";
 import type { ReviewRenderableLineRow } from "../model";
 
 const REVIEW_COMMENT_PREVIEW_MAX_LINES = 5;

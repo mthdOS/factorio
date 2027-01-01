@@ -26,10 +26,7 @@ import * as DesktopBackendManager from "./manager.ts";
 // The server's own desktop telemetry receiver under runMain. Its shutdown finalizer, where the
 // real server records `server.stopped` and flushes telemetry, writes a marker file.
 const backendEntry = NodeURL.fileURLToPath(
-  new URL(
-    "../../../server/src/resource-telemetry/testing/desktop/shutdown-request.fixture.ts",
-    import.meta.url,
-  ),
+  new URL("../../../server/src/resource-telemetry/shutdown-request.fixture.ts", import.meta.url),
 );
 
 function makeQuitTestInstance(

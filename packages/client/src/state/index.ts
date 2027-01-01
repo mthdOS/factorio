@@ -5,8 +5,8 @@ import * as EnvironmentServers from "./environment/servers.ts";
 import * as EnvironmentShells from "./environment/shells.ts";
 import * as EnvironmentThreads from "./environment/threads.ts";
 import * as ProjectFaviconUrls from "./project/favicon-urls.ts";
-import * as PullRequestRefreshes from "./pull/request/refreshes.ts";
-import * as ThreadCommandQueue from "./thread/command-queue.ts";
+import * as PullRequestRefreshes from "./pull-request/refreshes.ts";
+import * as ThreadCommandQueue from "./thread/command/queue.ts";
 import * as VcsStatuses from "./vcs/statuses.ts";
 
 /** The client's sync engines, one per environment or thread, shared by every atom over them. */

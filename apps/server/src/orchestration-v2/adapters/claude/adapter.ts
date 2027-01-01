@@ -5,12 +5,12 @@ import {
   mcpToolResultOutput,
   toolOutputImages,
 } from "@t3tools/shared/tool/output";
-import { makeProviderTextDeltaCoalescer } from "../provider-text/delta-coalescer.ts";
+import { makeProviderTextDeltaCoalescer } from "../delta-coalescer.ts";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
 } from "@t3tools/provider-core/server/prompt-suggestion";
-import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./task/output-tail.ts";
+import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./output-tail.ts";
 import {
   commandDescription,
   dynamicToolTitle,
@@ -38,7 +38,7 @@ import {
 import {
   createClaudeAutoMemoryRestoreCollector,
   isUnchangedSinceRemovedWrite,
-} from "./auto/memory-rollback.ts";
+} from "./memory-rollback.ts";
 import {
   CLAUDE_COMPACTION_TITLE,
   claudeCompactionCutPoint,
@@ -64,7 +64,7 @@ import {
   normalizeClaudeTurnTokenUsage,
   type ClaudeLedgerUsage,
   type ClaudeModelLedger,
-} from "../../../provider/claude/turn/token-usage.ts";
+} from "../../../provider/claude/token-usage.ts";
 import {
   mcpElicitationOffersSessionApproval,
   toMcpElicitationResponse,
@@ -216,7 +216,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { resolveAttachmentPath } from "../../../attachment/store.ts";
 import * as McpGateway from "../../../mcp/gateway/index.ts";
 import { prepareClaudeStdio } from "./stdio.ts";
-import { snapshotMcpApp } from "../../../mcp-apps/snapshot.ts";
+import { snapshotMcpApp } from "../../../mcp/apps/snapshot.ts";
 import {
   claudeProgramReader,
   claudeProgramWasReplaced,
@@ -231,7 +231,7 @@ import {
   hasClaudeSkillMention,
   planClaudeSkillDispatch,
   type ClaudeSkillTarget,
-} from "../../../provider/drivers/claude/skill-dispatch.ts";
+} from "../../../provider/drivers/claude/skill/dispatch.ts";
 import {
   claudeLaunchArgDirectories,
   claudeLaunchArgParseOptions,
@@ -240,15 +240,15 @@ import {
   discoverClaudeSkills,
   readClaudeLaunchArgSettings,
   readClaudeSettingsEnv,
-} from "../../../provider/drivers/claude/skills.ts";
+} from "../../../provider/drivers/claude/skill/index.ts";
 import {
   compileClaudeModelSelection,
   type CompiledClaudeModelSelection,
 } from "../../../claude/model-options.ts";
 import * as ServerConfig from "../../../config.ts";
-import { NativeTelemetryClient } from "../../../resource-telemetry/native/telemetry-client.ts";
+import { NativeTelemetryClient } from "../../../resource-telemetry/native-client.ts";
 import * as PortScanner from "../../../preview/port-scanner.ts";
-import * as ProcessRunner from "../../../process-runner.ts";
+import * as ProcessRunner from "../../../process/runner.ts";
 import * as ServerSettings from "../../../settings/index.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { spawnAndCollect } from "@t3tools/provider-core/server/snapshot/probe";
@@ -272,8 +272,8 @@ import {
 import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
-} from "../../../provider/event/ndjson-logger.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+} from "../../../provider/ndjson-logger.ts";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import {
   claudeRateLimitEventToUpdate,
   type ClaudeScopedLimitNames,
@@ -304,16 +304,16 @@ import {
 } from "@t3tools/provider-core/server/failure";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachment-prompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
 } from "@t3tools/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
@@ -1645,7 +1645,7 @@ const runClaudeWorker = Effect.fn("runClaudeWorker")(function* (input: {
         ...(fromSource ? ["--experimental-strip-types"] : []),
         yield* path.fromFileUrl(
           new URL(
-            fromSource ? "../../../claude-history-worker.ts" : "./claude-history-worker.mjs",
+            fromSource ? "../../../claude/history/entry.ts" : "./claude-history-worker.mjs",
             import.meta.url,
           ),
         ),
@@ -3275,7 +3275,7 @@ const readClaudeAppendSystemPromptFile = Effect.fnUntraced(function* (input: {
 
 export const CLAUDE_T3_MCP_TOOL_WILDCARD = "mcp__t3-code__*";
 
-// Keep in sync with OrchestratorToolkit Tool.Readonly annotations; ClaudeAdapter.test.ts checks this.
+// Keep in sync with OrchestratorToolkit Tool.Readonly annotations; adapter.test.ts checks this.
 export const CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__t3-code__orchestrator_capabilities",
   "mcp__t3-code__list_scheduled_tasks",

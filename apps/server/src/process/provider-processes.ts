@@ -4,7 +4,7 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import * as PosixProcessTree from "@t3tools/provider-acp/server/posix/process-tree";
+import * as PosixProcessTree from "@t3tools/provider-acp/server/process-tree";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

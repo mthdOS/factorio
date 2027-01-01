@@ -7,7 +7,7 @@ import {
   TrimmedNonEmptyString,
 } from "../base-schemas.ts";
 import { ProviderDriverKind, ProviderInstanceId } from "./instance.ts";
-import { UsageLimitSourceId } from "../usage/limit/source-id.ts";
+import { UsageLimitSourceId } from "../usage/limit-source.ts";
 
 /** Stable per-provider ids let sparse updates merge with full probes. */
 export const ServerProviderUsageWindow = Schema.Struct({

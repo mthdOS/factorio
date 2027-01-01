@@ -3,7 +3,7 @@ import type { Bot, TaskAgentId } from "@t3tools/tasks-contracts/v1";
 
 import type { TasksWebRpcClient } from "../rpc/index.ts";
 import { isUnknownMethodError } from "../rpc/unknown-method.ts";
-import { isDisconnectError } from "../state/task/page-loader.ts";
+import { isDisconnectError } from "../state/task/page/loader.ts";
 import { botsInOrder } from "./order.ts";
 
 export interface BotList {

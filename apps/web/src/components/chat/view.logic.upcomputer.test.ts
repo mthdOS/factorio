@@ -2,7 +2,7 @@ import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { getLocalStorageItem } from "../../hooks/local/use-storage";
+import { getLocalStorageItem } from "../../hooks/local-storage";
 import { rememberCheckoutIsRepo, threadErrorBannerRepeatsFailureCard } from "./view.logic";
 
 vi.mock("../../product/flags", async (importOriginal) => ({

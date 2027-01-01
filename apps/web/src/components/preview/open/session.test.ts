@@ -6,13 +6,9 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import * as browserDefaults from "~/browser/defaults";
-import {
-  BrowserSettingsReadError,
-  openFileInPreview,
-  openUrlInPreview,
-} from "~/browser/open-file/in-preview";
+import { BrowserSettingsReadError, openFileInPreview, openUrlInPreview } from "~/browser/open/file";
 import * as previewRuntime from "~/browser/preview/runtime/index";
-import { __setClientSettingsForTests } from "~/hooks/use-settings";
+import { __setClientSettingsForTests } from "~/hooks/settings";
 import {
   hostRightPanel,
   selectActiveRightPanelSurface,
@@ -24,7 +20,7 @@ import {
   resetPreviewStateForTests,
 } from "~/preview/state-store";
 
-import { addBrowserSurface } from "../add/browser-surface";
+import { addBrowserSurface } from "../browser/surface";
 import { openPreviewSession } from "./session";
 
 const threadRef = {

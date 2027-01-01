@@ -12,12 +12,12 @@ import * as Effect from "effect/Effect";
 import { ClaudeOrchestratorReplayHarness } from "../src/orchestration-v2/adapters/claude/adapter.testkit.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as Orchestrator from "../src/orchestration-v2/orchestrator.ts";
-import { userFacingDispatchErrorMessage } from "../src/orchestration-v2/user/facing-errors.ts";
+import { userFacingDispatchErrorMessage } from "../src/orchestration-v2/user-errors.ts";
 import { provideDeterministicTestRuntime } from "../testkit/deterministic-runtime.ts";
 import { subagentInput } from "../testkit/fixtures/subagent/input.ts";
 import { runOrchestratorV2Scenario } from "../testkit/orchestrator-scenario.ts";
 import * as ProviderReplayHarness from "../testkit/provider/replay/harness.ts";
-import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/replay/runtime-instructions.ts";
+import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/runtime-instructions.ts";
 import {
   CLAUDE_MODEL_SELECTION,
   materializeFixtureInput,

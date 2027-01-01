@@ -8,11 +8,11 @@ import { toastManager } from "../../../../../apps/web/src/components/ui/toast/in
 import {
   SidebarRowContextMenu,
   SidebarRowContextMenuTrigger,
-} from "../../../../../apps/web/src/sidebar-thread-row/sidebar/row/context-menu.ts";
+} from "../../../../../apps/web/src/sidebar/thread-row/context-menu.ts";
 import { errorText } from "../../bots/data.tsx";
 import { useTasksWebAccess } from "../../environment-api.ts";
 import { artifactStore, type ScopedArtifact } from "../data.ts";
-import { useToggleArchived } from "./toggle/use-archived.ts";
+import { useToggleArchived } from "./toggle-archived.ts";
 
 /** Mounted only while renaming, so each rename starts from the title of that moment. */
 function RenameField(props: { readonly artifact: ScopedArtifact; readonly onClose: () => void }) {

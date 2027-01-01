@@ -2,7 +2,7 @@
 // IF YOUR FIX NEEDS TO KNOW WHICH TOOL PRINTED THE LINE, DON'T ADD IT HERE.
 
 import { parseFileUrlHref, resolvePathLinkTarget } from "@t3tools/shared/file/links";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 
 export type TerminalLinkKind = "url" | "path";
 

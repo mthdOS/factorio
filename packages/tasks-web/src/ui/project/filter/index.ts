@@ -3,7 +3,7 @@ import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import { TASK_LAST_RUN_NONE, type TaskPageInput } from "@t3tools/tasks-contracts/v1";
 
 import type { TaskQueryLane } from "@t3tools/tasks-client/state/task/lanes";
-import type { TasksStateTarget } from "@t3tools/tasks-client/state/tasks-state";
+import type { TasksStateTarget } from "@t3tools/tasks-client/state/task/state";
 import {
   type FilterChoice,
   isAllChoice,

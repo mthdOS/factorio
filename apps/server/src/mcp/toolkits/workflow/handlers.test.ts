@@ -10,7 +10,7 @@ import * as Stream from "effect/Stream";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as Workflows from "../../../workflows/workflows.ts";
+import * as Workflows from "../../../workflows/service.ts";
 import * as McpHttpServer from "../../http-server.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";

@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   resolveOverviewSubagentStopTarget,
   type OverviewSubagentStopTarget,
-} from "@t3tools/client/state/thread-subagents";
+} from "@t3tools/client/state/thread/subagents";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type {
@@ -16,7 +16,7 @@ import * as Dialog from "../../../components/ui/dialog";
 import type { TreeRowStop } from "../../../components/ui/tree-row.types";
 import { orchestrationEnvironment } from "../../../state/orchestration";
 import { useEnvironmentScope } from "../../../state/session";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { resolveSubagentRowPresentation } from "../agents/presentation";
 

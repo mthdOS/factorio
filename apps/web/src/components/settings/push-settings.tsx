@@ -15,7 +15,7 @@ import {
 import { isElectron } from "../../env";
 import { Button } from "../ui/button";
 import { SettingsRow } from "./layout";
-import { useSearchableSetting } from "./search";
+import { useSearchableSetting } from "./search/index";
 
 /** Agent alerts on this browser while Up.computer is closed. Builds without a VAPID key hide it. */
 export function WebPushSettings() {

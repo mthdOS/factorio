@@ -2,7 +2,7 @@ import { act, createElement, type ReactNode } from "react";
 import { create, type ReactTestRenderer } from "react-test-renderer";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
-import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/pages";
+import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/page";
 
 const passthrough = vi.hoisted(
   () =>

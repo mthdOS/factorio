@@ -2,7 +2,7 @@ import { usageLimitsShowUsedAtom } from "../../../state/preferences";
 import { environmentIdsKey, resetCreditFailureText } from "@t3tools/client/state/usage";
 import * as Dialog from "../../../components/ui/dialog";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
@@ -29,7 +29,7 @@ import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { type ReactNode, use, useContext, useRef, useState } from "react";
 import * as Atom from "effect/reactivity/Atom";
 import { Pressable, View } from "react-native";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 
 import { AppText as Text } from "../../../components/ui/app/text";
 import { ProviderIcon } from "../../../components/provider-icon";
@@ -46,7 +46,7 @@ import {
   limitsRefreshFailuresAtom,
   refreshEnvironmentLimits,
 } from "./refresh";
-import { usageProviderKind, useProviderColors } from "../providers";
+import { usageProviderKind, useProviderColors } from "../provider/index";
 
 const PACE_LABEL = {
   ahead: msg("ahead of pace"),

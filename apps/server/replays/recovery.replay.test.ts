@@ -26,7 +26,7 @@ import {
 import * as CursorAdapterTestkit from "../src/orchestration-v2/adapters/cursor-adapter.testkit.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as EffectWorker from "../src/orchestration-v2/effect/worker.ts";
-import * as SqlitePersistence from "../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../src/persistence/sqlite/index.ts";
 import { provideDeterministicTestRuntime } from "../testkit/deterministic-runtime.ts";
 import {
   CLAUDE_MODEL_SELECTION,
@@ -56,7 +56,7 @@ import {
   runOrchestratorV2ProviderReplayScenario,
 } from "../testkit/provider/replay/harness.ts";
 import { checkpointWorkspace } from "@t3tools/provider-testing/replay/workspace";
-import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/replay/runtime-instructions.ts";
+import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/runtime-instructions.ts";
 import {
   materializeReplayTranscriptWorkspace,
   readProviderReplayTranscript,

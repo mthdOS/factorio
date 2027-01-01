@@ -1,4 +1,4 @@
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { ChatAttachmentId } from "@t3tools/contracts/chat-attachment";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -11,11 +11,11 @@ import {
 import { SidebarDraftBlock } from "../components/sidebar/draft-block";
 import { shortcutLabelForCommand, threadJumpCommandForIndex } from "../keybindings/index";
 import { cn } from "../lib/utils";
-import { SIDEBAR_LIST_ROW_SPACING, SIDEBAR_SECTION_GAP } from "../sidebar-metrics/index";
-import { SidebarSectionHeader } from "../sidebar-projects/sidebar/section-header";
-import { SidebarPinnedSectionHeader } from "../sidebar-projects/sidebar/threads-section";
-import { COMPACT_DEFAULT_LAYOUT } from "../sidebar-thread-row/compact/row-layout";
-import { SidebarCompactThreadRow } from "../sidebar-thread-row/sidebar/compact/thread-row";
+import { SIDEBAR_LIST_ROW_SPACING, SIDEBAR_SECTION_GAP } from "../sidebar/metrics/index";
+import { SidebarSectionHeader } from "../sidebar/projects/section/header";
+import { SidebarPinnedSectionHeader } from "../sidebar/projects/thread/section";
+import { COMPACT_DEFAULT_LAYOUT } from "../sidebar/thread-row/compact/layout";
+import { SidebarCompactThreadRow } from "../sidebar/thread-row/compact/index";
 import { useThreadSelectionStore } from "../thread/selection-store";
 import { useUiStateStore } from "../ui/state-store";
 import { act } from "../../test/render";

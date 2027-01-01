@@ -32,7 +32,7 @@ import {
   createAppleSpeechVoiceInputPlatform,
   createBrowserVoiceInputPlatform,
 } from "../browser/voice-input";
-import { runEnvironmentSpeech } from "../run/environment-speech";
+import { runEnvironmentSpeech } from "../run-speech";
 import { bindAudioGrant, readCleanupGrant, readRawAudioChoice, useRawAudioChoice } from "./consent";
 import { getMessages, msg, useMessages } from "gt-react";
 import { translatableError } from "@t3tools/client/errors";

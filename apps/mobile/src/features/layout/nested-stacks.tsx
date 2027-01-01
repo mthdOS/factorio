@@ -2,9 +2,9 @@ import { NavigationContainer, NavigationIndependentTree } from "@react-navigatio
 import type { ReactNode } from "react";
 import { Platform } from "react-native";
 
-import { useMobileNavigationTheme } from "../../lib/mobile-navigation/use-theme";
-import { useUniwindTheme } from "../../lib/uniwind/use-theme";
-import { createV5StackNavigator } from "../../native/v5-stack/create-navigator";
+import { useMobileNavigationTheme } from "../../lib/navigation-theme";
+import { useUniwindTheme } from "../../lib/uniwind-theme";
+import { createV5StackNavigator } from "../../native/v5/stack/navigator";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/glass/index";
 import type { AppScreenOptions } from "../../native/glass/header-options";
 import { pageRoute } from "./route-options";

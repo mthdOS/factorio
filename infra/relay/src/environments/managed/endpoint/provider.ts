@@ -29,7 +29,7 @@ import {
   managedEndpointHostname,
   managedEndpointTunnelName,
 } from "../../../deployment-config.ts";
-import * as CloudflareApiPause from "../../cloudflare/api-pause.ts";
+import * as CloudflareApiPause from "../../cloudflare-pause.ts";
 import * as ManagedEndpointAllocations from "./allocations.ts";
 import * as ManagedEndpointConnectorTokens from "./connector-tokens.ts";
 import * as ManagedTunnelBinding from "../tunnel/binding.ts";

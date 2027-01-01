@@ -1,7 +1,7 @@
 import { expect, it } from "vite-plus/test";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import { ProviderInstanceId, ProviderDriverKind } from "@t3tools/contracts/provider/instance";
-import { buildTraitsTriggerDisplay } from "@t3tools/client/model-traits";
+import { buildTraitsTriggerDisplay } from "@t3tools/client/model/traits";
 
 function selectDescriptor(
   id: string,

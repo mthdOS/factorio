@@ -20,7 +20,7 @@ import { resolveAttachmentPathById } from "../attachment/store.ts";
 import * as ServerConfig from "../config.ts";
 import * as HtmlRender from "./index.ts";
 import * as ThreadViewers from "../orchestration-v2/thread/viewers.ts";
-import * as PreviewBrowser from "../preview/browser/preview-browser.ts";
+import * as PreviewBrowser from "../preview/browser/index.ts";
 
 const TEST_BROWSER_ENV = "T3CODE_TEST_HEADLESS_SHELL";
 

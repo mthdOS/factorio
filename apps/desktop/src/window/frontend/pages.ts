@@ -3,9 +3,9 @@ import { getLocale, msg } from "gt-i18n";
 import type { CustomFrontendSource } from "../../app/custom-frontend.ts";
 import { m } from "../../i18n/messages.ts";
 import { escapeHtml, renderHtml } from "../../html.ts";
-import styles from "../frontend.css?raw";
-import pickerTemplate from "../frontendPicker.html?raw";
-import unavailableTemplate from "../frontendUnavailable.html?raw";
+import styles from "./pages.css?raw";
+import pickerTemplate from "./picker.html?raw";
+import unavailableTemplate from "./unavailable.html?raw";
 
 export const PICKER_ORIGIN = "https://frontend-picker.invalid";
 export const GUIDE = "https://github.com/krl-gr/upcomputer/blob/main/docs/user/custom-frontends.md";

@@ -31,7 +31,7 @@ import {
 import * as ManagedEndpointRuntime from "../../cloud/managed/endpoint-runtime.ts";
 import * as ServerConfig from "../../config.ts";
 import { directConnectionsWanted } from "./connections.ts";
-import * as PrivateNetworkListener from "../private/network-listener.ts";
+import * as PrivateNetworkListener from "../network-listener.ts";
 import * as ServerEnvironment from "../index.ts";
 import { isLinuxVirtualMachine } from "../machine.ts";
 import {

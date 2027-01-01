@@ -7,7 +7,7 @@ import { and, eq } from "drizzle-orm";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import * as RelaySchema from "../src/persistence/schema.ts";
+import * as RelaySchema from "../src/schema.ts";
 import * as Crypto from "../testkit/story/crypto.ts";
 import * as Story from "../testkit/story/index.ts";
 

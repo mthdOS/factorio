@@ -18,7 +18,7 @@ import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import { makeAcpAdapter, type AcpAdapterFlavor } from "@t3tools/provider-acp/server/adapter";
 import {
   acpRequestError,
@@ -30,9 +30,9 @@ import {
 } from "@t3tools/provider-acp/testing";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import { resolveSelfInvocation } from "@t3tools/shared/node/runtime";
 import {
@@ -62,7 +62,7 @@ import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import { normalizeAntigravitySessionUpdate } from "../../provider/acp/antigravity/protocol.ts";
 import { ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE } from "../../provider/antigravity/auth/support.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";

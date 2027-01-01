@@ -21,12 +21,12 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as EnvironmentAuth from "../../auth/environment-auth/index.ts";
-import { eventStreamResponse } from "../../event/stream-response.ts";
+import { eventStreamResponse } from "../../event-stream.ts";
 import * as McpInvocationContext from "../../mcp/invocation-context.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import { subscribeOrchestrationV2Thread } from "../../ws.ts";
-import { linkedSnapshotHash } from "../linked/snapshot-hash.ts";
+import { linkedSnapshotHash } from "../snapshot-hash.ts";
 
 /** How soon an open stream ends after its link is revoked here. */
 const ACCESS_RECHECK_INTERVAL = Duration.seconds(30);

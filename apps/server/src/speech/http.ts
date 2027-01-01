@@ -33,9 +33,9 @@ import {
 } from "../auth/http.ts";
 import * as SpeechPostProcessing from "./post-processing.ts";
 import * as CloudSpeech from "./cloud-speech.ts";
-import * as OpenRouterSignIn from "./open-router/sign-in.ts";
+import * as OpenRouterSignIn from "./openrouter.ts";
 import * as ServerEnvironment from "../environment/index.ts";
-import * as LocalSpeechSynthesis from "./local/synthesis/index.ts";
+import * as LocalSpeechSynthesis from "./synthesis/local/index.ts";
 import * as SpeechModelStore from "./model/store.ts";
 import * as SpeechService from "./service.ts";
 import * as MathSpeech from "./math-speech.ts";
@@ -140,7 +140,7 @@ const SIGN_IN_PAGE_HEADERS = {
 const escapeHtml = (text: string) =>
   text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
 
-const signInTemplate = rawAsset("speech/signIn.raw.html");
+const signInTemplate = rawAsset("speech/sign-in.raw.html");
 
 function signInPage(title: string, detail: string) {
   return signInTemplate.replace(/__(title|detail)__/g, (_, key) =>

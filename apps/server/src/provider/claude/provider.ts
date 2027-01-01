@@ -60,7 +60,7 @@ import {
   discoverClaudeSkills,
   readClaudeLaunchArgSettings,
   readClaudeSettingsEnv,
-} from "../drivers/claude/skills.ts";
+} from "../drivers/claude/skill/index.ts";
 import type { ProviderWorkspaceSnapshot } from "@t3tools/provider-core/server/driver";
 import { makeUnavailableUsageLimits } from "@t3tools/provider-core/server/usage/limits";
 import {

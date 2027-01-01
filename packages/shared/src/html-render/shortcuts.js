@@ -1,4 +1,4 @@
-import { EVENT_CODE_SHORTCUT_KEYS, shiftedBracketKey } from "../keybinding-matching.ts";
+import { EVENT_CODE_SHORTCUT_KEYS, shiftedBracketKey } from "../keybinding/matching.ts";
 import { KEY_DOWN_METHOD, SHORTCUTS_METHOD } from "./protocol.ts";
 
 function candidateKeys(event) {

@@ -2,7 +2,7 @@ import type { ProjectTrackedFolder } from "@t3tools/contracts/project";
 import {
   hasTrailingPathSeparator,
   resolveProjectPathForDispatch,
-} from "@t3tools/client/state/projects";
+} from "@t3tools/client/state/project";
 import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
 import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@t3tools/shared/path";
 

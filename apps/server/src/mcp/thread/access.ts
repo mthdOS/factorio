@@ -28,7 +28,7 @@ import {
   threadLinkCandidates,
   threadLinkRefs,
 } from "@t3tools/shared/thread/links";
-import { hasPendingBackgroundSubagent } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { hasPendingBackgroundSubagent } from "@t3tools/shared/orchestration/v2/background-work";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -37,8 +37,8 @@ import * as Option from "effect/Option";
 
 import type { OrchestratorV2Error } from "../../orchestration-v2/orchestrator.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "../../peer/links.ts";
-import { resolveInteractionMode, resolveRuntimeMode } from "../delegated/task-modes.ts";
+import * as PeerLinks from "../../peer/link/index.ts";
+import { resolveInteractionMode, resolveRuntimeMode } from "../task-modes.ts";
 import { fencingLinkOrigin } from "../link-origin.ts";
 import * as McpInvocationContext from "../invocation-context.ts";
 

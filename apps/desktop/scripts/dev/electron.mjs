@@ -7,9 +7,9 @@ import {
   desktopDir,
   resolveDevProtocolClient,
   resolveElectronLaunchCommand,
-} from "../electron-launcher.mjs";
+} from "../electron/launcher.mjs";
 import * as DevAppCleanup from "./app-cleanup.ts";
-import { waitForResources } from "../wait/for-resources.mjs";
+import { waitForResources } from "../resource-wait.mjs";
 
 const devServerUrl = process.env.VITE_DEV_SERVER_URL?.trim();
 if (!devServerUrl) {

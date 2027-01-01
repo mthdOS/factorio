@@ -62,18 +62,18 @@ vi.mock("../../queries", () => ({
   useBranches: () => ({ data: { refs: state.cachedRefs }, refresh: () => {} }),
 }));
 vi.mock("../../atom/use-command", () => ({ useAtomCommand: (command: unknown) => command }));
-vi.mock("../../atom-registry", () => ({ appAtomRegistry: {} }));
-vi.mock("../../remote-environment/use-registry", () => ({
+vi.mock("../../atom/registry", () => ({ appAtomRegistry: {} }));
+vi.mock("../../remote/use-registry", () => ({
   environmentConnectedAtom: () => null,
   setPendingConnectionError: () => {},
 }));
-vi.mock("../../vcs-action/use-state", () => ({
+vi.mock("../../vcs/action-state", () => ({
   showGitActionResult: (result: { type: string; description?: string }) =>
     state.results.push(result),
   noteRepositoryGitAction: (action: { cwd: string }) => state.repositoryActions.push(action),
 }));
 vi.mock("../../../lib/uuid", () => ({ uuidv4: () => "action" }));
-vi.mock("../../threads", () => ({
+vi.mock("../../thread/index", () => ({
   threadEnvironment: {
     updateMetadata: async ({
       environmentId,
@@ -91,7 +91,7 @@ vi.mock("../../threads", () => ({
     },
   },
 }));
-vi.mock("../../vcs", () => ({
+vi.mock("../../vcs/index", () => ({
   vcsEnvironment: {
     readRefs: state.readRefs,
     refreshStatus: async () => {

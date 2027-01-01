@@ -7,7 +7,7 @@ import { useOwnerWindow } from "../../../lib/owner-window";
 import type { TerminalContextSelection } from "../../../lib/terminal/context";
 import { usePanelAnimationSettings, usePanelPresence } from "../../../panel-animations";
 import { useThreadRefs } from "../../../state/entities";
-import { useTerminalUiStateStore } from "../../../terminal/ui/state-store";
+import { useTerminalUiStateStore } from "../../../terminal/ui-state";
 import { isProductFeatureShown } from "../../../product/flags";
 import { useThreadPopoutStore } from "../../../thread/popout/store";
 import {
@@ -17,7 +17,7 @@ import {
 import {
   PersistentThreadTerminalDrawer,
   type PersistentTerminalLaunchContext,
-} from "../../persistent/thread-terminals";
+} from "../../persistent-terminals";
 
 interface ChatTerminalDrawersProps {
   readonly activeThreadKey: string | null;

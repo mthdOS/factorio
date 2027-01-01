@@ -16,7 +16,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { environmentSession } from "./session";
 import type * as Cause from "effect/Cause";
 import { useEnvironmentQuery } from "./query";

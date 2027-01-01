@@ -17,7 +17,7 @@ import {
 import { restoreTrailingTokenSpace } from "@t3tools/shared/composer/inline-tokens";
 import { trimMessageText } from "@t3tools/shared/model";
 import * as Schema from "effect/Schema";
-import { collectComposerPromptInlineTokens } from "@t3tools/client/composer-editor/mentions";
+import { collectComposerPromptInlineTokens } from "@t3tools/client/composer/editor/mentions";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../../../proposed-plan";
 
 const CLAUDE_ULTRATHINK_PREFIX = "Ultrathink:\n";

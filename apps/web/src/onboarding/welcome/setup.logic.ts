@@ -10,7 +10,7 @@ import type { ServerSettings } from "@t3tools/contracts/settings";
 import {
   readCodexSetupMode,
   withProviderEnabled,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import { isBrokenVersion, welcomeAgentState } from "./page.logic";
 
 type ComputerSettings = Pick<ServerSettings, "providerInstances" | "projectSettingsOverrides">;

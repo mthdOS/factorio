@@ -6,7 +6,7 @@ import * as NodePath from "node:path";
 import { scanGlibcNeeds } from "./glibc.ts";
 
 const prepareServerCompileCache: (context: AfterPackContext) => Promise<void> =
-  NodeModule.createRequire(import.meta.url)("../prepare-server/compile-cache.cjs");
+  NodeModule.createRequire(import.meta.url)("../compile-cache.cjs");
 
 interface AfterPackContext {
   readonly appOutDir: string;

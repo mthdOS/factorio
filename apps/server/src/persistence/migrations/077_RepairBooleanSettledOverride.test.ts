@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { runMigrations } from "../migrations.ts";
+import { runMigrations } from "./index.ts";
 
 const layer = it.layer(NodeSqliteClient.layer({ filename: ":memory:" }));
 const createdAt = "2026-09-01T00:00:00.000Z";

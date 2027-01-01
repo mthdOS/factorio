@@ -53,7 +53,7 @@ import {
   trimMessageText,
 } from "@t3tools/shared/model";
 import { looksLikeInterimNarration } from "@t3tools/shared/orchestration/v2/timeline";
-import { isSubstantiveReply } from "@t3tools/shared/turn/fold-replies";
+import { isSubstantiveReply } from "@t3tools/shared/fold-replies";
 import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/node/runtime";
 import { resolveT3McpToolId } from "@t3tools/shared/t3-mcp/tool-presentation";
 import {
@@ -98,12 +98,12 @@ import {
   searchToolLabelParts,
 } from "@t3tools/shared/tool/activity";
 import { viewedImagePreviewPath } from "@t3tools/shared/media-preview";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
 } from "@t3tools/provider-core/server/prompt-suggestion";
-import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcp-over/acp-bridge.ts";
+import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcp-bridge.ts";
 import { mcpToolPresentation } from "@t3tools/provider-core/server/mcp/tool-presentation";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
@@ -157,8 +157,8 @@ import {
   acpChoiceId,
   ACP_SESSION_MODE_OPTION_ID,
   flattenSelectChoices,
-} from "./session-config.ts";
-import * as AcpSessionRuntime from "./acp/session-runtime.ts";
+} from "./session/config.ts";
+import * as AcpSessionRuntime from "./session/runtime.ts";
 import {
   mayContainT3PromptInstructions,
   startsWithT3PromptInstructions,
@@ -170,7 +170,7 @@ import {
 } from "@t3tools/provider-core/server/orchestration-instructions";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
@@ -190,7 +190,7 @@ import {
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
 } from "@t3tools/provider-core/server/subagent-projection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 

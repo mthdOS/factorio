@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PullRequestDetailView, PullRequestRef } from "@t3tools/contracts/pull-request";
 import { MessageSquareIcon, Trash2Icon, XIcon } from "lucide-react";

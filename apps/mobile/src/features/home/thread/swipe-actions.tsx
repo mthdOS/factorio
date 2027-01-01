@@ -48,9 +48,9 @@ import Animated, {
 
 import { AppText as Text } from "../../../components/ui/app/text";
 import type { MessageResolver } from "../../../i18n/messages";
-import { setListScrolling } from "../../../lib/list/scroll-activity";
-import { useScaledTextRole } from "../../settings/appearance/scaled-text/use-role";
-import { SwipeRowActivationContext, type SwipeRowActivation } from "../swipe/row-activation";
+import { setListScrolling } from "../../../lib/scroll-activity";
+import { useScaledTextRole } from "../../settings/appearance/text-role";
+import { SwipeRowActivationContext, type SwipeRowActivation } from "../swipe-activation";
 import { registerThreadDismissal } from "./dismissal";
 
 const ACTION_ITEM_WIDTH = 58;

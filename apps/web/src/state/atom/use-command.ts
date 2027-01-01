@@ -10,7 +10,7 @@ import {
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useContext } from "react";
 
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { toastManager } from "~/components/ui/toast/index";
 
 export function useAtomCommand<A, E, W>(

@@ -1,11 +1,11 @@
 import type { TaskListSettings, TaskListSettingsUpdateInput } from "@t3tools/tasks-contracts/v1";
 import { useMemo, useState } from "react";
 
-import type { TasksStateTarget } from "@t3tools/tasks-client/state/tasks-state";
+import type { TasksStateTarget } from "@t3tools/tasks-client/state/task/state";
 import type { TasksPageFilters } from "../page-filters.ts";
 import type { ViewProjectFilter } from "../project/filter/index.ts";
 import { isStatusGroupOpen, keptStatusGroups } from "@t3tools/tasks-client/task/status/groups";
-import { useTaskListSettings } from "../task-list/use-settings.ts";
+import { useTaskListSettings } from "../list/use-settings.ts";
 import { useTaskPages, type TaskStatusGroupPaging } from "./use-pages.ts";
 
 const NO_KEYS: ReadonlySet<string> = new Set();

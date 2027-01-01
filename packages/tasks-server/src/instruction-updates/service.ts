@@ -27,7 +27,7 @@ import { TaskRepository } from "../persistence/task/repository/index.ts";
 import {
   TaskPromptSettingsStore,
   type InstructionsStoreError,
-} from "../persistence/task/prompt/settings-store.ts";
+} from "../persistence/task/prompt-settings.ts";
 import type { TaskRepositoryError } from "../persistence/errors.ts";
 import {
   appliedAtInstall,

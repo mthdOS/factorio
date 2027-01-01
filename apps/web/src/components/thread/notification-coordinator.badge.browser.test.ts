@@ -56,7 +56,7 @@ vi.mock(import("../../state/presentation"), async (original) => {
     },
   };
 });
-vi.mock(import("../../state/threads"), async (original) => {
+vi.mock(import("../../state/thread/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -69,7 +69,7 @@ vi.mock(import("../../state/threads"), async (original) => {
     },
   };
 });
-vi.mock(import("../../state/projects"), async (original) => {
+vi.mock(import("../../state/project/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -81,7 +81,7 @@ vi.mock(import("../../state/projects"), async (original) => {
     },
   };
 });
-vi.mock(import("../../hooks/use-settings"), async (original) => ({
+vi.mock(import("../../hooks/settings"), async (original) => ({
   ...(await original()),
   subscribeClientSettings: ((listener: () => void) => {
     state.settingsListeners.add(listener);

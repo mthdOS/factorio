@@ -1,4 +1,4 @@
-import { usageAccessReadsSentence } from "@t3tools/client/state/usage-access";
+import { usageAccessReadsSentence } from "@t3tools/client/state/usage/access";
 import {
   type ProviderInstanceConfig,
   withProviderUsageAccess,

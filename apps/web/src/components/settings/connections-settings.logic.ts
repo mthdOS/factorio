@@ -19,7 +19,7 @@ import type { ServerDirectEndpoint } from "@t3tools/contracts/server";
 import {
   getDesktopUpdateDownloadedVersion,
   resolveDesktopUpdateButtonAction,
-} from "../desktop-update.logic";
+} from "../desktop/update.logic";
 
 type WslEnableBridge = Pick<DesktopBridge, "setWslBackendEnabled" | "setWslDistro" | "setWslOnly">;
 

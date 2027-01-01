@@ -11,8 +11,8 @@ import {
   createIssuePageRereader,
   type EnvironmentIssueEntry,
   type HeldIssuePage,
-} from "@t3tools/client/issue-list";
-import { issueTrackerDetailText } from "@t3tools/client/state/issue-trackers";
+} from "@t3tools/client/issue/list";
+import { issueTrackerDetailText } from "@t3tools/client/state/issue/trackers";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
@@ -37,31 +37,28 @@ import { Chip } from "../../components/ui/chip";
 import { EmptyState } from "../../components/ui/empty-state";
 import { usePaneRole } from "../../components/ui/pane/index";
 import { RefreshControl } from "../../components/ui/refresh-control";
-import { useContentTopInset } from "../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../components/ui/bar-inset";
 import { type MessageResolver } from "../../i18n/messages";
 import { NativeScrollView } from "../../native/scroll/view-marker";
 import { useNativeColumnLayoutMetrics } from "../../native/layout/metrics";
 import { NativePrimaryColumnContext } from "../../native/v5/workspace-context";
 import { useProjects } from "../../state/entities";
-import { issueEnvironment, useIssueList } from "../../state/issues";
+import { issueEnvironment, useIssueList } from "../../state/issue/index";
 import { useDebouncedValue } from "../../state/queries";
 import { environmentPresentations } from "../../state/presentation";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { useWorkspaceState } from "../../state/workspace/index";
-import { useProjectsInSidebarOrder } from "../home/projects-in/sidebar-order";
+import { useProjectsInSidebarOrder } from "../home/project-order";
 import { ListFilterMenu } from "../layout/workspace/list/filter-menu";
-import { useSearchScrollRestoration } from "../layout/workspace/search-scroll/use-restoration";
+import { useSearchScrollRestoration } from "../layout/workspace/scroll-restoration";
 import { useSelectWorkspaceDetail } from "../layout/workspace/select-workspace/use-detail";
-import {
-  useWorkspaceTabControls,
-  useWorkspaceTabsSelector,
-} from "../layout/workspace/tabs/context";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../layout/workspace/tab/context";
 import { isSelectedIssueRow, issueParamsKey } from "./params";
 import { IssueListRow } from "./list/row";
 import type { PullRequestFilterMenu } from "../pull-requests/list/filters";
 import { issueListFiltersAtom, issueProjectFilterAtom, issueSearchQuery } from "./list/filters";
 import { issueViewMatches, type IssueSavedViewScope } from "./saved-views";
-import { SavedViewsMenu } from "../layout/workspace/saved/views-menu";
+import { SavedViewsMenu } from "../layout/workspace/saved-views";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
 
 const DEFAULT_ISSUE_LIST_INPUT = { state: "open", involvement: "all", limit: 50 } as const;

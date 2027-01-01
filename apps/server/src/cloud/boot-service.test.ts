@@ -15,12 +15,12 @@ import * as CliError from "effect/cli/CliError";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { restoreMarkerPath, serviceLauncherLockPath } from "../service-launcher.ts";
 import * as BootService from "./boot-service.ts";
 import { pinnedRuntimePaths } from "./pinned-runtime.ts";
 import { runServicePreflight } from "./service/preflight.ts";
-import { RESTORE_OOMD_WATCH_SCRIPT } from "./user/manager-oom.ts";
+import { RESTORE_OOMD_WATCH_SCRIPT } from "./manager-oom.ts";
 import {
   decodeServiceUnit,
   disabledServiceTask,

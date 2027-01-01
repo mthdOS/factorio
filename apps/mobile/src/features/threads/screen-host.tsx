@@ -9,7 +9,7 @@ import {
 import { View } from "react-native";
 
 import { BotChatScreenBody } from "../bots/chat/screen-body";
-import { SplitChatTopBar } from "../layout/workspace/split-chat/top-bar";
+import { SplitChatTopBar } from "../layout/workspace/split-bar";
 import { ThreadDetailScreen, type ThreadDetailScreenProps } from "./detail-screen";
 
 type ThreadScreenContent =

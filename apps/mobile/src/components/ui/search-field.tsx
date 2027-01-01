@@ -2,7 +2,7 @@ import { useState, type RefObject } from "react";
 import { Pressable, TextInput, type TextInputInstance, View } from "react-native";
 
 import { SymbolView } from "./app/symbol";
-import { useAndroidControlSizing } from "./android-control/use-sizing";
+import { useAndroidControlSizing } from "./android/control-sizing";
 
 export interface SearchFieldProps {
   readonly autoFocus?: boolean;

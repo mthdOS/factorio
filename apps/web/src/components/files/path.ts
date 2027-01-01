@@ -1,4 +1,4 @@
-import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project/entry-path";
 import type { ProjectEntry } from "@t3tools/contracts/project";
 import { isWindowsAbsolutePath, isHostPath } from "@t3tools/shared/path";
 

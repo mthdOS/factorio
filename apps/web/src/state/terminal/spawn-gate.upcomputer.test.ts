@@ -3,7 +3,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { TerminalSummary } from "@t3tools/contracts/terminal";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { attachedTerminalSessionAtom } from "./sessions";
 import {
   holdTerminalSpawn,

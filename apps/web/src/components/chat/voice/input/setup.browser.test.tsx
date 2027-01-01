@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
-import { __setClientSettingsForTests, getClientSettings } from "../../../../hooks/use-settings";
+import { __setClientSettingsForTests, getClientSettings } from "../../../../hooks/settings";
 import { act, render } from "../../../../../test/render";
 import { VoiceInputSetup } from "./setup";
 

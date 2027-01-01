@@ -1,7 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { View } from "react-native";
 
-import type { HardwareKeyboardCommand } from "../../features/keyboard/hardware-keyboard/commands";
+import type { HardwareKeyboardCommand } from "../../features/keyboard/hardware-commands/index";
 
 export function T3KeyboardCommands(
   props: PropsWithChildren<{

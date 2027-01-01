@@ -1,8 +1,8 @@
-import { useNativeFileDrag } from "../../../native-file/use-drag";
-import { useFileMetadata } from "../../../hooks/file/use-metadata";
-import { useAssetUrlState } from "../../../assets/urls";
-import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
-import { errorToastDescription } from "~/components/errors/details";
+import { useNativeFileDrag } from "../../../file/native-drag";
+import { useFileMetadata } from "../../../hooks/file-metadata/index";
+import { useAssetUrlState } from "../../../assets/url/index";
+import { formatFilePathForClipboard } from "@t3tools/client/media/actions";
+import { errorToastDescription } from "~/components/error/details";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
@@ -19,7 +19,7 @@ import { contextMenuSourceOf, openContextMenuFromKeyboard } from "../../../conte
 import { readLocalApi } from "../../../local/api";
 import { cn } from "../../../lib/utils";
 import { shouldOpenMarkdownFileLinkInEditor } from "../../../markdown/links";
-import type { markdownFileCopyPaths } from "../../../markdown/file/host-path";
+import type { markdownFileCopyPaths } from "../../../markdown/host-path";
 import { documentChipKindForFileName } from "../../../pierre/icons";
 import { ContextChip } from "../../context/chip/index";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
@@ -34,7 +34,7 @@ import {
 import { reportMarkdownActionFailure } from "./action-failure";
 import { WorkspaceEntryTooltip } from "../workspace/entry-icon";
 import { focusedClipboard } from "../../../thread/popout/store";
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 
 interface MarkdownFileLinkProps {
   environmentId: EnvironmentId | null;

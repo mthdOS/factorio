@@ -11,19 +11,19 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import { cursorRateModel } from "./account/usage.ts";
-import { readCursorUsageLimits } from "./usage-limits.ts";
+import { readCursorUsageLimits } from "./usage/limits.ts";
 
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
 } from "@t3tools/provider-core/server/lazy-adapter";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import type { CursorAdapterDriverEnv } from "./adapter/index.ts";
 import { CursorProviderCapabilities } from "./capabilities.ts";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { buildInitialCursorProviderSnapshot, checkCursorProviderStatus } from "./status.ts";
-import * as CursorSdkCatalog from "./cursor/sdk/catalog.ts";
+import * as CursorSdkCatalog from "./sdk/catalog.ts";
 import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import {
   defaultProviderContinuationIdentity,
@@ -43,9 +43,9 @@ import { readCursorEnabledPlugins } from "./enabled-plugins.ts";
 import { probeCursorSkills } from "./skills.ts";
 import { makeCursorAuth } from "./auth.ts";
 import * as CursorCredentialStore from "./credential-store.ts";
-import * as CursorAgentSdk from "./cursor/agent-sdk/index.ts";
-import * as CursorSdk from "./cursor/sdk/index.ts";
-import * as CursorUsageAccounts from "./cursor/usage-accounts.ts";
+import * as CursorAgentSdk from "./agent-sdk/index.ts";
+import * as CursorSdk from "./sdk/index.ts";
+import * as CursorUsageAccounts from "./usage/accounts.ts";
 
 const decodeCursorSettings = Schema.decodeSync(CursorSettings);
 const isSdkRunnerError = Schema.is(CursorAgentSdk.CursorAgentSdkRunnerError);

@@ -19,7 +19,7 @@ import * as TestConsole from "effect/testing/TestConsole";
 import * as BootService from "../cloud/boot-service.ts";
 import { doctorCommand, runDoctor } from "./doctor.ts";
 import { DatabaseMaintenance } from "../persistence/database/maintenance.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { acquireServerOwnership } from "../ownership.ts";
 import { makePersistedServerRuntimeState } from "../runtime/state.ts";
 

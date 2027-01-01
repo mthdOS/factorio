@@ -1,4 +1,4 @@
-import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@t3tools/client/text-paste";
+import { PASTED_TEXT_ATTACHMENT_THRESHOLD_BYTES } from "@t3tools/client/text/paste";
 import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@t3tools/contracts/chat-attachment";
 import { collectComposerInlineTokens } from "@t3tools/shared/composer/inline-tokens";
 import { markdownMathRanges } from "@t3tools/shared/markdown/math";
@@ -9,7 +9,7 @@ import {
   isSelfContainedToken,
 } from "../../lib/composer/context/index";
 import { DEFAULT_COMPOSER_ENTER_BEHAVIOR } from "../../lib/composer/enter-behavior";
-import { useComposerModelTokens } from "../composer-model/use-tokens";
+import { useComposerModelTokens } from "../composer/model-tokens";
 import { requireNativeView } from "expo";
 import { useMessages } from "gt-react-native";
 import { TextInputWrapper } from "expo-paste-input";
@@ -26,15 +26,11 @@ import {
   contextRecordFileName,
 } from "../../lib/composer/chip-presentation";
 import { useFormattingLocale } from "../../i18n/formatting-locale";
-import {
-  contextChipIconUri,
-  modelChipIcon,
-  modelChipIconUri,
-} from "../../lib/context/chip/icon-source";
+import { contextChipIconUri, modelChipIcon, modelChipIconUri } from "../../lib/context/chip/source";
 import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
 import { useNativePaste } from "../../lib/native/use-paste";
 import { useAppearancePreferences } from "../../features/settings/appearance/preferences-provider";
-import { useUniwindTheme } from "../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../lib/uniwind-theme";
 import { createNativeComposerTheme } from "../../lib/native/composer-theme";
 import {
   acknowledgeComposerNativeEvent,

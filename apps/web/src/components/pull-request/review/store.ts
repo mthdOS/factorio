@@ -6,7 +6,7 @@ import * as Schema from "effect/Schema";
 import { create } from "zustand";
 import { persist, type PersistStorage } from "zustand/middleware";
 
-import { subscribeLocalStorageKey } from "../../../hooks/local/use-storage";
+import { subscribeLocalStorageKey } from "../../../hooks/local-storage";
 import { resolveStorage } from "../../../lib/storage";
 import { randomUUID } from "../../../lib/utils";
 

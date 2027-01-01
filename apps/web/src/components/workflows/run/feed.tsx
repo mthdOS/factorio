@@ -48,7 +48,7 @@ import {
 } from "react";
 
 import { requestConfirmDialog } from "../../../confirm-dialog";
-import { useNowMinute } from "../../../hooks/now/use-minute";
+import { useNowMinute } from "../../../hooks/now/minute";
 import { useOwnerWindow } from "../../../lib/owner-window";
 import { cn } from "../../../lib/utils";
 import { visibleClock } from "../../../lib/visible/clock";
@@ -61,7 +61,7 @@ import { useEnvironmentSessionId } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { textDirection } from "../../../text/direction";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
-import ChatMarkdown from "../../chat/markdown";
+import ChatMarkdown from "../../chat/markdown/index";
 import { ProviderInstanceIcon } from "../../chat/provider/instance-icon";
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input/index";
@@ -94,7 +94,7 @@ import {
 } from "@t3tools/client/workflows";
 import type { WorkflowPaneTab } from "../pane.logic";
 import { WorkflowReferenceChip } from "../references";
-import { useWorkflowThreadOpen } from "../workflow-thread/use-open";
+import { useWorkflowThreadOpen } from "../thread/use-open";
 
 /** An agent's thread, as a step names it: the linked environment it is in, or null for this one. */
 export interface WorkflowThreadTarget {

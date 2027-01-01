@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useGT, useMessages } from "gt-react";
 
 import { composerArtifactDragProps } from "../../../../../apps/web/src/components/chat/composer/task-drag.ts";
-import { usePrimaryEnvironmentId } from "../../../../../apps/web/src/state/environments.ts";
+import { usePrimaryEnvironmentId } from "../../../../../apps/web/src/state/environment/index.ts";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { FLOATING_ACTIONS_CLEARANCE_CLASS, FloatingActions } from "../../ui/floating-actions.tsx";
 import { ProjectIconCell, ProjectIconHeader } from "../../ui/project/icon-cell.tsx";

@@ -5,7 +5,7 @@ import {
   WorkspaceBreadcrumbItem,
   WorkspaceBreadcrumbSeparator,
 } from "../workspace/breadcrumb";
-import { SETTINGS_SECTION_LABELS } from "./search";
+import { SETTINGS_SECTION_LABELS } from "./search/index";
 
 const SETTINGS_LABEL = msg("Settings");
 

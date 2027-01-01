@@ -28,7 +28,7 @@ import {
   type ServiceUpdateRecord,
 } from "../service/protocol.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ExternalLauncher from "../../process/external-launcher.ts";
 import { CLOUD_CLI_DESIRED_LINK_SECRET } from "../cli/state.ts";
 import * as CliTokenManager from "../cli/token-manager.ts";

@@ -3,10 +3,10 @@ import type { ServerConfig, ServerSelfUpdateOutcome } from "@t3tools/contracts/s
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { serverEnvironment } from "~/state/server/index";
 import { toastManager } from "../../../ui/toast/index";
-import type { ServerUpdateOutcome, ServerUpdateTarget } from "../../../server/update-action";
+import type { ServerUpdateOutcome, ServerUpdateTarget } from "../../../update-action";
 import type { UpdateEverythingRun } from "./index.logic";
 import {
   retryFailedUpdateRunServers,

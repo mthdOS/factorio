@@ -1,7 +1,7 @@
 import { createPreviewTunnelUrlReader } from "@t3tools/client/state/preview/tunnel";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { environmentSession } from "../session";
 
 /** The environment's tunnel WebSocket URL with a live media ticket, or null when unreachable. */

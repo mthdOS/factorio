@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import { useNavigate } from "@tanstack/react-router";
 import { T } from "gt-react";
 
@@ -9,12 +9,9 @@ import { Button } from "../components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../components/ui/empty";
 import { SidebarInset } from "../components/ui/sidebar/index";
 import { isElectron } from "../env";
-import { useSidebarComputerSelection } from "../sidebar-computers/selection";
-import { computerShortcutLabel } from "../sidebar-computers/index.logic";
-import {
-  useSidebarComputers,
-  type SidebarComputer,
-} from "../sidebar-computers/sidebar/use-computers";
+import { useSidebarComputerSelection } from "../sidebar/computers/selection";
+import { computerShortcutLabel } from "../sidebar/computers/index.logic";
+import { useSidebarComputers, type SidebarComputer } from "../sidebar/computers/use-computers";
 import { serverEnvironment } from "../state/server/index";
 import { AboutCard, AboutLine, ProvidersCard, SimulatorsCard } from "./computer/facts";
 import { ComputerHero } from "./computer/hero";

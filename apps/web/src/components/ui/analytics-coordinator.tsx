@@ -2,9 +2,9 @@ import type { AppView } from "@t3tools/contracts/server";
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useRef } from "react";
 
-import { useAppErrorTelemetrySender } from "../../hooks/app-error/telemetry/use-sender";
-import { useRecordClientEvent } from "../../hooks/record-client/use-event";
-import { useConnectedEnvironmentIds, usePrimaryEnvironmentId } from "../../state/environments";
+import { useAppErrorTelemetrySender } from "../../hooks/error-telemetry";
+import { useRecordClientEvent } from "../../hooks/client-event";
+import { useConnectedEnvironmentIds, usePrimaryEnvironmentId } from "../../state/environment/index";
 import {
   appViewForPathname,
   installUiClickTracking,

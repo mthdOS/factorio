@@ -15,7 +15,7 @@ import {
   resetPreviewStateForTests,
   setActivePreviewTab,
 } from "./state-store";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 
 const environmentId = "env-1" as EnvironmentId;
 const ref = scopeThreadRef(environmentId, ThreadId.make("thread-1"));

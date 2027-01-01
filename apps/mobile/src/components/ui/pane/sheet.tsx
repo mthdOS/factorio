@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { FormSheet } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 
-import { BottomSheetContext } from "../bottom/sheet-context";
+import { BottomSheetContext } from "../sheet/bottom-context";
 import type { PaneSheetProps } from "./sheet.types";
 export type { PaneSheetProps } from "./sheet.types";
 

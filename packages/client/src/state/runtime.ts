@@ -18,7 +18,7 @@ import {
   EnvironmentId,
   type EnvironmentId as EnvironmentIdType,
 } from "@t3tools/contracts/base-schemas";
-import type { ClientGuardedRpcTag } from "@t3tools/contracts/client/rpc-permissions";
+import type { ClientGuardedRpcTag } from "@t3tools/contracts/rpc/permissions";
 import { OrchestrationV2DispatchCommandError } from "@t3tools/contracts/orchestration/v2";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";

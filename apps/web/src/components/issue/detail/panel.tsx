@@ -1,6 +1,6 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { issueEventSentence, issueWriteAccess } from "@t3tools/client/issue-presentation";
-import { createIssueCommentPager } from "@t3tools/client/state/issues";
+import { issueEventSentence, issueWriteAccess } from "@t3tools/client/issue/presentation";
+import { createIssueCommentPager } from "@t3tools/client/state/issue";
 import { workflowRunsAboutIssue } from "@t3tools/client/workflows";
 import {
   issueAssigneeHeld,
@@ -12,8 +12,8 @@ import {
   issueWriteAfterPicks,
   matchingIssueLabels,
   noIssuePicks,
-} from "@t3tools/client/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client/pull-request-selection";
+} from "@t3tools/client/issue/selection";
+import { isSelected, toggleSelection } from "@t3tools/client/pull-request/selection";
 import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -47,7 +47,7 @@ import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { preloadPullRequestDetailPanel } from "~/components/chat/right-panel/surface/preload";
 import { useFormattingLocale } from "~/i18n/provider";
 
-import { issueEnvironment, refreshIssueLists } from "~/state/issues";
+import { issueEnvironment, refreshIssueLists } from "~/state/issue/index";
 import { useProjects } from "~/state/entities";
 import { useEnvironmentQuery } from "~/state/query";
 import { useDebouncedValue } from "~/state/queries";
@@ -64,7 +64,7 @@ import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
 import { LRUCache } from "~/lib/lru-cache";
 import { PullRequestMetaRow, PullRequestSection } from "../../pull-request/summary/tab";
-import { holdScrollTop } from "../../pull-request/hold-linked/node/in-view";
+import { holdScrollTop } from "../../pull-request/hold-node";
 import { toastManager } from "../../ui/toast/index";
 import { PullRequestCandidatePicker } from "../../pull-request/candidate-picker";
 import { PullRequestCommentBody } from "../../pull-request/comment/body";
@@ -87,7 +87,7 @@ import {
 import { IssueCommentComposer } from "../comment-composer";
 import { IssueDetailGhost } from "./ghost";
 import { IssueThreadLinks } from "../thread-links";
-import { WorkflowRunsAbout } from "../../workflows/runs-about";
+import { WorkflowRunsAbout } from "../../workflows/run/about";
 import { ReactionBar } from "../../pull-request/reactions";
 import { PullRequestsUnavailableState } from "../../pull-request/unavailable-state";
 import { IssueGlyph, issueTrackerPresentation, issueStatePresentation } from "../presentation";

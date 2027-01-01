@@ -34,7 +34,7 @@ import {
 import {
   httpRouteContributionsLayer,
   type AnyHttpRouteContribution,
-} from "./http/route-contribution.ts";
+} from "./route-contribution.ts";
 import {
   createRpcContributionPlan,
   type AnyNamespacedRpcContribution,

@@ -3,7 +3,7 @@ import type { RepositoryIdentity } from "@t3tools/contracts/environment";
 import type { PullRequestRef } from "@t3tools/contracts/pull-request";
 import type { ThreadPullRequestKey } from "@t3tools/contracts/thread/pull-request";
 import { sourceControlDefinitions } from "../source-control/definitions.ts";
-import { normalizeThreadPullRequestKey } from "../source-control/thread/pull-requests.ts";
+import { normalizeThreadPullRequestKey } from "../source-control/thread-requests.ts";
 
 const canonicalKey = (key: string) =>
   sourceControlDefinitions.canonicalRepositoryKey(key.toLowerCase());

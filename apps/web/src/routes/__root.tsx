@@ -1,5 +1,5 @@
-import { useBroadcastMode } from "~/hooks/broadcast/use-mode";
-import { reportClientError } from "~/lib/client/error-reporting";
+import { useBroadcastMode } from "~/hooks/broadcast-mode";
+import { reportClientError } from "~/lib/error-reporting";
 import type { ServerLifecycleWelcomePayload } from "@t3tools/contracts/server";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client/environment";
 import {
@@ -19,66 +19,66 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { APP_DISPLAY_NAME, APP_VERSION } from "../branding";
 import { AppSidebarLayout } from "../components/app/sidebar-layout";
 import { CommandPalette } from "../components/command/palette/index";
-import { CustomSnoozeDialogHost, UseInAnotherAppDialogHost } from "../components/lazy/root-dialogs";
-import { AddProjectToMachineDialogHost } from "../components/add-project/to/machine-dialog";
+import { CustomSnoozeDialogHost, UseInAnotherAppDialogHost } from "../components/root-dialogs";
+import { AddProjectToMachineDialogHost } from "../components/project/machine-dialog";
 import { ThreadHandoffDialogHost } from "../components/chat/thread/handoff/dialog";
 import { ThreadGroupDialogHost } from "../components/thread/group/dialog";
 import { ThreadPopoutHost } from "../components/thread/popout/host";
 import { GuestShareDialogHost } from "../components/chat/guest/share/controls";
 import { ThreadWorkspaceDialogHost } from "../components/chat/thread/workspace/dialog";
-import { ConfirmDialogHost } from "../components/confirm/dialog-host";
-import { WorktreeLayoutApprovalDialogHost } from "../components/worktree/layout-approval/dialog-host";
-import { DevReplayHost } from "../components/dev/replay-host";
-import { FirstRunGate } from "../components/onboarding/first/run-gate";
+import { ConfirmDialogHost } from "../components/confirm-dialog";
+import { WorktreeLayoutApprovalDialogHost } from "../components/worktree/approval-dialog";
+import { DevReplayHost } from "../components/replay-host";
+import { FirstRunGate } from "../components/onboarding/first-run";
 import { BootSplash } from "../components/boot-splash";
 import { ConnectOnboardingDialog } from "../components/cloud/connect/onboarding-dialog";
-import { ConnectSignIn } from "../connect-sign-in/index";
-import { RelayClientInstallDialog } from "../components/cloud/relay-client/install-dialog";
-import { SshPasswordPromptDialog } from "../components/desktop/ssh-password/prompt-dialog";
+import { ConnectSignIn } from "../sign-in/connect/index";
+import { RelayClientInstallDialog } from "../components/cloud/install-dialog";
+import { SshPasswordPromptDialog } from "../components/desktop/ssh-password";
 import { SnapShotCoordinator } from "../components/desktop/snapshot/coordinator";
-import { DesktopAppActivationCoordinator } from "../components/desktop/app/activation-coordinator";
+import { DesktopAppActivationCoordinator } from "../components/desktop/app-activation";
 import { DesktopWebLinkCoordinator } from "../components/desktop/link-coordinator";
-import { RunningThreadKeepAlive } from "../components/desktop/running-thread/keep-alive";
+import { RunningThreadKeepAlive } from "../components/desktop/keep-alive";
 import { ComposerAnalyticsCoordinator } from "../components/composer/analytics-coordinator";
 import { UiAnalyticsCoordinator } from "../components/ui/analytics-coordinator";
 import { ProductCoordinators } from "../product/slots";
 import { productSurface } from "../product/flags";
-import { ReopenClosedViewShortcut } from "../components/reopen-closed/view-shortcut";
-import { isShellLessPage } from "../components/sidebar/main/app-location";
-import { ProjectCloneToastCoordinator } from "../components/project/clone/toast-coordinator";
+import { ReopenClosedViewShortcut } from "../components/reopen-shortcut";
+import { isShellLessPage } from "../components/sidebar/app-location";
+import { ProjectCloneToastCoordinator } from "../components/project/clone-toast";
 import { DesktopHostRequestNotice } from "../components/cloud/host-requests";
-import { ConnectDeviceApprovalCoordinator } from "../components/connect-device/approval-coordinator";
+import { ConnectDeviceApprovalCoordinator } from "../components/connect-approval";
 import { ChatGptWelcomeCoordinator } from "../components/settings/chatgpt/welcome-coordinator";
 import { ThemeEditorHost } from "../components/settings/theme/editor/host";
 import { appErrorReporter } from "../error-telemetry";
-import { useAppErrorTelemetrySender } from "../hooks/app-error/telemetry/use-sender";
-import { useCopyToClipboard } from "../hooks/copy-to/use-clipboard";
-import { useShownPathname } from "../hooks/shown/use-pathname";
+import { useAppErrorTelemetrySender } from "../hooks/error-telemetry";
+import { useCopyToClipboard } from "../hooks/clipboard";
+import { useShownPathname } from "../hooks/shown-pathname";
 import { Button } from "../components/ui/button";
 import { StandalonePage, StandalonePageHeader } from "../components/ui/standalone-page";
 import { SharedTooltipProvider } from "../components/ui/shared-tooltip";
 import { AnchoredToastProvider, ToastProvider } from "../components/ui/toast/index";
 import { isElectron } from "../env";
-import { useClientSettings } from "../hooks/use-settings";
+import { useClientSettings } from "../hooks/settings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKeyFromPath,
   selectProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
+} from "@t3tools/client/state/project/grouping";
 import { useUiStateStore } from "../ui/state-store";
 import { configureClientTracing } from "../observability/client/tracing";
-import { resolveInitialServerAuthGateState } from "../environments/primary";
+import { resolveInitialServerAuthGateState } from "../environments";
 import { GUEST_PAGE_PATH } from "../guest-page";
 import { hasHostedPairingRequest, isHostedStaticApp } from "../hosted-pairing";
-import { useHostedPromptLinkLanding } from "../components/prompt-links/hosted-prompt/link-landing";
+import { useHostedPromptLinkLanding } from "../components/prompt-links/hosted-landing";
 import { isLocalEnvironmentDisabled } from "../local/environment";
 import { useAtomValue } from "@effect/atom-react";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { primaryServerConfigAtom, primaryServerWelcomeAtom } from "../state/server/index";
 import { readProject } from "../state/entities";
 
 import { getDesktopSnapShotBridge } from "../lib/desktop/snapshot";
-import { isChunkLoadError } from "../lib/chunk/reload-guard";
+import { isChunkLoadError } from "../lib/chunk-reload";
 import { shouldResumeSnapShotSetupOnStartup } from "../lib/snapshot/setup-resume";
 
 // Confirming a hosted pairing link strips its token from the URL, which reloads the routes; the

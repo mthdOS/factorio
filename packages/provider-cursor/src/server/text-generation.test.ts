@@ -12,7 +12,7 @@ import { createModelSelection } from "@t3tools/shared/model";
 import { beforeEach, vi } from "vite-plus/test";
 
 import { makeCursorTextGeneration } from "./text-generation.ts";
-import * as CursorSdk from "./cursor/sdk/index.ts";
+import * as CursorSdk from "./sdk/index.ts";
 
 const cursorSdkMock = vi.hoisted(() => ({
   create: vi.fn<(options: unknown) => Promise<unknown>>(),
@@ -29,7 +29,7 @@ const cursorSdkMock = vi.hoisted(() => ({
   })),
 }));
 
-vi.mock("./sdk/index.ts", () => ({
+vi.mock("./sdk/loader.ts", () => ({
   loadCursorSdk: () => ({
     Agent: { create: cursorSdkMock.create },
     createAgentPlatform: vi.fn(),

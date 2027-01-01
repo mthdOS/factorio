@@ -3,7 +3,7 @@ import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { PullRequestMergeMethod } from "@t3tools/contracts/pull-request";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@t3tools/client/state/projects";
+import { normalizeProjectPathForComparison } from "@t3tools/client/state/project";
 
 export const PERSISTED_STATE_KEY = "t3code:ui-state:v1";
 const TAB_PROJECT_SCOPE_KEY = "t3code:sidebar-project-scope:v1";

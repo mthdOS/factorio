@@ -15,7 +15,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 import { render } from "../../../test/render";
 
-import type { PreviewableServer } from "./discovered-local/use-servers";
+import type { PreviewableServer } from "./local-server/use-discovered";
 
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(async (_tabId: string, _url: string): Promise<void> => undefined),
@@ -169,7 +169,7 @@ vi.mock(import("~/connection/catalog"), async (original) => {
     },
   };
 });
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironmentHttpBaseUrl: () => "http://172.25.85.75:3773",
   usePrimaryEnvironmentId: () => null,
@@ -180,17 +180,17 @@ vi.mock(import("~/browser/recording/index"), async (original) => ({
   useActiveBrowserRecordingTabIds: () => mocks.recordingTabIds,
   stopBrowserRecording: mocks.stopBrowserRecording,
 }));
-vi.mock(import("./discovered-local/use-servers"), async (original) => ({
+vi.mock(import("./local-server/use-discovered"), async (original) => ({
   ...(await original()),
   useDiscoveredLocalServers: () => mocks.servers,
 }));
-vi.mock(import("./preview/use-session"), async (original) => ({
+vi.mock(import("./use-session"), async (original) => ({
   ...(await original()),
   usePreviewSession: () => {},
 }));
 
 // Capture toasts belong to the capture's thread and only render while it is open.
-vi.mock(import("~/hooks/thread-route/use-target"), async (original) => ({
+vi.mock(import("~/hooks/thread/route-target"), async (original) => ({
   ...(await original()),
   useThreadRouteTarget: () => ({
     kind: "server" as const,
@@ -215,7 +215,7 @@ vi.mock(import("~/browser/server/surface"), async (original) => ({
 import { useComposerDraftStore } from "~/composer/draft-store";
 import { useBrowserPointerStore } from "~/browser/pointer-store";
 import { previewRuntimeTabId } from "~/browser/preview/runtime/tab-id";
-import { usePreviewMiniPlayerStore } from "~/preview/mini/player-store";
+import { usePreviewMiniPlayerStore } from "~/preview/mini-player";
 import { PreviewView } from "./view";
 import { ToastProvider } from "~/components/ui/toast/index";
 import { ComposerHandleContext } from "~/composer/handle-context";

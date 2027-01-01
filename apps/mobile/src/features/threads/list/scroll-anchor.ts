@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { ThreadListRowItem } from "./index";
-import type { ThreadListShelfSpacerItem } from "./shelf-anchor";
+import type { ThreadListShelfSpacerItem } from "./shelf/anchor";
 import type { SidebarGroupHeaderItem } from "../../home/sidebar/list-items";
 
 type ScrollAnchorItem =

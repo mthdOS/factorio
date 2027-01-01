@@ -30,9 +30,9 @@ import {
   type McpProviderSessionTools,
 } from "@t3tools/provider-core/server/mcp/session";
 import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import { toolOutputImages } from "@t3tools/shared/tool/output";
 import * as Digest from "effect/crypto/Digest";
@@ -62,8 +62,8 @@ import {
   openCodePermissionRules,
   OPENCODE_PROVIDER,
 } from "./adapter.ts";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import * as OpenCodeServerLedger from "./opencode/ledger.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCodeServerLedger from "./ledger.ts";
 
 const encodeJson = Schema.encodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const decodeSettings = Schema.decodeEffect(OpenCodeSettings);

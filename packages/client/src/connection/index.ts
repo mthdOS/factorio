@@ -4,8 +4,8 @@ export * as Connectivity from "./connectivity.ts";
 export * as CredentialStore from "./credential-store.ts";
 export { type ConnectionDriverProgress, type EnvironmentConnectionLease } from "./driver.ts";
 export * from "./errors.ts";
-export * from "./pull-request/routing-permissions.ts";
-export * from "./host-freeze.ts";
+export * from "./pr-routing.ts";
+export * from "./host/freeze.ts";
 export * as Connection from "./layer.ts";
 export * from "./model.ts";
 export * as ConnectionOnboarding from "./onboarding.ts";
@@ -21,4 +21,4 @@ export * as Wakeups from "./wakeups.ts";
 
 export { orchestrationProtocolCompatibilityError } from "./compatibility.ts";
 // Flat so consumers' inferred command types can name it.
-export { OutdatedHostUpdateError } from "./outdated/host-update.ts";
+export { OutdatedHostUpdateError } from "./host/update.ts";

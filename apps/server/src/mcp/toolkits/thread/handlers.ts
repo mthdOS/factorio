@@ -17,7 +17,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { modelSelectionCommandType } from "@t3tools/shared/model";
-import { topOfPinnedRunOrderKey } from "@t3tools/shared/pin/order-key";
+import { topOfPinnedRunOrderKey } from "@t3tools/shared/pin-order";
 
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
@@ -28,14 +28,14 @@ import {
   readThread,
   unavailable,
 } from "../../thread/access.ts";
-import { providerOptionDescriptors, refuseAgentModePick } from "../../delegated/task-modes.ts";
-import { firstLineTitle } from "../../first/line-title.ts";
+import { providerOptionDescriptors, refuseAgentModePick } from "../../task-modes.ts";
+import { firstLineTitle } from "../../line-title.ts";
 import * as ProviderRegistry from "../../../provider/registry.ts";
 import type * as ThreadManagement from "../../../orchestration-v2/thread/management-service.ts";
 import * as ThreadMessageIntake from "../../../orchestration-v2/thread/message-intake.ts";
 import * as ThreadSearch from "../../../orchestration-v2/thread/search.ts";
 import * as ScheduledTasks from "../../../scheduled-tasks/service.ts";
-import { queuedRunsInDeliveryOrder } from "../../../orchestration-v2/queued/run-order.ts";
+import { queuedRunsInDeliveryOrder } from "../../../orchestration-v2/run/queued-order.ts";
 import { rejectionText } from "../../../orchestration-v2/run/output.ts";
 import { ThreadToolkit } from "./tools.ts";
 

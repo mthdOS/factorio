@@ -12,8 +12,8 @@ import { VideoThumbnailImage } from "../video/thumbnail-image";
 import { useMediaActions } from "../../state/media-actions";
 import { fitVideoFrame } from "../../lib/video/frame-fit";
 import { loadVideoThumbnail } from "../../lib/video/thumbnails";
-import { type MediaActionsSource } from "../../lib/media-actions/source";
-import { useMediaVideoPlayback } from "../../lib/media-video/use-playback";
+import { type MediaActionsSource } from "../../lib/media/actions/source";
+import { useMediaVideoPlayback } from "../../lib/video/use-playback";
 import { MediaActionsMenu } from "./actions-menu";
 import { createAudioPlaybackSession } from "../../lib/audio-session";
 

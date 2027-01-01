@@ -16,7 +16,7 @@ import {
   resultToolkitRegistration,
   ThreadManagementService,
 } from "../../../../apps/server/src/extension-api.ts";
-import { toolFailureCode } from "../mcp/tool/failure-code.ts";
+import { toolFailureCode } from "../mcp/failure-code.ts";
 import { agentRunModes, broaderRunMode } from "../agents/run/modes.ts";
 import { BotService } from "./service.ts";
 import { BotToolkit } from "./tool-definitions.ts";

@@ -35,7 +35,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import { T3_CODE_BROWSER_TOOL_INSTRUCTIONS } from "@t3tools/provider-core/server/orchestration-instructions";
@@ -75,19 +75,19 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "../sdk.ts";
-import type * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import type * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
 } from "@t3tools/provider-core/server/attachment-prompt";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
 } from "@t3tools/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   makeNativeProviderFailure,
   makeProviderCrashFailure,

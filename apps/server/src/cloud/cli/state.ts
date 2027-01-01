@@ -64,7 +64,7 @@ export const dropRevokedCloudLink = Effect.gen(function* () {
     [
       secrets.remove(CLOUD_LINKED_USER_ID),
       secrets.remove(RELAY_ENVIRONMENT_CREDENTIAL_SECRET),
-      // Pin before manifest: verification reads them in the other order (CloudMintKeys.ts).
+      // Pin before manifest: verification reads them in the other order (cloud/mint-keys.ts).
       secrets
         .remove(CLOUD_MINT_PUBLIC_KEY)
         .pipe(Effect.andThen(secrets.remove(CLOUD_MINT_KEY_MANIFEST))),
@@ -88,7 +88,7 @@ export const clearPersistedCloudLink = Effect.gen(function* () {
       secrets.remove(RELAY_URL_SECRET),
       secrets.remove(RELAY_ISSUER_SECRET),
       secrets.remove(RELAY_ENVIRONMENT_CREDENTIAL_SECRET),
-      // Pin before manifest: verification reads them in the other order (CloudMintKeys.ts).
+      // Pin before manifest: verification reads them in the other order (cloud/mint-keys.ts).
       secrets
         .remove(CLOUD_MINT_PUBLIC_KEY)
         .pipe(Effect.andThen(secrets.remove(CLOUD_MINT_KEY_MANIFEST))),

@@ -1,7 +1,7 @@
 import {
   ActiveNewTaskContext,
   ActiveNewTaskEnvironmentContext,
-} from "../../../../state/active/new-task";
+} from "../../../../state/new/active-task";
 import { orderPinnedEnvironmentsFirst } from "@t3tools/client/state/presentation";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { mSource, msg, useMessages } from "gt-react-native";
@@ -34,7 +34,7 @@ import * as Function from "effect/Function";
 
 import { useProjects, useServerConfigs, useThreadShells } from "../../../../state/entities";
 import type { TurnCommandMetadata } from "../../../../lib/command-metadata";
-import type { DraftComposerAttachment } from "../../../../lib/composer/images";
+import type { DraftComposerAttachment } from "../../../../lib/composer/image/index";
 import type { ModelOption, ProviderGroup } from "../../../../lib/model-options";
 import {
   buildModelOptions,
@@ -46,8 +46,8 @@ import {
 } from "../../../../lib/model-options";
 import { scopedProjectKey } from "../../../../lib/scoped-entities";
 import { useAtomValue } from "@effect/atom-react";
-import { appAtomRegistry } from "../../../../state/atom-registry";
-import { projectEnvironment } from "../../../../state/projects";
+import { appAtomRegistry } from "../../../../state/atom/registry";
+import { projectEnvironment } from "../../../../state/project/index";
 import { useLinkedEnvironments } from "../../../../state/peer/links";
 import { useEnvironmentQuery } from "../../../../state/query/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
@@ -72,15 +72,15 @@ import {
 import {
   rememberModelOptions,
   withRememberedModelOptions,
-} from "../../../../state/model-option/use-memory";
+} from "../../../../state/model/option-memory";
 import { useBranches, usePaginatedBranches } from "../../../../state/queries";
-import { vcsEnvironment } from "../../../../state/vcs";
+import { vcsEnvironment } from "../../../../state/vcs/index";
 import { type QueuedThreadMessage } from "../../../../state/thread/outbox/index";
 import {
   setPendingConnectionError,
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
-} from "../../../../state/remote-environment/use-registry";
+} from "../../../../state/remote/use-registry";
 import { availableScratchWorkspaceRoot } from "@t3tools/client/operations/projects";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { EnvironmentProject } from "@t3tools/client/state/shell";
@@ -100,8 +100,8 @@ import {
   isSameRepository,
   resolveEnvironmentProjectMatch,
   workspaceFolderName,
-} from "../project-selection";
-import { useNewTaskProjectDefaults } from "../project/use-defaults";
+} from "../project/selection";
+import { useNewTaskProjectDefaults } from "../project/defaults";
 import { resolveNewThreadRuntimeMode } from "../../settings/options";
 import { resolveProjectThreadCreationBranch } from "../../project/creation-validation";
 import {
@@ -113,14 +113,14 @@ import {
   type RouteDraftResolution,
   updateNewTaskFlowState,
 } from "./state";
-import { usePrepareTriage } from "../../../triage/prepare/use-triage";
-import { useEnvironmentProjectsLoading } from "../../environment-projects/use-loading";
-import { useWorktreeRepositoryChoices } from "../../../../state/worktree-repository/use-choices";
+import { usePrepareTriage } from "../../../triage/use-prepare";
+import { useEnvironmentProjectsLoading } from "../../project/use-loading";
+import { useWorktreeRepositoryChoices } from "../../../../state/repository-choices";
 import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
   type WorktreeRepositorySelection,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 
 type WorkspaceMode = "local" | "worktree";
 

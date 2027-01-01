@@ -5,7 +5,7 @@ import { useMessages } from "gt-react";
 import { useContext } from "react";
 
 import { agentSessionScan } from "../../state/agent-sessions";
-import { environmentAtomList, environmentIdsKey } from "../../state/environment/atom-list";
+import { environmentAtomList, environmentIdsKey } from "../../state/environment/atoms";
 import { formatEnvironmentQueryError } from "../../state/query";
 
 const scanAtom = (environmentId: EnvironmentId) => agentSessionScan({ environmentId, input: {} });

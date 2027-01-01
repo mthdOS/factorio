@@ -6,7 +6,7 @@ import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import * as MobilePreferences from "../persistence/preferences";
 import * as Runtime from "../lib/runtime";
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 
 interface OptimisticPreferences {
   readonly values: Partial<MobilePreferences.Preferences>;

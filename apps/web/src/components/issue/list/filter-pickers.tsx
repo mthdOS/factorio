@@ -1,5 +1,5 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
-import type { IssueCandidatesTarget } from "@t3tools/client/state/issues";
+import type { IssueCandidatesTarget } from "@t3tools/client/state/issue";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import {
   ISSUE_CANDIDATES_QUERY_MAX_LENGTH,
@@ -25,7 +25,7 @@ import {
   MenuSubTrigger,
   MenuTrigger,
 } from "~/components/ui/menu";
-import { useIssueFilterCandidates } from "~/state/issues";
+import { useIssueFilterCandidates } from "~/state/issue/index";
 import { useDebouncedValue } from "~/state/queries";
 import { textDirection } from "~/text/direction";
 

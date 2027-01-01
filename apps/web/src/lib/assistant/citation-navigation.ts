@@ -32,7 +32,7 @@ import {
   revealThreadPopout,
   showThreadPopoutCitation,
 } from "../../thread/popout/store";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import { randomUUID } from "../utils";
 
 declare module "@tanstack/react-router" {

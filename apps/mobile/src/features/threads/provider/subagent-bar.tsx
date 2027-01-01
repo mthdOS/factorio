@@ -1,7 +1,7 @@
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client/state/thread-execution";
+} from "@t3tools/client/state/thread/execution";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestration/v2";
 import { useGT, useMessages } from "gt-react-native";
@@ -11,9 +11,9 @@ import { View } from "react-native";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { ProviderIcon } from "../../../components/provider-icon";
 import { Button } from "../../../components/ui/button";
-import { NativeChildWorkSheet } from "../native-child/work-sheet";
-import { ReadOnlyComposerBar } from "../read-only/composer-bar";
-import { useVisibleSecondClock } from "../visible-second/use-clock";
+import { NativeChildWorkSheet } from "../native-work";
+import { ReadOnlyComposerBar } from "../composer/readonly-bar";
+import { useVisibleSecondClock } from "../visible-clock";
 
 export function ProviderSubagentBar(props: {
   readonly provider: { readonly driver: string; readonly iconUrl?: string | undefined } | null;

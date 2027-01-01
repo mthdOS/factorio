@@ -10,7 +10,7 @@ import {
   hostPressureTitle,
   macOSMemoryMessage,
   shownHostPressureKinds,
-} from "@t3tools/client/host-pressure-dismissals";
+} from "@t3tools/client/host/pressure-dismissals";
 import { hostReportsMoveBlockers, threadCanMoveNow } from "@t3tools/client/state/peer/links";
 import { isAtomCommandInterrupted } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, RunId } from "@t3tools/contracts/base-schemas";

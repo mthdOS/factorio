@@ -13,8 +13,8 @@ import {
   relayEnvironmentLinks,
   relayManagedEndpointAllocations,
   relayManagedTunnelLimits,
-} from "../../../persistence/schema.ts";
-import * as T3ChatAccounts from "../../../t3chat/t3/chat-accounts.ts";
+} from "../../../schema.ts";
+import * as T3ChatAccounts from "../../../t3chat-accounts.ts";
 
 // Reserve-to-tunnel takes two Cloudflare calls capped at 8 seconds each; a reservation older than this was abandoned.
 const MANAGED_TUNNEL_PENDING_WINDOW_MINUTES = 15;

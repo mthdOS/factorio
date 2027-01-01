@@ -1,13 +1,13 @@
 /* oxlint-disable react/no-array-index-key -- Notebook cells and outputs retain their saved source order. */
 import { EXTENSION_TO_FILE_FORMAT } from "@pierre/diffs";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import ChatMarkdown from "~/components/chat/markdown";
-import type { MarkdownExtensions } from "~/markdown/words-hast";
+import ChatMarkdown from "~/components/chat/markdown/index";
+import type { MarkdownExtensions } from "~/markdown/words/hast";
 import { Button } from "~/components/ui/button";
-import ReadOnlySourcePreview from "./read/only/source-preview";
+import ReadOnlySourcePreview from "./source/preview";
 import DocumentPages from "./document/pages";
 import { FileSurfaceNotice, selectRenderedContentOnSelectAll } from "./surface-chrome";
 import type { OfficeWorkerResult } from "./office/preview/protocol";

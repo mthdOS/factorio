@@ -1,12 +1,12 @@
-import type { BotCharacterState } from "../../../../apps/web/src/components/bot-character-configurable/catalog.ts";
+import type { BotCharacterState } from "../../../../apps/web/src/components/bot-character/catalog.ts";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
-import { hasUnseenCompletion, resolveThreadListStatus } from "@t3tools/client/state/thread-status";
-import { resolveSidebarV2TopStatus } from "../../../../apps/web/src/sidebar-thread-row/top-status.ts";
+import { hasUnseenCompletion, resolveThreadListStatus } from "@t3tools/client/state/thread/status";
+import { resolveSidebarV2TopStatus } from "../../../../apps/web/src/sidebar/thread-row/top-status.ts";
 import {
   THREAD_STATUS_LABELS,
   type ThreadStatusLabelEntry,
   type ThreadStatusLabelKind,
-} from "../../../../apps/web/src/sidebar-thread-row/thread/status-label.tsx";
+} from "../../../../apps/web/src/sidebar/thread-row/status-label.tsx";
 import {
   botTaskRunRequest,
   botTaskRunRequestStatus as sharedBotTaskRunRequestStatus,

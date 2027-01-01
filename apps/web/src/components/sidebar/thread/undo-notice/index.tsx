@@ -7,7 +7,7 @@ import {
   threadUndoLabel,
   undoLatestThreadAction,
   useThreadUndoNotice,
-} from "../../../../hooks/show-thread/undo-notice";
+} from "../../../../hooks/thread/undo/notice";
 import { cn } from "../../../../lib/utils";
 import { primaryServerKeybindingsAtom } from "../../../../state/server/index";
 import { InlineButton } from "../../../ui/button";

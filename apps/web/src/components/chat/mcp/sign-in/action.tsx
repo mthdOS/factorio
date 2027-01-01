@@ -10,7 +10,7 @@ import { type KeyboardEvent } from "react";
 import { formatEnvironmentQueryError } from "../../../../state/query";
 import { serverEnvironment } from "../../../../state/server/index";
 import { useEnvironmentScope } from "../../../../state/session";
-import { threadEnvironment } from "../../../../state/threads";
+import { threadEnvironment } from "../../../../state/thread/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { InlineButton } from "../../../ui/button";
 import { useMcpSignInDialog } from "./dialog";

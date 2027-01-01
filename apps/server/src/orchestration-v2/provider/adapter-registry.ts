@@ -11,8 +11,8 @@ import * as Scope from "effect/Scope";
 import * as ModelManifest from "../../provider/model-manifest.ts";
 import { brokenRuntimeError } from "../../provider/compatibility.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 const isProviderSetupError = Schema.is(ProviderSetupError);
 

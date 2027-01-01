@@ -12,16 +12,16 @@ import { type FileContextMenuAction, useFileContextMenu } from "../../file/conte
 import { cn } from "../../lib/utils";
 import { workspaceAreaProps } from "../../lib/workspace-focus";
 import { readLocalApi } from "../../local/api";
-import { useFileCopy } from "../files/file/use-copy";
-import { writeTextToClipboard } from "../../hooks/copy-to/use-clipboard";
+import { useFileCopy } from "../files/use-copy";
+import { writeTextToClipboard } from "../../hooks/clipboard";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server/index";
 import {
   useConnectedEnvironmentIds,
   useEnvironments,
   usePrimaryEnvironmentId,
-} from "../../state/environments";
-import { useWorkflowEnvironmentIds, useWorkflowsStarting } from "./workflow-environment/use-ids";
+} from "../../state/environment/index";
+import { useWorkflowEnvironmentIds, useWorkflowsStarting } from "./environment-ids";
 import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SidebarInset, useSidebar } from "../ui/sidebar/index";

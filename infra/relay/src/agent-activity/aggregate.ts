@@ -23,7 +23,7 @@ export function statusForPhase(phase: RelayAgentActivityState["phase"]): string 
     case "failed":
       return "Failed";
     case "starting":
-      // Match the web sidebar's wording in Sidebar.logic.ts.
+      // Match the web sidebar's wording in components/sidebar/index.logic.ts.
       return "Connecting";
     case "running":
       return "Working";

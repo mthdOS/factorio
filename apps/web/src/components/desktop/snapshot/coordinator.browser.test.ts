@@ -19,12 +19,12 @@ import {
 import {
   LAST_USED_PROJECT_STORAGE_KEY,
   useHandleNewThread,
-} from "../../../hooks/handle-new/use-thread";
-import { useThreadRouteTarget } from "../../../hooks/thread-route/use-target";
+} from "../../../hooks/thread/handle-new";
+import { useThreadRouteTarget } from "../../../hooks/thread/route-target";
 import {
   __resetClientSettingsPersistenceForTests,
   __setClientSettingsForTests,
-} from "../../../hooks/use-settings";
+} from "../../../hooks/settings";
 import {
   questionAttachmentDraftId,
   trackOpenQuestionAttachmentDraft,
@@ -44,9 +44,9 @@ import {
   scheduleSnapShotAnimationDestination,
 } from "../../../lib/snapshot/animation";
 
-vi.mock(import("../../../hooks/use-settings"), { spy: true });
-vi.mock(import("../../../hooks/handle-new/use-thread"), { spy: true });
-vi.mock(import("../../../hooks/thread-route/use-target"), { spy: true });
+vi.mock(import("../../../hooks/settings"), { spy: true });
+vi.mock(import("../../../hooks/thread/handle-new"), { spy: true });
+vi.mock(import("../../../hooks/thread/route-target"), { spy: true });
 vi.mock(import("../../../lib/snapshot/sound"), { spy: true });
 vi.mock(import("../../../lib/image/compression"), { spy: true });
 

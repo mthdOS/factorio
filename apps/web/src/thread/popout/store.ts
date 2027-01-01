@@ -1,7 +1,7 @@
 import { scopedThreadKey } from "@t3tools/client/environment";
 import type { AssistantMessageCitation } from "@t3tools/contracts/assistant-citations";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import { create } from "zustand";
 
 import { isElectron } from "../../env";

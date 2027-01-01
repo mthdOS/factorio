@@ -2,7 +2,7 @@ import {
   getClientSettings,
   isClientSettingsHydrated,
   updateClientSettings,
-} from "../../hooks/use-settings";
+} from "../../hooks/settings";
 import {
   type MicrophoneEntry,
   microphoneOrder,

@@ -1,4 +1,4 @@
-import type { ThreadSyncPhase } from "@t3tools/client/state/threads";
+import type { ThreadSyncPhase } from "@t3tools/client/state/thread";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "../i18n/messages";

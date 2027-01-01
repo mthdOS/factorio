@@ -4,41 +4,41 @@ import { AppBar, type AppBarSearch } from "../../components/ui/app/bar/index";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
 import { KeyboardPaddedBody } from "../../components/ui/keyboard/padded-body";
-import { usePullRequestConnected } from "./pull-request/use-connected";
+import { usePullRequestConnected } from "./hooks/connected";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../lib/request-term";
 import {
   hostReviewerQuery,
   reviewerCandidateView,
   type ReviewerTruncation,
-} from "@t3tools/client/pull-request-reviewers";
+} from "@t3tools/client/pull-request/reviewers";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@t3tools/client/pull-request-selection";
+} from "@t3tools/client/pull-request/selection";
 import type { PullRequestReviewerCandidate } from "@t3tools/contracts/pull-request";
 import { msg, T, useGT, useMessages, select } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { NativeScrollView } from "../../native/scroll/view-marker";
-import { useContentTopInset, useSearchToolbarInset } from "../../components/ui/bar/use-inset";
+import { useContentTopInset, useSearchToolbarInset } from "../../components/ui/bar-inset";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/app/text";
 import { EmptyState } from "../../components/ui/empty-state";
 import { Button } from "../../components/ui/button";
 import * as Dialog from "../../components/ui/dialog";
 import { SymbolView } from "../../components/ui/app/symbol";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { useDebouncedValue } from "../../state/queries";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { PullRequestAvatar } from "./presentation";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
 import type { MessageResolver } from "../../i18n/messages";
 
 const TRUNCATED_LABELS: Record<

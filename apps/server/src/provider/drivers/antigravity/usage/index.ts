@@ -2,7 +2,7 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { AntigravitySettings } from "@t3tools/contracts/settings";
 import { UsageReadError } from "@t3tools/contracts/usage";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import type {
   ProviderUsageInstance,
   ProviderUsageReader,

@@ -3,7 +3,7 @@ import { n, part, plural, useGT } from "gt-react";
 import { AlarmClockIcon, ArchiveIcon, CircleCheckIcon, PinOffIcon, Trash2Icon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { useThreadUndoNotice } from "../../../../hooks/show-thread/undo-notice";
+import { useThreadUndoNotice } from "../../../../hooks/thread/undo/notice";
 import { shortcutLabelForCommand } from "../../../../keybindings/index";
 import { primaryServerKeybindingsAtom } from "../../../../state/server/index";
 

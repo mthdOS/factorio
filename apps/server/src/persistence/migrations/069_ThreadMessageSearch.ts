@@ -6,7 +6,7 @@ import {
   createMessageSearchTriggers,
   indexedMessageCondition,
   indexedMessageText,
-} from "../../orchestration-v2/message/search-index.ts";
+} from "../../orchestration-v2/message-search.ts";
 
 /**
  * Trigrams match 3+ character substrings without a scan, ignoring case and accents.

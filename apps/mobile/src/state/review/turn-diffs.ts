@@ -1,4 +1,4 @@
-import { reviewTurnDiffText } from "@t3tools/client/state/thread-repositories";
+import { reviewTurnDiffText } from "@t3tools/client/state/thread/repositories";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationGetTurnDiffResult } from "@t3tools/contracts/checkpoint-diff";
 import * as Effect from "effect/Effect";

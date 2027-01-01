@@ -1,13 +1,13 @@
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { formatDiffCount } from "@t3tools/client/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff/count";
 import { LegendList } from "@legendapp/list/react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { AppBar } from "../../components/ui/app/bar/index";
 import type { AppBarMenuItem } from "../../components/ui/app/bar/index.types";
 import { getReviewSectionIdForCheckpoint, type ReviewSectionItem } from "./model";
-import { useReviewHeaderPresentation } from "./review-header/use-presentation";
+import { useReviewHeaderPresentation } from "./header-presentation";
 import { T, useGT, Var, plural, part as gtPart } from "gt-react-native";
 import {
   type Ref,
@@ -21,9 +21,9 @@ import { Pressable, ScrollView, type NativeSyntheticEvent, StyleSheet, View } fr
 import { RefreshControl } from "../../components/ui/refresh-control";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReduceMotionEnabled } from "../../lib/app/state";
-import { useContentTopInset, useSheetContentBottomInset } from "../../components/ui/bar/use-inset";
+import { useContentTopInset, useSheetContentBottomInset } from "../../components/ui/bar-inset";
 import { NativeScrollView } from "../../native/scroll/view-marker";
-import { useAndroidContentUnderBarsPadding } from "../bots/chat/content-under/bars/padding";
+import { useAndroidContentUnderBarsPadding } from "../bots/chat/under-bars/padding";
 
 import { AppText as Text } from "../../components/ui/app/text";
 import { Button } from "../../components/ui/button";
@@ -40,9 +40,9 @@ import { ScreenContent } from "../../components/ui/screen/content";
 import { SheetPane } from "../../components/ui/sheet/pane";
 import { Toast } from "../../components/ui/toast";
 import { useEnvironmentPresentation } from "../../state/presentation";
-import { useThreadDraftForThread } from "../../state/thread-composer/use-state";
+import { useThreadDraftForThread } from "../../state/thread/composer/use-state";
 import { EnvironmentConnectionNotice } from "../connection/environment/notice";
-import { useRetryEnvironment } from "../connection/retry/use-environment";
+import { useRetryEnvironment } from "../connection/use-retry";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
 import {
   Inspector,
@@ -55,24 +55,24 @@ import {
   isNativeReviewDiffDrawEvent,
   type NativeReviewDiffViewHandle,
   resolveNativeReviewDiffView,
-} from "../diffs/native-review/diff/surface";
-import { NATIVE_REVIEW_DIFF_CONTENT_WIDTH } from "./native-review/diff-adapter";
-import { useAppearanceCodeSurface } from "../settings/appearance/appearance-code/use-surface";
-import { useReviewDiffData } from "./review-diff/use-data";
-import { useReviewDiffPrewarming } from "./review-diff/use-prewarming";
+} from "../diffs/surface";
+import { NATIVE_REVIEW_DIFF_CONTENT_WIDTH } from "./native-review/adapter";
+import { useAppearanceCodeSurface } from "../settings/appearance/code-surface";
+import { useReviewDiffData } from "./diff/use-data";
+import { useReviewDiffPrewarming } from "./diff/use-prewarming";
 import { useReviewFileVisibility } from "./file-visibility";
-import { useReviewSections } from "./review/use-sections";
-import { useNativeReviewDiffBridge } from "./native-review/diff/use-bridge";
+import { useReviewSections } from "./use-sections";
+import { useNativeReviewDiffBridge } from "./native-review/use-bridge";
 import {
   type ReviewSelectionActionState,
   useReviewCommentSelectionController,
-} from "./review-comment/selection/use-controller";
+} from "./comment/selection/controller";
 import { resolveReviewAvailability } from "./availability";
 import { resolveSelectedReviewFileId } from "./pane-selection";
 import { buildReviewSectionMenu } from "./section-menu";
 import { reportShowcaseSceneRendered } from "../showcase/render-signal";
 import { useSelectWorkspaceDetail } from "../layout/workspace/select-workspace/use-detail";
-import type { useHideTestFilesPreference } from "../pull-requests/pull-request/file/use-filter";
+import type { useHideTestFilesPreference } from "../pull-requests/hooks/files/filter";
 
 function ReviewHeader(
   props: Parameters<typeof useReviewHeaderPresentation>[0] & {

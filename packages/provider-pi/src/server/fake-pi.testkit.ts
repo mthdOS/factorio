@@ -1,5 +1,5 @@
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";

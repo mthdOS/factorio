@@ -19,7 +19,7 @@ import { Pressable, View } from "react-native";
 import { parseMarkdownDocument } from "../../lib/markdown/document";
 import { AppText as Text } from "../../components/ui/app/text";
 import { SymbolView, type AppSymbolName } from "../../components/ui/app/symbol";
-import { isGitLabApprovalWithdrawal } from "@t3tools/client/pull-request-activity-filter";
+import { isGitLabApprovalWithdrawal } from "@t3tools/client/pull-request/activity-filter";
 import { orderByTime } from "@t3tools/client/time-order";
 import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { PullRequestAvatar } from "./presentation";
@@ -29,7 +29,7 @@ import { collapsedTimelineCommentMarkdown } from "./timeline.logic";
 import { pullRequestDescriptionContent } from "./description/content";
 import { discussionCommentCountLabel } from "./diff/comments";
 import { normalizedReviewState } from "./status/index";
-import type { PullRequestParams } from "./pull-request/use-diff";
+import type { PullRequestParams } from "./hooks/diff";
 import type { MessageResolver } from "../../i18n/messages";
 
 function TimelineEvent(props: {

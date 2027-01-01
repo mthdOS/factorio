@@ -72,7 +72,7 @@ vi.mock("../../../components/ui/dialog", () => ({
 vi.mock("../../shell", () => ({ environmentShell: {} }));
 vi.mock("../../session", async () => {
   const { Atom } = await import("effect/reactivity");
-  const { appAtomRegistry } = await import("../../atom-registry");
+  const { appAtomRegistry } = await import("../../atom/registry");
   // A session's state is reduced to whether it grants the operate scope.
   const sessionStateAtom = Atom.family((_id: string) => Atom.make(false).pipe(Atom.keepAlive));
   const sessionHasScope = (granted: boolean, scope: string) =>
@@ -84,7 +84,7 @@ vi.mock("../../session", async () => {
       sessionHasScope(appAtomRegistry.get(sessionStateAtom(environmentId)), scope),
   };
 });
-vi.mock("../../projects", async () => {
+vi.mock("../../project/index", async () => {
   const { Atom } = await import("effect/reactivity");
   return { environmentProjects: { projectsAtom: Atom.make([]) } };
 });
@@ -103,7 +103,7 @@ vi.mock("../../server", async () => {
     environmentServerConfigsAtom: Atom.make(new Map([["secondary", state.config]])),
   };
 });
-vi.mock("../../threads", async () => {
+vi.mock("../index", async () => {
   const { Atom, AsyncResult } = await import("effect/reactivity");
   const Effect = await import("effect/Effect");
   state.threadShells = Atom.make<ReadonlyArray<unknown>>([state.thread]).pipe(Atom.keepAlive);
@@ -134,10 +134,10 @@ vi.mock("../../../lib/model-options", () => ({
 }));
 vi.mock("../../../lib/uuid", () => ({ uuidv4: () => "uuid" }));
 vi.mock("../../../lib/attachment/upload", () => ({ prepareTurnAttachments: state.prepare }));
-vi.mock("../../composer/attachment-uploads", () => ({ uploadComposerAttachmentShared: vi.fn() }));
+vi.mock("../../composer/attachment/uploads", () => ({ uploadComposerAttachmentShared: vi.fn() }));
 vi.mock("./index", async () => {
   const { createThreadOutboxManager } = await import("./manager");
-  const { appAtomRegistry } = await import("../../atom-registry");
+  const { appAtomRegistry } = await import("../../atom/registry");
   state.manager = createThreadOutboxManager({
     registry: appAtomRegistry,
     storage: {
@@ -184,9 +184,9 @@ vi.mock("../../composer/use-drafts", async () => {
   };
 });
 
-import { usePendingTaskListActions } from "../../../features/home/pending-task/list/use-actions";
-import { appAtomRegistry } from "../../atom-registry";
-import { buildPendingNewTasks } from "../../pending/new/tasks-model";
+import { usePendingTaskListActions } from "../../../features/home/pending-actions";
+import { appAtomRegistry } from "../../atom/registry";
+import { buildPendingNewTasks } from "../../pending/tasks-model";
 import { pendingThreadCreationOutcomesAtom } from "../../pending/thread-creation";
 import { environmentSession } from "../../session";
 import { dispatchingQueuedMessageIdsAtom, editingQueuedMessageIdsAtom } from "../use-outbox";

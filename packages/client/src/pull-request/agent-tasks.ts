@@ -7,7 +7,7 @@ import {
 import type { PullRequestLinkedThreadsResult } from "@t3tools/contracts/pull-request";
 import { sanitizeComposerContextLabel } from "@t3tools/shared/composer/context/references";
 
-import { sourceControlClients, type ChangeRequestTerminology } from "../source/control-clients.ts";
+import { sourceControlClients, type ChangeRequestTerminology } from "../source-clients.ts";
 
 export type PullRequestAgentTask = "ask" | "explain" | "feedback" | "conflicts" | "watch";
 

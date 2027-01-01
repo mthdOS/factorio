@@ -30,13 +30,13 @@ import * as McpServer from "effect/ai/McpServer";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
 import * as PeerForwarding from "../../peer/forwarding.ts";
-import { descriptorOf } from "../../peer/links.testkit.ts";
+import { descriptorOf } from "../../peer/link/index.testkit.ts";
 import * as PeerMcpClient from "../../peer/mcp-client.ts";
 import * as McpHttpServer from "../http-server.ts";
 import * as McpInvocationContext from "../invocation-context.ts";

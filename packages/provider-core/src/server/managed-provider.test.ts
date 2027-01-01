@@ -13,7 +13,7 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as ProviderHost from "./provider/host.ts";
+import * as ProviderHost from "./host.ts";
 import { makeManagedServerProvider } from "./managed-provider.ts";
 
 const emptyCapabilities = createModelCapabilities({ optionDescriptors: [] });

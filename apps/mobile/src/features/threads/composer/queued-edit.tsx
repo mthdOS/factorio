@@ -2,15 +2,15 @@ import { Button } from "../../../components/ui/button";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { ThreadInlineFilePreview } from "../inline/file-preview";
+import { ThreadInlineFilePreview } from "../inline-preview";
 import { Image } from "expo-image";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { useAssetUrl } from "../../../state/assets";
-import { assetImageSource } from "../../../lib/asset/image-source";
+import { useAssetUrl } from "../../../state/assets/index";
+import { assetImageSource } from "../../../lib/asset-source";
 
 export function ComposerQueuedEditBanner(props: {
   readonly saving: boolean;

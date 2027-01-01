@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-import ChatMarkdown from "../markdown";
+import ChatMarkdown from "../markdown/index";
 import { MESSAGE_HEADING_LEVEL } from "../timeline/row/parts";
 
 /**

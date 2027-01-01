@@ -17,8 +17,8 @@ import {
   PullRequestOperationError,
 } from "@t3tools/contracts/pull-request";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-source/control-driver";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-driver";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -27,7 +27,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../persistence/sqlite/index.ts";
 import * as VcsProcess from "../../../vcs/process.ts";
 import { CodexProviderCapabilities } from "../../adapters/codex/support.ts";
 import * as EffectWorker from "../../effect/worker.ts";

@@ -18,7 +18,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as ServerConfig from "../config.ts";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
 import * as VcsProcess from "../vcs/process.ts";
-import type * as SourceControlProvider from "@t3tools/source-control-core/server/source-control/provider";
+import type * as SourceControlProvider from "@t3tools/source-control-core/server/provider";
 import * as SourceControlProviderRegistry from "./provider-registry.ts";
 import * as SourceControlRepositoryService from "./repository-service.ts";
 

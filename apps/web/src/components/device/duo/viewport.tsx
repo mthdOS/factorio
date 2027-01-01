@@ -1,15 +1,15 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { DuoViewer } from "@t3tools/client/device/duo-viewer";
+import type { DuoViewer } from "@t3tools/client/device/duo/viewer";
 import type { DeviceModelSource } from "@t3tools/client/device/model";
-import type { createPhoneInteraction } from "@t3tools/client/device/phone-interaction";
+import type { createPhoneInteraction } from "@t3tools/client/device/phone/interaction";
 import { createCanvasFrameSink } from "@t3tools/client/device/frame";
 import type { DeviceScreenSize, DeviceStreamClient } from "@t3tools/client/device/stream";
-import { createDuoPinch } from "@t3tools/client/device/duo-control";
-import { mountDeviceViewer } from "../mount/device-viewer";
+import { createDuoPinch } from "@t3tools/client/device/duo/control";
+import { mountDeviceViewer } from "../mount-viewer";
 import { isPressMove } from "~/lib/press-pointer";
 
-const loadDuoViewer = () => import("@t3tools/client/device/duo-viewer");
+const loadDuoViewer = () => import("@t3tools/client/device/duo/viewer");
 
 export function DeviceDuoViewport(props: {
   readonly model: DeviceModelSource;

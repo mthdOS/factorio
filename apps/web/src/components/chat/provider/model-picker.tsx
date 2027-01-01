@@ -19,10 +19,10 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import { isElementOfAnyWindow } from "~/lib/owner-window";
 import { isElectron } from "~/env";
 import { cn } from "~/lib/utils";
-import { useMediaQuery } from "../../../hooks/media/use-query";
+import { useMediaQuery } from "../../../hooks/media-query";
 import { ModelPickerContent, resolveModelPickerSelectedModel } from "../model/picker/content";
 import { retainedModelWhileProviderLocked } from "./model-picker.logic";
-import { ChatGptSharingControl } from "../chatgpt/sharing-control";
+import { ChatGptSharingControl } from "../chatgpt-sharing";
 import { ProviderInstanceIcon } from "./instance-icon";
 import { ModelEsque, getDisplayModelName, getTriggerDisplayModelName } from "./icon-utils";
 import {
@@ -30,7 +30,7 @@ import {
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
 } from "../../../provider/instances";
-import { ComposerControl, type ComposerControlSize } from "../composer/control";
+import { ComposerControl, type ComposerControlSize } from "../composer/controls/base";
 import { takeOpenTarget, useComposerMenuProps } from "../composer/event-scope";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
 import { serverEnvironment } from "../../../state/server/index";

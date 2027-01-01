@@ -10,11 +10,11 @@ import { AppRouteModal, AppRouteModalClose } from "../components/app/route-modal
 import { SettingsBreadcrumb } from "../components/settings/breadcrumb";
 import { SettingsSidebarNav } from "../components/settings/sidebar/nav";
 import { SettingsScopeProvider, useSettingsScope } from "../components/settings/scope/context";
-import { useEnvironments } from "../state/environments";
+import { useEnvironments } from "../state/environment/index";
 import { SettingsScopeNotice } from "../components/settings/scope/notice";
 import { SETTINGS_DEVICE_ONLY_PATHS } from "../components/settings/scope/sentence";
 import { SettingsLoadingNotice, SettingsPageContainer } from "../components/settings/layout";
-import { useRenderedSettingsPathname } from "../components/settings/rendered-settings/use-pathname";
+import { useRenderedSettingsPathname } from "../components/settings/rendered-pathname";
 import {
   redirectSettingsEntry,
   retainSettingsScope,
@@ -24,7 +24,7 @@ import {
   getSettingsSearchTargetScope,
   getThreadAutoSettlementSearchAvailability,
   isSettingsSearchScopeAvailable,
-} from "../components/settings/search";
+} from "../components/settings/search/index";
 
 function RestoreDeviceDefaultsButton({ onRestored }: { onRestored: () => void }) {
   const { changedSettingLabels, restoreDefaults } = useSettingsRestore(onRestored);

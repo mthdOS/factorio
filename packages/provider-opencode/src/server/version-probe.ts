@@ -8,8 +8,8 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import { classifyOpenCodeOutput } from "./opencode/startup-failure.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import { classifyOpenCodeOutput } from "./startup-failure.ts";
 import {
   parseCliVersionResult,
   resolveProviderProbeTimeoutMs,

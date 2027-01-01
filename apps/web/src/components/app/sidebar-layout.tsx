@@ -17,8 +17,8 @@ import {
   releaseThreadUndoShortcut,
   threadUndoClaimsShortcut,
   undoLatestThreadAction,
-} from "../../hooks/show-thread/undo-notice";
-import { getLocalStorageItem, removeLocalStorageItem } from "../../hooks/local/use-storage";
+} from "../../hooks/thread/undo/notice";
+import { getLocalStorageItem, removeLocalStorageItem } from "../../hooks/local-storage";
 import {
   isRichTextBoldShortcut,
   isSidebarToggleShortcut,
@@ -34,26 +34,23 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../../right-panel/store";
-import {
-  selectThreadTerminalUiState,
-  useTerminalUiStateStore,
-} from "../../terminal/ui/state-store";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminal/ui-state";
 import { cn, isMacPlatform } from "../../lib/utils";
 import { primaryServerKeybindingsAtom } from "../../state/server/index";
-import { useClientSettings, useEnvironmentIdentificationMode } from "../../hooks/use-settings";
+import { useClientSettings, useEnvironmentIdentificationMode } from "../../hooks/settings";
 import {
   PanelAnimationSuppressionProvider,
   usePanelAnimationSettings,
   usePanelNavigationSuppression,
 } from "../../panel-animations";
 import { BackgroundThreadAnnouncer } from "../background-thread/announcer";
-import { HistorySwipeNavigation } from "../history/swipe-navigation";
+import { HistorySwipeNavigation } from "../swipe-navigation";
 import { RecentThreadSwitcher } from "../recent-threads/switcher";
 import ThreadSidebar from "../sidebar/index";
 import { SidebarBrandWidthProbe } from "../sidebar/chrome/index";
-import { isAppModalPage } from "../sidebar/main/app-location";
-import { PhoneUndoNotice, threadUndoNoticeOnScreen } from "../sidebar/phone/undo-notice.upcomputer";
-import { useCloseMobileSidebarOnNavigate } from "../sidebar/close-mobile/sidebar/on-navigate.upcomputer";
+import { isAppModalPage } from "../sidebar/app-location";
+import { PhoneUndoNotice, threadUndoNoticeOnScreen } from "../sidebar/undo-notice/phone.upcomputer";
+import { useCloseMobileSidebarOnNavigate } from "../sidebar/close-mobile.upcomputer";
 import type { SidebarRouteReveal } from "../sidebar/route-reveal";
 import { useSidebarStageBackdropVariant } from "../sidebar/stage-backdrop";
 import { productSurface } from "../../product/flags";
@@ -62,7 +59,7 @@ import {
   useAdaptiveSidebar,
   useSidebarToggle,
 } from "../../adaptive-sidebar/index";
-import { SIDEBAR_TOGGLE_ALIGNMENT } from "../../sidebar-metrics/index";
+import { SIDEBAR_TOGGLE_ALIGNMENT } from "../../sidebar/metrics/index";
 import {
   clampThreadSidebarWidth,
   resolveInitialThreadSidebarWidth,
@@ -80,7 +77,7 @@ import {
   useSidebar,
   useSidebarVisibility,
 } from "../ui/sidebar/index";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { registerCommands, registerMenuAction } from "../../shortcuts/dispatcher";
 import { resolveThreadRouteRef } from "../../thread/routes";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

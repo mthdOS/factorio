@@ -24,18 +24,14 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
-import { traceSqlRouting } from "../../persistence/testkit/sqlite-routing.ts";
-import { makeMcpTestBaseLayer } from "../../../testkit/mcp/toolkit-support.ts";
+import { traceSqlRouting } from "../../persistence/sqlite/routing.testkit.ts";
+import { makeMcpTestBaseLayer } from "../../../testkit/toolkit-support.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import * as ProjectStore from "../project/store.ts";
 import * as ThreadSearch from "./search.ts";
-import {
-  plainSearchText,
-  readableSearchText,
-  rebuildMessageSearch,
-} from "../message/search-index.ts";
+import { plainSearchText, readableSearchText, rebuildMessageSearch } from "../message-search.ts";
 import { resolveSearchThreadInput } from "../../ws.ts";
 
 const layerTest = Layer.mergeAll(

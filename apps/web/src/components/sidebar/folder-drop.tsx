@@ -7,7 +7,7 @@ import { FolderPlusIcon } from "lucide-react";
 import { useGT } from "gt-react";
 import { useState, type DragEvent, type ReactNode } from "react";
 
-import { useOpenLocalWorkspace } from "../../hooks/open-local/use-workspace";
+import { useOpenLocalWorkspace } from "../../hooks/open/local-workspace";
 import { randomUUID } from "../../lib/utils";
 import { resolveLocalFilePath } from "../chat/folder-drop";
 import { splitTransferredFiles } from "../chat/workspace/file-drop";

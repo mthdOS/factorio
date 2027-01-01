@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { PendingThreadRequests } from "@t3tools/client/state/thread-requests";
+import type { PendingThreadRequests } from "@t3tools/client/state/thread/requests";
 import type {
   EnvironmentThreadOutline,
   EnvironmentThreadStructure,
@@ -11,13 +11,13 @@ import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   type ThreadSyncError,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestration/v2";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentThreadDetails } from "../threads";
+import { environmentThreadDetails } from "./index";
 import { useThreadSelection } from "./use-selection";
 
 const EMPTY_THREAD_PROJECTION_ATOM = Atom.make<EnvironmentThread | null>(null).pipe(

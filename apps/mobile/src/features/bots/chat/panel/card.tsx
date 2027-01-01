@@ -7,11 +7,7 @@ import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reani
 import { cn } from "../../../../lib/cn";
 import { useAppearancePreferences } from "../../../settings/appearance/preferences-provider";
 import { useBotChatRaisedStyle } from "../surface";
-import {
-  BOT_CHAT_COMPOSER_RADIUS,
-  BOT_CHAT_GAP,
-  gapOverComposer,
-} from "../floating/control-layout";
+import { BOT_CHAT_COMPOSER_RADIUS, BOT_CHAT_GAP, gapOverComposer } from "../control-layout";
 
 /** How wide the outline is, which the page keeps clear of. */
 const OUTLINE = 1;

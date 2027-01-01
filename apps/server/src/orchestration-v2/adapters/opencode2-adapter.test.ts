@@ -29,7 +29,7 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { usageLimitMessage } from "@t3tools/provider-core/server/failure";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
 import {
@@ -942,7 +942,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     }),
   );
 
-  // UpComputer: runFailure.ts's plain sentences; OpenCode's own text moves to the detail.
+  // UpComputer: server/run-failure.ts's plain sentences; OpenCode's own text moves to the detail.
   const openCodeFailureMessage = (failureClass: string, text: string) =>
     failureClass === "usage_limit"
       ? usageLimitMessage("OpenCode", text)

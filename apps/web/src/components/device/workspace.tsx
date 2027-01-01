@@ -9,8 +9,8 @@ import { captureDeviceScreenshot, DeviceScreenshotError } from "@t3tools/client/
 import { refreshDeviceHubAccess, useDeviceHubAccess } from "~/state/device";
 import { DeviceControlsRail } from "./controls-rail";
 import { DeviceStreamView } from "./stream/view";
-import { DeviceToolsPanel } from "./tools-panel";
-import { useDeviceControls } from "./device/use-controls";
+import { DeviceToolsPanel } from "./tool/panel";
+import { useDeviceControls } from "./use-controls";
 
 const isDeviceScreenshotError = Schema.is(DeviceScreenshotError);
 

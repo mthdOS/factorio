@@ -17,7 +17,7 @@ import {
   calendarScheduleToCron,
   type CalendarSchedule,
   type CalendarScheduleMode,
-} from "../../ui/automation/calendar-schedule.ts";
+} from "../../ui/automations/calendar-schedule.ts";
 
 export const CATCH_UP_POLICIES: ReadonlyArray<{
   readonly value: TaskAutomationCatchUpPolicy;

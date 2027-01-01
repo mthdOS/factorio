@@ -14,7 +14,7 @@ import {
   PersistenceDecodeError,
   PersistenceSqlError,
   type PullRequestReviewGuideRepositoryError,
-} from "../errors.ts";
+} from "../error/index.ts";
 
 const GuideRow = Schema.Struct({
   guide: Schema.fromJsonString(PullRequestReviewGuide),

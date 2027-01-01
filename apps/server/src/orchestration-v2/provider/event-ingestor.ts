@@ -39,9 +39,9 @@ import {
   type ProviderTurnReport,
 } from "../../telemetry/provider/usage-analytics.ts";
 import { TOOL_COUNT_FIELDS, type ToolCountField } from "../../telemetry/event-projection.ts";
-import { OwnToolCounts } from "../../telemetry/own/tool-counts.ts";
+import { OwnToolCounts } from "../../telemetry/tool/counts.ts";
 import { providerFailureReason } from "../../telemetry/provider/failure-reason.ts";
-import { countToolNames, toolNameKey } from "../../telemetry/tool-names.ts";
+import { countToolNames, toolNameKey } from "../../telemetry/tool/names.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
 import { UsageLimitResetFallback } from "../../usage/limit-sources.ts";
@@ -49,13 +49,13 @@ import * as EventSink from "../event/sink.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import { isLaunchNoticeItem } from "../notification-mailbox.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import {
   makeProviderFailureTurnItem,
   providerFailureName,
 } from "@t3tools/provider-core/server/failure";
 import * as ThreadCommandExecutor from "../thread/command-executor.ts";
-import { stripUnservedToolOutputImageBytes } from "../tool/output/image-bytes.ts";
+import { stripUnservedToolOutputImageBytes } from "../tool/image-bytes.ts";
 import { capToolItemForStorage } from "../tool/item-storage.ts";
 import { boundFileChangeForStorage } from "../wire-projection.ts";
 

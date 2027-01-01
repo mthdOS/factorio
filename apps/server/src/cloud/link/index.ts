@@ -68,7 +68,7 @@ import * as EnvironmentAuth from "../../auth/environment-auth/index.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as AgentAwarenessRelay from "../../relay/agent/awareness-relay.ts";
+import * as AgentAwarenessRelay from "../../relay/agent-awareness.ts";
 import { makeRelayEnvironmentClient } from "../../relay/environment-client.ts";
 import { loopbackUrlHostForAddress } from "../../startup/access.ts";
 import {
@@ -1642,7 +1642,7 @@ const make = Effect.fn("CloudLink.make")(function* (options?: {
               secrets.remove(RELAY_URL_SECRET),
               secrets.remove(RELAY_ISSUER_SECRET),
               secrets.remove(RELAY_ENVIRONMENT_CREDENTIAL_SECRET),
-              // Pin before manifest: verification reads them in the other order (CloudMintKeys.ts).
+              // Pin before manifest: verification reads them in the other order (cloud/mint-keys.ts).
               mintKeys.replaceLink(
                 secrets
                   .remove(CLOUD_MINT_PUBLIC_KEY)

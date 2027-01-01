@@ -1,1 +1,1 @@
-export { useFlatWorkspaceChrome } from "../../../../components/ui/workspace/app-bar.android";
+export { useFlatWorkspaceChrome } from "../../../../components/ui/app/bar/workspace.android";

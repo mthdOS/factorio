@@ -40,8 +40,8 @@ async function loadModules(context: { onTestFinished: (fn: () => Promise<void>) 
   );
   return {
     agents: (await vite.ssrLoadModule(
-      "/src/ui/agents/view.tsx",
-    )) as typeof import("../agents/view.tsx"),
+      "/src/ui/agent/view.tsx",
+    )) as typeof import("../agent/view.tsx"),
     sidebar: (await vite.ssrLoadModule(
       `/@fs/${publicWebSource}/components/ui/sidebar/index.tsx`,
     )) as {
@@ -51,11 +51,11 @@ async function loadModules(context: { onTestFinished: (fn: () => Promise<void>) 
       "/src/ui/project/filter/select.tsx",
     )) as typeof import("./filter/select.tsx"),
     sidebarIcons: (await vite.ssrLoadModule(
-      `/@fs/${publicWebSource}/sidebar-projects/icons.tsx`,
-    )) as typeof import("../../../../../apps/web/src/sidebar-projects/icons.tsx"),
+      `/@fs/${publicWebSource}/sidebar/projects/icons.tsx`,
+    )) as typeof import("../../../../../apps/web/src/sidebar/projects/icons.tsx"),
     sidebarRows: (await vite.ssrLoadModule(
-      `/@fs/${publicWebSource}/sidebar-projects/index.logic.ts`,
-    )) as typeof import("../../../../../apps/web/src/sidebar-projects/index.logic.ts"),
+      `/@fs/${publicWebSource}/sidebar/projects/index.logic.ts`,
+    )) as typeof import("../../../../../apps/web/src/sidebar/projects/index.logic.ts"),
   };
 }
 

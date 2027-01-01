@@ -40,7 +40,7 @@ const mocks = vi.hoisted(() => ({
   refreshRepositoryChoices: vi.fn(),
   appActive: new Set<() => void>(),
 }));
-vi.mock("../../../../state/atom-registry", () => ({
+vi.mock("../../../../state/atom/registry", () => ({
   appAtomRegistry: {
     get: (atom: Atom.Atom<unknown>) => mocks.registry().get(atom),
     set: (atom: Atom.Writable<unknown, unknown>, value: unknown) =>
@@ -53,11 +53,11 @@ vi.mock("../../../../state/entities", () => ({
   useEnvironmentServerConfig: () => mocks.serverConfig() ?? null,
   useServerConfigs: () => new Map(),
 }));
-vi.mock("../../../../state/vcs", () => ({
+vi.mock("../../../../state/vcs/index", () => ({
   vcsEnvironment: { status: mocks.status, listRefs: mocks.refs },
 }));
 vi.mock("../../../../state/filesystem", () => ({ filesystemEnvironment: {} }));
-vi.mock("../../../../state/projects", () => ({
+vi.mock("../../../../state/project/index", () => ({
   projectEnvironment: { readFile: mocks.readFile, openScratch: {} },
 }));
 vi.mock("../../../../state/session", () => ({
@@ -67,22 +67,22 @@ vi.mock("../../../../state/presentation", () => ({
   useEnvironmentConnection: mocks.presentation,
 }));
 vi.mock("../../../../state/orchestration", () => ({ orchestrationEnvironment: {} }));
-vi.mock("../../../../state/threads", () => ({ olderSettledThreads: {}, threadFamilies: {} }));
-vi.mock("../../../../state/pull/requests", () => ({ composerPullRequests: {} }));
+vi.mock("../../../../state/thread/index", () => ({ olderSettledThreads: {}, threadFamilies: {} }));
+vi.mock("../../../../state/pull-requests/index", () => ({ composerPullRequests: {} }));
 vi.mock("../../../../state/project/grouping", () => ({
   useMobileProjectGroupingSettings: () => ({ sidebarProjectGroupingMode: "none" }),
 }));
 vi.mock("../../../../components/ui/dialog", () => ({ alert: vi.fn() }));
 vi.mock("../../../../state/atom/use-command", () => ({ useAtomCommand: () => mocks.openScratch }));
-vi.mock("../../../triage/prepare/use-triage", () => ({
+vi.mock("../../../triage/use-prepare", () => ({
   usePrepareTriage: () => mocks.prepareTriage,
 }));
-vi.mock("../../../../state/remote-environment/use-registry", () => ({
+vi.mock("../../../../state/remote/use-registry", () => ({
   useSavedRemoteConnections: () => ({ savedConnectionsById: {} }),
   useRemoteConnectionStatus: () => ({ connectedEnvironments: [] }),
   setPendingConnectionError: vi.fn(),
 }));
-vi.mock("../../../../state/model-option/use-memory", () => ({
+vi.mock("../../../../state/model/option-memory", () => ({
   rememberModelOptions: vi.fn(),
   withRememberedModelOptions: mocks.restoreModelOptions,
 }));
@@ -122,7 +122,7 @@ vi.mock("../../../../lib/app/state", () => ({
     return () => mocks.appActive.delete(onActive);
   },
 }));
-vi.mock("../../../../state/worktree-repository/use-choices", () => ({
+vi.mock("../../../../state/repository-choices", () => ({
   useWorktreeRepositoryChoices: () => mocks.repositoryChoices(),
 }));
 

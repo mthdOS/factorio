@@ -34,7 +34,7 @@ import * as DesktopEnvironment from "../app/environment.ts";
 import * as DesktopState from "../app/state/index.ts";
 import * as DesktopServerExposure from "./server-exposure.ts";
 import { m } from "../i18n/messages.ts";
-import * as DesktopShellEnvironment from "../shell/environment.ts";
+import * as DesktopShellEnvironment from "../shell-environment.ts";
 import * as DesktopAppSettings from "../settings/app-settings.ts";
 import * as DesktopSessionState from "../telemetry/session-state.ts";
 import * as DesktopWslEnvironment from "../wsl/environment.ts";

@@ -22,7 +22,7 @@ import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 
 import * as IdAllocator from "./id-allocator.ts";
-import type { ProviderAdapterFailureReason } from "./provider/adapter.ts";
+import type { ProviderAdapterFailureReason } from "./adapter/index.ts";
 import * as Schema from "effect/Schema";
 
 export class ContextHandoffBudgetError extends Schema.TaggedError<ContextHandoffBudgetError>()(

@@ -42,7 +42,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as HttpIncomingMessage from "effect/http/HttpIncomingMessage";
 import { isEncodableFormat, MAX_SYNTHESIS_BYTES, streamingMp3Encoder } from "./synthesis/audio.ts";
 import * as ServerSettings from "../settings/index.ts";
-import { requireSettingsSecret } from "../secrets/settings/secret-value.ts";
+import { requireSettingsSecret } from "../secrets/value.ts";
 import { applySpeechAliases, speechRecognitionWords } from "./custom-words.ts";
 import { removeSpeechFillerWords } from "./filler-words.ts";
 import { decodeSpeechPcm, SpeechInvalidAudioError } from "./service.ts";

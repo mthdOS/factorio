@@ -5,7 +5,7 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useUpdateEnvironmentSettings } from "../../../hooks/use-settings";
+import { useUpdateEnvironmentSettings } from "../../../hooks/settings";
 import { textDirection } from "../../../text/direction";
 import {
   AlertDialog,
@@ -17,8 +17,8 @@ import {
   AlertDialogTitle,
 } from "../../ui/alert/dialog";
 import { Button } from "../../ui/button";
-import { AddUsageLimitSourceDialog } from "../add/usage-limit/source-dialog";
-import { useSearchableSetting } from "../search";
+import { AddUsageLimitSourceDialog } from "../add/usage-source";
+import { useSearchableSetting } from "../search/index";
 import { SettingsRow, SettingsSection } from "../layout";
 
 export function UsageProviderSettings({

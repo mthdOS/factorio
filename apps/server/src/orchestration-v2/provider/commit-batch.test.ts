@@ -1,8 +1,8 @@
 import { assert, it } from "@effect/vitest";
 import { MessageId, ProviderTurnId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

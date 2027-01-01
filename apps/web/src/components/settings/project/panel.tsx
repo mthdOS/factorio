@@ -1,4 +1,4 @@
-import { useComposerMenuState } from "../../chat/composer-menu/use-state";
+import { useComposerMenuState } from "../../chat/composer/menu/use-state";
 
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
@@ -7,23 +7,23 @@ import { useEnvironmentsWithScope } from "../../../state/session";
 import {
   useProjectGroupUpdate,
   type ProjectGroupUpdate,
-} from "../../../hooks/project-group/use-update";
-import { useRemoveProjectMembers } from "../../../hooks/remove-project/use-members";
+} from "../../../hooks/project/group-update";
+import { useRemoveProjectMembers } from "../../../hooks/project/remove/members";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
 import { InfoIcon, Trash2Icon } from "lucide-react";
 import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 
-import { persistClientSettingsUpdate, useClientSettings } from "../../../hooks/use-settings";
-import { derivePhysicalProjectKey } from "@t3tools/client/state/project-grouping";
-import { SCRATCH_PROJECT_TITLE } from "@t3tools/client/state/scratch-project-title";
+import { persistClientSettingsUpdate, useClientSettings } from "../../../hooks/settings";
+import { derivePhysicalProjectKey } from "@t3tools/client/state/project/grouping";
+import { SCRATCH_PROJECT_TITLE } from "@t3tools/client/state/scratch-title";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,
   type SidebarProjectGroupMember,
   type SidebarProjectSnapshot,
-} from "../../../sidebar/project-grouping";
-import { useEnvironments, usePrimaryEnvironmentId } from "../../../state/environments";
+} from "../../../sidebar/projects/grouping";
+import { useEnvironments, usePrimaryEnvironmentId } from "../../../state/environment/index";
 import { refreshProjectFaviconUrl } from "../../../state/assets";
 import { ProjectFavicon } from "../../project/favicon";
 import { Alert, AlertDescription } from "../../ui/alert/index";
@@ -37,21 +37,21 @@ import { canPickExternalProjectFavicon, ProjectFaviconPickerDialog } from "./fav
 import { ProjectActionsSettings } from "./actions/settings";
 import { ProjectDefaultsSettings } from "./defaults-settings";
 import { ProjectRepositoriesSettings } from "./repositories-settings";
-import { ProjectWorktreeLayoutSettings } from "./worktree/layout-settings";
+import { ProjectWorktreeLayoutSettings } from "./worktree-layout";
 import {
   defaultProjectIcon,
   hasDefaultProjectIcon,
   projectGroupTitleNeedsUpdate,
   scopeProjectSettingsGroup,
 } from "./panel.logic";
-import { useSettingsProjectGroups } from "../settings-project/use-groups";
+import { useSettingsProjectGroups } from "./use-groups";
 import { settingsScopeEnvironmentLabels } from "../scope/axis";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { TooltipPath } from "../../ui/tooltip";
 
 const ProjectIconPickerDialog = lazy(() =>
-  import("./icon/picker-dialog").then((module) => ({
+  import("./icon-picker").then((module) => ({
     default: module.ProjectIconPickerDialog,
   })),
 );

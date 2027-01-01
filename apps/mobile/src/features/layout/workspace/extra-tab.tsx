@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { type NavigationTab } from "./navigation/tab-order";
+import { type NavigationTab } from "./navigation/order";
 import { NativeStackScreenOptions } from "../../../native/stack-header";
 import { UsageRouteScreen } from "../../usage/route-screen";
 import { WorkflowsScreen } from "../../workflows/screen";

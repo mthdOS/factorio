@@ -12,7 +12,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 
 export const environmentSession = createEnvironmentSessionAtoms(connectionAtomRuntime);
 

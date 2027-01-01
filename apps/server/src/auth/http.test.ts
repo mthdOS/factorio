@@ -26,7 +26,7 @@ import * as HttpRouter from "effect/http/HttpRouter";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "../environment/index.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as EnvironmentAuth from "./environment-auth/index.ts";
 import { makeDpopKey } from "./dpop.testkit.ts";
 import * as ServerSecretStore from "./secret-store.ts";

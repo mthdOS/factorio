@@ -1,4 +1,4 @@
-import { Toolbar } from "../toolbar";
+import { Toolbar } from "../toolbar/index";
 
 export const ScreenHeaderButton: (
   props: Parameters<typeof Toolbar.Button>[0] & { readonly selected?: boolean },

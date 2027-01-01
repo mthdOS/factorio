@@ -32,12 +32,12 @@ import {
   ThreadManagementService,
 } from "../../../../apps/server/src/extension-api.ts";
 import * as ServerSettings from "../../../../apps/server/src/settings/index.ts";
-import { RemoteTaskAgentRuns } from "../agents/remote-task/agent-runs.ts";
+import { RemoteTaskAgentRuns } from "../agents/remote-runs.ts";
 import { TaskAgentService } from "../agents/task/service.ts";
 import {
   TaskToolContextResolver,
   type TaskToolContextResolverShape,
-} from "../context/task-tool/context-resolver.ts";
+} from "../context/tool-resolver.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../persistence/migrations/index.ts";
 import {
   currentUserInstructionsBlock,
@@ -46,19 +46,19 @@ import {
 import {
   type AllChatsInstructions,
   AllChatsInstructionsLive,
-} from "../persistence/all/chats-instructions.ts";
+} from "../persistence/chats-instructions.ts";
 import {
   ProjectAllChatsLive,
   type TaskPromptSettingsStore,
   TaskPromptSettingsStoreLive,
-} from "../persistence/task/prompt/settings-store.ts";
+} from "../persistence/task/prompt-settings.ts";
 import { TaskRepository } from "../persistence/task/repository/index.ts";
 import { TaskRepositoryLive } from "../persistence/task/repository/live.ts";
 import { TASKS_RPC_CONTRIBUTION } from "../rpc/contributions.ts";
 import { TASK_TOOL_SPECS } from "./task/definitions.ts";
 import { TaskToolService, TaskToolServiceLive } from "./task/service/index.ts";
 import type { TaskToolInvocationContext } from "./task/types.ts";
-import { InboxProject } from "../inbox/project.ts";
+import { InboxProject } from "../inbox-project.ts";
 import { TaskScheduleService } from "../schedule/task/service.ts";
 import { BotService } from "../bots/service.ts";
 import { InstructionUpdatesService } from "../instruction-updates/service.ts";

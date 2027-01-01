@@ -166,7 +166,7 @@ vi.mock("../../../state/selected-thread/git/use-actions", () => ({
     },
   }),
 }));
-vi.mock("../../../state/vcs", () => ({
+vi.mock("../../../state/vcs/index", () => ({
   vcsEnvironment: { status: (target: unknown) => target },
 }));
 

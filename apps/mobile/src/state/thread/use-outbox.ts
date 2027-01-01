@@ -3,7 +3,7 @@ import type { EnvironmentShellStatus } from "@t3tools/client/state/shell";
 import type { EnvironmentId, MessageId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { environmentShell } from "../shell";
 import { threadOutboxManager } from "./outbox/index";
 

@@ -1,7 +1,7 @@
 import "~/index.css";
 
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -20,7 +20,7 @@ vi.mock(import("../../local/api"), async (original) => ({
 }));
 
 const SIDE_CHAT_TITLE = "مراجعة صفحة الإعدادات قبل إطلاق النسخة الجديدة (v2)";
-vi.mock(import("../../state/threads"), async (original) => {
+vi.mock(import("../../state/thread/index"), async (original) => {
   const { Atom: EffectAtom } = await import("effect/reactivity");
   const sideChatShellAtom = EffectAtom.make(() => ({
     title: SIDE_CHAT_TITLE,

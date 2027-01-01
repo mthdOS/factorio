@@ -11,8 +11,8 @@ import { useRef, useState } from "react";
 import { textDirection } from "~/text/direction";
 
 import { useProject, useProjects } from "../../../../state/entities";
-import { projectEnvironment } from "../../../../state/projects";
-import { environmentThreadShells } from "../../../../state/threads";
+import { projectEnvironment } from "../../../../state/project/index";
+import { environmentThreadShells } from "../../../../state/thread/index";
 import {
   closeThreadWorkspaceDialog,
   openThreadWorkspaceDialog,

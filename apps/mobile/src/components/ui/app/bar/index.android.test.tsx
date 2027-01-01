@@ -22,7 +22,7 @@ vi.mock("../../android/screen-header.android", () => ({
     </>
   ),
 }));
-vi.mock("../../workspace/app-bar.android", () => ({
+vi.mock("./workspace.android", () => ({
   useHasWorkspaceAppBar: () => false,
   WorkspaceAppBar: () => null,
 }));
@@ -48,13 +48,13 @@ vi.mock("../../toolbar/use-layout", () => ({
   useToolbarLayout: () => ({ height: 48, paddingTop: 0, paddingBottom: 0 }),
 }));
 vi.mock("../../../../native/stack-header", () => ({ NativeStackScreenOptions: () => null }));
-vi.mock("../../../../features/layout/sidebar/use-toggle", () => ({ useSidebarToggle: () => null }));
+vi.mock("../../../../features/layout/sidebar-toggle", () => ({ useSidebarToggle: () => null }));
 vi.mock("../../../../features/settings/appearance/preferences-provider", () => ({
   useAppearancePreferences: () => ({ themeVariables: {} }),
 }));
 
 import { AppBar } from "./index.android";
-import { BottomSheetContext } from "../../bottom/sheet-context";
+import { BottomSheetContext } from "../../sheet/bottom-context";
 
 const roots: Root[] = [];
 

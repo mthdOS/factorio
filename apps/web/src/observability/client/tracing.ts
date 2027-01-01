@@ -8,13 +8,13 @@ import * as OtlpSerialization from "effect/observability/OtlpSerialization";
 
 import { settleAsyncResult, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { safeErrorLogAttributes } from "@t3tools/client/errors";
-import { resolvePrimaryEnvironmentHttpUrl } from "../../environments/primary";
+import { resolvePrimaryEnvironmentHttpUrl } from "../../environments";
 import { releaseChannelOf, releaseResourceAttributes } from "@t3tools/shared/release-resource";
-import { browserTraceUploadAtom } from "../../state/browser/trace-upload";
-import { appAtomRegistry } from "../../rpc/atom-registry";
-import { makeBrowserTraceExporter } from "../browser/trace-exporter";
+import { browserTraceUploadAtom } from "../../state/trace-upload";
+import { appAtomRegistry } from "../../atom-registry";
+import { makeBrowserTraceExporter } from "../trace-exporter";
 import * as ClientTracer from "./tracer";
-import * as PrimaryEnvironmentHttpLayer from "../../environments/primary/http/layer";
+import * as PrimaryEnvironmentHttpLayer from "../../environments/http/layer";
 import { isElectron } from "../../env";
 import { APP_VERSION } from "~/branding";
 

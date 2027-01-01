@@ -5,7 +5,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 
 const mintPairingCode = createPeerPairingCodeCommand(connectionAtomRuntime);
 

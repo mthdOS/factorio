@@ -8,7 +8,7 @@ import {
   threadFindTakesEscape,
 } from "../../components/chat/composer/focus-redirect";
 import { stashDrawerTakesEscape } from "../../components/chat/composer/stash/menu";
-import { useClientSettings } from "../../hooks/use-settings";
+import { useClientSettings } from "../../hooks/settings";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "../../keybindings/index";
 import { isElementOfAnyWindow, useOwnerWindow } from "../../lib/owner-window";
 import { isPreviewFocused } from "../../lib/preview/focus";

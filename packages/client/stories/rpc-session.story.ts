@@ -11,12 +11,12 @@ import {
   SERVER_SETTINGS_DEFAULTS_DIGEST,
   diffServerSettingsWire,
 } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   compileResolvedKeybindingsConfig,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/index.ts";

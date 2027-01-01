@@ -1,5 +1,5 @@
 import { PrimaryConnectionTarget } from "@t3tools/client/connection";
-import { createEnvironmentThreadShellAtoms } from "@t3tools/client/state/threads";
+import { createEnvironmentThreadShellAtoms } from "@t3tools/client/state/thread";
 import {
   applyShellStreamEvent,
   createEnvironmentSnapshotAtom,
@@ -59,7 +59,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import {
   clearAllComposerDraftHistory,
   getOrCreateComposerDraftPayloads,
-} from "@t3tools/client/composer-editor/draft-history-cache";
+} from "@t3tools/client/composer/editor/draft-history/cache";
 import { createMemoryStorage } from "../lib/storage";
 
 import {
@@ -86,7 +86,7 @@ import {
   DraftId,
 } from "./draft-store";
 import { waitForDraftHeroTransition } from "../components/chat/draft/hero/transition";
-import { insertInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
+import { insertInlineContextReference } from "@t3tools/client/composer/editor/context-references";
 import { buildMessageContext, terminalContextReference } from "../lib/composer/context-records";
 import {
   environmentContextRecord,

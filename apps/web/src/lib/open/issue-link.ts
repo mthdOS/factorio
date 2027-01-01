@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { IssueTrackerConnectionList } from "@t3tools/contracts/issue";
-import { resolveIssueLinkTarget } from "@t3tools/client/issue-links";
+import { resolveIssueLinkTarget } from "@t3tools/client/issue/links";
 import { useNavigate } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 
@@ -12,7 +12,7 @@ import {
   PULL_REQUESTS_PANEL_REF,
   useRightPanelStore,
 } from "../../right-panel/store";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { readProjects } from "../../state/entities";
 import { environmentServerConfigsAtom } from "../../state/server/index";
 

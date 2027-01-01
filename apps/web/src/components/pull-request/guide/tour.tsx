@@ -8,10 +8,10 @@ import { resolveShortcutCommand, type ShortcutMatchContext } from "~/keybindings
 import { createPullRequestDiffFileContentsLoader } from "~/lib/diff/file-contents";
 import { isEditableFocused } from "~/lib/editable-focus";
 import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/owner-window";
-import { isInSideChatPane } from "~/lib/side/chat-pane";
-import { surfaceShortcutKey } from "~/lib/surface/shortcut-key";
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { isInSideChatPane } from "~/lib/side-chat";
+import { surfaceShortcutKey } from "~/lib/surface-shortcut";
+import { appAtomRegistry } from "~/atom-registry";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 
@@ -26,9 +26,9 @@ import {
   useGuideProgress,
   useGuideRunStore,
   type GuideProgress,
-} from "./run-store";
-import { stepTourPosition, stopFilePaths } from "@t3tools/client/review-guide-tour";
-import { useGuideDiffFiles } from "./guide-diff/use-files";
+} from "./run/store";
+import { stepTourPosition, stopFilePaths } from "@t3tools/client/review/guide-tour";
+import { useGuideDiffFiles } from "./diff-files";
 
 export function GuideTour({
   environmentId,

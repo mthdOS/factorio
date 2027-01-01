@@ -11,15 +11,11 @@ import {
   selectTurnFoldSteerAnswerIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "@t3tools/shared/turn/fold-replies";
+} from "@t3tools/shared/fold-replies";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 
-import {
-  estimateJsonBytes,
-  estimateSerializedBytes,
-  jsonStringBytes,
-} from "../live/stream-budget.ts";
+import { estimateJsonBytes, estimateSerializedBytes, jsonStringBytes } from "../stream-budget.ts";
 
 /**
  * Every window stops at the byte budget. A window that holds a user turn also

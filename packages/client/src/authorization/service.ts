@@ -4,7 +4,7 @@ import { AuthAccessTokenType, connectDeviceVerificationCode } from "@t3tools/con
 import { type ClientConnectionMethod, EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ExecutionEnvironmentDescriptor } from "@t3tools/contracts/environment";
 import { RelayEnvironmentConnectScope } from "@t3tools/contracts/relay";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { withRelayClientTracing } from "@t3tools/shared/relay/tracing";
 import {
   exchangeRemoteDpopAccessToken,

@@ -6,11 +6,11 @@ import { BackHandler, Keyboard, type TextInputInstance } from "react-native";
 import { AppBar } from "../../../../../components/ui/app/bar/index";
 import { UpcomputerLogo } from "../../../../../components/upcomputer-logo";
 import { useWorkspaceConnectionState } from "../../../../../state/workspace/index";
-import { useHardwareKeyboardCommand } from "../../../../keyboard/hardware-keyboard/commands";
+import { useHardwareKeyboardCommand } from "../../../../keyboard/hardware-commands/index";
 import { WorkspaceConnectionTitle } from "../../../../home/workspace-connection/title";
 import { WorkspaceBrandTitle } from "../../brand/title";
-import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../../tabs/context";
-import { useRememberThreadSearch } from "../../../../home/thread-search/use-history";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../../tab/context";
+import { useRememberThreadSearch } from "../../../../home/thread/search-history";
 import { workspaceListFilterIcon, type WorkspaceListHeaderProps } from "./index.types";
 
 export function WorkspaceListHeader(props: WorkspaceListHeaderProps) {

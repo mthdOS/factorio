@@ -12,7 +12,7 @@ import type {
   OrchestrationV2ProviderThread,
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

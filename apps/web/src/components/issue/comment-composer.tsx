@@ -4,7 +4,7 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@t3tools/client/state/issues";
+} from "@t3tools/client/state/issue";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { IssueCommentAudience, IssueRef } from "@t3tools/contracts/issue";
@@ -17,9 +17,9 @@ import {
   TextFieldDictationCover,
   TextFieldSpeechControls,
   useTextFieldSpeech,
-} from "~/speech/text-field/use-speech";
+} from "~/speech/field-speech";
 import { cn } from "~/lib/utils";
-import { issueEnvironment, refreshIssueLists } from "~/state/issues";
+import { issueEnvironment, refreshIssueLists } from "~/state/issue/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { markdownProseDirection } from "~/text/direction";
 

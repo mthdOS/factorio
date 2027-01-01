@@ -26,7 +26,7 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 
 import * as CloudSpeech from "../cloud-speech.ts";
-import * as LocalSpeechSynthesis from "../local/synthesis/index.ts";
+import * as LocalSpeechSynthesis from "./local/index.ts";
 import * as SpeechAligner from "../aligner.ts";
 import { MP3_ENCODER_DELAY_SAMPLES, mp3Duration, mp3FrameAt, speechLevels } from "./timings.ts";
 

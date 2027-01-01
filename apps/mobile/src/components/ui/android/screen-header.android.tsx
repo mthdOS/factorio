@@ -9,10 +9,10 @@ import { NativeAppBar } from "../native/app-bar.android";
 import { IconButton } from "../icon/button";
 import { AndroidAnchoredMenu } from "./anchored-menu.android";
 import { splitAndroidHeaderActions } from "../header/menu.android";
-import { useScaledTextRole } from "../../../features/settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../../features/settings/appearance/text-role";
 import { useToolbarLayout } from "../toolbar/use-layout";
 import { useControlTheme } from "../control/use-theme";
-import { RoutedFormSheetContext } from "../routed-form/sheet-context";
+import { RoutedFormSheetContext } from "../sheet/form/context";
 import { trackedPress } from "../../../features/observability/ui-analytics/index";
 import { useBarClassName } from "../../../features/layout/workspace/flat/screen-chrome";
 

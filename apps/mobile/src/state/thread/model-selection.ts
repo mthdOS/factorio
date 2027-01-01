@@ -11,14 +11,14 @@ import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import { scopedThreadKey } from "../../lib/scoped-entities";
 import * as Dialog from "../../components/ui/dialog";
 import { type M, msg } from "gt-react-native";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import {
   activeComposerDraftKey,
   getQueuedRunEdit,
   isQueuedRunEditSaving,
 } from "../queued/run-edit";
 import { readEnvironmentScope } from "../session";
-import { environmentThreadShells, threadEnvironment } from "../threads";
+import { environmentThreadShells, threadEnvironment } from "./index";
 import {
   releaseComposerDraftModelSelection,
   updateComposerDraftSettings,

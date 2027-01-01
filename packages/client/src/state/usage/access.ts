@@ -16,7 +16,7 @@ import type { UsageAccessRequest, UsageSummary } from "@t3tools/contracts/usage"
 import type { EnvironmentConnectionPhase } from "../../connection/presentation.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
-import { resolveProviderInstanceDisplayName } from "../provider/instance-display.ts";
+import { resolveProviderInstanceDisplayName } from "../instance-display.ts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

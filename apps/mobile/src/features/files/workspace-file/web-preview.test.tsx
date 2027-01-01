@@ -44,9 +44,9 @@ vi.mock("../../../components/ui/app/text", () => ({
   AppText: (props: { readonly children?: ReactNode }) => <span>{props.children}</span>,
 }));
 vi.mock("../../../components/ui/loading-strip", () => ({ LoadingStrip: () => null }));
-vi.mock("../../../components/ui/control-pill", () => ({ ControlPill: () => null }));
+vi.mock("../../../components/ui/control/pill", () => ({ ControlPill: () => null }));
 vi.mock("../../../components/pdf-preview", () => ({ PdfPreview: () => null }));
-vi.mock("../../../components/ui/bar/use-inset", () => ({ useContentTopInset: () => 0 }));
+vi.mock("../../../components/ui/bar-inset", () => ({ useContentTopInset: () => 0 }));
 vi.mock("../../../lib/back-handler", () => ({ useHardwareBack: () => {} }));
 vi.mock("../../../lib/attachment/download", () => ({ downloadAttachmentForPreview: vi.fn() }));
 vi.mock("../preview-feedback", () => ({ FilePreviewLoading: () => null }));

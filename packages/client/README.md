@@ -32,6 +32,6 @@ signal covers both operations. Applications provide recorder events, permissions
 transcription implementations, and presentation.
 
 Applications should import the narrowest relevant subpath. There is no broad
-`state` export: use domain paths such as `state/shell`, `state/threads`,
+`state` export: use domain paths such as `state/shell`, `state/thread`,
 `state/terminal`, or `state/vcs`. Subpath indices and explicitly exported domain
 files are public API boundaries; all other files remain implementation details.

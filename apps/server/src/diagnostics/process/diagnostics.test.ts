@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 import * as DesktopTelemetryReceiver from "../../resource-telemetry/desktop/telemetry-receiver.ts";
-import * as NativeTelemetryClient from "../../resource-telemetry/native/telemetry-client.ts";
+import * as NativeTelemetryClient from "../../resource-telemetry/native-client.ts";
 import * as ResourceAttribution from "../../resource-telemetry/resource/attribution.ts";
 import * as ResourceTelemetry from "../../resource-telemetry/index.ts";
 import * as ProcessDiagnostics from "./diagnostics.ts";

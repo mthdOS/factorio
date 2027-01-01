@@ -23,7 +23,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as EffectWorker from "../effect/worker.ts";
 import * as Orchestrator from "../orchestrator.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { setUserInstructions } from "@t3tools/provider-core/server/user-instructions";
 import { checkpointWorkspace } from "@t3tools/provider-testing/replay/workspace";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";

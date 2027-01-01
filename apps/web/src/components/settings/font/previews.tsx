@@ -9,17 +9,17 @@ import { useEffect, useRef, useState } from "react";
 import {
   ComposerPromptEditorTiptap as ComposerPromptEditor,
   type ComposerPromptEditorHandle,
-} from "../../composer/prompt/editor-tiptap";
+} from "../../composer/prompt-editor";
 import { EMPTY_COMPOSER_CONTEXT_RECORDS } from "../../composer/context/presentation";
 import { terminalThemeFromApp } from "../../thread/terminal-drawer";
-import { useRenderedAppearance } from "../../../hooks/use-theme";
+import { useRenderedAppearance } from "../../../hooks/theme";
 import { DEFAULT_COMPOSER_PLACEHOLDER } from "../../../composer/placeholder";
 import { useDiffThemeName, type DiffThemeName } from "../../../lib/diff/rendering";
-import { PREFERRED_HIGHLIGHTER } from "../../../lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "../../../lib/syntax/highlighting";
 import { hasCommandForKeyDown } from "~/shortcuts/dispatcher";
 import { GhosttyTerminalSurface } from "@t3tools/terminal-ghostty/surface";
 import { webGhosttyHost } from "~/terminal/ghostty/host";
-import diffFontPreviewCss from "../diffFontPreview.css?inline";
+import diffFontPreviewCss from "./previews.css?inline";
 import { Skeleton } from "../../ui/skeleton";
 
 const PREVIEW_SKILLS: ReadonlyArray<ServerProviderSkill> = [

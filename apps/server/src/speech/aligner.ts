@@ -3,8 +3,8 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import * as LocalSpeechSynthesis from "./local/synthesis/index.ts";
-import type { SpeechSpan } from "./local/synthesis/worker.ts";
+import * as LocalSpeechSynthesis from "./synthesis/local/index.ts";
+import type { SpeechSpan } from "./synthesis/local/worker.ts";
 import { MP3_ENCODER_DELAY_SAMPLES } from "./synthesis/timings.ts";
 import { estimateWords, textWords } from "./word-alignment.ts";
 

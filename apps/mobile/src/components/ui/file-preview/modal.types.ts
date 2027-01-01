@@ -1,8 +1,8 @@
 import type { AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
-import type { FileBackedComposerAttachment } from "../../../lib/composer/images";
-import type { AttachPreviewFile, MediaActionsSource } from "../../../lib/media-actions/source";
+import type { FileBackedComposerAttachment } from "../../../lib/composer/image/index";
+import type { AttachPreviewFile, MediaActionsSource } from "../../../lib/media/actions/source";
 
 interface FilePreviewMetadata {
   readonly kind: "image" | "pdf" | "document";

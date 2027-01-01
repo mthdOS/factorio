@@ -27,7 +27,7 @@ vi.mock(import("~/state/session"), async (original) => {
   };
 });
 
-vi.mock(import("~/state/pull-requests"), async (original) => ({
+vi.mock(import("~/state/pull-request/index"), async (original) => ({
   ...(await original()),
   usePullRequestFilterOptions: (targets: ReadonlyArray<unknown>) => ({
     labels: [],

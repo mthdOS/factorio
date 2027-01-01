@@ -7,7 +7,7 @@ import { render } from "../../../test/render";
 
 const state = vi.hoisted(() => ({ send: vi.fn() }));
 vi.mock("~/state/atom/use-command", () => ({ useAtomCommand: () => state.send }));
-vi.mock("~/state/pull-requests", () => ({ pullRequestEnvironment: { setReaction: {} } }));
+vi.mock("~/state/pull-request/index", () => ({ pullRequestEnvironment: { setReaction: {} } }));
 
 import { PullRequestReactionBar } from "./reactions";
 

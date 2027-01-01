@@ -12,8 +12,8 @@ import type { CursorSettings } from "../settings.ts";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
 import { cursorSdkModelSelection } from "./sdk/model.ts";
 import type { CursorAuth } from "./auth.ts";
-import * as CursorAgentSdk from "./cursor/agent-sdk/index.ts";
-import * as CursorSdk from "./cursor/sdk/index.ts";
+import * as CursorAgentSdk from "./agent-sdk/index.ts";
+import * as CursorSdk from "./sdk/index.ts";
 import * as HostProcess from "@t3tools/shared/host/process";
 
 const CURSOR_TIMEOUT_MS = 180_000;

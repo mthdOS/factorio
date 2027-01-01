@@ -34,7 +34,7 @@ vi.mock(import("@t3tools/client/state/runtime"), async (original) => ({
   ...(await original()),
   squashAtomCommandFailure: () => new Error("The settings update failed."),
 }));
-vi.mock(import("../../../../hooks/use-settings"), async (original) => ({
+vi.mock(import("../../../../hooks/settings"), async (original) => ({
   ...(await original()),
   useEnvironmentSettings: settingsHooks.read as never,
   usePersistEnvironmentProviderInstanceMutation: settingsHooks.useMutation as never,
@@ -72,7 +72,7 @@ vi.mock(import("../../acp/registry/search-step"), async (original) => ({
     </div>
   )) as never,
 }));
-vi.mock(import("../../provider/wizard/authentication-step"), async (original) => ({
+vi.mock(import("../../provider/wizard-authentication"), async (original) => ({
   ...(await original()),
   ProviderWizardAuthenticationStep: (props: {
     environmentId: string;

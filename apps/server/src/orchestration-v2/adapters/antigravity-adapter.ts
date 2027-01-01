@@ -15,11 +15,11 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
-import { pullRequestAgentToolsRegistered } from "@t3tools/provider-core/server/pull-request/agent-tools";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import { pullRequestAgentToolsRegistered } from "@t3tools/provider-core/server/pr-tools";
 import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@t3tools/provider-core/server/runtime-instructions";
 import type { AntigravityAuth } from "../../provider/antigravity/auth/index.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import {
   antigravityAppendsSystemPrompt,
   antigravityPermissionDisposition,

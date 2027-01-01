@@ -11,7 +11,7 @@ import {
   LOCAL_DEVICE_HOST_ID,
 } from "@t3tools/contracts/device";
 import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

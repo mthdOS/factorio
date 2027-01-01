@@ -3,7 +3,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../../right-panel/store";
-import { useTerminalUiStateStore } from "../../terminal/ui/state-store";
+import { useTerminalUiStateStore } from "../../terminal/ui-state";
 import {
   focusPanelTerminalAfterClose,
   focusTerminal,

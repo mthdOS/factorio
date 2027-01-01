@@ -192,7 +192,7 @@ vi.mock(import("~/state/vcs"), async (importOriginal) => {
 
 import { render } from "../../../../../../test/render";
 import { DraftId, useComposerDraftStore } from "../../../../../composer/draft-store";
-import { appAtomRegistry } from "../../../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../../../atom-registry";
 import { useRightPanelStore } from "../../../../../right-panel/store";
 import { PopoverCreateHandle } from "../../../../ui/popover";
 import { ChatCanvasContext } from "../../../canvas/context";

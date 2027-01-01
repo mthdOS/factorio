@@ -5,7 +5,7 @@ import {
   textGeneratorBrand,
   textGeneratorDisplayName,
   textGeneratorModelsKey,
-} from "@t3tools/client/text-generators";
+} from "@t3tools/client/text/generators";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
@@ -24,7 +24,7 @@ import {
   providerInstanceEntriesFor,
 } from "../provider/instances";
 import type { MessageResolver } from "../i18n/messages";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { formatEnvironmentQueryError } from "../state/query";
 import { serverEnvironment } from "../state/server/index";
 

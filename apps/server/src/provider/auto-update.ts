@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as KeepAwake from "../background/keep-awake.ts";
+import * as KeepAwake from "../background/keep-awake/index.ts";
 import { forkParked } from "../activation.ts";
 import * as Settings from "../settings/index.ts";
 import { machineHasWork, workLease } from "./maintenance/command-coordinator.ts";

@@ -37,12 +37,12 @@ import * as Atom from "effect/reactivity/Atom";
 import { useSyncExternalStore } from "react";
 
 import { isElectron } from "../../../env";
-import { readLocalStorageValue, writeLocalStorageValue } from "../../../hooks/local/use-storage";
+import { readLocalStorageValue, writeLocalStorageValue } from "../../../hooks/local-storage";
 import { getDocumentActivity, subscribeDocumentActivity } from "../../../lib/document-activity";
 import { useWorkingThreadPopout } from "../../../thread/popout/store";
 import { runtime } from "../../../lib/runtime";
 import { isProductFeatureShown } from "../../../product/flags";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { relayEnvironmentDiscovery } from "../../../state/relay";
 
 const managedRelayAtomRuntime = Atom.runtime(

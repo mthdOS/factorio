@@ -29,7 +29,7 @@ import {
   RubyMineIcon,
   RustRoverIcon,
   WebStormIcon,
-} from "./jet/brains-icons";
+} from "./jetbrains-icons";
 
 export interface EditorIconOption {
   readonly Icon: Icon;

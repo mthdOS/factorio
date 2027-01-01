@@ -10,8 +10,8 @@ import {
   getClientSettingsHydratedSnapshot,
   subscribeClientSettings,
   subscribeClientSettingsHydration,
-} from "~/hooks/use-settings";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+} from "~/hooks/settings";
+import { appAtomRegistry } from "~/atom-registry";
 import { environmentPresentations } from "~/state/presentation";
 import { previewEnvironment } from "~/state/preview/index";
 import { environmentSession, sessionHasScope } from "~/state/session";

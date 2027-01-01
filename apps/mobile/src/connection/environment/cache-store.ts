@@ -21,7 +21,7 @@ import * as Schema from "effect/Schema";
 
 import { compressText } from "../../native/text-compression";
 import * as MobileDatabase from "../../persistence/database";
-import { waitUntilScrollIdle } from "../../lib/list/scroll-activity";
+import { waitUntilScrollIdle } from "../../lib/scroll-activity";
 import {
   attachProjectFaviconDatabase,
   projectFaviconDatabaseCache,

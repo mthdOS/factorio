@@ -1,6 +1,6 @@
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { ProviderSetupError, type ProviderAuthMethod } from "@t3tools/contracts/provider/setup";
-import * as ProviderAuthFlow from "@t3tools/provider-core/server/provider/auth-flow";
+import * as ProviderAuthFlow from "@t3tools/provider-core/server/auth/flow";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

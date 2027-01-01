@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { PREVIEW_STREAM_BASE_PATH } from "@t3tools/client/preview/server-browser-stream";
+import { PREVIEW_STREAM_BASE_PATH } from "@t3tools/client/preview/browser-stream";
 import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,
@@ -12,7 +12,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { environmentSession } from "../session";
 
 const ACCESS_RETRY_INTERVAL_MS = 10_000;

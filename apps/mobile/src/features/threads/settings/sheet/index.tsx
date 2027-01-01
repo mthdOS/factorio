@@ -1,8 +1,8 @@
-import { getPromptControlledTraits, getTraitSelectChange } from "@t3tools/client/model-traits";
+import { getPromptControlledTraits, getTraitSelectChange } from "@t3tools/client/model/traits";
 import { Menu } from "../../../../components/ui/menu/index";
 import { T, useGT, useLocale, useMessages, plural, part } from "gt-react-native";
 import * as Dialog from "../../../../components/ui/dialog";
-import { createV5StackNavigator as createNativeStackNavigator } from "../../../../native/v5-stack/create-navigator";
+import { createV5StackNavigator as createNativeStackNavigator } from "../../../../native/v5/stack/navigator";
 import { useSheetStackOptions } from "../../../layout/nested-stacks";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
@@ -70,8 +70,8 @@ import { resolveProviderOptionDescriptors } from "../../../../lib/provider-optio
 import {
   rememberModelOptions,
   withRememberedModelOptions,
-} from "../../../../state/model-option/use-memory";
-import { ChatGptSharingStatus } from "../../chatgpt/sharing-status";
+} from "../../../../state/model/option-memory";
+import { ChatGptSharingStatus } from "../../chatgpt-sharing";
 import { environmentCatalog } from "../../../../connection/catalog/index";
 import { useEnvironmentQuery } from "../../../../state/query/index";
 import { scopedThreadKey } from "../../../../lib/scoped-entities";
@@ -87,7 +87,7 @@ import { activeComposerDraftKey, useQueuedRunEdit } from "../../../../state/queu
 import { selectThreadModel } from "../../../../state/thread/model-selection";
 import { useThreadSelection } from "../../../../state/thread/use-selection";
 import { useSelectedThreadWorktree } from "../../../../state/selected-thread/use-worktree";
-import { providerWorkspaceSnapshotRefresh } from "../../../../state/provider-workspace/snapshot-refresh";
+import { providerWorkspaceSnapshotRefresh } from "../../../../state/snapshot-refresh";
 import { threadAllowsProviderSwitch } from "../../../../state/thread/provider-switching";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../../../state/server";
 import { mobilePreferencesAtom } from "../../../../state/preferences";
@@ -98,7 +98,7 @@ import {
   createProviderCatalogRefreshRunner,
   providerCatalogRefreshError,
 } from "../../provider/catalog-refresh";
-import { useBarOverlap, useSearchToolbarInset } from "../../../../components/ui/bar/use-inset";
+import { useBarOverlap, useSearchToolbarInset } from "../../../../components/ui/bar-inset";
 import type { AppBarSearch } from "../../../../components/ui/app/bar/index";
 import { ModelRow } from "../rows";
 import {

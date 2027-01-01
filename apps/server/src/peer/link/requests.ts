@@ -34,11 +34,11 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 
 import * as McpInvocationContext from "../../mcp/invocation-context.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "../links.ts";
+import * as PeerLinks from "./index.ts";
 
 type LinkRequestItem = Extract<OrchestrationV2TurnItem, { readonly type: "link_request" }>;
 

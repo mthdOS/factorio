@@ -29,7 +29,7 @@ vi.mock("../../../../packages/tasks-web/src/environment-api.ts", async (importOr
 }));
 
 // A second computer, asleep, named as the sidebar's Computers section names it.
-vi.mock("../sidebar-computers/sidebar/use-computers.ts", async (importOriginal) => ({
+vi.mock("../sidebar/computers/use-computers.ts", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useComputerName: () => "DESKTOP-UPI195K",
 }));

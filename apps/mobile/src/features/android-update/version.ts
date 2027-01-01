@@ -25,7 +25,7 @@ export interface AndroidApkRelease {
 
 export const ANDROID_APK_ASSET_NAME = "Up.computer-android.apk";
 
-// .github/scripts/mobile-build-version.cjs: versionCode is minutes since this instant at build time.
+// .github/scripts/mobile/store-version.cjs: versionCode is minutes since this instant at build time.
 const BUILD_NUMBER_EPOCH_MS = Date.UTC(2026, 0, 1);
 
 /** Stable or nightly; preview builds and anything unparseable have no APK track. */

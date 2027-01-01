@@ -1,11 +1,11 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 import { useMessages } from "gt-react";
 
-import { useFileMetadata } from "../../../hooks/file/use-metadata";
+import { useFileMetadata } from "../../../hooks/file-metadata/index";
 import { TooltipPath } from "../../ui/tooltip";
-import { PierreEntryIcon } from "../pierre/entry-icon";
+import { PierreEntryIcon } from "../entry-icon";
 
 export function WorkspaceEntryIcon(props: {
   path: string;

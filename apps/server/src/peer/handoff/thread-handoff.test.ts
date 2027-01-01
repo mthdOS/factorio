@@ -49,20 +49,17 @@ import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadImportService from "../../orchestration-v2/thread/import-service.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
-import {
-  type CapturedTurn,
-  makeCapturingCodexAdapter,
-} from "../../../testkit/capturing/codex-adapter.ts";
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import { type CapturedTurn, makeCapturingCodexAdapter } from "../../../testkit/codex-adapter.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as DocumentText from "../../provider/document-text.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as VcsProcess from "../../vcs/process.ts";
-import * as TaskFolders from "../../workspace/task/folders.ts";
+import * as TaskFolders from "../../workspace/task-folders/index.ts";
 import * as PeerForwarding from "../forwarding.ts";
-import * as PeerLinks from "../links.ts";
-import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "../links.testkit.ts";
+import * as PeerLinks from "../link/index.ts";
+import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "../link/index.testkit.ts";
 import * as PeerMcpClient from "../mcp-client.ts";
 import * as HandoffGit from "./git.ts";
 import * as HandoffImport from "./import.ts";

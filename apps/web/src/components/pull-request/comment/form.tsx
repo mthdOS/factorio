@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { canPerformPullRequestAction } from "@t3tools/client/pull-request-actions";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { canPerformPullRequestAction } from "@t3tools/client/pull-request/actions";
 import { useAtomCommand } from "~/state/atom/use-command";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PullRequestDetailView, PullRequestRef } from "@t3tools/contracts/pull-request";
@@ -11,8 +11,8 @@ import {
   TextFieldDictationCover,
   TextFieldSpeechControls,
   useTextFieldSpeech,
-} from "~/speech/text-field/use-speech";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+} from "~/speech/field-speech";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 
 import { Button } from "../../ui/button";
 import { toastManager } from "../../ui/toast/index";
@@ -20,7 +20,7 @@ import { PullRequestGlyph } from "../icons";
 import { trimCommentBody } from "../detail/index.logic";
 import { PullRequestMarkdownTextarea, pullRequestCompletionScope } from "../markdown/textarea";
 import { pullRequestReviewKey, usePullRequestReviewStore } from "../review/store";
-import { useInlineActionConfirm } from "../inline-action/use-confirm";
+import { useInlineActionConfirm } from "../action/use-confirm";
 
 import { changeRequestTermKind } from "../change/request-term";
 

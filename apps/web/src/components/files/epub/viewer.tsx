@@ -1,4 +1,4 @@
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 import {
   ChevronLeftIcon,
@@ -18,7 +18,7 @@ import {
 } from "~/components/ui/select";
 import { observeResize } from "~/lib/observe/resize";
 import { externalUrl } from "../office/links";
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { FileSurfaceAction, FileSurfaceLoading } from "../surface-chrome";
 import type { EpubLocation, EpubPage, OfficeWorkerResult } from "../office/preview/protocol";
 import { epubSource, prepareEpubDocument } from "./source";

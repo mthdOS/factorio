@@ -8,8 +8,8 @@ import type { VideoThumbnail } from "expo-video";
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 
-import type { DraftComposerFileAttachment } from "../../lib/composer/images";
-import { loadLocalAttachmentPreview } from "../../lib/local/attachment-preview";
+import type { DraftComposerFileAttachment } from "../../lib/composer/image/index";
+import { loadLocalAttachmentPreview } from "../../lib/attachment/local-preview";
 import { cachedVideoThumbnail, loadVideoThumbnail } from "../../lib/video/thumbnails";
 
 interface VideoThumbnailTarget {

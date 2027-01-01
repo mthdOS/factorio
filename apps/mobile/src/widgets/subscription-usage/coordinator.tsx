@@ -7,7 +7,7 @@ import { Platform } from "react-native";
 import { useAppearancePreferences } from "../../features/settings/appearance/preferences-provider";
 import { environmentCatalog } from "../../connection/catalog/index";
 import { environmentPresentations } from "../../state/presentation";
-import { republishAgentActivityWidget } from "../publish/agent/activity-widget";
+import { republishAgentActivityWidget } from "../publish/agent-activity";
 import { publishSubscriptionUsage } from "../publish/subscription-usage";
 import { buildSubscriptionUsageSnapshot } from "./snapshot";
 import { useSubscriptionUsageWidgetInstalled } from "./presence";

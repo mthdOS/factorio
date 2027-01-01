@@ -31,10 +31,10 @@ import * as Stream from "effect/Stream";
 
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 
-import { buildUnavailableProviderSnapshot } from "../unavailable/provider-snapshot.ts";
+import { buildUnavailableProviderSnapshot } from "../snapshot/unavailable.ts";
 import * as ProviderInstanceRegistryMutator from "./mutator.ts";
 import type { AnyProviderDriver, ProviderInstance } from "@t3tools/provider-core/server/driver";
-import { ProviderAdapterOpenSessionError } from "@t3tools/provider-core/server/provider/adapter";
+import { ProviderAdapterOpenSessionError } from "@t3tools/provider-core/server/adapter";
 
 export class ProviderInstanceRegistry extends Context.Service<
   ProviderInstanceRegistry,

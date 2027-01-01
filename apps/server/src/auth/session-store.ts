@@ -35,7 +35,7 @@ import {
   REUSABLE_DEV_SESSION_EXPIRES_AT,
   REUSABLE_DEV_SESSION_PREFIX,
   resolveReusableDevAuth,
-} from "./reusable/dev-auth.ts";
+} from "./dev-auth.ts";
 import {
   base64UrlDecodeUtf8,
   base64UrlEncode,

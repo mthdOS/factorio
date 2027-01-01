@@ -31,7 +31,7 @@ vi.mock(import("~/state/session"), async (original) => {
   };
 });
 // The same goes for a real file read, so this one answers at once.
-vi.mock(import("~/state/projects"), async (original) => {
+vi.mock(import("~/state/project/index"), async (original) => {
   const actual = await original();
   const { AsyncResult: Result, Atom } = await import("effect/reactivity");
   return {
@@ -45,7 +45,7 @@ vi.mock(import("~/state/projects"), async (original) => {
   };
 });
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import {
   changeFileSaveSession,
   dropFileDraft,

@@ -2,8 +2,8 @@ import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Dialog from "../../components/ui/dialog";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../lib/request-term";
 import type { PullRequestDetail, PullRequestMergeMethod } from "@t3tools/contracts/pull-request";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -15,12 +15,12 @@ import { Button } from "../../components/ui/button";
 import { SplitButton } from "../../components/ui/split-button";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@t3tools/client/pull-request-actions";
+} from "@t3tools/client/pull-request/actions";
 import {
   mergeUnavailableReason,
   MERGE_METHODS,
@@ -34,12 +34,12 @@ import {
   pullRequestStackMergeLabel,
   singlePullRequestMergeAllowed,
 } from "./stack/index";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
-import { usePullRequestAction } from "./pull-request/use-action";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
+import { usePullRequestAction } from "./hooks/action";
+import { usePullRequestPermissions } from "./hooks/permissions";
 import { PullRequestGlyph } from "./glyphs";
 import type { AppSymbolName } from "../../components/ui/app/symbol";
-import type { PullRequestStackState } from "./pull-request/use-stack";
+import type { PullRequestStackState } from "./hooks/stack";
 
 export function PullRequestMergeControls(props: {
   readonly pr: PullRequestDetail;

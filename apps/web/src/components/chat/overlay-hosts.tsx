@@ -1,15 +1,15 @@
 import type { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { OrchestrationV2ThreadProjection } from "@t3tools/contracts/orchestration/v2";
-import { rewindFileRestore } from "@t3tools/client/state/thread-repositories";
+import { rewindFileRestore } from "@t3tools/client/state/thread/repositories";
 import { useAtomValue } from "@effect/atom-react";
 import { T, Var } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { useRightPanelStore } from "~/right-panel/store";
 import { DeviceSetup } from "../device/setup";
-import { PullRequestThreadDialog } from "../pull-request/thread-dialog";
+import { PullRequestThreadDialog } from "../pull-request/thread/dialog";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -22,7 +22,7 @@ import {
 import { Button } from "../ui/button";
 import { Dialog } from "../ui/dialog/index";
 import { WizardPopup } from "../ui/wizard";
-import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread/checkpoints";
 import { useDeviceState } from "../../state/device";
 import { filesystemEnvironment } from "../../state/filesystem";
 import { useEnvironmentQuery } from "../../state/query";

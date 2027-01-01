@@ -32,7 +32,7 @@ import {
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as HttpObservability from "@t3tools/shared/http/observability";
 
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { windowsPowerShellPath } from "@t3tools/shared/windows-system";
 import {
   compareExactServiceVersions,

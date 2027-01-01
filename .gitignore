@@ -57,6 +57,4 @@ kernel/target/
 
 # Source folders that share a name with ignored build output
 !/scripts/build/
-!/scripts/lib/build/
-!/scripts/merge/release/
 !/apps/desktop/scripts/build/

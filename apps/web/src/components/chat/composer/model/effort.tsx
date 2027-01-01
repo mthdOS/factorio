@@ -4,7 +4,7 @@ import {
   isReasoningControl,
   selectableProviderOptionChoices,
   serviceTierSpeed,
-} from "@t3tools/client/model-traits";
+} from "@t3tools/client/model/traits";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import type { EffortDisplay } from "@t3tools/contracts/settings";
@@ -14,7 +14,7 @@ import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";
-import { surfaceShortcutKey } from "~/lib/surface/shortcut-key";
+import { surfaceShortcutKey } from "~/lib/surface-shortcut";
 import { cn } from "~/lib/utils";
 import {
   Menu,
@@ -25,7 +25,7 @@ import {
   MenuTrigger,
 } from "../../../ui/menu";
 import { Switch } from "../../../ui/switch";
-import type { ComposerControlSize } from "../control";
+import type { ComposerControlSize } from "../controls/base";
 import { ComposerPermissionsSection, type RuntimeModeOption } from "../footer-controls";
 import { composerFloatingLayerProps, focusCheckedPermission } from "../event-scope";
 import { EffortGlyph, FastBolt, resolveEffortGlyph } from "../../effort-glyph";

@@ -18,9 +18,9 @@ import type {
   SourceControlManagedCliDiscoverySpec,
   SourceControlProviderDiscoverySpec,
 } from "@t3tools/source-control-core/server/discovery";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/source-control/host";
-import { fakeSourceControlProvider } from "@t3tools/source-control-testing/fake-source/control-driver";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import type * as SourceControlHost from "@t3tools/source-control-core/server/host";
+import { fakeSourceControlProvider } from "@t3tools/source-control-testing/fake-driver";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
 
 import * as ServerSettings from "../settings/index.ts";

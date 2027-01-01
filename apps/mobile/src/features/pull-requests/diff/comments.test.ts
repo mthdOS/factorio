@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { PullRequestReviewThread } from "@t3tools/contracts/pull-request";
-import type { NativeReviewDiffData } from "../../review/native-review/diff-adapter";
+import type { NativeReviewDiffData } from "../../review/native-review/adapter";
 import { annotatePullRequestDiff } from "./comments";
 const data: NativeReviewDiffData = {
   rows: [

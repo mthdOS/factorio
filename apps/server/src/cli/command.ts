@@ -12,7 +12,7 @@ import * as CliError from "effect/cli/CliError";
 import { awaitServiceLauncherStop } from "../cloud/service/launcher-client.ts";
 import * as ServerConfig from "../config.ts";
 import { stopOnLauncherLoss } from "../launcher-watch.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { runServer } from "../startup/index.ts";
 import * as AutomaticPort from "./automatic-port.ts";
 import {
@@ -47,7 +47,7 @@ const runServerCommand = Effect.fnUntraced(function* (
   // First: a supervisor can also stop the server while it is still starting.
   yield* markServerRunning;
   const platform = yield* HostProcess.Platform;
-  // Before config resolution, which claims a port and creates directories. serverStartup.ts loads
+  // Before config resolution, which claims a port and creates directories. startup/index.ts loads
   // the application later, while the login shell runs. Windows has no login shell to wait for, and
   // loading modules beside its registry PATH read can use up that read's timeout.
   const [DatabaseMaintenance] = yield* Effect.promise(() =>

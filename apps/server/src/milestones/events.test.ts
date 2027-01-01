@@ -31,7 +31,7 @@ import * as McpHttpServer from "../mcp/http-server.ts";
 import type * as McpInvocationContext from "../mcp/invocation-context.ts";
 import * as McpSessionRegistry from "../mcp/session-registry.ts";
 import * as McpWebhookTransport from "../mcp/webhook-transport.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as MilestoneHub from "./hub.ts";
 

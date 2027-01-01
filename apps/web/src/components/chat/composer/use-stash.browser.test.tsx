@@ -9,14 +9,14 @@ import {
   hydrateImagesFromPersisted,
   useComposerDraftStore,
 } from "../../../composer/draft-store";
-import { removeLocalStorageItem } from "../../../hooks/local/use-storage";
+import { removeLocalStorageItem } from "../../../hooks/local-storage";
 import { isMacPlatform } from "../../../lib/utils";
 import {
   PROMPT_STASH_STORAGE_KEY,
   usePromptStashStore,
   writePromptStashStorageForTest,
-} from "../../../prompt/stash-store";
-import { readVoiceRecording, saveVoiceRecording } from "../../../lib/voice/recording-store";
+} from "../../../prompt-stash";
+import { readVoiceRecording, saveVoiceRecording } from "../../../lib/voice-recordings";
 import { ToastProvider } from "../../ui/toast/index";
 import { type QueuedMessageStashMove, useComposerStash } from "./use-stash";
 

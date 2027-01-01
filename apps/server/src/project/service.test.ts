@@ -27,18 +27,18 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as ServerConfig from "../config.ts";
 import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/thread-importer.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as RuntimeLayer from "../orchestration-v2/runtime/layer.ts";
 import * as ThreadCommandExecutor from "../orchestration-v2/thread/command-executor.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as WorkspacePaths from "../workspace/paths.ts";
 import * as ProjectEnrichmentService from "./enrichment-service.ts";
 import * as ProjectFaviconResolver from "./favicon-resolver.ts";
 import * as ProjectService from "./service.ts";
-import * as RepositoryIdentityResolver from "./repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "./repository-identity.ts";
 
 const layerWorkspacePaths = Layer.succeed(WorkspacePaths.WorkspacePaths, {
   normalizeWorkspaceRoot: (workspaceRoot) => Effect.succeed(workspaceRoot.replace(/\/$/, "")),

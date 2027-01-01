@@ -1,5 +1,5 @@
-import type { HighlightedToken } from "../../../lib/highlights";
-import { buildNativeSourceRows } from "../native-source/file-adapter";
+import type { HighlightedToken } from "../../../lib/highlight/grammars";
+import { buildNativeSourceRows } from "./native-adapter";
 
 const MAX_CACHED_DOCUMENTS = 8;
 const MAX_CACHED_CHARACTERS = 4 * 1024 * 1024;

@@ -13,12 +13,12 @@ import { flushSync } from "react-dom";
 import {
   onWindowControlsOverlayGeometryChange,
   windowControlsOverlayHeight,
-} from "../../lib/window/controls-overlay";
+} from "../../lib/window-controls";
 
 import { useOwnerWindow } from "~/lib/owner-window";
 import { cn } from "~/lib/utils";
 import { AttachmentImage } from "../media/attachment-image";
-import { cancelDetachedImage } from "../media/cancel/detached-image";
+import { cancelDetachedImage } from "../media/detached-image";
 import { isPressMove } from "~/lib/press-pointer";
 
 const MAX_ZOOM = 8;

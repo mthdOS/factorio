@@ -32,7 +32,7 @@ import * as McpSessionRegistry from "../mcp/session-registry.ts";
 import * as McpToolAccess from "../mcp/tool/access.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as PeerClientPairing from "./client-pairing.ts";
-import * as PeerLinks from "./links.ts";
+import * as PeerLinks from "./link/index.ts";
 import {
   descriptorOf,
   layerEnvironmentAuth,
@@ -40,7 +40,7 @@ import {
   linkTo,
   type ServedPeer,
   servePeer,
-} from "./links.testkit.ts";
+} from "./link/index.testkit.ts";
 
 const laptop = descriptorOf("environment-laptop", "Laptop");
 const box = descriptorOf("environment-box", "Box", {

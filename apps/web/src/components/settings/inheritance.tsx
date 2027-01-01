@@ -11,14 +11,14 @@ import {
 import {
   PROJECT_FILE_BACKED_SETTINGS,
   type ProjectFileBackedSettingKey,
-} from "@t3tools/contracts/t3/project-file";
+} from "@t3tools/contracts/project/file";
 import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
 import * as Equal from "effect/Equal";
 import { mSource, msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 
 import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/utils";
-import type { EnvironmentPresentation } from "../../state/environments";
+import type { EnvironmentPresentation } from "../../state/environment/index";
 import { EnvironmentMachineIcon } from "../environment/machine-icon";
 import { resolveEnvModeLabel, WORKTREE_SUBMODULES_LABELS } from "../branch/toolbar/index.logic";
 import { PULL_REQUEST_MERGE_METHOD_LABELS } from "../pull-request/detail/index.logic";

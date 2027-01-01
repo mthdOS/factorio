@@ -5,7 +5,7 @@ import { ThreadGuestMessage } from "./share.ts";
 import { OrchestrationV2ThreadStreamItem } from "../orchestration/v2/index.ts";
 import { ProviderDriverKind } from "../provider/instance.ts";
 
-// This lives apart from guestShare.ts because orchestrationV2.ts imports that file.
+// This lives apart from share.ts because orchestration/v2/index.ts imports that file.
 
 /**
  * What the composer's model label shows; nothing else from the owner's provider settings. The

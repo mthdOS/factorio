@@ -16,24 +16,24 @@ import {
 } from "../../../../apps/web/src/components/ui/alert/dialog.tsx";
 import { Button } from "../../../../apps/web/src/components/ui/button.tsx";
 import { toastManager } from "../../../../apps/web/src/components/ui/toast/index.tsx";
-import { errorToastDescription } from "../../../../apps/web/src/components/errors/details.tsx";
+import { errorToastDescription } from "../../../../apps/web/src/components/error/details.tsx";
 import { RelativeTime } from "../../../../apps/web/src/components/relative-time.tsx";
 import { SharedTooltipTrigger } from "../../../../apps/web/src/components/ui/shared-tooltip.tsx";
 import {
   SettingsRow,
   SettingsSection,
 } from "../../../../apps/web/src/components/settings/layout.tsx";
-import { useSearchableSetting } from "../../../../apps/web/src/components/settings/search.ts";
+import { useSearchableSetting } from "../../../../apps/web/src/components/settings/search/index.ts";
 import { useSettingsScope } from "../../../../apps/web/src/components/settings/scope/context.tsx";
 import {
   PageEmptyState,
   PageEmptyTile,
   PageEmptyTiles,
-} from "../../../../apps/web/src/components/page/empty-state.tsx";
+} from "../../../../apps/web/src/components/page-empty.tsx";
 import { useExperimentalFeatureRpcPermission } from "../../../../apps/web/src/extension-api.ts";
 import type { ExperimentalWebArchiveSectionProps } from "../../../../apps/web/src/product/feature/index.ts";
-import { showThreadComposerNotices } from "../../../../apps/web/src/thread-composer-notices/index.ts";
-import { useComputerName } from "../../../../apps/web/src/sidebar-computers/sidebar/use-computers.ts";
+import { showThreadComposerNotices } from "../../../../apps/web/src/thread/composer-notices.ts";
+import { useComputerName } from "../../../../apps/web/src/sidebar/computers/use-computers.ts";
 import { readTasksWebClient } from "../environment-api.ts";
 import { BotAvatar, botsChanged, useBotSectionLists, useBots } from "./data.tsx";
 

@@ -1,14 +1,14 @@
 import { readHtmlRenderContentHeight } from "@t3tools/shared/html-render";
 
 import { isElementOfAnyWindow } from "../../../lib/owner-window";
-import { isInSideChatPane } from "../../../lib/side/chat-pane";
+import { isInSideChatPane } from "../../../lib/side-chat";
 import { registerCommands } from "../../../shortcuts/dispatcher";
 import {
   eventPathContainsSelector,
   TYPE_TO_FOCUS_EDITABLE_SELECTOR,
   TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR,
 } from "../composer/focus-redirect";
-import { resolveTimelineIsAtEnd } from "../messages-timeline.logic";
+import { resolveTimelineIsAtEnd } from "./index.logic";
 import {
   createUpwardScrollDetector,
   isHorizontalWheel,

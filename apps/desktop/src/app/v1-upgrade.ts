@@ -1,6 +1,6 @@
 /**
  * Up.computer: the first start on an UpComputer V1 home moves its data onto v2
- * (see `apps/server/src/upcomputer-cutover/v1-cutover.ts`). The server does the
+ * (see `apps/server/src/v1-cutover.ts`). The server does the
  * work before it listens, so the desktop shows "Upgrading your data…" until
  * the v2 database exists, and turns a failed cutover into a choice to try
  * again or quit instead of a window that never opens. A backend that exits

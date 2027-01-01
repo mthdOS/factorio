@@ -15,7 +15,7 @@ const ALL = { mode: "except", values: [] } as const;
  * showing a task with output and runs, a task with no runs, and a running task.
  */
 
-vi.mock("../../../../packages/tasks-web/src/ui/omitted-thread/use-shell.ts", () => ({
+vi.mock("../../../../packages/tasks-web/src/ui/omitted-shell.ts", () => ({
   useOmittedThreadShell: (ref: { readonly threadId: string } | null) =>
     ref?.threadId === "thread-source-1"
       ? {

@@ -16,7 +16,7 @@ import {
   filterSidebarThreadsBySettledEnvironment,
   resolveSidebarListVisibility,
 } from "../components/sidebar/index.logic";
-import { resolveHomeWithoutDraft } from "../scratch/home-draft";
+import { resolveHomeWithoutDraft } from "../home-draft/scratch";
 import { createWorkspaceAtoms } from "./workspace";
 
 const LOCAL = EnvironmentId.make("local");

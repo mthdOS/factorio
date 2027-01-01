@@ -1,4 +1,4 @@
-import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-search";
 import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@t3tools/contracts/speech";
 import { T, useLocale, Var } from "gt-react";
 

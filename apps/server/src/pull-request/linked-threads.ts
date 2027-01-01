@@ -3,7 +3,7 @@ import {
   threadPullRequestKeyOf,
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "../source-control/thread/pull-requests.ts";
+} from "../source-control/thread-requests.ts";
 import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import { threadIssueKeyOf } from "@t3tools/contracts/issue";
 import type {

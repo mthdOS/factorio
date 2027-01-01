@@ -1,8 +1,11 @@
 import {
   backgroundWorkHoldsCompletion,
   backgroundWorkNeedsUserAction,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
-import { isThreadPullRequestDismissed, threadPullRequestsOf } from "../thread/pull/requests.ts";
+} from "@t3tools/shared/orchestration/v2/background-work";
+import {
+  isThreadPullRequestDismissed,
+  threadPullRequestsOf,
+} from "../thread/pull-requests/index.ts";
 import type {
   EnvironmentId,
   MessageId,

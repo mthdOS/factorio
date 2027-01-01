@@ -13,7 +13,7 @@ import {
   ProviderAdapterOpenSessionError,
   ProviderAdapter,
   type ProviderAdapterError,
-} from "./provider/adapter.ts";
+} from "./adapter/index.ts";
 import type {
   ProviderSelectionTransitionInput,
   ProviderSelectionTransitionPlan,

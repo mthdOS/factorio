@@ -3,7 +3,7 @@ import { Circle, G, Path, Rect } from "react-native-svg";
 
 import type { BotCharacterState } from "./catalog";
 
-// The desktop's status props (apps/web/src/components/bot-character-configurable/bot/status-props.tsx)
+// The desktop's status props (apps/web/src/components/bot-character/status-props.tsx)
 // at rest, in the 128 box. The phone draws a list-size character, so the laptop's typing line,
 // which the desktop leaves out at that size, is left out here too.
 

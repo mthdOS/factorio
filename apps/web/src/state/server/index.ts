@@ -14,9 +14,9 @@ import {
   type EnvironmentPresentation,
 } from "@t3tools/client/connection";
 import { createServerEnvironmentAtoms } from "@t3tools/client/state/server";
-import { createOutdatedServerUpdateCommand } from "@t3tools/client/state/outdated/server-update";
+import { createOutdatedServerUpdateCommand } from "@t3tools/client/state/server/update";
 import { createEnvironmentServerConfigsAtom } from "@t3tools/client/state/shell";
-import { mergeWithDefaultKeybindings } from "@t3tools/shared/keybindings";
+import { mergeWithDefaultKeybindings } from "@t3tools/shared/keybinding";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -27,13 +27,13 @@ import { connectionAtomRuntime } from "../../connection/runtime";
 import { isHostedStaticApp } from "../../hosted-pairing";
 import { isLocalEnvironmentDisabled } from "../../local/environment";
 import { withoutHiddenProductKeybindings } from "../../product/flags";
-import { pullRequestsOptInAtom } from "../../pull-requests-setting/pull-requests/opt-in";
-import { environmentAtomList } from "../environment/atom-list";
+import { pullRequestsOptInAtom } from "../../pr-setting/opt-in/index";
+import { environmentAtomList } from "../environment/atoms";
 import { primaryEnvironmentIdAtom, localEnvironmentIdAtom } from "../primary-environment";
 import { environmentSession } from "../session";
 import { reuseProvidersIgnoringCheckedAt } from "./providers.logic";
-import { type ProviderUpdateCandidate } from "@t3tools/client/provider-update-all";
-import { reuseProviderUpdateCandidates } from "../../components/provider/update/launch-notification.logic";
+import { type ProviderUpdateCandidate } from "@t3tools/client/provider/update/all";
+import { reuseProviderUpdateCandidates } from "../../components/provider/launch-notification.logic";
 
 export const serverEnvironment = createServerEnvironmentAtoms(connectionAtomRuntime, {
   initialConfigValueAtom: environmentSession.initialConfigValueAtom,

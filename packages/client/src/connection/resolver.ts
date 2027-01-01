@@ -29,10 +29,7 @@ import {
   mapRemoteEnvironmentError,
   profileMissingError,
 } from "./errors.ts";
-import {
-  PullRequestRoutingPermissions,
-  pullRequestRoutingConnectionKey,
-} from "./pull-request/routing-permissions.ts";
+import { PullRequestRoutingPermissions, pullRequestRoutingConnectionKey } from "./pr-routing.ts";
 import type {
   BearerConnectionTarget,
   ConnectionTarget,

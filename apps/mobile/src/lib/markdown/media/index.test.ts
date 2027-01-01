@@ -2,7 +2,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveMarkdownMediaPreview } from "./index";
-import { resolveMarkdownLinkPresentation } from "../links";
+import { resolveMarkdownLinkPresentation } from "../link/index";
 
 const input = {
   environmentId: EnvironmentId.make("environment-1"),

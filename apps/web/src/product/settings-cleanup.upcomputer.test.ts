@@ -5,12 +5,12 @@ import {
   blocksAnotherSetupAction,
   listedProjectActions,
   listedProjectActionsDiffer,
-} from "../project-setup-actions/setup/actions/only";
+} from "../project/setup/actions/only";
 import {
   displayedEnvironmentIdentificationMode,
   withoutHiddenVersionPill,
-} from "../sidebar-header/environment-identification";
-import { showsAutoSettleSettings } from "./auto/settle-settings";
+} from "../sidebar/environment-identification";
+import { showsAutoSettleSettings } from "./auto-settle";
 
 const settlingServer = {
   serverConfig: { environment: { capabilities: { threadAutoSettlement: true } } },

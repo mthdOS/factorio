@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { useEnvironmentSymbol } from "../../state/environment-symbol";
+import { useEnvironmentSymbol } from "../../state/environment/symbol";
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
-import { ChatGptUsageSummary } from "./chatgpt/usage-summary";
+import { ChatGptUsageSummary } from "./chatgpt-summary";
 import { ScreenScrollView as ScrollView } from "../../components/ui/screen/scroll-view";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { USAGE_CONTRACT_VERSION, type UsageProviderKind } from "@t3tools/contracts/usage";
@@ -11,7 +11,7 @@ import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageProgress,
-} from "@t3tools/client/state/usage-progress";
+} from "@t3tools/client/state/usage/progress";
 import {
   isCompatibleUsageContractVersion,
   isModelCostUnknown,
@@ -66,7 +66,7 @@ import { environmentPresentations } from "../../state/presentation";
 import { useUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { SettingsSection } from "../settings/components/section";
 import { usageAxisDayLabel, usageAxisHourLabel } from "./axis-labels";
-import type { UsageAccessPrompt } from "@t3tools/client/state/usage-access";
+import type { UsageAccessPrompt } from "@t3tools/client/state/usage/access";
 import { limitsAccessPrompts } from "./limits/access";
 import { UsageAccessCard } from "./access-card";
 import { UsageDailyChart } from "./daily-chart";
@@ -74,7 +74,12 @@ import { toggleUsageEnvironment } from "./environment-selection";
 import { useRefreshLimits } from "./limits/section";
 import { UsageLimitsSection } from "./limits/pooled";
 import type { UsageChartMetric } from "./chart-data";
-import { PROVIDER_LABEL, PROVIDER_ORDER, useProviderColors, useUsageMixColors } from "./providers";
+import {
+  PROVIDER_LABEL,
+  PROVIDER_ORDER,
+  useProviderColors,
+  useUsageMixColors,
+} from "./provider/index";
 
 type UsageView = UsageChartMetric | "limits";
 const VIEW_OPTIONS = [

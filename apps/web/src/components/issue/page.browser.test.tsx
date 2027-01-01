@@ -10,7 +10,7 @@ import type { WorkspaceEnvironment } from "@t3tools/client/state/workspace";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { Profiler } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -59,7 +59,7 @@ vi.mock(import("~/state/server/index"), async (original) => {
     primaryServerKeybindingsAtom: Atom.make(DEFAULT_RESOLVED_KEYBINDINGS) as never,
   };
 });
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironments: (() => ({
     environments: [
@@ -88,7 +88,7 @@ vi.mock(import("~/state/entities"), async (original) => ({
   ...(await original()),
   useProjects: () => [],
 }));
-vi.mock(import("~/state/issues"), async (original) => {
+vi.mock(import("~/state/issue/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -126,7 +126,7 @@ vi.mock(import("~/state/issues"), async (original) => {
   };
 });
 // Our Issues switch reads client settings, which import use-atom-command: its mock factory
-// below imports ~/state/issues, so the real switch would deadlock module loading. Core: shown.
+// below imports ~/state/issue, so the real switch would deadlock module loading. Core: shown.
 vi.mock(import("~/issues-setting/issues-shown"), () => ({
   isIssuesSettingShown: () => false,
   areIssuesShown: () => true,
@@ -134,7 +134,7 @@ vi.mock(import("~/issues-setting/issues-shown"), () => ({
 }));
 vi.mock(import("~/state/atom/use-command"), async (original) => {
   const { useAtomCommand } = await original();
-  const { issueEnvironment } = await import("~/state/issues");
+  const { issueEnvironment } = await import("~/state/issue/index");
   return {
     useAtomCommand: (command, options) =>
       Object.is(command, issueEnvironment.listPage)
@@ -148,7 +148,7 @@ import {
   selectThreadRightPanelState,
   useRightPanelStore,
 } from "~/right-panel/store";
-import { LIVE_REFRESH_MIN_INTERVAL_MS } from "~/hooks/live/use-refresh";
+import { LIVE_REFRESH_MIN_INTERVAL_MS } from "~/hooks/live/refresh";
 import { IssuesPage } from "./page";
 
 function setup() {

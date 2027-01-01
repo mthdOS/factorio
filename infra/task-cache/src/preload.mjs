@@ -14,7 +14,7 @@ if (
 ) {
   try {
     const { patchNativeCli } = await import("./native-hook.js");
-    const hookUrl = new URL("./native-run-hook.js", import.meta.url).href;
+    const hookUrl = new URL("./start-hook.js", import.meta.url).href;
     NodeModule.registerHooks({
       load(url, context, nextLoad) {
         const loaded = nextLoad(url, context);

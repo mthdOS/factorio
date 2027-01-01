@@ -10,18 +10,18 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestration/v2";
 import { AppText as Text } from "../../../components/ui/app/text";
 import type { ThreadFeedEntry } from "@t3tools/client/work-log/thread-feed";
-import { environmentThreadDetails } from "../../../state/threads";
+import { environmentThreadDetails } from "../../../state/thread/index";
 import { subagentCardElapsed } from "./card-presentation";
 import { SubagentProviderMark, useSubagentProvider } from "./row";
 import { SubagentStatusDot } from "./status-dot";
 import { resolveSubagentRowPresentation } from "../agents/presentation";
-import { useVisibleElapsedClock } from "../visible-second/use-clock";
-import { subagentThreadTarget } from "@t3tools/client/state/thread-subagents";
+import { useVisibleElapsedClock } from "../visible-clock";
+import { subagentThreadTarget } from "@t3tools/client/state/thread/subagents";
 import { useLinkedThreadReach } from "../../../state/linked-thread";
 import { WorkLogBlock, WorkLogIconSlot, WorkLogPressable } from "../work/log/layout";
 
 import { useOpenThreadInspector } from "../inspector/navigation";
-import { useOpenLinkedThreadRead } from "../open-linked/use-thread";
+import { useOpenLinkedThreadRead } from "../linked/use-open";
 
 type SubagentItem = Extract<OrchestrationV2TurnItem, { type: "subagent" }>;
 function AgentMark({ environmentId, item }: { environmentId: EnvironmentId; item: SubagentItem }) {

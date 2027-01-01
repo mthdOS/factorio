@@ -1,6 +1,6 @@
 import type { EpubPage } from "../office/preview/protocol";
-import template from "../epubPage.html?raw";
-import css from "../epubPage.css?inline";
+import template from "./page.html?raw";
+import css from "./page.css?inline";
 import { previewHtml } from "../preview/html";
 
 const mathNamespace = "http://www.w3.org/1998/Math/MathML";

@@ -5,14 +5,14 @@
   "exports": {
     "./client": "./src/client.ts",
     "./settings": "./src/settings.ts",
-    "./server": "./src/server.ts",
+    "./server": "./src/server/index.ts",
     "./server/driver": "./src/server/driver.ts",
     "./testing": "./src/testing.ts",
-    "./server/opencode/runtime": "./src/server/opencode/runtime.ts",
-    "./server/opencode/ledger": "./src/server/opencode/ledger.ts",
+    "./server/runtime": "./src/server/runtime.ts",
+    "./server/ledger": "./src/server/ledger.ts",
     "./server/v2/adapter": "./src/server/v2/adapter.ts",
-    "./server/v2/opencode2/client": "./src/server/v2/opencode2/client/index.ts",
-    "./server/v2/opencode2/server": "./src/server/v2/opencode2/server.ts",
+    "./server/v2/client": "./src/server/v2/client/index.ts",
+    "./server/v2/server": "./src/server/v2/server.ts",
     "./server/v2/text-generation": "./src/server/v2/text-generation.ts"
   },
   "dependencies": {

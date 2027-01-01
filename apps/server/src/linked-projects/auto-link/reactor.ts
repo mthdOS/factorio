@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import { forkParked } from "../../activation.ts";
 import { isAutoLinkOpen, resolveAutoLinkProjectIds, writtenPathsOfTurnItem } from "./projects.ts";
 

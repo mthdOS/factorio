@@ -125,7 +125,7 @@ if (!NodeWorkerThreads.isMainThread) {
 // workers cost more than they save.
 const WORKERS = Math.min(3, NodeOS.availableParallelism());
 
-// knip-check.ts passes these; plain `knip` passes none and runs uncached.
+// check.ts passes these; plain `knip` passes none and runs uncached.
 const PreprocessorOptions = Schema.Struct({
   // Unused exports are reported in these workspaces only.
   exportWorkspaces: Schema.optional(Schema.Array(Schema.String)),
@@ -136,7 +136,7 @@ const decodeOptions = Schema.decodeUnknownEffect(Schema.fromJsonString(Preproces
 
 // One type check's verdicts: whether each export name it was asked about is a
 // schema, with the hash of every file it loaded. They hold while those files
-// are unchanged; knip-check.ts discards the cache when resolution, a tsconfig
+// are unchanged; check.ts discards the cache when resolution, a tsconfig
 // or an installed package changes.
 const Verdicts = Schema.Array(
   Schema.Struct({

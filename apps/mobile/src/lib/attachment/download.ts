@@ -154,7 +154,7 @@ async function createCachedAttachmentFile(attachment: AttachmentFileMetadata) {
             dialogTitle: attachment.name,
           };
           if (sourceIdentifier) {
-            const { shareFileFromSource } = await import("../share-file/from-source");
+            const { shareFileFromSource } = await import("../share-file");
             if (signal.aborted || disposed) return;
             await shareFileFromSource(file.uri, options, sourceIdentifier);
           } else {

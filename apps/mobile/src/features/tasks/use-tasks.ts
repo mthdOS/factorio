@@ -11,7 +11,7 @@ import {
   type TaskListView,
 } from "@t3tools/tasks-client/state/task/list/store";
 import type { TasksWebAccess, TasksWebRpcClient } from "@t3tools/tasks-client/rpc";
-import { TaskPageRequests } from "@t3tools/tasks-client/state/task/pages";
+import { TaskPageRequests } from "@t3tools/tasks-client/state/task/page";
 import {
   CURRENT_TASK_WORKFLOW_VERSION,
   DEFAULT_TASK_LIST_SETTINGS,

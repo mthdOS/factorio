@@ -4,7 +4,7 @@ import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 import { usePullRequestStack } from "~/state/pull-request/use-stack";
 import { Menu, MenuTrigger, MenuPopup, MenuGroup, MenuGroupLabel, MenuItem } from "../../ui/menu";
-import { PullRequestStackLayers } from "./layers";
+import { PullRequestStackLayers } from "./layer/index";
 import { PullRequestStackHeader } from "./header";
 import { PullRequestGlyph } from "../icons";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

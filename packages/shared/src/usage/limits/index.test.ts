@@ -2,7 +2,7 @@ import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

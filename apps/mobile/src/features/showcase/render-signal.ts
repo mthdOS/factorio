@@ -1,5 +1,5 @@
 import type { MobileThemeId } from "../../lib/theme/index";
-import type { ShowcaseScene } from "./native/showcase-scene";
+import type { ShowcaseScene } from "./native-scene";
 
 export type ShowcaseRenderSignal = Readonly<{
   scene: ShowcaseScene;

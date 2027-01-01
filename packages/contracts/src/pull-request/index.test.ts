@@ -10,7 +10,7 @@ import {
   PullRequestListResult,
   resolvePullRequestAuthorFilter,
 } from "./index.ts";
-import { WS_METHODS, WsRpcGroup } from "../rpc.ts";
+import { WS_METHODS, WsRpcGroup } from "../rpc/index.ts";
 
 // Clients decode the detail inside the RPC's Exit, as the JSON serialization does.
 const decodeDetailExit = Schema.decodeUnknownSync(

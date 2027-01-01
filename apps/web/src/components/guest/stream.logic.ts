@@ -23,7 +23,7 @@ import {
   applyThreadStreamItem,
   initialThreadStreamState,
   type ThreadStreamState,
-} from "@t3tools/client/state/thread-stream";
+} from "@t3tools/client/state/thread/stream";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

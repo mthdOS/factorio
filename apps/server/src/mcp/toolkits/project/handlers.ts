@@ -15,7 +15,7 @@ import {
 import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import type { Project as ProjectRecord } from "@t3tools/contracts/project";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3/project-file";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
 import type { TaskFolderError } from "@t3tools/contracts/workspace-folders";
 import type * as Tool from "effect/ai/Tool";
 import * as Effect from "effect/Effect";
@@ -33,9 +33,9 @@ import { resolveTarget } from "../../../pull-request/target.ts";
 import * as ThreadMessageIntake from "../../../orchestration-v2/thread/message-intake.ts";
 import * as Claims from "../../../orchestration-v2/attachment-claims.ts";
 import * as Project from "../../../project/service.ts";
-import * as ProjectCloneTracker from "../../../project/clone-tracker.ts";
+import * as ProjectCloneTracker from "../../../project/clone/tracker.ts";
 import { mutateProjectWithClone } from "../../../project/mutation.ts";
-import * as ManagedProjectFolders from "../../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../../project/managed-folders.ts";
 import * as Repositories from "../../../source-control/repository-service.ts";
 import * as GitVcsDriver from "../../../vcs/git/driver/index.ts";
 import * as ServerSettings from "../../../settings/index.ts";
@@ -47,16 +47,16 @@ import {
   resolveProjectSettings,
 } from "@t3tools/shared/project/settings";
 import { resolveProjectScripts } from "@t3tools/shared/project/scripts";
-import { parseT3ProjectFile } from "@t3tools/shared/t3/project-file";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import {
   providerOptionDescriptors,
   refuseAgentModePick,
   resolveRuntimeMode,
-} from "../../delegated/task-modes.ts";
+} from "../../task-modes.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
 import * as OrchestrationMcp from "../../orchestrator-mcp/service.ts";
-import { firstLineTitle } from "../../first/line-title.ts";
+import { firstLineTitle } from "../../line-title.ts";
 import * as PeerForwarding from "../../../peer/forwarding.ts";
 import * as SpawnGroup from "../../spawn-group.ts";
 import {

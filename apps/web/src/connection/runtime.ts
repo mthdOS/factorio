@@ -1,13 +1,10 @@
-import * as ClientState from "@t3tools/client/state/client-state";
+import * as ClientState from "@t3tools/client/state";
 import { Connection, type ConnectionTarget } from "@t3tools/client/connection";
 import { ClientCapabilities } from "@t3tools/client/platform";
 import type { ServerConfigSubscriptionOptions } from "@t3tools/client/state/server";
 import { ShellSnapshotLoader } from "@t3tools/client/state/shell";
-import {
-  BoundedThreadSnapshotLoader,
-  ThreadHistoryController,
-} from "@t3tools/client/state/threads";
-import { PullRequestDiffLoader } from "@t3tools/client/state/pull-requests";
+import { BoundedThreadSnapshotLoader, ThreadHistoryController } from "@t3tools/client/state/thread";
+import { PullRequestDiffLoader } from "@t3tools/client/state/pull-request";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";
@@ -16,9 +13,9 @@ import { isGuestPage } from "../guest-page";
 import { isLocalEnvironmentDisabled } from "../local/environment";
 
 import * as Runtime from "../lib/runtime";
-import * as BackgroundActivityReporter from "../lib/background/activity-reporter";
+import * as BackgroundActivityReporter from "../lib/activity-reporter";
 import * as ConnectionPlatform from "./platform";
-import { activeWebProduct } from "../product/active/web-product";
+import { activeWebProduct } from "../product/active-product";
 
 /** Only the local machine's environment feeds theme palettes; skip remote theme streams unless local is off and host lookup runs asynchronously. */
 export function shouldSubscribeEnvironmentThemes(target: ConnectionTarget): boolean {

@@ -4,7 +4,7 @@ import {
   sessionGrantsScope,
 } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { clientRpcRequiredScopes } from "@t3tools/contracts/client/rpc-permissions";
+import { clientRpcRequiredScopes } from "@t3tools/contracts/rpc/permissions";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

@@ -3,14 +3,14 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@t3tools/client/image-attachment-size";
+} from "@t3tools/client/image-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
 } from "@t3tools/shared/image/dimensions";
 import type { ImageManipulatorContext } from "expo-image-manipulator";
 import { estimateBase64ByteSize } from "../../base64";
-import { SerializedAsyncQueue } from "../../serialized/async-queue";
+import { SerializedAsyncQueue } from "../../serialized-queue";
 
 const photoRenders = new SerializedAsyncQueue();
 const decodeBounds = { maxWidth: IMAGE_ATTACHMENT_MAX_EDGE, maxHeight: IMAGE_ATTACHMENT_MAX_EDGE };

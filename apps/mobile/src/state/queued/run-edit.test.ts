@@ -8,7 +8,7 @@ import {
   type OrchestrationMessageContext,
 } from "@t3tools/contracts/composer-context";
 import { formatComposerContextReference } from "@t3tools/shared/composer/context/references";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import {
   beginQueuedRunEdit,
   getQueuedRunEdit,
@@ -16,7 +16,7 @@ import {
   resolveQueuedEditPayload,
   type QueuedRunEdit,
 } from "./run-edit";
-import { threadComposerErrorsAtom } from "../thread/composer-error";
+import { threadComposerErrorsAtom } from "../thread/composer/error";
 import {
   flushComposerDrafts,
   getComposerDraftSnapshot,
@@ -26,7 +26,7 @@ import {
 
 vi.mock("../../components/ui/dialog", () => ({ alert: vi.fn() }));
 vi.mock("../session", () => ({ readEnvironmentScope: () => false }));
-vi.mock("../threads", () => ({
+vi.mock("../thread/index", () => ({
   environmentThreadShells: { threadShellAtom: () => Atom.make(null) },
   threadEnvironment: { setModelSelection: {} },
 }));

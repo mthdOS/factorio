@@ -1,4 +1,4 @@
-import { deviceToolMaintenanceScript } from "../tool-maintenance.ts";
+import { deviceToolMaintenanceScript } from "../tool/maintenance.ts";
 import { AGENT_DEVICE_VERSION, DEVICE_HUB_VERSION } from "../toolchain.ts";
 import { rawAsset } from "../../raw-asset.ts";
 

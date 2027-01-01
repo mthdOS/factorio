@@ -43,7 +43,7 @@ import type {
   RouteCheck,
 } from "@t3tools/client/connection";
 import type { WsRpcProtocolClient } from "@t3tools/client/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { TASKS_RPC_METHODS } from "@t3tools/tasks-contracts/v1";
 import { APP_VERSION } from "~/branding";
 // Not from the package entry: it loads the driver, whose mock is waiting for this file.

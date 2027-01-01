@@ -9,15 +9,15 @@ import { PanelRightIcon } from "lucide-react";
 import { type KeyboardEvent as ReactKeyboardEvent, Suspense, useState } from "react";
 
 import type { DraftId } from "../../../composer/draft-store";
-import { readLocalStorageValue, writeLocalStorageValue } from "../../../hooks/local/use-storage";
-import { getClientSettings } from "../../../hooks/use-settings";
+import { readLocalStorageValue, writeLocalStorageValue } from "../../../hooks/local-storage";
+import { getClientSettings } from "../../../hooks/settings";
 import { resolveShortcutCommand } from "../../../keybindings/index";
 import { lazyPanel } from "../../../lib/lazy-panel";
 import { isElementOfAnyWindow, useOwnerWindow } from "../../../lib/owner-window";
 import { FILE_PREVIEW_DIALOG_ID } from "../../../lib/preview/focus";
 import { isMacPlatform } from "../../../lib/utils";
 import { rightPanelHostRef, useRightPanelStore } from "../../../right-panel/store";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import {
   closeThreadOverlay,
   makeThreadOverlayAtom,
@@ -25,7 +25,7 @@ import {
 } from "../../chat/overlay-hosts";
 import { Button } from "../../ui/button";
 import { Dialog, DialogPopup, DialogTitle } from "../../ui/dialog/index";
-import { FileLinkOpenerContext } from "../link-opener";
+import { FileLinkOpenerContext } from "../link/opener";
 import {
   isMarkdownPreviewFile,
   RENDER_MARKDOWN_IN_DIALOG_STORAGE_KEY,

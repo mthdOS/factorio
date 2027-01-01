@@ -5,7 +5,7 @@ import { useComposerBottomInset } from "../../../../components/composer/surface"
 import { BotChatPanelContext } from "../../../bots/chat/panel/context";
 import { BotChatTaskDragLayer } from "../../../bots/chat/task/drag/layer";
 import type { DraggedItem } from "../../../bots/chat/dragged-item";
-import type { BotChatComposerPlace } from "../../../bots/chat/bot-chat/tab/use-drag";
+import type { BotChatComposerPlace } from "../../../bots/chat/tab/use-drag";
 import { useAdaptiveWorkspaceLayout } from "../../../layout/adaptive-workspace/context";
 import { publishSplitPanelChat } from "./index";
 

@@ -20,7 +20,7 @@ import {
   v2ShellSnapshot,
   v2ThreadShell,
 } from "../src/state/orchestration/v2/test-fixtures.ts";
-import * as ThreadCommandQueue from "../src/state/thread/command-queue.ts";
+import * as ThreadCommandQueue from "../src/state/thread/command/queue.ts";
 import { recordRpcStream } from "../testkit/story/runner.ts";
 import * as Story from "../testkit/story/index.ts";
 

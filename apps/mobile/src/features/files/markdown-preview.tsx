@@ -1,7 +1,7 @@
 import { settlePromise } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdown/media/source";
-import { getBrowseDirectoryPath } from "@t3tools/client/state/projects";
+import { getBrowseDirectoryPath } from "@t3tools/client/state/project";
 import { maskMarkdownFrontmatter } from "@t3tools/shared/markdown/frontmatter";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
@@ -16,9 +16,9 @@ import {
 import { NativeScrollView } from "../../native/scroll/view-marker";
 import { RefreshControl } from "../../components/ui/refresh-control";
 
-import { tryOpenWebLink } from "../../lib/open/external-url";
+import { tryOpenWebLink } from "../../lib/external-url";
 import { resolveNativeMarkdownTypography } from "../../lib/appearance-preferences";
-import { useUniwindTheme } from "../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../lib/uniwind-theme";
 import {
   ThreadMarkdownImage,
   ThreadMarkdownImageView,
@@ -32,27 +32,24 @@ import {
 import {
   normalizeNativeMarkdownUrl,
   resolveMarkdownLinkPresentation,
-} from "../../lib/markdown/links";
+} from "../../lib/markdown/link/index";
 import { AppText as Text } from "../../components/ui/app/text";
-import {
-  VideoPreviewModal,
-  type VideoPreviewSource,
-} from "../../components/ui/video/preview-modal";
+import { VideoPreviewModal, type VideoPreviewSource } from "../../components/ui/video-modal";
 import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/file-preview/modal";
-import { useMarkdownImageSource } from "../../native/markdown-image/use-source";
+import { useMarkdownImageSource } from "../../native/image/markdown-source";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
 import {
   SelectableMarkdownText,
   type MarkdownImageRenderer,
   type NativeMarkdownTextStyle,
-} from "../../native/selectable/markdown-text";
+} from "../../native/selectable-markdown";
 import {
   fileRoutePathSegments,
   resolveMarkdownFileLinkPath,
   resolveWorkspaceFilePath,
 } from "./path";
 import { SourceFileSurface } from "./source/surface";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { serverEnvironment } from "../../state/server";
 
 interface MarkdownPreviewStyles {

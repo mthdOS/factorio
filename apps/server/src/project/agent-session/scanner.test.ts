@@ -26,8 +26,8 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerConfig from "../../config.ts";
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
-import * as ProviderSessionRuntime from "../../persistence/provider/session-runtime.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as ProviderSessionRuntime from "../../persistence/session-runtime.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as AgentSessionScanner from "./scanner.ts";
 

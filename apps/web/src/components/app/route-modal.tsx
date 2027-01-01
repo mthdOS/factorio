@@ -11,12 +11,12 @@ import {
   type RefObject,
 } from "react";
 
-import { appModalCloseGuard } from "../../app/modal/close-guard";
+import { appModalCloseGuard } from "../../app/close-guard";
 import { getCommandPaletteOpener } from "../../command-palette/store";
-import { useNativeTitlebarHeight } from "../../lib/window/controls-overlay";
+import { useNativeTitlebarHeight } from "../../lib/window-controls";
 import { requestWorkspaceContentFocus, requestWorkspaceFocus } from "../../lib/workspace-focus";
-import { useCloseAppModal } from "../sidebar/main/app-location";
-import { GlobalVoiceInputIndicator } from "../chat/global-voice/input-indicator";
+import { useCloseAppModal } from "../sidebar/app-location";
+import { GlobalVoiceInputIndicator } from "../chat/voice/global-indicator";
 import { Button } from "../ui/button";
 import { DialogBackdrop } from "../ui/dialog/index";
 import { closeOpenPopups } from "../ui/open-popups";

@@ -20,15 +20,15 @@ import {
 } from "~/cloud/connect/onboarding";
 import { useManagedTunnelUsage } from "~/cloud/managed/relay/state";
 import { hasCloudPublicConfig } from "~/cloud/public-config";
-import { useCloudLinkController } from "~/cloud/cloud-link/use-controller";
-import { useLocalStorage } from "~/hooks/local/use-storage";
-import { useUpdatePrimarySettings } from "~/hooks/use-settings";
+import { useCloudLinkController } from "~/cloud/link/use-controller";
+import { useLocalStorage } from "~/hooks/local-storage";
+import { useUpdatePrimarySettings } from "~/hooks/settings";
 import { isHostedStaticApp } from "~/hosted-pairing";
 import {
   useEnvironments,
   usePrimaryEnvironment,
   usePrimaryEnvironmentId,
-} from "~/state/environments";
+} from "~/state/environment/index";
 import { usePrimaryManagedPolicy } from "~/state/managed-policy";
 import {
   environmentSession,

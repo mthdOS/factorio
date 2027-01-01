@@ -5,7 +5,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "../../../components/settings/layout";
-import { useSearchableSetting } from "../../../components/settings/search";
+import { useSearchableSetting } from "../../../components/settings/search/index";
 import { Switch } from "../../../components/ui/switch";
 import { PLANNER_NAVIGATION, usePlannerShownInSidebar } from "./visibility";
 

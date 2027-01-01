@@ -2,7 +2,7 @@ import { useCanGoBack, useNavigate } from "@tanstack/react-router";
 
 import { useAnalyticsView } from "../../../../apps/web/src/ui/analytics.ts";
 
-import { PlannerView } from "../planner/ui/view.tsx";
+import { PlannerView } from "../planner/ui/view/index.tsx";
 import { taskKey } from "./shared.ts";
 import { useTasksWorkspaceData } from "./workspace/use-data.ts";
 

@@ -12,18 +12,18 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
 
-import { BlankWorkspacePage } from "../components/blank/workspace-page";
-import { NoProjectsHero } from "../components/no/projects-hero";
-import { WelcomeSignInStep as DesktopSignInStep } from "../phone-sign-in/gate"; // UpComputer: the phone sign-in step
+import { BlankWorkspacePage } from "../components/blank-workspace";
+import { NoProjectsHero } from "../components/project/empty-hero";
+import { WelcomeSignInStep as DesktopSignInStep } from "../sign-in/phone/gate"; // UpComputer: the phone sign-in step
 import { WelcomePage } from "../components/onboarding/welcome/page";
-import { useNewThreadHandler } from "../hooks/handle-new/use-thread";
+import { useNewThreadHandler } from "../hooks/thread/handle-new";
 import {
   useEnvironmentCatalogReady,
   useEnvironmentIdentities,
   usePrimaryEnvironmentId,
-} from "../state/environments";
-import { useClientSettings } from "../hooks/use-settings";
-import { newThreadStartsWithoutProject } from "../sidebar-projects/sidebar/threads-section";
+} from "../state/environment/index";
+import { useClientSettings } from "../hooks/settings";
+import { newThreadStartsWithoutProject } from "../sidebar/projects/thread/section";
 
 const decodeEnvironmentId = Schema.decodeOption(EnvironmentId);
 const decodeProviderInstanceId = Schema.decodeUnknownOption(ProviderInstanceId);

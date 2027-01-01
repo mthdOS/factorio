@@ -10,7 +10,7 @@ import * as Activity from "effect/workflow/Activity";
 import * as DurableDeferred from "effect/workflow/DurableDeferred";
 
 import { checkOptions } from "../options.ts";
-import { stepReferences } from "../run-references.ts";
+import { stepReferences } from "../run/references.ts";
 import {
   claim,
   type InRun,
@@ -20,7 +20,7 @@ import {
   text,
   waitAs,
   wakeOf,
-} from "../workflow.ts";
+} from "../run/context.ts";
 import type { IssueAddress } from "../forge/index.ts";
 import {
   type AgentLaunch,
@@ -29,7 +29,7 @@ import {
   AgentResult,
   AgentTurn,
   WorkflowAgents,
-} from "../agents.ts";
+} from "./service.ts";
 import * as WorkflowStore from "../store.ts";
 
 /** A thread an agent step ran in, to hand to a later step that should continue it. */

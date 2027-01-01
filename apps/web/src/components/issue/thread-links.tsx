@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { visibleLinkedThreads } from "@t3tools/client/state/threads";
+import { visibleLinkedThreads } from "@t3tools/client/state/thread";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -11,17 +11,17 @@ import { useRef, useState } from "react";
 
 import { openCommandPalette } from "~/command-palette/bus";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,
   useQuietThreadShellSelector,
 } from "~/state/entities";
-import { issueEnvironment } from "~/state/issues";
+import { issueEnvironment } from "~/state/issue/index";
 import { environmentPresentations } from "~/state/presentation";
 import { useEnvironmentQuery } from "~/state/query";
 import { useEnvironmentScope } from "~/state/session";
-import { environmentThreadShells, threadEnvironment } from "~/state/threads";
+import { environmentThreadShells, threadEnvironment } from "~/state/thread/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 
 import { readableFailure } from "../pull-request/detail/index.logic";

@@ -1,7 +1,7 @@
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { describe, expect, it } from "vite-plus/test";
-import { nativePullRequestDestination as destination } from "../../lib/pull/request-navigation";
+import { nativePullRequestDestination as destination } from "../../lib/pr-navigation";
 
 const context = { environmentId: "remote", projectId: "project" };
 const project = (id: string, canonicalKey: string, provider: string, remoteUrl: string) => ({

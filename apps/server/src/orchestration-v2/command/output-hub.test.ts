@@ -22,7 +22,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as CommandOutputHub from "./output-hub.ts";
 import * as EventSink from "../event/sink.ts";
 import * as EventStore from "../event/store.ts";

@@ -4,7 +4,7 @@ import {
   linkedPullRequestMenuTitle,
   openFirstPullRequestListLines,
   selectInlineLinkedPullRequests,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import { describe, expect, it } from "vite-plus/test";
 
 import { PullRequestGlyph } from "../../features/pull-requests/glyphs";

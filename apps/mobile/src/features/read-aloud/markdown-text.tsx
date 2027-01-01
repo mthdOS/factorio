@@ -8,10 +8,10 @@ import type {
   TextHighlight,
 } from "react-native-enriched-markdown";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
-import { SelectableMarkdownText } from "../../native/selectable/markdown-text";
-import type { SelectableMarkdownTextProps } from "../../native/selectable/markdown-text.types";
+import { SelectableMarkdownText } from "../../native/selectable-markdown";
+import type { SelectableMarkdownTextProps } from "../../native/selectable-markdown.types";
 import { alertReadAloudError, useReadAloudHighlight } from "./button";
-import { useReadAloudSettings } from "./read-aloud/use-settings";
+import { useReadAloudSettings } from "./use-settings";
 import { followReadAloud } from "./follow";
 import { readAloudSelectionSource, readAloudTapSource } from "./tap";
 import { readAloudController } from "./playback";

@@ -1,4 +1,4 @@
-import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
+import { isProviderCheckPending } from "@t3tools/client/state/instance-display";
 import { toServerClock } from "@t3tools/client/clock";
 import { deriveThreadTitleSeed } from "@t3tools/client/operations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composer/context/references";
@@ -42,8 +42,8 @@ import {
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { ThreadLinkedPullRequest } from "@t3tools/contracts/thread/pull-request";
 import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktree/setup";
-import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
-import { turnChanges } from "@t3tools/client/state/thread-repositories";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread/checkpoints";
+import { turnChanges } from "@t3tools/client/state/thread/repositories";
 import { COMPACT_COMMAND_PATTERN } from "@t3tools/client/state/context-window";
 import * as Option from "effect/Option";
 import {
@@ -68,7 +68,7 @@ import type {
 } from "@t3tools/client/state/shell";
 import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import { squashAtomCommandFailure, type AtomCommandResult } from "@t3tools/client/state/runtime";
 import { readComposerImageBytes } from "./composer/attachment/files";
 import { videoMimeType } from "@t3tools/shared/video";
@@ -94,11 +94,11 @@ import {
   type DraftThreadState,
 } from "../../composer/draft-store";
 import * as Schema from "effect/Schema";
-import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/local/use-storage";
-import { showsUpComputerComposerContextRow } from "../../composer-context-row/surface";
-import { threadHasStarted } from "../../lib/chat/thread-actions";
-import { appAtomRegistry } from "../../rpc/atom-registry";
-import { environmentThreadDetails } from "../../state/threads";
+import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/local-storage";
+import { showsUpComputerComposerContextRow } from "../../composer/context-row/surface";
+import { threadHasStarted } from "../../lib/thread/chat-actions";
+import { appAtomRegistry } from "../../atom-registry";
+import { environmentThreadDetails } from "../../state/thread/index";
 import {
   filterTerminalContextsWithText,
   terminalContextDisplayLabels,
@@ -108,18 +108,18 @@ import {
   formatInlineContextReference,
   removeInlineContextReference,
   stripInlineContextReferences,
-} from "@t3tools/client/composer-editor/inline-context-references";
+} from "@t3tools/client/composer/editor/context-references";
 import {
   previewAnnotationContextLabel,
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../../lib/composer/context-records";
-import type { ComposerDispatchMode } from "@t3tools/client/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@t3tools/client/state/composer/dispatch";
 import type { DraftThreadEnvMode } from "../../composer/draft-store";
 import { type ComposerSubmissionIntent } from "../../composer/logic";
-import type { ReviewCommentContext } from "../../review/comment-context";
+import type { ReviewCommentContext } from "../../review-comments";
 import { derivePhase, type TimelineEntry } from "../../session-logic";
-import type { PreviewMiniPlayerSource } from "../../preview/mini/player-store";
+import type { PreviewMiniPlayerSource } from "../../preview/mini-player";
 import type { DesktopPreviewOverlay } from "../../preview/state-store";
 import type { RightPanelSurface } from "../../right-panel/store";
 import {
@@ -1388,7 +1388,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@t3tools/client/state/thread-settled";
+export { isThreadWokeUnseen } from "@t3tools/client/state/thread/settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

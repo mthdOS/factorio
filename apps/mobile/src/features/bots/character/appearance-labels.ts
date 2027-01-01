@@ -2,7 +2,7 @@ import type { BotAccessory, BotAccessoryGroupId, BotAppearance } from "@t3tools/
 import { msg, type Msg } from "gt-react-native";
 
 // The desktop's picker labels for the character catalog
-// (apps/web/src/components/bot-character-configurable/catalog.ts), in its order.
+// (apps/web/src/components/bot-character/catalog.ts), in its order.
 
 type Labels<K extends string> = { readonly [Key in K]: string | Msg };
 

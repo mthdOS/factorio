@@ -3,22 +3,22 @@ import {
   resolveThreadConnectionStatus,
   resolveThreadWorkingStartedAt,
 } from "@t3tools/client/state/models";
-import { isShownUnderParent } from "@t3tools/client/state/threads";
+import { isShownUnderParent } from "@t3tools/client/state/thread";
 import {
   filterVisibleThreadListThreads,
   searchThreadList,
   type ThreadListMessageMatches,
   type ThreadListSearchOptions,
   type ThreadListSection,
-} from "@t3tools/client/state/thread-list";
-import type { ThreadSearchShell } from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/list";
+import type { ThreadSearchShell } from "@t3tools/client/state/thread/search";
 import {
   hasUnseenCompletion,
   resolveThreadListStatus,
   type ThreadListStatusInput,
   waitsOnlyOnUserAction,
-} from "@t3tools/client/state/thread-status";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/client/state/thread/status";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import { threadPullRequestSearchTerms } from "@t3tools/shared/thread/pull-requests";
 import * as React from "react";
 import { type M, mSource, msg, n, part, plural, type useGT } from "gt-react";
@@ -35,7 +35,7 @@ import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/settled";
 import {
   activeOrderKeyAt,
   getThreadSortTimestamp,
@@ -43,15 +43,15 @@ import {
   planPinnedReorder,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@t3tools/client/state/thread-sort";
+} from "@t3tools/client/state/thread/sort";
 import type { SidebarThreadSummary, Thread } from "../../types";
 import { normalizeSearchText } from "../../lib/utils";
 import { isProductFeatureShown } from "../../product/flags";
 import { isLatestRunSettled } from "../../session-logic";
-import { THREAD_STATUS_TEXT } from "@t3tools/client/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@t3tools/client/state/thread/activity-announcement";
 import { observeIntersection } from "../../lib/observe/intersection";
 import { deadlineAfter, deadlineStore, type ClockStore } from "@t3tools/client/clock";
-import { useDeadlinePassed } from "../../hooks/use-deadline";
+import { useDeadlinePassed } from "../../hooks/deadline";
 import {
   isThreadInProjectScope,
   type LinkedProjectScopeThread,
@@ -148,11 +148,8 @@ import { shouldShowThreadJumpHintsForModifiers } from "../../keybindings/index";
 import { isTerminalFocused, subscribeToTerminalFocusChanges } from "../../lib/terminal/focus";
 import { isPreviewFocused } from "../../lib/preview/focus";
 import { isModelPickerOpen, subscribeToModelPickerVisibility } from "../../model/picker-visibility";
-import { shortcutModifierStore } from "../../shortcut/modifier-state";
-import {
-  selectThreadTerminalUiState,
-  useTerminalUiStateStore,
-} from "../../terminal/ui/state-store";
+import { shortcutModifierStore } from "../../shortcuts/modifier-state";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminal/ui-state";
 import {
   isRightPanelOpen,
   selectActiveRightPanel,
@@ -1284,7 +1281,7 @@ export function resolveWindowTitleThreadStatus(
   }
 }
 
-export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@t3tools/client/state/thread-list";
+export { resolveProjectFolderDot as resolveSidebarFolderDot } from "@t3tools/client/state/thread/list";
 
 /**
  * Keys the old per-project sidebar saved folder open state under, most
@@ -1348,7 +1345,7 @@ export type SidebarTopStatusKind =
   | "working";
 
 export { pinOrderKeyBetween };
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@t3tools/client/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@t3tools/client/state/thread/sort";
 
 // UpComputer: a build without pull requests does not find threads by them. Copies without the
 // pull request fields stand in for the shells, kept per shell so upstream's subject cache holds.

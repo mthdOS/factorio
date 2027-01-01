@@ -32,9 +32,9 @@ import {
   MenuRadioItemIndicator,
 } from "~/components/ui/menu";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
-import { preloadThreadPreviewMiniPlayer } from "../preview/thread-preview/mini-player/host";
+import { preloadThreadPreviewMiniPlayer } from "../preview/mini-player/host";
 import type { DeviceStreamHandle, DeviceViewControls } from "./stream/view";
-import type { DeviceControls } from "./device/use-controls";
+import type { DeviceControls } from "./use-controls";
 
 export function DeviceControlsRail(props: {
   platform: DevicePlatform;

@@ -10,7 +10,7 @@ import type {
 import * as Atom from "effect/reactivity/Atom";
 
 import { PREVIEW_RECENT_URL_LIMIT } from "../components/preview/constants";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 
 export interface DesktopPreviewOverlay {
   hasWebContents: boolean;

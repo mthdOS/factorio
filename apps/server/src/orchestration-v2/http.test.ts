@@ -57,7 +57,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as HttpApi from "effect/http-api/HttpApi";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as ServerEnvironment from "../environment/index.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 
 import * as OrchestrationEventStore from "../persistence/orchestration/event-store.ts";

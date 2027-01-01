@@ -4,9 +4,9 @@ import { mSource, msg } from "gt-react";
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../../sidebar/project-grouping";
+} from "../../../sidebar/projects/grouping";
 import type { MessageResolver } from "../../../i18n/messages";
-import type { EnvironmentPresentation } from "../../../state/environments";
+import type { EnvironmentPresentation } from "../../../state/environment/index";
 
 export interface SettingsScopeSearch {
   project?: string | undefined;

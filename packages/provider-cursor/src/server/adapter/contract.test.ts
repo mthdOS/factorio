@@ -5,13 +5,13 @@ import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 
 import { makeCursorAdapter } from "./index.ts";
-import * as CursorAgentSdk from "../cursor/agent-sdk/index.ts";
+import * as CursorAgentSdk from "../agent-sdk/index.ts";
 import {
   CURSOR_PLATFORM_LAYER,
   cursorRunResult,
   makeCursorRunner,
   type FakeCursorRunnerOptions,
-} from "../fake/cursor-runner.ts";
+} from "../fake-runner.ts";
 
 const makeTestCursorAdapter = Effect.fn("CursorContract.makeAdapter")(function* (
   options: FakeCursorRunnerOptions = {},

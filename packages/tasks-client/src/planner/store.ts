@@ -28,9 +28,9 @@ import {
   isDisconnectError,
   TaskPageLoader,
   type TaskPageLoadState,
-} from "../state/task/page-loader.ts";
+} from "../state/task/page/loader.ts";
 import { reuseRows, sameRow } from "../state/recent.ts";
-import type { TasksStateTarget } from "../state/tasks-state.ts";
+import type { TasksStateTarget } from "../state/task/state.ts";
 import type { ScheduleProgressCount } from "./progress.ts";
 import {
   addEntries,

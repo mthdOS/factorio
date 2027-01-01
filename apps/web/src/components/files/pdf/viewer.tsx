@@ -27,7 +27,7 @@ import {
   FileSurfaceLoading,
   selectRenderedContentOnSelectAll,
 } from "../surface-chrome";
-import { readBoundedDocument } from "../read/bounded-document";
+import { readBoundedDocument } from "../document/bounded";
 import { previewErrorText } from "../preview/failure/messages";
 import { previewDownloadFailure, type PreviewFailure } from "../preview/failure/index";
 import { openPdf } from "./document";
@@ -47,7 +47,7 @@ import {
   stepPdfZoom,
   visiblePdfPages,
 } from "./layout";
-import "../pdfViewer.css";
+import "./viewer.css";
 
 const MAX_PAGES = 2000;
 const MAX_FIND_TEXT = 4 * 1024 * 1024;

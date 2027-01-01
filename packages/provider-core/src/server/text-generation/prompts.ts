@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
-import { limitTitleMessage, VOICE_MESSAGE } from "../thread/title-context.ts";
+import { limitTitleMessage, VOICE_MESSAGE } from "../title-context.ts";
 import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
 import type { BranchNamingOptions } from "@t3tools/contracts/settings";
 

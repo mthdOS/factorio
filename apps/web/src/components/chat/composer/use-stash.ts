@@ -21,29 +21,29 @@ import {
   hydrateImagesFromPersisted,
   useComposerDraftStore,
 } from "../../../composer/draft-store";
-import { type ComposerPromptEditorHandle } from "../../composer/prompt/editor-tiptap";
+import { type ComposerPromptEditorHandle } from "../../composer/prompt-editor";
 import {
   MAX_STASH_ENTRIES,
   type PromptStashEntry,
   partitionStashAttachments,
   usePromptStashStore,
-} from "../../../prompt/stash-store";
-import type { PendingUserInputProgress } from "../../../pending/user-input";
+} from "../../../prompt-stash";
+import type { PendingUserInputProgress } from "../../../pending-input";
 import { type PendingUserInput } from "../../../session-logic";
-import { type ReviewCommentContext } from "../../../review/comment-context";
+import { type ReviewCommentContext } from "../../../review-comments";
 import { collapseExpandedComposerCursor } from "../../../composer/logic";
 import { restoreTrailingTokenSpace } from "@t3tools/shared/composer/inline-tokens";
-import { collectComposerPromptInlineTokens } from "@t3tools/client/composer-editor/mentions";
-import { readResizeImageAttachments } from "../../../hooks/resize-image/use-attachments";
+import { collectComposerPromptInlineTokens } from "@t3tools/client/composer/editor/mentions";
+import { readResizeImageAttachments } from "../../../hooks/image-resize";
 import { compressImageForStash } from "../../../lib/image/compression";
 import {
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@t3tools/client/composer-editor/inline-context-references";
+} from "@t3tools/client/composer/editor/context-references";
 import { isCommandPaletteOpen } from "../../../command-palette/bus";
 import { isContextMenuOpen } from "../../../context-menu/fallback";
 import { pendingDraftWork } from "../pending/draft-work";
-import { countPreparingComposerImages } from "../preparing/composer-images";
+import { countPreparingComposerImages } from "./image/preparing";
 import {
   asKnownContextRecord,
   isResponseContextRecord,
@@ -58,7 +58,7 @@ import {
   releasePersistedAttachmentUpload,
   verifyStashedAttachmentUpload,
 } from "../../../lib/attachment-upload/queue";
-import { forgetVoiceRecording, readVoiceRecording } from "../../../lib/voice/recording-store";
+import { forgetVoiceRecording, readVoiceRecording } from "../../../lib/voice-recordings";
 import { remainingComposerAttachmentSlots } from "./thread-import";
 import { composerImageDedupKey } from "./attachment/files";
 import {
@@ -67,12 +67,9 @@ import {
 } from "@t3tools/shared/composer/context/references";
 import { resizeSnapShotSource } from "../../../lib/snapshot/source";
 import { registerCommands } from "../../../shortcuts/dispatcher";
-import {
-  selectThreadTerminalUiState,
-  useTerminalUiStateStore,
-} from "../../../terminal/ui/state-store";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../../terminal/ui-state";
 import { toastManager } from "../../ui/toast/index";
-import type { useComposerTriggerState } from "../composer-trigger/use-state";
+import type { useComposerTriggerState } from "./trigger-state";
 import {
   type Dispatch,
   type RefObject,
@@ -86,8 +83,8 @@ import { useOwnerWindow } from "../../../lib/owner-window";
 import { BackgroundThreadContext, HiddenThreadContext } from "../background/thread";
 import { isInsideRestingComposerControlScope } from "./event-scope";
 import { isEditableFocused } from "../../../lib/editable-focus";
-import { isSideChatCommandTarget, isSideChatShortcutTarget } from "../chat/use-shortcuts";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { isSideChatCommandTarget, isSideChatShortcutTarget } from "../use-shortcuts";
+import { useStableCallback } from "../../../hooks/stable-callback";
 
 const OPEN_MODAL_DIALOG_SELECTOR =
   ':is([data-slot="dialog-popup"], [data-slot="media-dialog-popup"], [data-slot="alert-dialog-popup"], [data-slot="command-dialog-popup"], [data-slot="sidebar"][data-mobile="true"]):is([data-open],[data-ending-style])';

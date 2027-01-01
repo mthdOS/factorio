@@ -21,9 +21,9 @@ import type { SourceControlDefinition } from "../shared/definition.ts";
 import type { SourceControlProviderDiscoverySpec } from "./discovery.ts";
 import type { IssueTrackerApi } from "./issue-tracker/index.ts";
 import type { PullRequestProviderApi } from "./pull-request/provider.ts";
-import type * as SourceControlHost from "./source-control/host.ts";
-import type * as SourceControlProvider from "./source-control/provider.ts";
-import type * as SourceControlRateLimit from "./source-control/rate-limit.ts";
+import type * as SourceControlHost from "./host.ts";
+import type * as SourceControlProvider from "./provider.ts";
+import type * as SourceControlRateLimit from "./rate-limit.ts";
 
 export interface SourceControlMediaRequest {
   /** A `fetchUrl` this host's definition returned from `mediaUrl`. */

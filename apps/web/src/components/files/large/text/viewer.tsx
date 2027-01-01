@@ -13,8 +13,8 @@ import { toastManager } from "~/components/ui/toast/index";
 import { useFormattingLocale } from "~/i18n/provider";
 import { Spinner } from "~/components/ui/spinner";
 import { parseDelimitedPreview } from "@t3tools/shared/delimited-preview";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
-import { useClientSettings } from "~/hooks/use-settings";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
+import { useClientSettings } from "~/hooks/settings";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { FileSurfaceFailure, FileSurfaceLoading, FileSurfaceNotice } from "../../surface-chrome";
 import {
@@ -24,7 +24,7 @@ import {
   type TextPreviewResult,
 } from "./protocol";
 import { previewFailureText } from "../../preview/failure/messages";
-import VirtualTablePreview from "../../virtual/table-preview";
+import VirtualTablePreview from "../../table/virtual";
 
 const FIRST_SCREEN_BYTES = 16 * 1024;
 const PREFIX_WAIT_MS = 1_000;

@@ -303,7 +303,7 @@ const make = Effect.gen(function* () {
     // Reuse one delivery ID so inbox retries cannot rerun requests that reached the environment before timeout.
     yield* Effect.annotateCurrentSpan({ "relay.hook.body_bytes": body.success.byteLength });
     const deliveryId = yield* random.uuidV4();
-    // The inbox signs held requests again on each attempt (deliveryProof.ts).
+    // The inbox signs held requests again on each attempt (delivery-proof.ts).
     const proof = yield* signDeliveryProof(mint, {
       issuer: settings.relayIssuer,
       environmentId: endpoint.environmentId,

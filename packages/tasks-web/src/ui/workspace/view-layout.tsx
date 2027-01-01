@@ -5,12 +5,12 @@ import { Button } from "../../../../../apps/web/src/components/ui/button.tsx";
 import { isElectron } from "../../../../../apps/web/src/env.ts";
 import { WorkspacePageHeader } from "../../../../../apps/web/src/extension-api.ts";
 import { SidebarInset } from "../../../../../apps/web/src/components/ui/sidebar/index.tsx";
-import { TASKS_HEADER_CONTAINER_CLASS } from "../../planner/ui/header/switch-label.tsx";
+import { TASKS_HEADER_CONTAINER_CLASS } from "../../planner/ui/switch-label.tsx";
 import { FloatingActions } from "../floating-actions.tsx";
 
 export interface WorkspaceViewAction {
   readonly ariaLabel: string;
-  /** The analytics name for clicks; see apps/web `uiAnalytics.ts`. */
+  /** The analytics name for clicks; see apps/web `ui-analytics.ts`. */
   readonly track?: string;
   readonly disabled?: boolean;
   readonly icon?: ReactNode;

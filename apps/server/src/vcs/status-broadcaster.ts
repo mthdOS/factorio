@@ -32,7 +32,7 @@ import type {
 } from "@t3tools/contracts/git";
 import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@t3tools/contracts/settings";
 import { mergeGitStatusParts } from "@t3tools/shared/git";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { routineSpan, withoutRoutineSpans } from "@t3tools/shared/observability";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 
@@ -41,7 +41,7 @@ import * as GitWorkflowService from "../git/workflow-service.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as ServerSettings from "../settings/index.ts";
 import type * as GitVcsDriver from "./git/driver/index.ts";
-import { VcsAutomaticFetchInterval } from "./automatic/fetch-interval.ts";
+import { VcsAutomaticFetchInterval } from "./fetch-interval.ts";
 
 const VCS_STATUS_REFRESH_FAILURE_BASE_DELAY = Duration.seconds(30);
 const VCS_STATUS_REFRESH_FAILURE_MAX_DELAY = Duration.minutes(15);

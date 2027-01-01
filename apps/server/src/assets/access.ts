@@ -48,15 +48,15 @@ import * as AssetSigner from "./signer.ts";
 import { makeIsServerInternalPath } from "../auth/internal-paths.ts";
 import { parseAttachmentFileExtension, resolveAttachmentPathById } from "../attachment/store.ts";
 import * as ServerConfig from "../config.ts";
-import { findThemeBackground } from "../environment-theme.ts";
+import { findThemeBackground } from "../environment/theme.ts";
 import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import * as ProjectFaviconResolver from "../project/favicon-resolver.ts";
-import * as BuiltInDrivers from "../source-control/built/in-drivers.ts";
+import * as BuiltInDrivers from "../source-control/builtin-drivers.ts";
 import { isWithinRoot } from "../workspace/known-workspaces.ts";
 import * as WorkspacePaths from "../workspace/paths.ts";
-import { toHostDrivePath } from "../workspace/host/drive-path.ts";
-import * as NativeAppIconResolver from "./native-app/icon-resolver.ts";
+import { toHostDrivePath } from "../workspace/drive/path.ts";
+import * as NativeAppIconResolver from "./icon-resolver.ts";
 import { sourceControlDefinitions } from "../source-control/definitions.ts";
 import { extractIcnsPng } from "./icns.ts";
 import {
@@ -67,8 +67,8 @@ import {
   readImageDimensionsFromOpenFile,
   realPathWithoutNativeResolver,
   type OpenMediaFile,
-} from "./media-file.ts";
-import * as WorkspacePreviewRevisions from "./workspace/preview-revisions.ts";
+} from "./media/file.ts";
+import * as WorkspacePreviewRevisions from "./preview-revisions.ts";
 import * as HostProcess from "@t3tools/shared/host/process";
 
 export const ASSET_ROUTE_PREFIX = "/api/assets";

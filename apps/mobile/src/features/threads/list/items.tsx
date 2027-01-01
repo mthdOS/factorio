@@ -1,4 +1,4 @@
-import { threadGroupRowLayout, type ThreadGroupRow } from "@t3tools/client/state/thread-groups";
+import { threadGroupRowLayout, type ThreadGroupRow } from "@t3tools/client/state/thread/groups";
 import { useAtomValue } from "@effect/atom-react";
 import * as Dialog from "../../../components/ui/dialog";
 import type { ThreadRowProviderInstance } from "../provider/instance";
@@ -15,16 +15,16 @@ import {
   getThreadListRowAppearance,
 } from "./row-appearance";
 import { RowPressable } from "../../../components/ui/row-pressable";
-import { ThreadJumpHintBadge } from "../../keyboard/thread/jump/hint-badge";
+import { ThreadJumpHintBadge } from "../../keyboard/thread/jump-badge";
 import { CustomSnoozeSheet } from "../custom-snooze/sheet";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { threadArrangementOpenAtom } from "../../../state/thread/order";
-import { staleThreadRowEnvironmentIdsAtom, threadEnvironment } from "../../../state/threads";
+import { staleThreadRowEnvironmentIdsAtom, threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { useVisibleSecondClock } from "../visible-second/use-clock";
+import { useVisibleSecondClock } from "../visible-clock";
 import type { ThreadMoveDestination } from "../order/index";
 import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
+import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread/search";
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
@@ -36,14 +36,14 @@ import type { ThreadIssueLink } from "@t3tools/contracts/issue";
 import type { ThreadGroup } from "@t3tools/contracts/orchestration/v2";
 import { toServerClock } from "@t3tools/client/clock";
 import { errorDisplayMessage } from "@t3tools/client/errors";
-import { issueChoiceLabels } from "@t3tools/client/issue-presentation";
+import { issueChoiceLabels } from "@t3tools/client/issue/presentation";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
-import { canMarkThreadUnread } from "@t3tools/client/state/thread-selection";
-import { canSnooze, type SnoozePreset } from "@t3tools/client/state/thread-settled";
-import { shouldRecedeThreadListRow } from "@t3tools/client/state/thread-status";
-import { threadChipCopyTarget } from "@t3tools/client/thread-reference";
+import { canMarkThreadUnread } from "@t3tools/client/state/thread/selection";
+import { canSnooze, type SnoozePreset } from "@t3tools/client/state/thread/settled";
+import { shouldRecedeThreadListRow } from "@t3tools/client/state/thread/status";
+import { threadChipCopyTarget } from "@t3tools/client/thread/reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import {
@@ -82,17 +82,17 @@ import type { ThreadListProvider } from "../../../state/thread/list-environments
 import { SymbolView, type AppSymbolName } from "../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { Menu } from "../../../components/ui/menu/index";
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
 import { ThreadGroupIcon, ThreadGroupTint } from "../group/edit-sheet";
 import { ProjectFavicon } from "../../../components/project-favicon";
-import { groupIconFallbacks, sameProjects } from "@t3tools/client/state/project-grouping";
+import { groupIconFallbacks, sameProjects } from "@t3tools/client/state/project/grouping";
 import type {
   ProjectFolderDot,
   ThreadListGroupHeading,
   ThreadListProjectFolderListItem,
   ThreadListProjectFolderMoreListItem,
   ThreadListVariant,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import type { HomeProjectScope } from "../../home/thread/list/index";
 import {
   ProviderIcon,
@@ -101,29 +101,29 @@ import {
 } from "../../../components/provider-icon";
 import { useNowAfter } from "../../../lib/clock";
 import { cn } from "../../../lib/cn";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
 import { copyThreadReference } from "../../../lib/copy/thread-reference";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { flattenThemeColor, themeColorWithAlpha } from "../../../lib/theme/index";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
-import type { PendingNewTask } from "../../../state/pending-new/use-tasks";
+import type { PendingNewTask } from "../../../state/pending/use-tasks";
 import {
   pendingDraftBranchNeedsRefs,
   resolvePendingDraftBranch,
-} from "../../../state/pending/new/tasks-model";
+} from "../../../state/pending/tasks-model";
 import { useBranches } from "../../../state/queries";
-import { useNewTaskProjectDefaults } from "../new-task/project/use-defaults";
+import { useNewTaskProjectDefaults } from "../new-task/project/defaults";
 import {
   presentThreadLinkedPullRequests,
   resolveThreadPrBadgeAction,
   type ThreadPrPresentation,
 } from "../../../state/thread/pr/presentation";
 import { useThreadPr } from "../../../state/thread/use-pr";
-import { useSwipeRowDormant } from "../../home/swipe/row-activation";
+import { useSwipeRowDormant } from "../../home/swipe-activation";
 import { ThreadSwipeable, type ThreadSwipeAccessibility } from "../../home/thread/swipe-actions";
 import { buildThreadTitleRegenerationMenuItems } from "../title/regeneration-menu";
-import { useCanMoveThreadWorkspace } from "../thread/use-workspace";
-import { canTurnThreadIntoProject, turnThreadIntoProject } from "../turn-thread/into-project";
+import { useCanMoveThreadWorkspace } from "../use-workspace";
+import { canTurnThreadIntoProject, turnThreadIntoProject } from "../project/conversion";
 import {
   addThreadToNewGroup,
   joinThreadGroup,
@@ -148,27 +148,27 @@ import {
   threadListMinute,
   type ThreadListStatus,
   type ThreadSwipePreferences,
-} from "@t3tools/client/state/thread-list";
-import { threadGroupPinnable } from "@t3tools/client/state/thread-groups";
+} from "@t3tools/client/state/thread/list";
+import { threadGroupPinnable } from "@t3tools/client/state/thread/groups";
 import { threadCanArchive } from "../../home/thread/archive";
 import { threadCanChangeProject, threadCanStartHandoff } from "@t3tools/client/state/peer/links";
 import { threadListRowAccessibilityLabel, threadListShowMoreAccessibilityLabel } from "./index";
-import { QueuedMessageIcon } from "../queued/message-icon";
+import { QueuedMessageIcon } from "../message/queued-icon";
 import { shouldFadeThreadRow } from "../row/emphasis";
 import { ThreadSearchMatchExcerpt } from "../search-match";
 import {
   ThreadHostPressureIcon,
   showThreadHostPressureNote,
   useThreadHostPressureNote,
-} from "../host/pressure-icon";
-import { useScaledTextRole } from "../../settings/appearance/scaled-text/use-role";
+} from "../pressure-icon";
+import { useScaledTextRole } from "../../settings/appearance/text-role";
 import { PullRequestGlyph } from "../../pull-requests/glyphs";
 import { pullRequestStatus } from "../../pull-requests/status/index";
 import {
   resolveSidebarRowLines,
   type SidebarRowLayout,
   type SidebarRowToken,
-} from "@t3tools/client/thread-row-layout";
+} from "@t3tools/client/thread/row/layout";
 
 interface StatusLabel {
   // Null when the icon and timer carry the status on their own.

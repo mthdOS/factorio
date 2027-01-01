@@ -13,16 +13,16 @@ import * as HttpClient from "effect/http/HttpClient";
 
 import { definition } from "../shared/definition.ts";
 
-import * as GitHubAgentEnvironment from "./github/agent-environment.ts";
-import * as GitHubAppAccess from "./github/app/access.ts";
-import * as GitHubAppSignIn from "./github/app/sign-in.ts";
-import * as GitHubMediaFetch from "./github/media-fetch.ts";
-import * as GitHubPullRequestApi from "./github/pull/request/api.ts";
-import * as GitHubPullRequestProvider from "./github/pull/request/provider.ts";
-import * as GitHubRest from "./github/rest.ts";
-import * as GitHubHttpClient from "./github/http-client.ts";
-import * as GitHubIssueTracker from "./github/issue/tracker.ts";
-import * as GitHubSourceControlProvider from "./github/source/control-provider.ts";
+import * as GitHubAgentEnvironment from "./agent-environment.ts";
+import * as GitHubAppAccess from "./app/access.ts";
+import * as GitHubAppSignIn from "./app/sign-in.ts";
+import * as GitHubMediaFetch from "./media-fetch.ts";
+import * as GitHubPullRequestApi from "./pull-request/api.ts";
+import * as GitHubPullRequestProvider from "./pull-request/provider.ts";
+import * as GitHubRest from "./rest.ts";
+import * as GitHubHttpClient from "./http-client.ts";
+import * as GitHubIssueTracker from "./issue/tracker.ts";
+import * as GitHubSourceControlProvider from "./provider.ts";
 
 // `GitHubRest.layerWithDependencies` carries the quota reserve every GitHub reader shares, so it
 // must be built once; the driver is.

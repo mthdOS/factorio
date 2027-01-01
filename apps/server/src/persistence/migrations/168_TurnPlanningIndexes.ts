@@ -1,6 +1,6 @@
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
-import { JAVASCRIPT_TRIM_WHITESPACE } from "../../orchestration-v2/deferred/command-message.ts";
+import { JAVASCRIPT_TRIM_WHITESPACE } from "../../orchestration-v2/deferred-command.ts";
 
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

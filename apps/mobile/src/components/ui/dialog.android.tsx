@@ -13,7 +13,7 @@ import {
 import { verticalScroll } from "@expo/ui/jetpack-compose/modifiers";
 
 import { useAppearancePreferences } from "../../features/settings/appearance/preferences-provider";
-import { useScaledTextRole } from "../../features/settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../features/settings/appearance/text-role";
 
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useSyncExternalStore } from "react";

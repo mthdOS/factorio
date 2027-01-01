@@ -1,4 +1,4 @@
-import { classifyChangedFile } from "@t3tools/shared/changed/file-kind";
+import { classifyChangedFile } from "@t3tools/shared/file/kind";
 
 /** Source files, then tests, then generated files. */
 function reviewTier(path: string): number {

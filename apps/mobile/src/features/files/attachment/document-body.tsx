@@ -3,12 +3,12 @@ import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
 import { EmptyState } from "../../../components/ui/empty-state";
-import { useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../../components/ui/bar-inset";
 import type { useAttachmentDocument } from "../../../lib/attachment/document/index";
-import { HtmlRenderWebView } from "../../threads/html-render/web-view";
-import { AudioFilePreview } from "../audio/file-preview";
-import { DelimitedFilePreview } from "../delimited/file-preview";
-import { EpubFilePreview } from "../epub/file-preview";
+import { HtmlRenderWebView } from "../../threads/html-render";
+import { AudioFilePreview } from "../audio-preview";
+import { DelimitedFilePreview } from "../delimited-preview";
+import { EpubFilePreview } from "../epub-preview";
 import { FileMarkdownPreview } from "../markdown-preview";
 import { FilePreviewLoading, FilePreviewNotice } from "../preview-feedback";
 import { SourceFileSurface } from "../source/surface";

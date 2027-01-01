@@ -10,12 +10,12 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "../ui/sidebar/index";
-import { __setClientSettingsForTests } from "../../hooks/use-settings";
+import { __setClientSettingsForTests } from "../../hooks/settings";
 
 vi.mock(import("../../state/server/index"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybinding");
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+b", command: "sidebar.toggle", when: "!terminalFocus" },
   ]);

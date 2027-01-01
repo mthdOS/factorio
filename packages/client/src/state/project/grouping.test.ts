@@ -7,7 +7,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import type { EnvironmentProject } from "../models.ts";
 import { chooseLoadBalancedEnvironment } from "../../load-balancing.ts";
-import { projectHasReadyProvider, resolveNewThreadProject } from "../new/thread-project.ts";
+import { projectHasReadyProvider, resolveNewThreadProject } from "../thread/new-project.ts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,

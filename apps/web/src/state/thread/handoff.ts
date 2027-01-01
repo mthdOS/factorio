@@ -1,11 +1,11 @@
-import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { offersLinkedEnvironments } from "@t3tools/client/link/request";
 import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client/state/peer/links";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { createThreadDialog } from "../../components/chat/thread/overlay-retention";
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { environmentPresentations } from "../presentation";
 
 export const threadHandoffEnvironment = createThreadHandoffEnvironmentAtoms(connectionAtomRuntime);

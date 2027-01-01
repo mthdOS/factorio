@@ -12,7 +12,7 @@ import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as ProviderInstanceRegistry from "../provider/instance-registry/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as TextGeneration from "./index.ts";
-import * as TextGenerators from "./text/generators.ts";
+import * as TextGenerators from "./generators.ts";
 import * as ProviderInstallationGate from "../provider/installation/gate.ts";
 import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
 import * as Layer from "effect/Layer";

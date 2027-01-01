@@ -7,7 +7,7 @@ import {
   initialProjectIconDraft,
   ProjectIconPicker,
   projectIconFromDraft,
-} from "../../settings/project/icon/picker-dialog";
+} from "../../settings/project/icon-picker";
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input/index";
 import { Label } from "../../ui/label";

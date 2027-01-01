@@ -1,8 +1,8 @@
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 
 import { rootNavigationRef } from "../../lib/root/navigation";
-import { appAtomRegistry } from "../../state/atom-registry";
-import { environmentThreadShells } from "../../state/threads";
+import { appAtomRegistry } from "../../state/atom/registry";
+import { environmentThreadShells } from "../../state/thread/index";
 
 const TIMEOUT_MS = 2_000;
 const POLL_INTERVAL_MS = 40;

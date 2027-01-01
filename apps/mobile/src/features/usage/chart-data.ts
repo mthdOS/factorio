@@ -1,7 +1,7 @@
 import type { UsageProviderKind } from "@t3tools/contracts/usage";
 import type { DailyTotals } from "@t3tools/shared/usage/merge";
 
-import { PROVIDER_ORDER } from "./providers";
+import { PROVIDER_ORDER } from "./provider/index";
 
 export type UsageChartMetric = "cost" | "tokens";
 

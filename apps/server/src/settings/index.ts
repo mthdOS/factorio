@@ -68,7 +68,7 @@ import {
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import { secretProviderDefinitions } from "../secrets/provider-definitions.ts";
-import { watchDirectoryReplacements } from "../watch/directory-replacements.ts";
+import { watchDirectoryReplacements } from "../directory-watch.ts";
 import {
   readSecretFieldValues,
   sourceControlHostSecretName,

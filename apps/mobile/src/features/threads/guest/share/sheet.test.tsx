@@ -38,7 +38,7 @@ vi.mock("../../../../state/server", () => ({
   serverEnvironment: { createGuestShare: { permissionAtom: () => ({ value: true }) } },
   environmentServerConfigsAtom: {},
 }));
-vi.mock("../../../../state/threads", () => ({
+vi.mock("../../../../state/thread/index", () => ({
   environmentThreadDetails: {
     threadAtom: () => ({ value: "thread" }),
     statusAtom: () => ({ value: "ready" }),
@@ -78,7 +78,7 @@ vi.mock("../../../../components/ui/sheet/header", () => ({ SheetHeader: () => nu
 vi.mock("../../../../components/ui/screen/content", () => ({ ScreenContent: Slot }));
 vi.mock("../../../../components/ui/dialog", () => ({}));
 vi.mock("../../../../native/stack-header", () => ({ NativeStackScreenOptions: () => null }));
-vi.mock("../../../../lib/copy/text/with-haptic", () => ({ tryCopyTextWithHaptic: () => true }));
+vi.mock("../../../../lib/copy/text-haptic", () => ({ tryCopyTextWithHaptic: () => true }));
 
 import { ThreadGuestShareSheet } from "./sheet";
 

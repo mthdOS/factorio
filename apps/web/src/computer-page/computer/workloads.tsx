@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { thrownErrorMessage } from "@t3tools/client/errors";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/instance-display";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthEnvironmentMaintainScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
@@ -23,7 +23,7 @@ import {
 import { useState, type ReactNode } from "react";
 
 import { ProviderInstanceIcon } from "../../components/chat/provider/instance-icon";
-import { processIdentityKey } from "../../components/settings/resource/telemetry-diagnostics.logic";
+import { processIdentityKey } from "../../components/settings/resource-telemetry.logic";
 import { InlineButton } from "../../components/ui/button";
 import { Skeleton } from "../../components/ui/skeleton";
 import { toastManager } from "../../components/ui/toast/index";
@@ -54,7 +54,7 @@ import {
   type UsageMetric,
 } from "../index.logic";
 import { useWorkingThreads, type ComputerActivity, type WorkloadRow } from "../activity";
-import { useWorkloadName } from "../workload/use-name";
+import { useWorkloadName } from "../workload-name";
 
 const SHOWN_ROWS = 10;
 const SHOWN_PROCESSES = 6;

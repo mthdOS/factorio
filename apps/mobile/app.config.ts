@@ -381,7 +381,7 @@ const config: ExpoConfig = {
     "expo-sqlite",
     ...(isIosPersonalTeamBuild
       ? [sharingPlugin]
-      : ["./plugins/share-extension/display/with-name.cjs", sharingPlugin]),
+      : ["./plugins/share-extension.cjs", sharingPlugin]),
     [
       "expo-notifications",
       {
@@ -475,24 +475,24 @@ const config: ExpoConfig = {
         },
       },
     ],
-    "./plugins/ios-cocoa/pods-uuid/with-cache.cjs",
+    "./plugins/cocoapods-cache.cjs",
     // Compile out the unused pedometer to avoid an iOS motion purpose string.
     ["expo-sensors", { motionPermission: false }],
     // Mods run in reverse order; expo-widgets must create and wipe the target before assets are added.
-    ...(!isIosPersonalTeamBuild ? ["./plugins/widget-logo/with-asset.cjs", widgetsPlugin] : []),
-    "./plugins/android-network/security/with-config.cjs",
-    "./plugins/android-optional/hardware/with-features.cjs",
-    "./plugins/android-gradle/with-heap.cjs",
-    "./plugins/android-input/with-background.cjs",
-    "./plugins/android-modern/popup/with-menu.cjs",
-    "./plugins/android-modern/alert/with-dialog.cjs",
-    "./plugins/android-centered/with-sheets.cjs",
-    "./plugins/android-predictive/back/with-compat.cjs",
+    ...(!isIosPersonalTeamBuild ? ["./plugins/widget-logo.cjs", widgetsPlugin] : []),
+    "./plugins/android/network-security.cjs",
+    "./plugins/android/optional-hardware.cjs",
+    "./plugins/android/gradle-heap.cjs",
+    "./plugins/android/input-background.cjs",
+    "./plugins/android/popup-menu.cjs",
+    "./plugins/android/alert-dialog.cjs",
+    "./plugins/android/centered-sheets.cjs",
+    "./plugins/android/predictive-back.cjs",
     // MainActivity mods run in reverse order; extend the tablet-orientation override.
-    "./plugins/android-window/display/with-metrics.cjs",
-    "./plugins/android-tablet/with-orientation.cjs",
-    "./plugins/android-fresh/launch/with-intent.cjs",
-    ...(isIosPersonalTeamBuild ? ["./plugins/without-ios/personal/team-capabilities.cjs"] : []),
+    "./plugins/android/display-metrics.cjs",
+    "./plugins/android/tablet-orientation.cjs",
+    "./plugins/android/launch-intent.cjs",
+    ...(isIosPersonalTeamBuild ? ["./plugins/personal-team.cjs"] : []),
   ],
   extra: {
     appVariant: APP_VARIANT,
@@ -521,7 +521,7 @@ const config: ExpoConfig = {
   },
   owner: "pingdotgg",
   experiments: {
-    // Metro only runs babel-plugin-react-compiler when this is set; see src/react/compiler-coverage.test.ts.
+    // Metro only runs babel-plugin-react-compiler when this is set; see src/compiler-coverage.test.ts.
     reactCompiler: true,
   },
 };

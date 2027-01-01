@@ -5,11 +5,11 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 
 import { render } from "../../../test/render";
-import { useCommitOnBlur } from "../../hooks/commit-on/use-blur";
-import { guardAppModalClose } from "../../app/modal/close-guard";
+import { useCommitOnBlur } from "../../hooks/commit-blur";
+import { guardAppModalClose } from "../../app/close-guard";
 import { AppRouteModal, AppRouteModalClose } from "./route-modal";
 
-vi.mock("../chat/global-voice/input-indicator", () => ({ GlobalVoiceInputIndicator: () => null }));
+vi.mock("../chat/voice/global-indicator", () => ({ GlobalVoiceInputIndicator: () => null }));
 
 function CommitOnBlurField({ onCommit }: { onCommit: (next: string) => void }) {
   return <input aria-label="Instructions" {...useCommitOnBlur("", onCommit)} />;

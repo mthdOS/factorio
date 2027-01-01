@@ -12,10 +12,10 @@ import {
 } from "@t3tools/tasks-client/artifacts/lists";
 import type { ArtifactChat } from "@t3tools/tasks-client/artifacts/store";
 
-import { useLocalStorage } from "../../../../apps/web/src/hooks/local/use-storage.ts";
-import { filterIdsToComputerScope } from "../../../../apps/web/src/sidebar-computers/index.logic.ts";
-import { useSidebarComputerScope } from "../../../../apps/web/src/sidebar-computers/selection.ts";
-import { usePrimaryEnvironmentId } from "../../../../apps/web/src/state/environments.ts";
+import { useLocalStorage } from "../../../../apps/web/src/hooks/local-storage.ts";
+import { filterIdsToComputerScope } from "../../../../apps/web/src/sidebar/computers/index.logic.ts";
+import { useSidebarComputerScope } from "../../../../apps/web/src/sidebar/computers/selection.ts";
+import { usePrimaryEnvironmentId } from "../../../../apps/web/src/state/environment/index.ts";
 import { filterByProjectFilter } from "../ui/project/filter/index.ts";
 import { type TasksWebProject, tasksEnvironmentIds } from "../ui/shared.ts";
 import { taskProjectsOf } from "../ui/task/projects.ts";

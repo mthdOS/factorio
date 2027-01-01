@@ -23,7 +23,7 @@ import serverPackageJson from "../../../server/package.json" with { type: "json"
 import * as DesktopEnvironment from "../app/environment.ts";
 import * as DesktopManagedPolicy from "../app/managed-policy.ts";
 import * as DesktopBackendConfiguration from "./configuration.ts";
-import * as DesktopShellEnvironment from "../shell/environment.ts";
+import * as DesktopShellEnvironment from "../shell-environment.ts";
 import * as DesktopConfig from "../app/config.ts";
 import * as DesktopServerExposure from "./server-exposure.ts";
 import * as DesktopState from "../app/state/index.ts";

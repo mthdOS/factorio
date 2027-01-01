@@ -2,7 +2,7 @@ import {
   compileResolvedKeybindingRule,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import type { ComponentProps } from "react";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -77,10 +77,10 @@ const { act } = await import("react");
 const { createRoot } = await import("react-dom/client");
 type Root = import("react-dom/client").Root;
 const { RightPanelTabs } = await import("../../components/right-panel/tabs");
-const { AppearanceSettingsPanel } =
-  await import("../../components/settings/appearance/settings-panel");
+const { AppearanceSettingsPanel } = await import("../../components/settings/appearance-panel");
 const { TYPOGRAPHY_ADVANCED_STORAGE_KEY } = await import("../../appearance/fonts");
-const { filterAvailableSettingsSearchItems } = await import("../../components/settings/search");
+const { filterAvailableSettingsSearchItems } =
+  await import("../../components/settings/search/index");
 const {
   isProductFeatureShown,
   isProductKeybindingShown,

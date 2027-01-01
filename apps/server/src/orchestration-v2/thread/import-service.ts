@@ -16,7 +16,7 @@ import {
   type OrchestratorMcpThreadImportResult,
 } from "@t3tools/contracts/orchestrator-mcp";
 import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -25,7 +25,7 @@ import * as Hex from "effect/encoding/Hex";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import { DispatchModeLimit } from "../dispatch/mode-limit.ts";
+import { DispatchModeLimit } from "../mode-limit.ts";
 import * as EventSink from "../event/sink.ts";
 import * as ImportedHistory from "../imported-history.ts";
 import * as ThreadManagement from "./management-service.ts";

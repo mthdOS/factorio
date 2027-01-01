@@ -1,12 +1,12 @@
 import {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@t3tools/client/pull-request-markdown";
+} from "@t3tools/client/pull-request/markdown";
 import { markdownTaskMarkerOffset } from "@t3tools/shared/markdown/task/list";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useProject } from "../../state/entities";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
 import { PullRequestMedia, PullRequestMediaContext, usePullRequestMediaUrl } from "./media/index";
 import { videoMimeType } from "@t3tools/shared/video";
 import { createContext, useContext, useMemo, useState } from "react";
@@ -15,16 +15,13 @@ import {
   resolveChangeRequestMediaUrl,
   resolveRelativeArtifactLink,
   withHttpsScheme,
-} from "@t3tools/client/pull-request-references";
-import {
-  sourceControlClients,
-  type ReferenceAutolink,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/pull-request/references";
+import { sourceControlClients, type ReferenceAutolink } from "@t3tools/client/source-clients";
 import { nativePullRequestMarkdown } from "./autolinks";
 
-import { tryOpenWebLink } from "../../lib/open/external-url";
-import { useOpenPullRequest } from "../../native/open-pull/use-request";
-import { SelectableMarkdownText } from "../../native/selectable/markdown-text";
+import { tryOpenWebLink } from "../../lib/external-url";
+import { useOpenPullRequest } from "../../native/open-pr";
+import { SelectableMarkdownText } from "../../native/selectable-markdown";
 import { useMarkdownPreviewStyles } from "../files/markdown-preview";
 import { markdownImageSources } from "../../lib/markdown/image-sources";
 import { markdownReferenceDefinitions } from "../../lib/markdown/document";
@@ -39,8 +36,8 @@ import {
   type FilePreviewItem,
 } from "../../components/ui/file-preview/modal";
 import { ThreadMarkdownImageView } from "../threads/markdown/image/index";
-import type { MarkdownImageRenderer } from "../../native/selectable/markdown-text";
-import type { SelectableMarkdownTextProps } from "../../native/selectable/markdown-text.types";
+import type { MarkdownImageRenderer } from "../../native/selectable-markdown";
+import type { SelectableMarkdownTextProps } from "../../native/selectable-markdown.types";
 
 const AutolinksContext = createContext<((text: string) => ReadonlyArray<ReferenceAutolink>) | null>(
   null,

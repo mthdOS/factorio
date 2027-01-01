@@ -1,7 +1,7 @@
-import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-search";
 import { useMessages, T, Var, msg, useGT, useLocale } from "gt-react";
 
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import {
   listBrowserMicrophones,
   updateMicrophoneOrder,
@@ -14,14 +14,14 @@ import { useNavigate } from "@tanstack/react-router";
 import { CircleAlertIcon, MicIcon, RefreshCwIcon } from "lucide-react";
 import { memo, useEffect, useRef, useState } from "react";
 
-import { useClientSettings } from "../../../../hooks/use-settings";
+import { useClientSettings } from "../../../../hooks/settings";
 import {
   isSystemDefaultDeviceId,
   microphoneOrder,
   preferMicrophone,
   preferredMicrophone,
 } from "../../../../speech/microphone-order";
-import { useEnvironmentLabel } from "../../../../state/environments";
+import { useEnvironmentLabel } from "../../../../state/environment/index";
 import { speechModelDownloadPercent } from "@t3tools/shared/speech";
 import { useEnvironmentScope } from "../../../../state/session";
 import { Button } from "../../../ui/button";

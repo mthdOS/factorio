@@ -12,7 +12,7 @@ import { useStore } from "zustand";
 import { cn } from "~/lib/utils";
 import { productSurface } from "~/product/flags";
 import { SidebarCompactSearch } from "~/adaptive-sidebar/index";
-import { SIDEBAR_SEARCH_ROW_TEXT } from "~/sidebar-metrics/index";
+import { SIDEBAR_SEARCH_ROW_TEXT } from "~/sidebar/metrics/index";
 import { Button } from "../../ui/button";
 import { SidebarInput, SidebarMenuButton } from "../../ui/sidebar/index";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

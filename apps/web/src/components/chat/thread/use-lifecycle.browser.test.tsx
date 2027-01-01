@@ -27,7 +27,7 @@ vi.mock(import("../../../state/orchestration/use-command"), async (importOrigina
   useOrchestrationCommand: (() => (input: unknown) => state.switchRef(input)) as never,
 }));
 
-vi.mock(import("../../../hooks/thread/use-actions"), async (importOriginal) => ({
+vi.mock(import("../../../hooks/thread/actions/index"), async (importOriginal) => ({
   ...(await importOriginal()),
   useThreadActions: (() => state.threadActions) as never,
   useMarkThreadVisited: (() => () => undefined) as never,

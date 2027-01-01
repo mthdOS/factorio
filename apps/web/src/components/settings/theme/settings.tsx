@@ -10,9 +10,9 @@ import {
   UploadIcon,
 } from "lucide-react";
 import { useState, type ComponentProps, type ReactElement } from "react";
-import { useEnvironmentThemeDefinitions } from "../../../hooks/environment/use-theme";
-import { useClientSettings } from "../../../hooks/use-settings";
-import { readThemeHalvesRaw } from "../../../hooks/use-theme";
+import { useEnvironmentThemeDefinitions } from "../../../hooks/environment/theme";
+import { useClientSettings } from "../../../hooks/settings";
+import { readThemeHalvesRaw } from "../../../hooks/theme";
 import { cn } from "../../../lib/utils";
 import { textDirection } from "../../../text/direction";
 import {
@@ -45,9 +45,9 @@ import { Button } from "../../ui/button";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { ThemeImportDialog } from "./import-dialog";
-import { leaveNewYearTheme, setNewYearTheme } from "../../../new-year-theme/index";
-import { NEW_YEAR_THEME_CARDS } from "../../../new-year-theme/cards";
-import { useSearchableSetting } from "../search";
+import { leaveNewYearTheme, setNewYearTheme } from "../../../new-year/index";
+import { NEW_YEAR_THEME_CARDS } from "../../../new-year/card/catalog";
+import { useSearchableSetting } from "../search/index";
 import { useThemeEditorStore } from "./editor/store";
 import {
   STANDARD_THEME_CARDS,

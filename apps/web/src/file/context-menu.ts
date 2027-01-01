@@ -8,8 +8,8 @@ import { joinDiffFilePath, resolveDiffPathForWorkspace } from "../diff/file-acti
 import {
   revealInFileExplorerLabelForKind,
   revealInFileExplorerLabelForOs,
-} from "~/components/preview/file/explorer-label";
-import { useFileCopy } from "../components/files/file/use-copy";
+} from "~/components/preview/explorer-label";
+import { useFileCopy } from "../components/files/use-copy";
 import { useEditorMenuIcons } from "../editor/menu-icons";
 import { readLocalApi } from "../local/api";
 import {

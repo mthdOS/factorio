@@ -6,7 +6,7 @@ import { userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 import { act, fakeTimers, render } from "../../../test/render";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearance/fonts";
-import { removeLocalStorageItem } from "../../hooks/local/use-storage";
+import { removeLocalStorageItem } from "../../hooks/local-storage";
 import { TypographySection } from "./typography-settings";
 
 const state = vi.hoisted(() => ({

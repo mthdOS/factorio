@@ -16,8 +16,8 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as Config from "../config.ts";
 import * as HostResources from "./host-resources.ts";
-import * as NativeTelemetryClient from "./native/telemetry-client.ts";
-import * as WindowsFixedDrives from "./windows/fixed-drives.ts";
+import * as NativeTelemetryClient from "./native-client.ts";
+import * as WindowsFixedDrives from "./fixed-drives/windows.ts";
 
 interface DiskFixture {
   readonly bavail: number;

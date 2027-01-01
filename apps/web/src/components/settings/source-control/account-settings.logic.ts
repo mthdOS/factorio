@@ -7,7 +7,7 @@ import {
   type HostCredentialSettings,
   hostAccountsFor,
   sourceControlClients,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

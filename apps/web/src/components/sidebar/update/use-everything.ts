@@ -9,8 +9,8 @@ import { APP_VERSION } from "~/branding";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktop-local";
 import { isElectron } from "~/env";
 import { isProductFeatureShown } from "~/product/flags";
-import { useEnvironments } from "~/state/environments";
-import { environmentIdsKey } from "~/state/environment/atom-list";
+import { useEnvironments } from "~/state/environment/index";
+import { environmentIdsKey } from "~/state/environment/atoms";
 import { npmReleaseAtom } from "~/state/npm-release";
 import { environmentUpdateStatesAtom, serverEnvironment } from "~/state/server/index";
 import { environmentSessionStatesAtom } from "~/state/session";
@@ -18,15 +18,15 @@ import { useAtomCommand } from "~/state/atom/use-command";
 import {
   getProviderUpdateRunOutcome,
   type ProviderUpdateRunOutcome,
-} from "@t3tools/client/provider-update-all";
+} from "@t3tools/client/provider/update/all";
 import { useProviderUpdates } from "../../provider/updates-action";
-import { SERVER_UP_TO_DATE_NOTE, useIsServerStillUpToDate } from "~/server-up-to-date/index";
+import { SERVER_UP_TO_DATE_NOTE, useIsServerStillUpToDate } from "~/server-current";
 import {
   canUpdateServer,
   type ServerUpdateOutcome,
   type ServerUpdateTarget,
   useServerUpdate,
-} from "../../server/update-action";
+} from "../../update-action";
 import {
   type ChannelSwitchRelease,
   closeFinishedUpdateRun,

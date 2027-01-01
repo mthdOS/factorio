@@ -12,18 +12,18 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 
 import { requestConfirmDialog } from "../../confirm-dialog";
-import { useTheme } from "../../hooks/use-theme";
+import { useTheme } from "../../hooks/theme";
 import { useDiffThemeName } from "../../lib/diff/rendering";
-import { PREFERRED_HIGHLIGHTER } from "../../lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "../../lib/syntax/highlighting";
 import { cn, isMacPlatform } from "../../lib/utils";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server/index";
 import { useAtomCommand } from "../../state/atom/use-command";
-import { DiffWorkerPoolProvider } from "../diff/worker/pool-provider";
-import { useEditableAfterHighlight } from "../files/editable-after/use-highlight";
+import { DiffWorkerPoolProvider } from "../diff/worker-pool";
+import { useEditableAfterHighlight } from "../files/editable-highlight";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input/index";
-import newWorkflow from "./newWorkflow.js.template?raw";
+import newWorkflow from "./starter.js.template?raw";
 import {
   type DiskChange,
   diskChange,

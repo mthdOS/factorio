@@ -1,4 +1,4 @@
-import { MAC_PERMISSION_SETTINGS_URLS } from "../permissions/mac/permission.ts";
+import { MAC_PERMISSION_SETTINGS_URLS } from "../mac-permissions/catalog.ts";
 import {
   isLocalEditorFileUrl,
   REMOTE_CAPABLE_EDITOR_IDS,

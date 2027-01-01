@@ -4,8 +4,8 @@ import { usePaneRole } from "../../components/ui/pane/index";
 import { NativePrimaryColumnContext } from "../../native/v5/workspace-context";
 import { AutomationsView } from "./automations/view";
 import { useTasksPreferences } from "./preferences";
-import { useTasksEnvironment } from "./tasks/use-environment";
-import { WorkerTasksView } from "./worker/tasks-view";
+import { useTasksEnvironment } from "./use-environment";
+import { WorkerTasksView } from "./worker-tasks";
 
 /**
  * The Tasks tab: the desktop's Worker tasks and Automations for one computer. The header's filters

@@ -11,7 +11,7 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
-import { isPairingCode, normalizePairingCode } from "../auth/pairing/grant-store.ts";
+import { isPairingCode, normalizePairingCode } from "../auth/pairing-grants.ts";
 import { deriveAuthClientMetadata } from "../auth/utils.ts";
 import * as AnalyticsService from "./analytics-service.ts";
 

@@ -7,7 +7,7 @@ import * as Option from "effect/Option";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HostProcess from "@t3tools/shared/host/process";
 
-import * as NonBlockingSpawner from "./non/blocking-spawner.ts";
+import * as NonBlockingSpawner from "./spawner.ts";
 
 /**
  * Exposes the active Linux process-launcher helper PID so callers such as port discovery can

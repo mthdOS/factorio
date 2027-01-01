@@ -41,15 +41,15 @@ vi.mock("../environment-api.ts", () => {
   };
 });
 
-import { readClientNotices } from "../../../../apps/web/src/sidebar-notifications/client-notices.ts";
+import { readClientNotices } from "../../../../apps/web/src/sidebar/notifications/client-notices.ts";
 import { allSidebarThreadsClaimKey } from "../../../../apps/web/src/product/sidebar/thread-claims.ts";
 import { TaskChangeStreamEnded } from "@t3tools/tasks-client/rpc";
 import {
   readLocalStorageValue,
   removeLocalStorageItem,
   writeLocalStorageValue,
-} from "../../../../apps/web/src/hooks/local/use-storage.ts";
-import { BOT_CHATS_STORAGE_KEY, BotChats } from "./remembered/bot-chats.ts";
+} from "../../../../apps/web/src/hooks/local-storage.ts";
+import { BOT_CHATS_STORAGE_KEY, BotChats } from "./remembered-chats.ts";
 import {
   botsChanged,
   rememberedBotChatKeys,

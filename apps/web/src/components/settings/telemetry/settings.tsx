@@ -15,7 +15,7 @@ import type { TelemetryTier } from "@t3tools/contracts/settings";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, useSyncExternalStore } from "react";
 
-import { useClientSettingsHydrationStatus } from "~/hooks/use-settings";
+import { useClientSettingsHydrationStatus } from "~/hooks/settings";
 import { primaryTelemetryLockAtom, telemetryFleet } from "~/lib/telemetry-fleet";
 import { PRIVACY_POLICY_URL } from "../../../legal-links";
 import {
@@ -31,7 +31,7 @@ import { Button } from "../../ui/button";
 import { Checkbox } from "../../ui/checkbox";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { SettingsRow } from "../layout";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 
 /** This browser's level, or null until its settings load. */
 function useLocalTelemetryTier(): TelemetryTier | null {

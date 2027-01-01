@@ -11,7 +11,7 @@ import {
   deriveProviderInstanceEntries,
   resolveProviderInstanceInitials,
 } from "~/provider/instances";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { UsageLimitsPooled } from "./pooled";
 
 const now = Date.parse("2026-01-01T00:00:00.000Z");

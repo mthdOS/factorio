@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { type ReactNode, useState } from "react";
 
-import { useAssetUrlState } from "~/assets/urls";
+import { useAssetUrlState } from "~/assets/url/index";
 import { observeIntersection } from "~/lib/observe/intersection";
 
 export function ProjectFaviconThumbnail(props: {

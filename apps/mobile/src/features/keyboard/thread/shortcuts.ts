@@ -1,14 +1,14 @@
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { createThreadJumpHints, threadJumpHintLabels } from "@t3tools/client/thread-jump-hints";
+import { createThreadJumpHints, threadJumpHintLabels } from "@t3tools/client/thread/jump-hints";
 import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@t3tools/contracts/keybindings";
 import { useSyncExternalStore } from "react";
 
-import type { PendingNewTask } from "../../../state/pending/new/tasks-model";
+import type { PendingNewTask } from "../../../state/pending/tasks-model";
 import type { ThreadListRowItem } from "../../threads/list/index";
 import {
   useHardwareKeyboardCommand,
   type HardwareKeyboardCommand,
-} from "../hardware-keyboard/commands";
+} from "../hardware-commands/index";
 
 type ThreadShortcutListItem = ThreadListRowItem | { readonly type: "list-show-more" };
 type ThreadJumpListItem = Extract<ThreadShortcutListItem, { type: "list-thread" | "list-pending" }>;

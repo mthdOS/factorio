@@ -2,7 +2,7 @@ import {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
 } from "@t3tools/contracts/thread/pull-request";
-import { legacyThreadPullRequestKey } from "./legacyThreadPullRequestKey.ts";
+import { legacyThreadPullRequestKey } from "./legacy-key.ts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";

@@ -13,11 +13,11 @@ import { Button } from "../../../components/ui/button";
 import * as Dialog from "../../../components/ui/dialog";
 import { environmentCatalog } from "../../../connection/catalog/index";
 import { cn } from "../../../lib/cn";
-import { useEnvironments } from "../../../state/environments";
+import { useEnvironments } from "../../../state/environment/index";
 import { useConnectLinkedEnvironment } from "../../../state/linked-thread";
 import { threadHandoffEnvironment, useCanMoveThreads } from "../../../state/thread/handoff";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../open-linked/use-thread";
+import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../linked/use-open";
 
 /** Machines an unasked connect was tried for; a failed one leaves the card's button after that. */
 const followTried = new Set<string>();

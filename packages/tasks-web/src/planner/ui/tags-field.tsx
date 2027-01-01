@@ -1,7 +1,7 @@
 import { useGT } from "gt-react";
 import { useMemo, useState } from "react";
 
-import { isBotTag } from "@t3tools/tasks-client/tags/suggestions";
+import { isBotTag } from "@t3tools/tasks-client/tag-suggestions";
 
 import { DetailAutocompleteInput } from "../../ui/detail/autocomplete-input.tsx";
 import { splitListInput } from "../../ui/shared.ts";

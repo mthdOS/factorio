@@ -9,9 +9,9 @@ import {
 } from "@t3tools/tasks-contracts/v1";
 import { afterEach, beforeEach, expect, it, vi } from "vite-plus/test";
 
-import { createTaskChangeSubscription } from "../../../rpc/task-changes.ts";
+import { createTaskChangeSubscription } from "../../../rpc/changes.ts";
 import { statusGroupKey, taskStatusGroups } from "../../../task/status/groups.ts";
-import type { TasksStateTarget } from "../../tasks-state.ts";
+import type { TasksStateTarget } from "../state.ts";
 import {
   recentTaskListView,
   TaskListStore,

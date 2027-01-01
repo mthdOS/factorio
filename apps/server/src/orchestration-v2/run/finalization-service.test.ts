@@ -20,7 +20,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as CheckpointCapture from "../checkpoint/capture-service.ts";
 import * as EffectOutbox from "../effect/outbox.ts";
 import * as EventSink from "../event/sink.ts";

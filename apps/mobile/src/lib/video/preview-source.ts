@@ -3,8 +3,8 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ChatFileAttachment } from "@t3tools/contracts/chat-attachment";
 import { videoMimeType } from "@t3tools/shared/video";
 
-import type { DraftComposerFileAttachment } from "../composer/images";
-import type { MediaActionsSource } from "../media-actions/source";
+import type { DraftComposerFileAttachment } from "../composer/image/index";
+import type { MediaActionsSource } from "../media/actions/source";
 
 export type MediaVideoPreviewSource = {
   readonly type: "media";

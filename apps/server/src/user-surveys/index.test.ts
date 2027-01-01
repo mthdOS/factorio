@@ -17,7 +17,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as ServerConfig from "../config.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import * as AnalyticsService from "../telemetry/analytics-service.ts";
 import * as UserSurveys from "./index.ts";

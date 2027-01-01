@@ -8,10 +8,10 @@ import * as NodeURL from "node:url";
 import * as Schema from "effect/Schema";
 import type { DesktopCaptureHelperState } from "@t3tools/contracts/ipc";
 
-import { escapeDesktopEntryExecArgument } from "../app/linux/url-handler.ts";
+import { escapeDesktopEntryExecArgument } from "../app/url-handler.ts";
 import type { LinuxWindowSnapshot } from "./linux/snapshot.ts";
 import { CaptureSetupRequiredError, readPortalPng } from "./linux/capture-session.ts";
-import { startNativeCaptureFeedback } from "./native/capture-feedback.ts";
+import { startNativeCaptureFeedback } from "./native-feedback.ts";
 export { isKdeCaptureSession } from "./linux/capture-session.ts";
 
 export const KDE_CAPTURE_EXECUTABLE = "t3-kde-snap-shot";

@@ -29,8 +29,8 @@ import {
   isOverComposer,
   type ComposerPlace,
   type DragPoint,
-} from "../../floating/control-layout";
-import type { BotChatComposerPlace } from "../../bot-chat/tab/use-drag";
+} from "../../control-layout";
+import type { BotChatComposerPlace } from "../../tab/use-drag";
 
 /** The card floats this far over the finger, which would hide it. */
 const FINGER_GAP = 18;

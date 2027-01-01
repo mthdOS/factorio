@@ -1,4 +1,4 @@
-import { preloadChunk } from "../../../../lib/chunk/reload-guard";
+import { preloadChunk } from "../../../../lib/chunk-reload";
 import { lazyPanel } from "../../../../lib/lazy-panel";
 import type { RightPanelSurface } from "../../../../right-panel/store";
 
@@ -17,8 +17,7 @@ export const IssueDetailPanel = lazyPanel(async () => ({
 export const preloadIssueDetailPanel = IssueDetailPanel.preload;
 
 export const ThreadPullRequestsPanel = lazyPanel(async () => ({
-  default: (await import("../../../pull-request/thread/pull/requests-panel"))
-    .ThreadPullRequestsPanel,
+  default: (await import("../../../pull-request/thread/panel")).ThreadPullRequestsPanel,
 }));
 export const preloadThreadPullRequestsPanel = ThreadPullRequestsPanel.preload;
 

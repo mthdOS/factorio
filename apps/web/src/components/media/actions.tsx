@@ -1,9 +1,9 @@
 import { thrownErrorMessage } from "@t3tools/client/errors";
 import { contextMenuSourceOf } from "../../context-menu/source";
-import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media-actions";
-import { mediaReferenceFileName, type MediaReference } from "@t3tools/client/media-reference";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
-import { previewFileMimeType } from "@t3tools/client/state/attachments";
+import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media/actions";
+import { mediaReferenceFileName, type MediaReference } from "@t3tools/client/media/reference";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
+import { previewFileMimeType } from "@t3tools/client/state/attachment";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import {
@@ -17,17 +17,17 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";
 
-import { writeTextToClipboard } from "../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../hooks/clipboard";
 import { readLocalApi } from "../../local/api";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { assetEnvironment } from "../../state/assets";
 import { useEnvironmentQuery } from "../../state/query";
 import { environmentSession, readPreparedConnection } from "../../state/session";
 
-import { useAtomQueryRunner } from "../../state/atom-query/use-runner";
+import { useAtomQueryRunner } from "../../state/atom/query-runner";
 import { stackedThreadToast, toastManager } from "../ui/toast/index";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
-import { canCopyFiles, copyFileToClipboard } from "../files/file/use-copy";
+import { canCopyFiles, copyFileToClipboard } from "../files/use-copy";
 import { downloadMedia, readMediaBlob, readMediaPng } from "./content";
 import { focusedClipboard } from "../../thread/popout/store";
 

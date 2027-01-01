@@ -11,12 +11,12 @@ import {
   useNativeLayoutMetrics,
   useNativeColumnLayoutMetrics,
 } from "../../../native/layout/metrics";
-import { workspaceSearchBottomClearance } from "../../layout/workspace/tabs/state";
+import { workspaceSearchBottomClearance } from "../../layout/workspace/tab/state";
 import {
   useWorkspaceTabControls,
   useWorkspaceTabsSelector,
-} from "../../layout/workspace/tabs/context";
-import { StoreUpdateToast } from "../../app-store/store-update/toast";
+} from "../../layout/workspace/tab/context";
+import { StoreUpdateToast } from "../../app/store/update/toast";
 import { FabTopContext } from "../fab-scroll/context";
 import { HostPressurePill, type OpenThread } from "../host-pressure/pill";
 import {

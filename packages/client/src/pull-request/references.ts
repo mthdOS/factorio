@@ -1,6 +1,6 @@
 import { parseUrl } from "@t3tools/shared/url";
 
-import { sourceControlClients, type ReferenceAutolink } from "../source/control-clients.ts";
+import { sourceControlClients, type ReferenceAutolink } from "../source-clients.ts";
 
 export interface ReferenceAutolinker {
   (text: string): ReadonlyArray<ReferenceAutolink>;

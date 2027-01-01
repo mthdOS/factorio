@@ -55,12 +55,12 @@ import * as Struct from "effect/Struct";
 import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
 import * as PeerForwarding from "../../../peer/forwarding.ts";
 import * as PeerLinkRequests from "../../../peer/link/requests.ts";
-import * as PeerLinks from "../../../peer/links.ts";
+import * as PeerLinks from "../../../peer/link/index.ts";
 import * as RemoteDelegation from "../../../peer/remote/delegation.ts";
 import * as ThreadHandoff from "../../../peer/handoff/thread-handoff.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as OrchestratorMcpService from "../../orchestrator-mcp/service.ts";
-import * as ThreadMetadataMcpService from "../../thread/metadata/mcp-service.ts";
+import * as ThreadMetadataMcpService from "../../thread/metadata-service.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

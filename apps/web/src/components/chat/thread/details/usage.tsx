@@ -24,9 +24,9 @@ import { msg, part, plural, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, TrendingUpIcon } from "lucide-react";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
 
-import { useLocalStorage } from "../../../../hooks/local/use-storage";
-import { useClientSettings, usePrimarySettings } from "../../../../hooks/use-settings";
-import { useNowMinute } from "../../../../hooks/now/use-minute";
+import { useLocalStorage } from "../../../../hooks/local-storage";
+import { useClientSettings, usePrimarySettings } from "../../../../hooks/settings";
+import { useNowMinute } from "../../../../hooks/now/minute";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../../../state/server/index";
 import { useEnvironmentScope } from "../../../../state/session";
 import type { ContextWindowSnapshot } from "@t3tools/client/state/context-window";

@@ -4,7 +4,7 @@ import {
   planCodeFenceOpenAfterLine,
   proposedPlanTitle,
   proposedPlanTitleMarkdown,
-} from "@t3tools/shared/proposed/plan-text";
+} from "@t3tools/shared/plan-text";
 import { mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "./i18n/messages";

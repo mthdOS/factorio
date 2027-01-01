@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { markdownTree } from "../../../markdown/words-hast";
+import { markdownTree } from "../../../markdown/words/hast";
 import { extractFenceTitle, isClosedCodeFence } from "./code-block.logic";
 
 describe("isClosedCodeFence", () => {

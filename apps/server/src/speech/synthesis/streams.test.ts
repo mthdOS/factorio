@@ -16,7 +16,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as CloudSpeech from "../cloud-speech.ts";
-import * as LocalSpeechSynthesis from "../local/synthesis/index.ts";
+import * as LocalSpeechSynthesis from "./local/index.ts";
 import * as SpeechAligner from "../aligner.ts";
 import * as SpeechSynthesisStreams from "./streams.ts";
 

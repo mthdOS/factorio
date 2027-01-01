@@ -1,6 +1,6 @@
 import type { MenuAction } from "@react-native-menu/menu";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
-import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/pages";
+import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/page";
 import { sameTaskStatus } from "@t3tools/tasks-contracts/v1";
 import { useGT, useMessages } from "gt-react-native";
 import { memo, use, useState } from "react";
@@ -8,15 +8,15 @@ import { Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
 import { Menu } from "../../../components/ui/menu/index";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
 import { cn } from "../../../lib/cn";
 import { TaskRowGrabContext, useIsItemLifted } from "../../bots/chat/task/drag/index";
 import { useSelectedRowColor } from "../../home/sidebar/surface";
 import { selectedThreadRowColors } from "../../threads/list/row-appearance";
 import { TaskProjectBadge } from "../project-badge";
 import { taskRunCounts, taskRunPresentation, type TaskRunCount } from "../presentation";
-import { TaskTagChip } from "../tag-chip";
-import { useTagLabelOf } from "../tag-label/use-of";
+import { TaskTagChip } from "../tag/chip";
+import { useTagLabelOf } from "../tag/use-label";
 
 /** One size for the badge and the run counts, level with the title's first line. */
 const ROW_MARK_SIZE = 24;

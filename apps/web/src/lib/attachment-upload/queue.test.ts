@@ -2,7 +2,7 @@ import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 
 import {
   composerFileNeedsReattach,
@@ -49,7 +49,7 @@ vi.mock("@t3tools/client/state/runtime", async () => {
   };
 });
 
-vi.mock("../../rpc/atom-registry", async () => {
+vi.mock("../../atom-registry", async () => {
   const { AtomRegistry } = await import("effect/reactivity");
   return { appAtomRegistry: AtomRegistry.make() };
 });
@@ -85,7 +85,7 @@ vi.mock("../../state/session", () => ({
   readPreparedConnection: mocks.readPreparedConnection,
 }));
 
-vi.mock("../voice/recording-store", () => ({
+vi.mock("../voice-recordings", () => ({
   forgetVoiceRecording: vi.fn(),
   readVoiceRecording: mocks.readVoiceRecording,
 }));

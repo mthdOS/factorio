@@ -12,7 +12,7 @@ import {
 } from "@t3tools/contracts/provider/setup";
 import { AntigravitySettings, ClaudeSettings, CodexSettings } from "@t3tools/contracts/settings";
 import { resolveCommandPath } from "@t3tools/shared/shell";
-import type { VendorCliInstallDriver } from "@t3tools/shared/vendor/cli-install";
+import type { VendorCliInstallDriver } from "@t3tools/shared/cli/vendor-install";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,7 +29,7 @@ import * as OpenCodeInstallation from "../opencode-installation.ts";
 import { deriveProviderInstanceConfigMap } from "../instance-registry/hydration.ts";
 import * as ProviderInstanceRegistry from "../instance-registry/index.ts";
 import * as ProviderRegistry from "../registry.ts";
-import * as VendorCliInstallation from "../vendor/cli-installation.ts";
+import * as VendorCliInstallation from "./vendor-cli.ts";
 import {
   mergeProviderInstanceEnvironment,
   withVendorCliInstallPath,

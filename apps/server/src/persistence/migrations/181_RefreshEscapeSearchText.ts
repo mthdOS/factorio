@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { cjkSearchPairs, readableSearchText } from "../../orchestration-v2/message/search-index.ts";
+import { cjkSearchPairs, readableSearchText } from "../../orchestration-v2/message-search.ts";
 
 // Index rebuilds reuse search_text. Also revisit stored quotes: they can sit beside
 // a literal code link even when the payload contains no escapes.

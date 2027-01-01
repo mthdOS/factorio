@@ -8,7 +8,7 @@ import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import type * as Scope from "effect/Scope";
 
-import type { ProviderAdapterTurnInput } from "./provider/adapter.ts";
+import type { ProviderAdapterTurnInput } from "./adapter/index.ts";
 
 // A delivered steer has its own sender and attachments, with no inline history from the opening prompt.
 export function promptSuggestionSource(

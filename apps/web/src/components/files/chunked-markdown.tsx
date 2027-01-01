@@ -16,19 +16,19 @@ import {
   SANITIZED_FRAGMENT_PREFIX,
 } from "~/components/chat/markdown/fragments";
 import { Spinner } from "~/components/ui/spinner";
-import { useClientSettings } from "~/hooks/use-settings";
+import { useClientSettings } from "~/hooks/settings";
 import { serverEnvironment } from "~/state/server/index";
-import { type MarkdownExtensions, wordsHast } from "~/markdown/words-hast";
+import { type MarkdownExtensions, wordsHast } from "~/markdown/words/hast";
 import {
   type MarkdownFileLinkMeta,
   normalizeMarkdownLinkHrefKey,
   resolveInlineCodeFileLinkMeta,
   resolveMarkdownFileLinkMeta,
 } from "~/markdown/links";
-import { FileMarkdownPreview, fileMarkdownBaseDir } from "./markdown-preview";
+import { FileMarkdownPreview, fileMarkdownBaseDir } from "./markdown/preview";
 
 const NO_SERVER_CONFIG_ATOM = Atom.make<ServerConfig | null>(null);
-import { RenderedMarkdownFind } from "./rendered/markdown-find";
+import { RenderedMarkdownFind } from "./markdown/find";
 import { selectRenderedContentOnSelectAll } from "./surface-chrome";
 import { createPositionMemory, previewPositionKey } from "./preview/position";
 import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@t3tools/shared/file/links";

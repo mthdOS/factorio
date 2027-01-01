@@ -17,8 +17,8 @@ import {
 } from "../../../browser/target-resolver";
 import { readLocalApi } from "../../../local/api";
 import { cn, isMacPlatform } from "../../../lib/utils";
-import { useThreadDiscoveredPorts } from "../../../port/discovery-state";
-import { readEnvironment } from "../../../state/environments";
+import { useThreadDiscoveredPorts } from "../../../port-discovery";
+import { readEnvironment } from "../../../state/environment/index";
 import {
   canForwardPorts,
   findPortForward,

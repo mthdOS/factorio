@@ -6,7 +6,7 @@ import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestration/v
 import { DESKTOP_RENDERER_GONE_REASONS } from "@t3tools/contracts/resource-telemetry";
 import { CLIENT_LABS_SETTING_KEYS } from "@t3tools/contracts/settings";
 
-import { TOOL_NAME_KEYS } from "./tool-names.ts";
+import { TOOL_NAME_KEYS } from "./tool/names.ts";
 
 /** The turn items that are tool calls, and the Full field that counts each kind per turn. */
 export const TOOL_COUNT_FIELDS = {

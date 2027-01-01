@@ -18,12 +18,12 @@ import { DEV_PROXIED_PATH_PREFIXES } from "@t3tools/shared/dev/proxy";
 
 import { cliTestFiles } from "../../scripts/lib/cli/test-files";
 import { loadRepoEnv } from "../../scripts/lib/public-config";
-import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged/source-version";
-import { thirdPartyLicensesPlugin } from "../../scripts/lib/third/party-licenses";
+import { resolveTaggedSourceVersion } from "../../scripts/lib/source-version";
+import { thirdPartyLicensesPlugin } from "../../scripts/lib/licenses";
 import { networkProbeCommands } from "./test/network-probe";
 import { desktopFrontendPlugin } from "./vite/desktop-frontend";
 import { tailwindPlugins } from "./vite/tailwind";
-import { warmBundledDevPlugin } from "./vite/warm/bundled-dev";
+import { warmBundledDevPlugin } from "./vite/warm-dev";
 import { formatAppDisplayName, resolveWebAppStageLabel } from "./src/branding.logic";
 
 const repoEnv = loadRepoEnv();
@@ -92,11 +92,11 @@ const buildSourcemap: boolean | "hidden" =
       ? "hidden"
       : true;
 
-// The app installs its product from main.tsx (src/product/active/web-product.ts); tests read
+// The app installs its product from main.tsx (src/product/active-product.ts); tests read
 // `product/entry.ts` directly, so mocking or aliasing the entry still sets the product.
 const activeWebProductTestAlias = {
-  find: /^(?:\.{1,2}\/)+(?:product\/)?active\/web-product$/,
-  replacement: NodeURL.fileURLToPath(new URL("./test/active/web-product.ts", import.meta.url)),
+  find: /^(?:\.{1,2}\/)+(?:product\/)?active-product$/,
+  replacement: NodeURL.fileURLToPath(new URL("./test/active-product.ts", import.meta.url)),
 };
 
 const unitTestProject = {
@@ -110,7 +110,7 @@ const unitTestProject = {
     testTimeout: 15_000,
     setupFiles: [
       "./test/i18n/index.ts",
-      "../../packages/shared/src/testing/long/temp-dir.ts",
+      "../../packages/shared/src/testing/temp-dir.ts",
       "../../packages/shared/src/testing/provider-env.ts",
       "../../packages/shared/src/testing/git/env.ts",
       "./test/i18n/setup.ts",
@@ -125,9 +125,7 @@ const unitTestProject = {
       },
       {
         find: /^(?:\.{1,2}\/)+(?:(?:src\/)?product\/)?entry$/,
-        replacement: NodeURL.fileURLToPath(
-          new URL("./test/core/product-entry.ts", import.meta.url),
-        ),
+        replacement: NodeURL.fileURLToPath(new URL("./test/product-entry.ts", import.meta.url)),
       },
       activeWebProductTestAlias,
     ],
@@ -568,14 +566,17 @@ export default defineConfig(({ command, mode }) => {
         ? undefined
         : thirdPartyLicensesPlugin({
             bundleName: "web",
-            configFile: new URL("../../third-party-licenses.config.json", import.meta.url),
+            configFile: new URL("../../licenses.config.json", import.meta.url),
             packageManifests: [
               { bundle: "web", path: new URL("./package.json", import.meta.url) },
               { bundle: "server", path: new URL("../server/package.json", import.meta.url) },
               { bundle: "desktop", path: new URL("../desktop/package.json", import.meta.url) },
             ],
           }),
-      tanstackRouter({ autoCodeSplitting: true }),
+      tanstackRouter({
+        autoCodeSplitting: true,
+        generatedRouteTree: "./src/route-tree.gen.ts",
+      }),
       // Precompute before React Compiler, without loading GT's compiler in dev or tests (generaltranslation/gt#3093).
       command === "build"
         ? import("@generaltranslation/compiler").then(({ vite }) => vite())

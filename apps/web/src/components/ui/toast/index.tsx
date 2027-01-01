@@ -27,7 +27,7 @@ import {
 import { cn } from "~/lib/utils";
 import { Button, buttonVariants } from "~/components/ui/button";
 import { useComposerDraftStore } from "~/composer/draft-store";
-import { useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "~/hooks/clipboard";
 import {
   buildVisibleToastLayout,
   hasVisibleToastAction,
@@ -35,7 +35,7 @@ import {
   shouldHideCollapsedToastContent,
   shouldRenderThreadScopedToast,
 } from "./index.logic";
-import { useThreadRouteTarget } from "~/hooks/thread-route/use-target";
+import { useThreadRouteTarget } from "~/hooks/thread/route-target";
 import { useWorkingThreadPopout } from "~/thread/popout/store";
 import { PortalContainerContext } from "../portal-container";
 import { SharedTooltipTrigger } from "../shared-tooltip";

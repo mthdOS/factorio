@@ -1,4 +1,4 @@
-import { serviceTierSpeed } from "@t3tools/client/model-traits";
+import { serviceTierSpeed } from "@t3tools/client/model/traits";
 import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import type { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import { getProviderOptionCurrentValue } from "@t3tools/shared/model";
@@ -7,7 +7,7 @@ import { ZapIcon } from "lucide-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { UltrafastIcon } from "../../icons";
 import { cn } from "~/lib/utils";
-import { ComposerControlIcon, type ComposerControlSize } from "../composer/control";
+import { ComposerControlIcon, type ComposerControlSize } from "../composer/controls/base";
 
 export function getTraitsSpeedDisplay(
   descriptor: ProviderOptionDescriptor,

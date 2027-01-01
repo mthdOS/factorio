@@ -5,7 +5,7 @@ import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
 
-import { useUpdateEnvironmentSettings } from "../../../hooks/use-settings";
+import { useUpdateEnvironmentSettings } from "../../../hooks/settings";
 import { Button } from "../../ui/button";
 import {
   Dialog,

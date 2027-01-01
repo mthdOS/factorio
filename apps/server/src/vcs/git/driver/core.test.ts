@@ -50,7 +50,7 @@ import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 import * as ServerConfig from "../../../config.ts";
 import { defaultCheckoutWorkers, isNonRepositoryGitStderr, makeGitVcsDriverCore } from "./core.ts";
 import * as GitVcsDriver from "./index.ts";
-import { VcsAutomaticFetchInterval } from "../../automatic/fetch-interval.ts";
+import { VcsAutomaticFetchInterval } from "../../fetch-interval.ts";
 
 const encodeGitCommandError = Schema.encodeEffect(Schema.fromJsonString(GitCommandError));
 const decodeVcsRef = Schema.decodeUnknownSync(VcsRef);
@@ -8309,7 +8309,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const pathService = yield* Path.Path;
           const sshLogPath = pathService.join(tempDir, "ssh-env.txt");
           const sshWrapperPath = yield* pathService.fromFileUrl(
-            new URL("../../testing/GitVcsDriverCore.fixture.sh", import.meta.url),
+            new URL("./core.fixture.sh", import.meta.url),
           );
           // Git runs GIT_SSH_COMMAND through sh, so the checkout path needs shell quoting.
           const shellQuotedSshWrapperPath = `'${sshWrapperPath.replaceAll("'", `'\\''`)}'`;

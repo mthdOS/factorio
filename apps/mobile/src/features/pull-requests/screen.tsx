@@ -5,7 +5,7 @@ import {
   parsePullRequestQuery,
   pullRequestMenuFilters,
   typedAuthorsConflict,
-} from "@t3tools/client/pull-request-query";
+} from "@t3tools/client/pull-request/query";
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -18,7 +18,7 @@ import { NativeScrollView } from "../../native/scroll/view-marker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText as Text } from "../../components/ui/app/text";
-import { useContentTopInset } from "../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../components/ui/bar-inset";
 import { SymbolView } from "../../components/ui/app/symbol";
 import { EmptyState } from "../../components/ui/empty-state";
 import { NativePrimaryColumnContext } from "../../native/v5/workspace-context";
@@ -32,11 +32,11 @@ import {
   usePullRequestListFilters,
   type PullRequestFilterMenu,
 } from "./list/filters";
-import { SavedViewsMenu } from "../layout/workspace/saved/views-menu";
+import { SavedViewsMenu } from "../layout/workspace/saved-views";
 import { pullRequestViewMatches } from "./saved-views";
-import { usePullRequestList } from "./pull-request/use-list";
-import { usePullRequestListControls } from "./pull-request/list/use-controls";
-import { usePullRequestListActions } from "./pull-request/list/use-actions";
+import { usePullRequestList } from "./hooks/list/index";
+import { usePullRequestListControls } from "./hooks/list/controls";
+import { usePullRequestListActions } from "./hooks/list/actions";
 import {
   distinctIgnoringCase,
   filterPullRequestList,
@@ -50,11 +50,8 @@ import {
   pullRequestProjectChoices,
 } from "./list/index";
 import { useDebouncedValue } from "../../state/queries";
-import {
-  useWorkspaceTabControls,
-  useWorkspaceTabsSelector,
-} from "../layout/workspace/tabs/context";
-import { useSearchScrollRestoration } from "../layout/workspace/search-scroll/use-restoration";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../layout/workspace/tab/context";
+import { useSearchScrollRestoration } from "../layout/workspace/scroll-restoration";
 import { useSelectWorkspaceDetail } from "../layout/workspace/select-workspace/use-detail";
 
 function PullRequestListError(props: { readonly message: string }) {

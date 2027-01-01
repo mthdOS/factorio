@@ -1,9 +1,9 @@
 import { FilePasswordPrompt } from "../password-prompt";
 /* oxlint-disable react/no-array-index-key -- Read-only cells retain their database row and column positions. */
 import { decodeFilePreviewText, filePreviewKind } from "@t3tools/shared/file/preview";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { ChevronLeftIcon, ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -33,13 +33,13 @@ import {
   type BinaryWorkerRequest,
   type BinaryWorkerResult,
 } from "./preview/protocol";
-import { archiveImageUrl } from "../archive/image-url";
+import { archiveImageUrl } from "../archive-image";
 import { PreviewImage } from "../preview/image/index";
-import { readBoundedDocument } from "../read/bounded-document";
+import { readBoundedDocument } from "../document/bounded";
 import { previewDownloadFailure, type PreviewFailure } from "../preview/failure/index";
 import { previewErrorText, previewFailureText } from "../preview/failure/messages";
 
-const SourcePreview = lazy(() => import("../read/only/source-preview"));
+const SourcePreview = lazy(() => import("../source/preview"));
 type Archive = Extract<BinaryWorkerResult, { type: "archive" }>;
 type Database = Extract<BinaryWorkerResult, { type: "sqlite" }>;
 type Rows = Extract<BinaryWorkerResult, { type: "rows" }>;

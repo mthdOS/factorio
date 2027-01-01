@@ -44,7 +44,7 @@ import type { Project } from "@t3tools/contracts/project";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ScheduledTask, ScheduledTaskUpsertInput } from "@t3tools/contracts/scheduled-task";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { checkpointWorkspace } from "@t3tools/provider-testing/replay/workspace";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -63,7 +63,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
@@ -76,11 +76,8 @@ import * as EventStore from "../../orchestration-v2/event/store.ts";
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import type { ProjectionRecordFilter } from "../../orchestration-v2/projection/store.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
-import {
-  DispatchModeLimit,
-  type DispatchModeRefusal,
-} from "../../orchestration-v2/dispatch/mode-limit.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
+import { DispatchModeLimit, type DispatchModeRefusal } from "../../orchestration-v2/mode-limit.ts";
 import {
   OrchestratorDispatchError,
   OrchestratorProjectionError,
@@ -90,11 +87,11 @@ import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapte
 import * as ThreadLaunchService from "../../orchestration-v2/thread/launch-service.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "../../peer/links.ts";
+import * as PeerLinks from "../../peer/link/index.ts";
 import * as PeerMcpClient from "../../peer/mcp-client.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
-import * as ProviderRegistryMock from "../../provider/test-utils/registry-mock.ts";
-import { buildUnavailableProviderSnapshot } from "../../provider/unavailable/provider-snapshot.ts";
+import * as ProviderRegistryMock from "../../provider/testing/mock-registry.ts";
+import { buildUnavailableProviderSnapshot } from "../../provider/snapshot/unavailable.ts";
 import * as ProjectService from "../../project/service.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
 import * as ServerSettings from "../../settings/index.ts";
@@ -102,8 +99,8 @@ import * as RemoteDelegation from "../../peer/remote/delegation.ts";
 import type { McpInvocationScope } from "../invocation-context.ts";
 import { idleThreadProjection, liveThreadShell } from "../tool/access.testkit.ts";
 import * as OrchestratorMcpService from "./service.ts";
-import { resolveRuntimeMode, taskPrompt } from "../delegated/task-modes.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import { resolveRuntimeMode, taskPrompt } from "../task-modes.ts";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 const decodeTarget = Schema.decodeUnknownEffect(OrchestratorMcpTarget);
 

@@ -19,7 +19,7 @@ import * as ProjectionMaintenance from "../../orchestration-v2/projection/mainte
 import * as ServerSettings from "../../settings/index.ts";
 import * as DatabaseMaintenance from "./maintenance.ts";
 import * as DatabaseStorage from "./storage.ts";
-import * as Sqlite from "../sqlite.ts";
+import * as Sqlite from "../sqlite/index.ts";
 
 const freePages = Effect.map(
   Effect.flatMap(

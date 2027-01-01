@@ -26,7 +26,7 @@ import {
   claudeRunnerError,
   makeFakeClaudeQueryRunner,
   type FakeClaudeQueryOptions,
-} from "./claude/query-fake.ts";
+} from "./claude/query/fake.ts";
 import { CODEX_DEFAULT_INSTANCE_ID, CODEX_DRIVER_KIND } from "./codex/support.ts";
 import * as CodexAdapter from "./codex/adapter.ts";
 import {

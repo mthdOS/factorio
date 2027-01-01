@@ -1,6 +1,6 @@
 import { T, useGT } from "gt-react";
 
-import { type ClipboardTarget, useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { type ClipboardTarget, useCopyToClipboard } from "~/hooks/clipboard";
 import { cn } from "~/lib/utils";
 
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";

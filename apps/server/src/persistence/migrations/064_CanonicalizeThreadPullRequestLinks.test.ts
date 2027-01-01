@@ -13,7 +13,7 @@ import * as EventStore from "../../orchestration-v2/event/store.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ProjectionReplay from "../../../testkit/projection-replay.ts";
 import { listLinkedPullRequestThreads } from "../../pull-request/linked-threads.ts";
-import { runMigrations } from "../migrations.ts";
+import { runMigrations } from "./index.ts";
 
 const decodeThread = Schema.decodeSync(Schema.fromJsonString(OrchestrationV2AppThreadJson));
 const updatedAt = "2026-09-01T00:00:00.000Z";

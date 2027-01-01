@@ -4,7 +4,7 @@ import { scopeProject, scopeThreadShell } from "@t3tools/client/state/models";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybinding";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -23,9 +23,9 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 import { registerCommands } from "~/shortcuts/dispatcher";
 import { environmentSummaries } from "~/state/presentation";
-import { environmentProjects } from "~/state/projects";
+import { environmentProjects } from "~/state/project/index";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import { act, fakeTimers, render } from "../../../test/render";
 import { sidebarProviderEntriesAtom } from "../sidebar/index";
 import { RecentThreadSwitcher } from "./switcher";

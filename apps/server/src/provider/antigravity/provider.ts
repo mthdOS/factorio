@@ -28,11 +28,11 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import {
   acpProviderOptionDescriptors,
   parseSessionModeState,
-} from "@t3tools/provider-acp/server/session-config";
+} from "@t3tools/provider-acp/server/session/config";
 import {
   DeferringFailedCheck,
   makeManagedServerProvider,

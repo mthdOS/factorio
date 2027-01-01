@@ -55,7 +55,7 @@ vi.mock(import("../../../cloud/public-config"), async (original) => ({
   ...(await original()),
   hasCloudPublicConfig: () => false,
 }));
-vi.mock(import("../../../state/environments"), async (original) => ({
+vi.mock(import("../../../state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironmentIdentities: (() => [{ environmentId: "primary", label: "primary" }]) as never,
   usePrimaryEnvironmentId: (() => "primary") as never,
@@ -123,7 +123,7 @@ vi.mock(import("../../../state/atom/use-command"), async (original) => ({
 }));
 
 import { createLocalApi } from "../../../local/api";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { WelcomePage } from "./page";
 
 const primaryId = EnvironmentId.make("primary");

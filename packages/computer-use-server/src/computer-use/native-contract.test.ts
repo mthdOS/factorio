@@ -8,7 +8,7 @@ import { normalizeComputerUseBackendArgs } from "./backend-args.ts";
 import {
   computerUseSidecarExecutableRelativePath,
   COMPUTER_USE_SIDECAR_VERSION,
-} from "./managed/sidecar.ts";
+} from "./managed-sidecar.ts";
 
 // Reads tools/list only; never clicks/types or requires an authenticated provider.
 // Opt in on a desktop/native runner: UPCOMPUTER_TEST_NATIVE_COMPUTER_USE=1 vp test run ...

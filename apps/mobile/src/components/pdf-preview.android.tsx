@@ -13,8 +13,8 @@ import Pdf from "react-native-pdf-jsi";
 import { FilePreviewLoading, FilePreviewNotice } from "../features/files/preview-feedback";
 import { isFileResponseMismatch } from "../lib/attachment/download";
 import { pdfInitialPage, pdfLinkUrl, preparePdfPreview } from "../lib/pdf-preview";
-import { tryOpenExternalUrl } from "../lib/open/external-url";
-import { ControlPill } from "./ui/control-pill";
+import { tryOpenExternalUrl } from "../lib/external-url";
+import { ControlPill } from "./ui/control/pill";
 import type { PdfPreviewProps } from "./pdf-preview";
 
 const preparedPdfAtom = Atom.family((uri: string) =>

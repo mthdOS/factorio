@@ -7,7 +7,7 @@ import { dedupeRemoteBranchesWithLocalMatches } from "@t3tools/shared/git";
 import { useBranches } from "../../queries";
 import { useEnvironmentQuery } from "../../query/index";
 import { sourceControlEnvironment } from "../../source-control";
-import { useVcsActionState } from "../../vcs-action/use-state";
+import { useVcsActionState } from "../../vcs/action-state";
 import type { GitRepositoryTarget } from "../../thread/git-target";
 import { useThreadSelection } from "../../thread/use-selection";
 import { useSelectedThreadWorktree } from "../use-worktree";

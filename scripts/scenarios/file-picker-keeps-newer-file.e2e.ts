@@ -92,8 +92,8 @@ test(
         citationReplied: Promise<void>;
         citationInput: ProjectSearchEntriesInput;
       };
-      const registryModule = "/src/rpc/atom-registry.ts";
-      const projectsModule = "/src/state/projects.ts";
+      const registryModule = "/src/atom-registry.ts";
+      const projectsModule = "/src/state/project/index.ts";
       const reactModule = performance
         .getEntriesByType("resource")
         .find(({ name }) => /\/\.vite\/deps\/react\.js(?:\?|$)/.test(name))?.name;

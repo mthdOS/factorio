@@ -2,7 +2,7 @@ import { managedRelaySessionAtom } from "@t3tools/client/relay";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { activateManagedRelayAuthentication, deactivateManagedRelayAuthentication } from "./auth";
 
 vi.mock("@clerk/react", () => ({

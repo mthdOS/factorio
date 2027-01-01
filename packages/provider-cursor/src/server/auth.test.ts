@@ -16,7 +16,7 @@ import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
 import { makeCursorAuth, type CursorAuthOptions } from "./auth.ts";
-import { loadCursorSdk } from "./sdk/index.ts";
+import { loadCursorSdk } from "./sdk/loader.ts";
 
 const { InMemoryCredentialStore } = loadCursorSdk();
 

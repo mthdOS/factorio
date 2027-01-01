@@ -52,7 +52,7 @@ import {
   samePullRequestReadExceptStamps,
   seenPullRequestHead,
 } from "./index.logic";
-import type { ReviewCommentContext } from "~/review/comment-context";
+import type { ReviewCommentContext } from "~/review-comments";
 
 describe("pull request checkout commands", () => {
   it("quotes shell metacharacters in Forgejo repository URLs", () => {

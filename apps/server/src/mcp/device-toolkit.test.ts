@@ -24,10 +24,10 @@ import * as Option from "effect/Option";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../testkit/toolkit-support.ts";
 import * as DeviceService from "../device/service.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
-import { descriptorOf } from "../peer/links.testkit.ts";
+import { descriptorOf } from "../peer/link/index.testkit.ts";
 import * as McpHttpServer from "./http-server.ts";
 import * as McpInvocationContext from "./invocation-context.ts";
 import * as McpToolAccessTestkit from "./tool/access.testkit.ts";

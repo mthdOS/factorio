@@ -27,9 +27,12 @@ import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { type ElementType, useState } from "react";
 
 import { textDirection } from "~/text/direction";
-import { getSourceControlPresentationForKind } from "~/source/control-presentation";
+import { getSourceControlPresentationForKind } from "~/source-presentation";
 import { useDebouncedValue } from "~/state/queries";
-import { type EnvironmentQueryTarget, usePullRequestFilterOptions } from "~/state/pull-requests";
+import {
+  type EnvironmentQueryTarget,
+  usePullRequestFilterOptions,
+} from "~/state/pull-request/index";
 import { ProjectFavicon, type ProjectFaviconProject } from "../../project/favicon";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../../ui/input/group";
 import { Button } from "../../ui/button";

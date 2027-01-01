@@ -41,7 +41,7 @@ import { makeEnvironmentThreadState } from "../../src/state/environment/threads.
 import {
   createEnvironmentThreadStateAtoms,
   type EnvironmentThreadState,
-} from "../../src/state/threads/index.ts";
+} from "../../src/state/thread/index.ts";
 import { FakeWebSocket, type FakeHostOptions } from "../fake/host.ts";
 import { Client, Host, doStep, expectStep } from "./actors.ts";
 import {

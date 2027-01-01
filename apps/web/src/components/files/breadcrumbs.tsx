@@ -1,12 +1,12 @@
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { Spinner } from "~/components/ui/spinner";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project/entry-path";
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 
-import { PierreEntryIcon } from "~/components/chat/pierre/entry-icon";
+import { PierreEntryIcon } from "~/components/chat/entry-icon";
 import {
   Menu,
   MenuGroup,
@@ -17,7 +17,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "~/components/ui/menu";
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { cn } from "~/lib/utils";
 import { isHostPath } from "@t3tools/shared/path";
 

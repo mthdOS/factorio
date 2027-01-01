@@ -1,4 +1,4 @@
-import { discardComposerDraft } from "../../lib/discard/composer-draft";
+import { discardComposerDraft } from "../../lib/draft/discard";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
 import { contextMenuSourceOf } from "../../context-menu/source";
@@ -41,8 +41,8 @@ import {
 } from "./thread/row";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { resolveSidebarRowLines, type SidebarRowLayout } from "./row-layout";
-import { SidebarCompactDraftRow } from "../../sidebar-thread-row/sidebar/compact/draft-row";
-import { useSidebarThreadRowSurface } from "../../sidebar-thread-row/thread/list/setting";
+import { SidebarCompactDraftRow } from "../../sidebar/thread-row/compact/draft-row";
+import { useSidebarThreadRowSurface } from "../../sidebar/thread-row/list/setting/index";
 
 /**
  * As tall as a thread card with something for every item on the layout, but never shorter than the

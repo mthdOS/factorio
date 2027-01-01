@@ -12,7 +12,7 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { installEnvironmentHttpTest } from "../test/environment/http-test";
+import { installEnvironmentHttpTest } from "../test/environment-http";
 import { __setPrimaryHttpRunnerForTests } from "./lib/runtime";
 
 type TestWindow = {
@@ -128,7 +128,7 @@ describe("resolveInitialServerAuthGateState", () => {
   afterEach(async () => {
     await disposeHttpTest?.();
     disposeHttpTest = undefined;
-    const { __resetServerAuthBootstrapForTests } = await import("./environments/primary");
+    const { __resetServerAuthBootstrapForTests } = await import("./environments");
     __resetServerAuthBootstrapForTests();
     __setPrimaryHttpRunnerForTests();
     vi.unstubAllEnvs();
@@ -159,7 +159,7 @@ describe("resolveInitialServerAuthGateState", () => {
       ],
     } as unknown as DesktopBridge;
 
-    const { resolveInitialServerAuthGateState } = await import("./environments/primary");
+    const { resolveInitialServerAuthGateState } = await import("./environments");
 
     await Promise.all([resolveInitialServerAuthGateState(), resolveInitialServerAuthGateState()]);
 
@@ -205,7 +205,7 @@ describe("resolveInitialServerAuthGateState", () => {
       ],
     } as unknown as DesktopBridge;
 
-    const { resolveInitialServerAuthGateState } = await import("./environments/primary");
+    const { resolveInitialServerAuthGateState } = await import("./environments");
 
     vi.useFakeTimers({ toFake: ["setTimeout", "Date"] });
     await Promise.all([
@@ -217,7 +217,7 @@ describe("resolveInitialServerAuthGateState", () => {
 
   it("takes a pairing token from the location hash and strips it immediately", async () => {
     const testWindow = installTestBrowser("http://localhost/#token=pairing-token");
-    const { takePairingTokenFromUrl } = await import("./environments/primary");
+    const { takePairingTokenFromUrl } = await import("./environments");
 
     expect(takePairingTokenFromUrl()).toBe("pairing-token");
     expect(testWindow.location.hash).toBe("");
@@ -244,8 +244,8 @@ describe("resolveInitialServerAuthGateState", () => {
         resolveInitialServerAuthGateState,
         submitServerAuthCredential,
         takePairingTokenFromUrl,
-      } = await import("./environments/primary");
-      const { fetchSessionState } = await import("./environments/primary/auth");
+      } = await import("./environments");
+      const { fetchSessionState } = await import("./environments/auth");
 
       if (cached) {
         await expect(resolveInitialServerAuthGateState()).resolves.toEqual({
@@ -300,8 +300,8 @@ describe("resolveInitialServerAuthGateState", () => {
       resolveInitialServerAuthGateState,
       submitServerAuthCredential,
       takePairingTokenFromUrl,
-    } = await import("./environments/primary");
-    const { fetchSessionState } = await import("./environments/primary/auth");
+    } = await import("./environments");
+    const { fetchSessionState } = await import("./environments/auth");
     if (cached) {
       await resolveInitialServerAuthGateState();
     }
@@ -368,7 +368,7 @@ describe("resolveInitialServerAuthGateState", () => {
       browserSession: () => Effect.fail(cause),
     });
     installTestBrowser("http://localhost/#token=rejected-token");
-    const { resolveInitialServerAuthGateState } = await import("./environments/primary");
+    const { resolveInitialServerAuthGateState } = await import("./environments");
 
     await expect(resolveInitialServerAuthGateState()).resolves.toEqual({
       status: "requires-auth",

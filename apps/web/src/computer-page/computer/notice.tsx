@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { connectionErrorText } from "@t3tools/client/connection";
-import { hostPressureExplanation } from "@t3tools/client/host-pressure-dismissals";
+import { hostPressureExplanation } from "@t3tools/client/host/pressure-dismissals";
 import {
   hostPressureWarningKinds,
   type HostPressure,
@@ -16,13 +16,13 @@ import {
   OutdatedServerUpdateAction,
   ServerUpdateAction,
   ServerUpdateProgress,
-} from "../../components/server/update-action";
-import { useConnectionDiagnosis } from "../../components/settings/connection/diagnosis-details";
+} from "../../components/update-action";
+import { useConnectionDiagnosis } from "../../components/settings/diagnosis-details";
 import { Button } from "../../components/ui/button";
 import { environmentCatalog } from "../../connection/catalog";
 import { formatBytes } from "../../lib/format-bytes";
 import { cn } from "../../lib/utils";
-import type { SidebarComputer } from "../../sidebar-computers/sidebar/use-computers";
+import type { SidebarComputer } from "../../sidebar/computers/use-computers";
 import { serverEnvironment } from "../../state/server/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import {
@@ -34,7 +34,7 @@ import { ChatActions } from "../chat-actions";
 import { formatCpuShare } from "./format";
 import { heaviestRow, type ComputerReach } from "../index.logic";
 import type { ComputerActivity } from "../activity";
-import { useWorkloadName } from "../workload/use-name";
+import { useWorkloadName } from "../workload-name";
 
 function Notice(props: {
   readonly icon: LucideIcon;

@@ -26,12 +26,12 @@ import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 
 import * as FeatureFlags from "@t3tools/shared/feature-flags";
 import { driver as bitbucketDriver } from "@t3tools/source-control-bitbucket/server/driver";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 import {
   fakePullRequestProvider,
   fakeSourceControlProvider,
-} from "@t3tools/source-control-testing/fake-source/control-driver";
+} from "@t3tools/source-control-testing/fake-driver";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,

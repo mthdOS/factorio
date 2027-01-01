@@ -50,7 +50,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   canSuggestPrompt,
   makeLatestPromptSampler,
@@ -68,13 +68,13 @@ import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider
 import { parsePiCompactCommand, type PiCompactCommand } from "../commands.ts";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import {
   makeNativeProviderFailure,
   makeProviderCrashFailure,

@@ -3,7 +3,7 @@ import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   createLinkedPullRequestSummaryAtomFamily,
   pullRequestDetailToVcsStatus,
-} from "@t3tools/client/state/pull-requests";
+} from "@t3tools/client/state/pull-request";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PullRequestSummary } from "@t3tools/contracts/pull-request";
 import * as Effect from "effect/Effect";
@@ -12,13 +12,13 @@ import { useMessages } from "gt-react-native";
 import { use, useMemo } from "react";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import {
   observePullRequestSummary,
   useReconciledThreadPullRequests,
-} from "../pull/request-observations";
+} from "../pull-requests/observations";
 import { serverEnvironment } from "../server";
-import { environmentThreadShells } from "../threads";
+import { environmentThreadShells } from "./index";
 import { useEnvironmentQuery } from "../query/index";
 import { ThreadPrDemandContext } from "./pr/demand";
 import {

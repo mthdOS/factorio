@@ -21,7 +21,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ServerConfig from "../config.ts";
 import * as DesktopTelemetryReceiver from "./desktop/telemetry-receiver.ts";
-import * as NativeTelemetryClient from "./native/telemetry-client.ts";
+import * as NativeTelemetryClient from "./native-client.ts";
 import * as ResourceAttribution from "./resource/attribution.ts";
 import * as ResourceMonitorBinary from "./resource/monitor-binary.ts";
 import * as ResourceTelemetry from "./index.ts";

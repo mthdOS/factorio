@@ -7,9 +7,9 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
-import * as ThreadUndo from "@t3tools/client/state/thread-undo";
-import { sortSettledThreads } from "@t3tools/client/state/thread-sort";
-import * as shelfHooks from "../../state/older/settled-shelf";
+import * as ThreadUndo from "@t3tools/client/state/thread/undo";
+import { sortSettledThreads } from "@t3tools/client/state/thread/sort";
+import * as shelfHooks from "../../state/settled-shelf";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -18,7 +18,7 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { resolveSidebarRowLayout } from "./row-layout";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
@@ -28,10 +28,10 @@ import { act, fakeTimers, render, stubGlobal } from "../../../test/render";
 import { openCommandPalette } from "../../command-palette/bus";
 import { DraftId, useComposerDraftStore } from "../../composer/draft-store";
 import { makeThreadFixture } from "../../test-fixtures";
-import { useHandleNewThread } from "../../hooks/handle-new/use-thread";
-import { useNowMinute } from "../../hooks/now/use-minute";
-import { __setClientSettingsForTests, getClientSettings } from "../../hooks/use-settings";
-import { useThreadRouteTarget } from "../../hooks/thread-route/use-target";
+import { useHandleNewThread } from "../../hooks/thread/handle-new";
+import { useNowMinute } from "../../hooks/now/minute";
+import { __setClientSettingsForTests, getClientSettings } from "../../hooks/settings";
+import { useThreadRouteTarget } from "../../hooks/thread/route-target";
 import { I18nProvider } from "../../i18n/provider";
 import {
   readEnvironmentServerConfigLoaded,
@@ -41,10 +41,10 @@ import {
   useServerConfigEnvironmentIds,
 } from "../../state/entities";
 import { projectFaviconUrlAtom } from "../../state/assets";
-import { useEnvironmentIdentities } from "../../state/environments";
+import { useEnvironmentIdentities } from "../../state/environment/index";
 import { useOrchestrationCommand } from "../../state/orchestration/use-command";
 import { useThreadRunningTerminalIds } from "../../state/terminal/sessions";
-import { useTerminalUiStateStore } from "../../terminal/ui/state-store";
+import { useTerminalUiStateStore } from "../../terminal/ui-state";
 import { useThreadSelectionStore } from "../../thread/selection-store";
 import { useUiStateStore } from "../../ui/state-store";
 import type { Project } from "../../types";
@@ -58,17 +58,17 @@ import { SidebarProvider } from "../ui/sidebar/index";
 vi.mock(import("../../product/entry"), async () => ({
   WEB_PRODUCT: (await import("../../product/index")).composeExperimentalWebFeatures([]),
 }));
-vi.mock(import("../../state/older/settled-shelf"), async (original) => {
+vi.mock(import("../../state/settled-shelf"), async (original) => {
   const actual = await original();
   return { ...actual, useOlderSettledShelf: vi.fn(actual.useOlderSettledShelf) };
 });
 vi.mock("../../state/assets", { spy: true });
-vi.mock("@t3tools/client/state/thread-sort", { spy: true });
+vi.mock("@t3tools/client/state/thread/sort", { spy: true });
 vi.mock("../../state/entities", { spy: true });
-vi.mock("../../state/environments", { spy: true });
-vi.mock("../../hooks/handle-new/use-thread", { spy: true });
-vi.mock("../../hooks/now/use-minute", { spy: true });
-vi.mock("../../hooks/thread-route/use-target", { spy: true });
+vi.mock("../../state/environment/index", { spy: true });
+vi.mock("../../hooks/thread/handle-new", { spy: true });
+vi.mock("../../hooks/now/minute", { spy: true });
+vi.mock("../../hooks/thread/route-target", { spy: true });
 vi.mock("./thread/row", { spy: true });
 vi.mock("../../state/session", { spy: true });
 vi.mock("../../state/orchestration/use-command", { spy: true });
@@ -76,7 +76,7 @@ vi.mock("../../local/api", { spy: true });
 vi.mock("../../state/terminal/sessions", { spy: true });
 vi.mock(import("../../state/server/index"), async (original) => {
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybinding");
   // The desktop defaults: holding Mod alone already matches a thread jump.
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+1", command: "thread.jump.1" },

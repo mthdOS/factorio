@@ -2,14 +2,14 @@ import {
   environmentWriteFailure,
   type MatrixEnvironment,
   writeToEnvironments,
-} from "@t3tools/client/environment-matrix";
-import { scopedSwitch, type SwitchTarget } from "@t3tools/client/scoped-switch";
+} from "@t3tools/client/environment/matrix";
+import { scopedSwitch, type SwitchTarget } from "@t3tools/client/scoped/switch";
 import type { AtomCommandResult } from "@t3tools/client/state/runtime";
 import { useMessages } from "gt-react-native";
 import { useState } from "react";
 
 import type { AppSymbolName } from "../../../../components/ui/app/symbol";
-import { ScopedSwitchRow } from "../../../../components/ui/scoped/switch-row";
+import { ScopedSwitchRow } from "../../../../components/ui/switch-row";
 import { useReasonAlert } from "../problem-row";
 
 /** One switch that saves to every environment in scope, and offers a retry where it failed. */

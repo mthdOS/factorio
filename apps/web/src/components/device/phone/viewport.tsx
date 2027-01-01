@@ -1,14 +1,14 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { PhoneViewer } from "@t3tools/client/device/phone-viewer";
+import type { PhoneViewer } from "@t3tools/client/device/phone/viewer";
 import type { DeviceAccessorySource, DeviceModelSource } from "@t3tools/client/device/model";
 import type { DeviceShapeProfile } from "@t3tools/client/device/shape-profile";
-import type { createPhoneInteraction } from "@t3tools/client/device/phone-interaction";
+import type { createPhoneInteraction } from "@t3tools/client/device/phone/interaction";
 import type { DeviceScreenSize, DeviceStreamClient } from "@t3tools/client/device/stream";
-import { mountDeviceViewer } from "../mount/device-viewer";
+import { mountDeviceViewer } from "../mount-viewer";
 import { isPressMove } from "~/lib/press-pointer";
 
-const loadPhoneViewer = () => import("@t3tools/client/device/phone-viewer");
+const loadPhoneViewer = () => import("@t3tools/client/device/phone/viewer");
 
 export function DevicePhoneViewport(props: {
   readonly profile: DeviceShapeProfile;

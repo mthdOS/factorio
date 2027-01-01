@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../../sidebar/project-grouping";
+} from "../../../sidebar/projects/grouping";
 import { resolveSettingsScope, type SettingsScopeSearch } from "../scope/index";
 import {
   changeDraftProject,

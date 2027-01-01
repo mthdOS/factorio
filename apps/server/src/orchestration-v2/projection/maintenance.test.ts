@@ -38,7 +38,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as Statement from "effect/sql/Statement";
 import type * as Tracer from "effect/Tracer";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as EventSink from "../event/sink.ts";
 import * as EventStore from "../event/store.ts";
 import * as ProjectionMaintenance from "./maintenance.ts";

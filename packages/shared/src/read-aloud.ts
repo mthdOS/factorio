@@ -14,8 +14,8 @@ import {
   parseMarkdownFileLink,
   safeDecodeURIComponent,
 } from "./markdown/links.ts";
-import { scanRawHtmlAnchors } from "./markdown/raw/html-anchors.ts";
-import { remarkEndAutolinksAtScriptPunctuation } from "./markdown/script/punctuation-autolinks.ts";
+import { scanRawHtmlAnchors } from "./markdown/html-anchors.ts";
+import { remarkEndAutolinksAtScriptPunctuation } from "./markdown/punctuation-autolinks.ts";
 import { remarkKeepWindowsPaths } from "./markdown/windows-paths.ts";
 import { fileBasename } from "./path.ts";
 import { parseThreadLinkHref } from "./thread/links/index.ts";

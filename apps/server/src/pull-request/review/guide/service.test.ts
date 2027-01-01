@@ -19,10 +19,10 @@ import type {
   ProviderChangeRequestDetail,
   ProviderChangeRequestStack,
 } from "@t3tools/source-control-core/server/pull-request/provider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-source/control-driver";
+import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-driver";
 
 import * as ServerConfig from "../../../config.ts";
-import * as SqlitePersistence from "../../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../persistence/sqlite/index.ts";
 import * as PullRequestReviewGuides from "../../../persistence/pull-request/review-guides.ts";
 import { ServerProduct, composeExperimentalServerFeatures } from "../../../product/index.ts";
 import * as ProjectService from "../../../project/service.ts";

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { composerModelMentionsToPlainText } from "@t3tools/client/composer-model-mentions";
+import { composerModelMentionsToPlainText } from "@t3tools/client/composer/model-mentions";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
@@ -15,7 +15,7 @@ import type { MessageResolver } from "~/i18n/messages";
 import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/owner-window";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection, type TextDirection } from "~/text/direction";
-import { type PromptStashEntry } from "../../../../prompt/stash-store";
+import { type PromptStashEntry } from "../../../../prompt-stash";
 import { ComposerBanner } from "../banner/index";
 import { modelMentionKey, modelMentionKeysAtom } from "../../model/mention-chip";
 

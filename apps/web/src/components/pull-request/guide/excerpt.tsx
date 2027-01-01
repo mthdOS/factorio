@@ -11,22 +11,22 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { type M, useMessages, T, useGT, Var, plural, part } from "gt-react";
 import { useState } from "react";
 
-import { useRenderedAppearance } from "~/hooks/use-theme";
+import { useRenderedAppearance } from "~/hooks/theme";
 import {
   getRenderablePatch,
   useDiffThemeName,
   resolveFileDiffPreviousPath,
 } from "~/lib/diff/rendering";
-import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax/highlighting";
 import {
   buildDiffReviewComment,
   diffReviewSelectionId,
   resolveDiffReviewAnchor,
   type ReviewCommentContext,
-} from "~/review/comment-context";
+} from "~/review-comments";
 
-import { DiffCommentAnnotation } from "../../diffs/comment/annotation";
-import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/styled-diff/code-view";
+import { DiffCommentAnnotation } from "../../diff/comment/annotation";
+import { DIFF_VIEW_UNSAFE_CSS } from "../../diff/code-view/styled-diff";
 import { Button } from "../../ui/button";
 import {
   explainUnanchoredReviewSelection,
@@ -35,11 +35,11 @@ import {
   toViewerSide,
 } from "../review/annotation";
 import type { PendingReviewComment } from "../review/store";
-import { excerptRows, fileDiffRows, rowsToPatch } from "@t3tools/client/review-guide-tour";
+import { excerptRows, fileDiffRows, rowsToPatch } from "@t3tools/client/review/guide-tour";
 import type { PullRequestCompletionScope } from "../markdown/textarea";
 import { excerptLoader } from "./excerpt.logic";
 import { GuideNoteMarker } from "./notes";
-import guideExcerptCss from "./guideExcerpt.css?inline";
+import guideExcerptCss from "./excerpt.css?inline";
 import { GuideProse } from "./prose";
 
 const EXCERPT_UNSAFE_CSS = DIFF_VIEW_UNSAFE_CSS + "\n" + guideExcerptCss;

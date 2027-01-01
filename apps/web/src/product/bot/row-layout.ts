@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { useLocalStorage } from "../../hooks/local/use-storage";
+import { useLocalStorage } from "../../hooks/local-storage";
 
 export const BOT_MESSAGE_PREVIEWS_KEY = "upcomputer:sidebar:bot-message-previews";
 

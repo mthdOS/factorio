@@ -1,4 +1,4 @@
-import { COMPUTER_USE_SIDECAR_VERSION } from "./managed/sidecar.ts";
+import { COMPUTER_USE_SIDECAR_VERSION } from "./managed-sidecar.ts";
 
 // Browser key names to the xdotool names every sidecar accepts. The Windows sidecar has no
 // "PageUp" or "PageDown", only Page_Up and Page_Down.

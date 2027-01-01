@@ -29,7 +29,7 @@ import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { expect } from "@effect/vitest";
 import { vi } from "vite-plus/test";
-import * as PullRequestRefreshes from "../../src/state/pull/request/refreshes.ts";
+import * as PullRequestRefreshes from "../../src/state/pull-request/refreshes.ts";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -54,13 +54,13 @@ import * as ConnectionProfileStore from "../../src/connection/profile-store.ts";
 import {
   PullRequestRoutingPermissions,
   type PullRequestRoutingPermission,
-} from "../../src/connection/pull-request/routing-permissions.ts";
+} from "../../src/connection/pr-routing.ts";
 import type * as EnvironmentRegistry from "../../src/connection/registry.ts";
 import type * as EnvironmentSupervisor from "../../src/connection/supervisor.ts";
 // oxlint-disable-next-line t3code/no-rpc-permission-bypass -- testkit wires real command permission guard for direct router stories
 import { RpcPermissionGuard } from "../../src/rpc/client.ts";
 import { createCommandPermissions } from "../../src/state/command/permissions.ts";
-import { createIssueEnvironmentAtoms } from "../../src/state/issues.ts";
+import { createIssueEnvironmentAtoms } from "../../src/state/issue/index.ts";
 import {
   applyPullRequestSummaryEdits,
   createLinkedPullRequestSummaryAtomFamily,
@@ -72,8 +72,8 @@ import {
   pullRequestPendingEditsAtom,
   pullRequestPendingEditsFor,
   type PullRequestAnswerHandlers,
-} from "../../src/state/pull/requests.ts";
-import { createPullRequestRouter } from "../../src/state/pull/request/routing.ts";
+} from "../../src/state/pull-request/index.ts";
+import { createPullRequestRouter } from "../../src/state/pull-request/routing.ts";
 import { executeAtomQuery, queryPersistenceKey } from "../../src/state/runtime.ts";
 import { createEnvironmentSessionAtoms } from "../../src/state/session.ts";
 import { FakeWebSocket, type FakeHost, type HostRpcHandler } from "../fake/host.ts";

@@ -10,7 +10,7 @@ import Animated, { clamp, useAnimatedStyle, useSharedValue } from "react-native-
 import { AppText as Text } from "../../components/ui/app/text";
 import { Button } from "../../components/ui/button";
 import * as Dialog from "../../components/ui/dialog";
-import { tryCopyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { tryCopyTextWithHaptic } from "../../lib/copy/text-haptic";
 import { useDeadlinePassed } from "../../lib/clock";
 import { cn } from "../../lib/cn";
 import { useServerConfigs } from "../../state/entities";

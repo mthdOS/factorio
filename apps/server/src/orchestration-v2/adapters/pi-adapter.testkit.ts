@@ -20,9 +20,9 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import type { ProviderReplayGate } from "@t3tools/provider-testing/replay/gate";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/provider/replay/harness.ts";
 import { PI_PROVIDER, PiAdapterDriver } from "@t3tools/provider-pi/server";

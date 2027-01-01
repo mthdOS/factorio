@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { Button } from "~/components/ui/button";
 
-import { describePreviewError } from "./error/code-messages";
+import { describePreviewError } from "./error-messages";
 
 interface Props {
   url: string;

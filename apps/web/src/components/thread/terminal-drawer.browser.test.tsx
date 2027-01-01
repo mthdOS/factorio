@@ -8,13 +8,13 @@ import type { FilesystemEntryMetadata } from "@t3tools/contracts/filesystem";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import { TerminalProcessChangedError, type TerminalSummary } from "@t3tools/contracts/terminal";
 import * as Cause from "effect/Cause";
-import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import * as Atom from "effect/reactivity/Atom";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type { GhosttyTerminalSurfaceOptions } from "@t3tools/terminal-ghostty/surface";
-import { AppAtomRegistryProvider, appAtomRegistry } from "../../rpc/atom-registry";
+import { AppAtomRegistryProvider, appAtomRegistry } from "../../atom-registry";
 import { useRightPanelStore } from "../../right-panel/store";
-import { useTerminalUiStateStore } from "../../terminal/ui/state-store";
+import { useTerminalUiStateStore } from "../../terminal/ui-state";
 import { extractTerminalLinks } from "@t3tools/terminal-ghostty/links";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -300,7 +300,7 @@ vi.mock("../../state/terminal/index", () => ({
   },
 }));
 vi.mock("../../state/preview/index", () => ({ previewEnvironment: { open: {} } }));
-vi.mock("../../state/projects", async () => {
+vi.mock("../../state/project/index", async () => {
   const { Atom, AsyncResult } = await import("effect/reactivity");
   return {
     projectEnvironment: {
@@ -325,11 +325,11 @@ vi.mock("../../state/projects", async () => {
   };
 });
 vi.mock("../../editor/preferences", () => ({ useOpenInPreferredEditor: () => () => {} }));
-vi.mock("../preview/open/terminal-link/in-preview", () => ({
+vi.mock("../preview/open/terminal-link", () => ({
   openTerminalLinkInPreview: () => {},
 }));
 vi.mock("~/local/api", () => ({ readLocalApi: () => null }));
-vi.mock("../../hooks/use-settings", async () => {
+vi.mock("../../hooks/settings", async () => {
   const { DEFAULT_CLIENT_SETTINGS } = await import("@t3tools/contracts/settings");
   return {
     useClientSettings: <T,>(select: (settings: typeof DEFAULT_CLIENT_SETTINGS) => T) =>

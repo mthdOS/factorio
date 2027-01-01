@@ -1,6 +1,6 @@
 import { findSearchTokenRanges, splitSearchText } from "@t3tools/shared/palette-search";
-import { POP_DIRECTIONAL_ISOLATE, textDirectionIsolate } from "@t3tools/shared/text-direction";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
+import { POP_DIRECTIONAL_ISOLATE, textDirectionIsolate } from "@t3tools/shared/text/direction";
+import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread/search";
 
 import { useGT } from "gt-react-native";
 

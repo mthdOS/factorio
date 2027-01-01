@@ -1,7 +1,7 @@
 import type { ProjectEntry } from "@t3tools/contracts/project";
 import * as Schema from "effect/Schema";
 
-import { getLocalStorageItem, setLocalStorageItem } from "~/hooks/local/use-storage";
+import { getLocalStorageItem, setLocalStorageItem } from "~/hooks/local-storage";
 
 export interface FileTreeExpansionModel {
   getItem(path: string): unknown;

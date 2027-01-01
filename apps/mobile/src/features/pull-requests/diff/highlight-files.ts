@@ -4,18 +4,15 @@ import type {
   PullRequestDiffFileContentsResult,
 } from "@t3tools/contracts/pull-request";
 
-import { createNativeReviewDiffSourceLoader } from "../../diffs/native-review/diff/source";
+import { createNativeReviewDiffSourceLoader } from "../../diffs/source";
 import {
   diffHighlightTraceHash,
   diffHighlightTraceId,
   traceDiffHighlight,
-} from "../../diffs/native-review/diff/trace";
-import type {
-  NativeReviewDiffFile,
-  NativeReviewDiffSource,
-} from "../../diffs/native-review/diff/types";
+} from "../../diffs/trace";
+import type { NativeReviewDiffFile, NativeReviewDiffSource } from "../../diffs/types";
 import type { ReviewParsedDiff, ReviewRenderableFile } from "../../review/model";
-import type { pullRequestTarget } from "../pull-request/use-diff";
+import type { pullRequestTarget } from "../hooks/diff";
 
 type FetchContents<E> = (request: {
   readonly environmentId: ReturnType<typeof pullRequestTarget>["environmentId"];

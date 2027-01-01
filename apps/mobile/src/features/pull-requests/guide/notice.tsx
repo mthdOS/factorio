@@ -6,7 +6,7 @@ import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { PR_ROW_EXIT, PR_ROW_LAYOUT } from "../animations";
 import { guideNoticeState } from "./review-guide/state";
-import type { useReviewGuide } from "./review/use-guide";
+import type { useReviewGuide } from "./use-guide";
 
 const NOTICE_ENTER = FadeIn.delay(180).duration(120).reduceMotion(ReduceMotion.System);
 

@@ -18,9 +18,9 @@ import {
   SERVICE_LAUNCHER_CONTEXT_ENV,
 } from "../../cloud/service/protocol.ts";
 import { databaseLiveBytes } from "../../persistence/database/migration/head.ts";
-import { migrationPrefetchBytes } from "../../persistence/migrations.ts";
+import { migrationPrefetchBytes } from "../../persistence/migrations/index.ts";
 import { AGENT_THREAD_ENV } from "../../preview/port-scanner.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { hostShellWord } from "../invocation.ts";
 
 // Remote and local updates pass the same arguments, but only the server's own request runs here

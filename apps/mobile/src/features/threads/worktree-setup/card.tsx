@@ -16,7 +16,7 @@ import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView, type AppSymbolName } from "../../../components/ui/app/symbol";
 import { Sheet } from "../../../components/ui/sheet/index";
 import { ShimmeringWorkContent } from "../work/log/index";
-import { useVisibleElapsedClock } from "../visible-second/use-clock";
+import { useVisibleElapsedClock } from "../visible-clock";
 import { worktreeSetupCardMode } from "./state";
 
 export interface WorktreeSetupCardProps {

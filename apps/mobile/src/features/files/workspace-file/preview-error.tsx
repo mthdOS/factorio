@@ -3,10 +3,10 @@ import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
 import { EmptyState } from "../../../components/ui/empty-state";
-import type { AssetUrlFailureReason } from "../../../state/asset/url-state";
+import type { AssetUrlFailureReason } from "../../../state/assets/url-state";
 import { useEnvironmentPresentation } from "../../../state/presentation";
 import { EnvironmentConnectionNotice } from "../../connection/environment/notice";
-import { useRetryEnvironment } from "../../connection/retry/use-environment";
+import { useRetryEnvironment } from "../../connection/use-retry";
 
 export function WorkspaceFilePreviewError(props: {
   readonly environmentId: EnvironmentId | null;

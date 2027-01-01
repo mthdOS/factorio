@@ -42,7 +42,7 @@ import {
   type UsageLimitSourceSnapshot,
   UsageLimitSourceSnapshots,
 } from "./provider/usage-limits.ts";
-import { UsageLimitSourceId } from "./usage/limit/source-id.ts";
+import { UsageLimitSourceId } from "./usage/limit-source.ts";
 import {
   ServerSettings,
   ServerSettingsFullWire,

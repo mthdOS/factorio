@@ -9,9 +9,9 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import { isProviderNativeImageAttachment } from "@t3tools/provider-core/server/attachment-prompt";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
-import * as OpenCode2Server from "./opencode2/server.ts";
-import * as OpenCodeRuntime from "../opencode/runtime.ts";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import * as OpenCode2Server from "./server.ts";
+import * as OpenCodeRuntime from "../runtime.ts";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
 
 const isTextGenerationError = Schema.is(TextGenerationError);

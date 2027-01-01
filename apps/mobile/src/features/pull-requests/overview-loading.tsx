@@ -5,8 +5,8 @@ import { T, useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 import { PullRequestCardGroup, PullRequestCardRow } from "./controls";
 import { PullRequestStackCard } from "./stack/card";
-import type { PullRequestParams } from "./pull-request/use-diff";
-import type { PullRequestStackState } from "./pull-request/use-stack";
+import type { PullRequestParams } from "./hooks/diff";
+import type { PullRequestStackState } from "./hooks/stack";
 import { pullRequestListReviewStatus } from "./list/index";
 import { PullRequestGlyph } from "./glyphs";
 

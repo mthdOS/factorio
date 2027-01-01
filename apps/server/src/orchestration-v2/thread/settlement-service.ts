@@ -2,7 +2,7 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 import { resolveProjectScripts, settleProjectScript } from "@t3tools/shared/project/scripts";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import { visibleThreadPullRequests } from "@t3tools/shared/thread/pull-requests";
@@ -31,8 +31,8 @@ import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
 import * as GitManager from "../../git/manager.ts";
-import * as ProjectSetupScriptRunner from "../../project/setup/script-runner.ts";
-import * as RepositoryIdentityResolver from "../../project/repository/identity-resolver.ts";
+import * as ProjectSetupScriptRunner from "../../project/setup-script.ts";
+import * as RepositoryIdentityResolver from "../../project/repository-identity.ts";
 import * as PullRequestService from "../../pull-request/service.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import { forkParked } from "../../activation.ts";
@@ -47,10 +47,10 @@ import {
   resolveThreadPullRequestChains,
   threadPullRequestKeysEqual,
   threadPullRequestKeyOf,
-} from "../../source-control/thread/pull-requests.ts";
-import { makeNoPullRequestRechecks } from "../no-pull/request-rechecks.ts";
+} from "../../source-control/thread-requests.ts";
+import { makeNoPullRequestRechecks } from "../pull-request/rechecks.ts";
 import * as Orchestrator from "../orchestrator.ts";
-import * as PendingSettleScripts from "../pending/settle-scripts.ts";
+import * as PendingSettleScripts from "../settle-scripts.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import { QUIET_AFTER_MS, QUIET_SYNC_INTERVAL_MS } from "../pull-request/sync-reactor.ts";
 

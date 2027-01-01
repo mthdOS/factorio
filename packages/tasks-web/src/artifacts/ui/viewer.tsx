@@ -30,7 +30,7 @@ import { ArtifactFrame } from "./frame.tsx";
 import { ArtifactMenu, type ArtifactMenuPage, type ArtifactView } from "./menu.tsx";
 import { ArtifactPill, ArtifactPillButton, PillDot } from "./pill.tsx";
 import { useOpenArtifact, useOpenSourceChat } from "./open-artifact.ts";
-import { useToggleArchived } from "./toggle/use-archived.ts";
+import { useToggleArchived } from "./toggle-archived.ts";
 
 function LoadFailed(props: { readonly title: string; readonly onRetry: () => void }) {
   const gt = useGT();

@@ -4,20 +4,20 @@ import { type ReactNode, useId, useState } from "react";
 import { T, useGT } from "gt-react";
 
 import { isElectron } from "../../env";
-import { undoLatestThreadAction } from "../../hooks/show-thread/undo-notice";
+import { undoLatestThreadAction } from "../../hooks/thread/undo/notice";
 import { cn } from "../../lib/utils";
-import { NewYearThemeCard } from "../../new-year-theme/card";
+import { NewYearThemeCard } from "../../new-year/card/index";
 import { useDesktopUpdateState } from "../../state/desktop/update";
-import { T3CodeImportSidebarCard } from "../../t3-code-import/sidebar-card";
-import { confirmAndInstallLocalUpdate } from "../../sidebar-notifications/sidebar/use-updates";
+import { T3CodeImportSidebarCard } from "../../t3-import/sidebar-card";
+import { confirmAndInstallLocalUpdate } from "../../sidebar/notifications/use-updates";
 import {
   getArm64IntelBuildWarningDescription,
   resolveDesktopUpdateButtonAction,
   shouldShowArm64IntelBuildWarning,
-} from "../desktop-update.logic";
+} from "../desktop/update.logic";
 import { Kbd } from "../ui/kbd";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
-import { SidebarCompactUndoNotice } from "./compact/undo-notice.upcomputer";
+import { SidebarCompactUndoNotice } from "./undo-notice/compact.upcomputer";
 import { downloadLocalUpdate } from "./update/pill";
 import { useThreadUndoNoticeView } from "./thread/undo-notice/view.upcomputer";
 

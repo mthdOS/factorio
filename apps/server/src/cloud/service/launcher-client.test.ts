@@ -16,7 +16,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import packageJson from "../../../package.json" with { type: "json" };
 import * as DatabaseMigrationProgress from "../../persistence/database/migration/progress.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { SERVICE_LOG_MAX_BYTES } from "../../service-launcher.ts";
 import { BOOT_SERVICE_PLIST_FILE } from "../boot-service.ts";
 import {

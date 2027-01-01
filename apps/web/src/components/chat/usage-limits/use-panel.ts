@@ -8,8 +8,8 @@ import type { UsageLimitSourceSnapshots } from "@t3tools/contracts/provider/usag
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { collectProviderUsageLimits, hasProviderUsageLimits } from "@t3tools/shared/usage/limits";
 import { useState } from "react";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { appAtomRegistry } from "../../../atom-registry";
 import { serverEnvironment } from "../../../state/server/index";
 import { toastManager } from "../../ui/toast/index";
 import { usageLimitsBannerItem } from "../composer/usage-limits";

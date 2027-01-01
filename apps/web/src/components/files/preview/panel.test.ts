@@ -1,12 +1,12 @@
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- reads one binary test fixture.
 import * as NodeFS from "node:fs";
 import JSZip from "jszip";
-import { openRtf, openNotebook, openDocument } from "../extended/document-preview";
+import { openRtf, openNotebook, openDocument } from "../document/extended-preview";
 import { openEpub } from "../epub/preview";
-import { unlockOpenDocument } from "../open/document-encryption";
+import { unlockOpenDocument } from "../office/odf-encryption";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { buildFileReviewComment } from "~/review/comment-context";
+import { buildFileReviewComment } from "~/review-comments";
 import { remapFileCommentAnnotations, restoreFileCommentAnnotations } from "../comment-annotations";
 import { resolveEditorSelectedLineRange } from "../selection/toolbar";
 import { resolveFilePreviewPath, shouldShowFileExplorer, workspaceAssetResource } from "./mode";

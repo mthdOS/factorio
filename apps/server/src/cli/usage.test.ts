@@ -13,7 +13,7 @@ import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provi
 import { ServerConfig } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { UsageDay, UsageTokenTotals, type UsageSummary } from "@t3tools/contracts/usage";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import * as NetService from "@t3tools/shared/net";
 import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

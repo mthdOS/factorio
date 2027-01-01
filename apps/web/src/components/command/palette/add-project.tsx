@@ -2,17 +2,17 @@ import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
 } from "@t3tools/client/operations/projects";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import type { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT } from "gt-react";
 
-import { sourceControlIcon } from "~/source/control-presentation";
+import { sourceControlIcon } from "~/source-presentation";
 import { ITEM_ICON_CLASS } from "./index.logic";
 import { Button } from "../../ui/button";
 import { Kbd, KbdGroup } from "../../ui/kbd";
-import { PickerRowContent } from "../../ui/picker/row-content";
+import { PickerRowContent } from "../../ui/picker-row";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { textDirection } from "~/text/direction";

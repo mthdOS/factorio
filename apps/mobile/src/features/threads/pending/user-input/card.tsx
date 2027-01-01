@@ -1,14 +1,14 @@
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
 import { Button } from "../../../../components/ui/button";
 import { QuestionAttachments } from "../../question/attachments";
 import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@t3tools/contracts/base-schemas";
-import type { ThreadUserInputQuestion } from "@t3tools/client/state/thread-requests";
+import type { ThreadUserInputQuestion } from "@t3tools/client/state/thread/requests";
 import {
   markdownFieldsDirection,
   markdownProseDirection,
   textDirection,
   type TextDirection,
-} from "@t3tools/shared/text-direction";
+} from "@t3tools/shared/text/direction";
 import { useNavigation } from "@react-navigation/native";
 import { T, useGT, plural, part } from "gt-react-native";
 import { useRef } from "react";
@@ -24,25 +24,25 @@ import { SymbolView } from "../../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";
 import { Chip } from "../../../../components/ui/chip";
 import { useControlTheme } from "../../../../components/ui/control/use-theme";
-import { ControlPill } from "../../../../components/ui/control-pill";
+import { ControlPill } from "../../../../components/ui/control/pill";
 import { ListSection } from "../../../../components/ui/list/section";
 import { cn } from "../../../../lib/cn";
-import { resolveMarkdownLinkPresentation } from "../../../../lib/markdown/links";
-import { SelectableMarkdownText } from "../../../../native/selectable/markdown-text";
-import { useOpenPullRequest } from "../../../../native/open-pull/use-request";
+import { resolveMarkdownLinkPresentation } from "../../../../lib/markdown/link/index";
+import { SelectableMarkdownText } from "../../../../native/selectable-markdown";
+import { useOpenPullRequest } from "../../../../native/open-pr";
 import { useMarkdownPreviewStyles } from "../../../files/markdown-preview";
 import {
   fileRoutePathSegments,
   resolveFileLinkPath,
   resolveWorkspaceRelativeFilePath,
 } from "../../../files/path";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { useLiveThreadLinkLabels } from "../../../../state/entities";
 import { serverEnvironment } from "../../../../state/server";
 import {
   isPendingUserInputOptionSelected,
   type PendingUserInputDraftAnswer,
-} from "@t3tools/client/state/pending-user-input";
+} from "@t3tools/client/state/user-input";
 import type { PendingUserInput } from "@t3tools/client/work-log/thread-feed";
 
 export interface PendingUserInputCardProps {

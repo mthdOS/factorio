@@ -2,7 +2,7 @@ import {
   isFileDiffCollapsed,
   withFileDiffFold,
   type FileDiffFoldChoices,
-} from "@t3tools/client/pull-request-diff-fold";
+} from "@t3tools/client/pull-request/diff-fold";
 import { updatedAgo } from "@t3tools/client/relative-time";
 import {
   parsePullRequestAnchor,
@@ -18,33 +18,33 @@ import { T, useGT, useMessages, useLocale, plural, part, select } from "gt-react
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
 import { Chip } from "../../components/ui/chip";
 import { pullRequestTabOffset } from "./tab-scroll";
-import { guideFocusedRows, type GuideDiffFocus } from "@t3tools/client/review-guide-tour";
-import { PullRequestGuideContent } from "./guide/pull-request/guide-screen";
-import { useReviewGuidesEnabled } from "./guide/review/use-guide";
+import { guideFocusedRows, type GuideDiffFocus } from "@t3tools/client/review/guide-tour";
+import { PullRequestGuideContent } from "./guide/screen";
+import { useReviewGuidesEnabled } from "./guide/use-guide";
 import {
   filterPullRequestActivity,
   type ActivityFilter,
-} from "@t3tools/client/pull-request-activity-filter";
+} from "@t3tools/client/pull-request/activity-filter";
 import { PullRequestActivityFilters } from "./activity-filters";
-import { usePullRequestActivityFilter } from "./pull-request/activity/use-filter";
+import { usePullRequestActivityFilter } from "./hooks/activity-filter";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import Animated from "react-native-reanimated";
 import { PR_ROW_LAYOUT, PR_ROW_ENTER, PR_ROW_EXIT, PR_POSITION_LAYOUT } from "./animations";
-import { canPerformPullRequestAction } from "@t3tools/client/pull-request-actions";
+import { canPerformPullRequestAction } from "@t3tools/client/pull-request/actions";
 import { openOnProviderLabel, PR_ACTION_ICONS, pullRequestActionLabel } from "./actions";
 import * as Clipboard from "expo-clipboard";
 import { Button } from "../../components/ui/button";
-import { usePullRequestReviewDraft } from "./pull-request/review/use-draft";
-import { usePullRequestFilesViewed } from "./pull-request/files/use-viewed";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
-import { usePullRequestDescription } from "./pull-request/use-description";
-import { usePullRequestAction } from "./pull-request/use-action";
+import { usePullRequestReviewDraft } from "./hooks/review-draft";
+import { usePullRequestFilesViewed } from "./hooks/files/viewed";
+import { usePullRequestPermissions } from "./hooks/permissions";
+import { usePullRequestDescription } from "./hooks/description";
+import { usePullRequestAction } from "./hooks/action";
 import { annotatePullRequestDiff, reviewPosition } from "./diff/comments";
-import { usePullRequestFileFilter } from "./pull-request/file/use-filter";
+import { usePullRequestFileFilter } from "./hooks/files/filter";
 import { handlePullRequestDiffDebugEvent, pullRequestDiffInitialPosition } from "./diff/debug";
-import { usePullRequestDiffHighlightFiles } from "./pull-request/diff-highlight/use-files";
-import { isTestChangedFile } from "@t3tools/shared/changed/file-kind";
+import { usePullRequestDiffHighlightFiles } from "./hooks/highlight-files";
+import { isTestChangedFile } from "@t3tools/shared/file/kind";
 import {
   useFocusEffect,
   useNavigation,
@@ -58,14 +58,14 @@ import {
   pullRequestArtifactPage,
   type PullRequestArtifactPage,
   type PullRequestArtifactSelection,
-} from "@t3tools/client/state/pull-requests";
+} from "@t3tools/client/state/pull-request";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import {
   pullRequestReviewKey,
   reviewDraftReplacement,
-} from "@t3tools/client/pull-request-review-drafts";
-import { pullRequestReferenceHostTarget } from "@t3tools/client/change-request-links";
+} from "@t3tools/client/pull-request/review-drafts";
+import { pullRequestReferenceHostTarget } from "@t3tools/client/request-links";
 import { scopeProjectRef } from "@t3tools/client/environment";
 import { workflowRunsAboutPullRequest } from "@t3tools/client/workflows";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
@@ -80,15 +80,15 @@ import { copyPullRequestLink, sharePullRequestLink } from "./link";
 import { pullRequestStatus } from "./status/index";
 import { use, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
-import { tryOpenExternalUrl } from "../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../lib/external-url";
 import { RefreshControl } from "../../components/ui/refresh-control";
 import { NativeScrollView } from "../../native/scroll/view-marker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText as Text } from "../../components/ui/app/text";
 import { AppBar, type AppBarMenu } from "../../components/ui/app/bar/index";
-import { useContentTopInset } from "../../components/ui/bar/use-inset";
-import { useAndroidControlSizing } from "../../components/ui/android-control/use-sizing";
+import { useContentTopInset } from "../../components/ui/bar-inset";
+import { useAndroidControlSizing } from "../../components/ui/android/control-sizing";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace/layout";
 import { useAndroidWorkspaceBack } from "../layout/workspace/android-workspace/use-navigation";
 import { EmptyState } from "../../components/ui/empty-state";
@@ -97,27 +97,27 @@ import { SymbolView } from "../../components/ui/app/symbol";
 import { PullRequestGlyph } from "./glyphs";
 import { ScreenContent } from "../../components/ui/screen/content";
 import { RelativeTime } from "../../components/relative-time";
-import { usePullRequestConnected } from "./pull-request/use-connected";
-import { usePullRequestLiveChecks } from "./pull-request/live/use-checks";
+import { usePullRequestConnected } from "./hooks/connected";
+import { usePullRequestLiveChecks } from "./hooks/live-checks";
 import { pullRequestLabelColor } from "./list/index";
 import { PullRequestReactions } from "./reactions";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useProject } from "../../state/entities";
 import { useEnvironmentQuery } from "../../state/query/index";
-import { SourceControlAppAccessNotice } from "./source-control/app/access-notice";
-import { usePullToRefresh } from "../../state/pull-to/use-refresh";
+import { SourceControlAppAccessNotice } from "./access-notice";
+import { usePullToRefresh } from "../../state/use-refresh";
 import {
   resolveNativeReviewDiffView,
   type NativeReviewDiffViewHandle,
   type NativeReviewDiffViewProps,
-} from "../diffs/native-review/diff/surface";
+} from "../diffs/surface";
 import {
   getCachedNativeReviewDiffData,
   NATIVE_REVIEW_DIFF_CONTENT_WIDTH,
-} from "../review/native-review/diff-adapter";
+} from "../review/native-review/adapter";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
-import { useAppearanceCodeSurface } from "../settings/appearance/appearance-code/use-surface";
-import { useNativeReviewDiffBridge } from "../review/native-review/diff/use-bridge";
+import { useAppearanceCodeSurface } from "../settings/appearance/code-surface";
+import { useNativeReviewDiffBridge } from "../review/native-review/use-bridge";
 import { pullRequestTimelineRows } from "./timeline";
 import {
   PullRequestActionToolbar,
@@ -132,10 +132,10 @@ import {
   usePullRequestDiffEntry,
   type PullRequestDiffParams,
   type PullRequestParams,
-} from "./pull-request/use-diff";
+} from "./hooks/diff";
 import { PullRequestAvatar, PullRequestDiffStats, PullRequestReadStatus } from "./presentation";
 import { usePullRequestFilesSection } from "./files/index";
-import { usePullRequestMaintainerEdits } from "./pull-request/maintainer/use-edits";
+import { usePullRequestMaintainerEdits } from "./hooks/maintainer-edits";
 import { PullRequestDescription } from "./description/index";
 import { PullRequestMediaVisibleContext } from "./media/index";
 import { PullRequestMarkdown, PullRequestMarkdownRepository } from "./markdown";
@@ -147,15 +147,15 @@ import {
 } from "./status/rows";
 import { PullRequestMergeControls } from "./merge-controls";
 import { PullRequestStackCard } from "./stack/card";
-import { usePullRequestStack, type PullRequestStackState } from "./pull-request/use-stack";
-import { usePullRequestEnvironmentFallback } from "./pull-request/environment/use-fallback";
-import { subscribePullRequestFileJump } from "./file/jump";
+import { usePullRequestStack, type PullRequestStackState } from "./hooks/stack";
+import { usePullRequestEnvironmentFallback } from "./hooks/environment-fallback";
+import { subscribePullRequestFileJump } from "./files/jump";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../lib/change/request-term";
-import { WorkflowRunsAbout } from "../workflows/runs-about";
+} from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../lib/request-term";
+import { WorkflowRunsAbout } from "../workflows/run/about";
 
 function usePullRequestActivityRows(
   params: PullRequestParams,

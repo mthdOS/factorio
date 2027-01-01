@@ -1,7 +1,7 @@
 import { useGT } from "gt-react-native";
 import { AppText as Text } from "../../components/ui/app/text";
 import { cn } from "../../lib/cn";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
 
 export function ConnectionTraceId({
   traceId,

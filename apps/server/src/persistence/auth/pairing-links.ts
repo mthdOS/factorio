@@ -14,7 +14,7 @@ import {
   PersistenceDecodeError,
   type PersistenceErrorCorrelation,
   PersistenceSqlError,
-} from "../errors.ts";
+} from "../error/index.ts";
 
 /**
  * These subjects are reserved for one kind and level of MCP authorization.

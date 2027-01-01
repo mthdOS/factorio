@@ -22,7 +22,7 @@ import * as McpClientOAuth from "../client/oauth.ts";
 import * as McpGateway from "./index.ts";
 import * as McpSessionRegistry from "../session-registry.ts";
 import { gatewayStillAllows } from "./policy.ts";
-import * as McpSignInNotices from "../sign/in-notices.ts";
+import * as McpSignInNotices from "../sign-in.ts";
 
 /** JSON-RPC requests are small; a body past this is not one an MCP client sends. */
 const MAX_REQUEST_BYTES = 8 * 1024 * 1024;

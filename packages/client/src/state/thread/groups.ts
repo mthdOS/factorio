@@ -7,7 +7,7 @@ import {
   resolveThreadCurrentPullRequestLink,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "../../thread/pull/requests.ts";
+} from "../../thread/pull-requests/index.ts";
 import type { EnvironmentThreadShell } from "../models.ts";
 import type { ThreadListSection } from "./list/index.ts";
 

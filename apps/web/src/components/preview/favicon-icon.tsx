@@ -4,7 +4,7 @@ import { type ReactNode, useState } from "react";
 import { useFaviconForThreadUrl } from "~/browser/favicon/store";
 import { cn } from "~/lib/utils";
 
-import { BrowserMockup } from "./browser-mockup";
+import { BrowserMockup } from "./browser/mockup";
 
 export function FaviconImage(props: {
   sources: ReadonlyArray<string | null | undefined>;

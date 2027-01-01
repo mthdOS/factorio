@@ -5,7 +5,7 @@ import * as NodeSqlite from "node:sqlite";
 
 import * as Migrator from "effect/sql/Migrator";
 
-import { BUILD_MIGRATION_HEAD } from "../../migrations.ts";
+import { BUILD_MIGRATION_HEAD } from "../../migrations/index.ts";
 
 // Creating a new database can discard committed pages in a previous database's WAL.
 export function missingDatabaseError(databasePath: string) {

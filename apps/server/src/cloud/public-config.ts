@@ -19,7 +19,7 @@ import {
   buildTimeRelayUrl,
   hasCloudPublicConfig,
   readBuildTimeValue,
-} from "./has-cloud/public-config.ts";
+} from "./has-config.ts";
 
 declare const __T3CODE_BUILD_RELAY_CLIENT_OTLP_TRACES_URL__: string | undefined;
 declare const __T3CODE_BUILD_RELAY_CLIENT_OTLP_TRACES_DATASET__: string | undefined;

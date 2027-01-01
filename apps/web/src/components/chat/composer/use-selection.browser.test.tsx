@@ -21,7 +21,7 @@ vi.mock(import("../../../state/orchestration/use-command"), async (importOrigina
   useOrchestrationCommand: (() => (value: unknown) => mocks.setModelSelection?.(value)) as never,
 }));
 
-vi.mock(import("../../../state/threads"), async (original) => {
+vi.mock(import("../../../state/thread/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -34,7 +34,7 @@ vi.mock(import("../../../state/threads"), async (original) => {
 
 import { render } from "../../../../test/render";
 import { queuedRunEditDraftId, useComposerDraftStore } from "../../../composer/draft-store";
-import { AppAtomRegistryProvider, appAtomRegistry } from "../../../rpc/atom-registry";
+import { AppAtomRegistryProvider, appAtomRegistry } from "../../../atom-registry";
 import { useComposerSelection } from "./use-selection";
 
 // Kept alive so a shell set before the hook mounts is still there when it saves a pick.

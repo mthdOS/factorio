@@ -3,7 +3,7 @@ import { ProjectId, type EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { onlyChoice, tagSearch } from "@t3tools/tasks-client/filter-choice";
 import type { TaskListQuery } from "@t3tools/tasks-client/state/task/list/store";
 import type { TasksWebAvailability } from "@t3tools/tasks-client/rpc";
-import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/pages";
+import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/page";
 import {
   defaultStatusGroupOrder,
   statusGroupKey,

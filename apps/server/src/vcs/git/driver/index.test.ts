@@ -24,10 +24,10 @@ import * as HostProcess from "@t3tools/shared/host/process";
 import * as ServerConfig from "../../../config.ts";
 import { gitCommandDuration, gitCommandsTotal } from "../../../observability/metrics.ts";
 import * as ProcessLauncher from "../../../process/launcher.ts";
-import * as ProcessRunner from "../../../process-runner.ts";
+import * as ProcessRunner from "../../../process/runner.ts";
 import * as GitVcsDriver from "./index.ts";
 import * as VcsProcess from "../../process.ts";
-import { runVcsDriverContractSuite } from "../../testing/driver/contract-harness.ts";
+import { runVcsDriverContractSuite } from "../../driver/contract.testkit.ts";
 
 const layerServerConfig = ServerConfig.layerTest(process.cwd(), {
   prefix: "t3-git-vcs-contract-",

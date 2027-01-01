@@ -4,7 +4,7 @@ import {
   type SettingsPageTarget,
 } from "../../../settings/components/page-targets";
 import { settingsNavigationState } from "../../../settings/navigation/index";
-import type { WorkspaceTab } from "../tabs/state";
+import type { WorkspaceTab } from "./state";
 
 type RouteLike = {
   readonly name: string;

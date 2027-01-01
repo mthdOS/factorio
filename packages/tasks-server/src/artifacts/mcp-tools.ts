@@ -28,7 +28,7 @@ import {
   resultToolkitRegistration,
   ThreadManagementService,
 } from "../../../../apps/server/src/extension-api.ts";
-import { toolFailureCode } from "../mcp/tool/failure-code.ts";
+import { toolFailureCode } from "../mcp/failure-code.ts";
 import { BotService } from "../bots/service.ts";
 import { TaskRepository } from "../persistence/task/repository/index.ts";
 import { ArtifactService, type ArtifactOrigin } from "./service.ts";

@@ -2,7 +2,7 @@ import { useGT } from "gt-react-native";
 
 import type { AppBarMenu, AppBarTitlePill } from "../../../components/ui/app/bar/index.types";
 import { createNativeHeaderMenu } from "../../../components/ui/native/header-menu.ios";
-import { Toolbar } from "../../../components/ui/toolbar";
+import { Toolbar } from "../../../components/ui/toolbar/index";
 import { NativeStackScreenOptions } from "../../../native/stack-header";
 import { BotChatPill } from "./pill";
 

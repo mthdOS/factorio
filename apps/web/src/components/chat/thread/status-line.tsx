@@ -1,9 +1,9 @@
-import { isIndefiniteSnooze, snoozeWakeLabel } from "@t3tools/client/state/thread-settled";
+import { isIndefiniteSnooze, snoozeWakeLabel } from "@t3tools/client/state/thread/settled";
 import { useGT, useMessages } from "gt-react";
 import { AlarmClockIcon, CheckCircle2Icon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { useNowMinute } from "../../../hooks/now/use-minute";
+import { useNowMinute } from "../../../hooks/now/minute";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { InlineButton } from "../../ui/button";
 

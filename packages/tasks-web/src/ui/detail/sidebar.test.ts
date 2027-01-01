@@ -25,7 +25,7 @@ test("the detail column has no background of its own and uses the regular tokens
 });
 
 test("task and agent views render both detail columns through DetailColumn", () => {
-  for (const view of ["../tasks/view.tsx", "../agents/view.tsx"]) {
+  for (const view of ["../task/view.tsx", "../agent/view.tsx"]) {
     const source = NodeFS.readFileSync(new URL(`./${view}`, import.meta.url), "utf8");
     // The existing item and the create form.
     NodeAssert.equal(source.match(/<DetailColumn[\s>]/g)?.length, 2, view);

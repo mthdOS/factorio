@@ -1,4 +1,4 @@
-import { providerStatusText } from "@t3tools/client/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider/status/text";
 import { Toolbar } from "@base-ui/react/toolbar";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { memo, type Dispatch, type SetStateAction, useLayoutEffect, useRef, useState } from "react";

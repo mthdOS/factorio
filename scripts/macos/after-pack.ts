@@ -11,7 +11,7 @@ interface AfterPackContext {
 }
 
 const prepareServerCompileCache: (context: AfterPackContext) => Promise<void> =
-  NodeModule.createRequire(import.meta.url)("../prepare-server/compile-cache.cjs");
+  NodeModule.createRequire(import.meta.url)("../compile-cache.cjs");
 
 // A fixed mtime keeps an unchanged loose asset's ZIP entry byte-identical across builds,
 // so the Mac updater can reuse it instead of downloading it again.

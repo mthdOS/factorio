@@ -19,10 +19,10 @@ import {
   v2Now,
   v2Projection,
 } from "../../../../../packages/client/src/state/orchestration/v2/test-fixtures";
-import type { DraftComposerImageAttachment } from "../../lib/composer/images";
+import type { DraftComposerImageAttachment } from "../../lib/composer/image/index";
 import type { QueuedRunEdit } from "../queued/run-edit";
-import type { PendingThreadRequests } from "@t3tools/client/state/thread-requests";
-import { sendApprovalFeedback } from "@t3tools/client/state/thread-requests";
+import type { PendingThreadRequests } from "@t3tools/client/state/thread/requests";
+import { sendApprovalFeedback } from "@t3tools/client/state/thread/requests";
 import * as DateTime from "effect/DateTime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
@@ -131,7 +131,7 @@ vi.mock("../../lib/attachment/upload", async () => {
   };
 });
 vi.mock("../../lib/uuid", () => ({ uuidv4: () => "uuid" }));
-vi.mock("../../features/threads/prompt/suggestions-shown", () => ({
+vi.mock("../../features/threads/prompt-suggestions", () => ({
   usePromptSuggestionsShown: () => true,
 }));
 vi.mock("../../lib/composer/attachment/preview-retention", () => ({
@@ -143,7 +143,7 @@ vi.mock("../../lib/composer/attachment/preview-retention", () => ({
   },
 }));
 vi.mock("../queued/run-edit", async () => ({
-  ...(await import("../queued/edit/draft-key")),
+  ...(await import("../queued/draft-key")),
   useQueuedRunEdit: () => null,
   getQueuedRunEdit: () => state.queuedEdit,
   keptQueuedEditAttachments: () => [],
@@ -156,7 +156,7 @@ vi.mock("../preferences", async () => {
 });
 vi.mock("react-native", () => ({ Alert: { alert: vi.fn() } }));
 vi.mock("@effect/atom-react", async () => {
-  const { appAtomRegistry } = await import("../atom-registry");
+  const { appAtomRegistry } = await import("../atom/registry");
   return { useAtomValue: <A>(atom: Atom.Atom<A>) => appAtomRegistry.get(atom) };
 });
 vi.mock("../entities", () => ({ useEnvironmentServerConfig: () => null }));
@@ -191,7 +191,7 @@ vi.mock("./use-detail", () => ({
   useSelectedThreadPendingRequests: () => state.pendingRequests,
 }));
 vi.mock("../atom/use-command", () => ({ useAtomCommand: <A>(command: A) => command }));
-vi.mock("../threads", async () => {
+vi.mock("./index", async () => {
   const { Atom } = await import("effect/reactivity");
   return {
     environmentThreadDetails: {
@@ -214,7 +214,7 @@ vi.mock("./use-outbox", async () => {
   return { dispatchingQueuedMessageIdsAtom: Atom.make({}), useThreadOutboxMessages: () => ({}) };
 });
 vi.mock("./outbox/index", () => ({ enqueueThreadOutboxMessage: state.enqueue }));
-vi.mock("../composer/attachment-uploads", async () => {
+vi.mock("../composer/attachment/uploads", async () => {
   const { Atom } = await import("effect/reactivity");
   return {
     composerAttachmentUploadsAtom: Atom.make({}),
@@ -248,7 +248,7 @@ vi.mock("../composer/use-drafts", async () => {
     questionAttachmentDraftsAtom: () => Atom.make(state.questionDrafts),
   };
 });
-vi.mock("../../lib/composer/images", () => ({
+vi.mock("../../lib/composer/image/index", () => ({
   isFileBackedComposerAttachment: (attachment: { readonly fileUri?: string }) =>
     attachment.fileUri !== undefined,
   convertPastedImagesToAttachments: vi.fn(),
@@ -262,19 +262,19 @@ vi.mock("../../lib/command-metadata", () => ({
     createdAt: "2026-09-05T00:00:00.000Z",
   }),
 }));
-vi.mock("../../lib/copy/text/with-haptic", () => ({ copyTextWithHaptic: vi.fn() }));
-vi.mock("../remote-environment/use-registry", () => ({ setPendingConnectionError: vi.fn() }));
+vi.mock("../../lib/copy/text-haptic", () => ({ copyTextWithHaptic: vi.fn() }));
+vi.mock("../remote/use-registry", () => ({ setPendingConnectionError: vi.fn() }));
 
 import { Alert } from "react-native";
-import { useThreadComposerState } from "../thread-composer/use-state";
+import { useThreadComposerState } from "./composer/use-state";
 import { useSelectedThreadRequests } from "../selected-thread/use-requests";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import {
   questionAttachmentDraftKey,
   questionAttachmentPreparationAtom,
-} from "../question/attachments";
+} from "../question-attachments/index";
 import { appendComposerDraftText, composerDraftsAtom } from "../composer/use-drafts";
-import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client/state/thread-requests";
+import { makeThreadRequestsResolvedAnnouncer } from "@t3tools/client/state/thread/requests";
 
 const NO_SIDE_CHATS = { startSideChat: async () => false };
 

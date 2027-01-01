@@ -19,7 +19,7 @@ import {
   INITIAL_THREAD_HISTORY_AUTO_LOAD_STATE,
   transitionThreadHistoryAutoLoad,
   type ThreadHistoryAutoLoadState,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { T, useGT, useLocale, useMessages } from "gt-react-native";
 import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
@@ -31,8 +31,8 @@ import { AppActivityIndicator } from "../../../components/ui/app/activity-indica
 import { AppText as Text } from "../../../components/ui/app/text";
 import { Button } from "../../../components/ui/button";
 import { ScreenContent } from "../../../components/ui/screen/content";
-import { SelectableMarkdownText } from "../../../native/selectable/markdown-text";
-import { useEnvironments } from "../../../state/environments";
+import { SelectableMarkdownText } from "../../../native/selectable-markdown";
+import { useEnvironments } from "../../../state/environment/index";
 import {
   buildThreadFeed,
   createThreadFeedCache,
@@ -45,11 +45,11 @@ import { peerLinkEnvironment } from "../../../state/peer/links";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { useMarkdownPreviewStyles } from "../../files/markdown-preview";
 import type { LinkedThreadRouteParams } from "./route";
-import { ReadOnlyComposerBar } from "../read-only/composer-bar";
+import { ReadOnlyComposerBar } from "../composer/readonly-bar";
 import { ThreadInspectorHeader, type ThreadInspectorPresentation } from "../inspector/header";
 import { CommandOutputNotice } from "../command-output";
-import { useSubagentsShown } from "../subagents/shown";
-import { useOpenLinkedThread } from "../open-linked/use-thread";
+import { useSubagentsShown } from "../subagent/shown";
+import { useOpenLinkedThread } from "./use-open";
 
 function ActivityRow(props: {
   readonly activity: ThreadFeedActivity;

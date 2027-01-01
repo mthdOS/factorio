@@ -5,14 +5,14 @@ import { EyeIcon, PlugIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { SubagentPaneHeader } from "../side/thread-pane";
 
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { type LinkedThreadSurface, linkedThreadTitle } from "../../../linked/thread-surface";
-import { useEnvironmentLabel } from "../../../state/environments";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { type LinkedThreadSurface, linkedThreadTitle } from "../../../thread/linked-surface";
+import { useEnvironmentLabel } from "../../../state/environment/index";
 import {
   linkedThreadItemSource,
   useConnectLinkedEnvironment,
   useLinkedThreadView,
-} from "../../../state/linked/thread-view";
+} from "../../../state/thread/linked-view";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../../ui/alert/index";
 import { Button } from "../../ui/button";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "../composer/banner/stack";
@@ -21,11 +21,11 @@ import {
   ReadOnlyComposerBar,
   ReadOnlyComposerLead,
   ReadOnlyComposerStatus,
-} from "../read/only/composer-bar";
+} from "../read-only/composer-bar";
 import { Spinner } from "../../ui/spinner";
 import { toastManager } from "../../ui/toast/index";
-import type { MessagesTimelineHistoryControls } from "../messages-timeline";
-import { ReadOnlyThreadTimeline } from "../read/only/thread-timeline";
+import type { MessagesTimelineHistoryControls } from "../timeline/index";
+import { ReadOnlyThreadTimeline } from "../read-only/thread-timeline";
 
 /**
  * Stands where a composer would: the thread takes no messages from here. `action` is the one way

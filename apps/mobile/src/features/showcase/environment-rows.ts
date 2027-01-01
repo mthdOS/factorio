@@ -1,6 +1,6 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
-import type { RelayEnvironmentView } from "../connection/connection/use-controller";
+import type { RelayEnvironmentView } from "../connection/use-controller";
 import type { ConnectedEnvironmentSummary } from "../../state/remote/runtime-types";
 
 const SHOWCASE_LOCAL_ENVIRONMENT_DISPLAY_URLS: Readonly<Record<string, string>> = {

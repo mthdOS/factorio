@@ -8,8 +8,8 @@ import {
   cursorSdkFailureMessage,
   isCursorAgentSdkRunnerError,
   isCursorUsageLimitError,
-} from "./cursor/agent-sdk/index.ts";
-import { isCursorSdkError } from "./sdk/index.ts";
+} from "./agent-sdk/index.ts";
+import { isCursorSdkError } from "./sdk/loader.ts";
 
 export interface CursorFailureReason {
   readonly message: string;

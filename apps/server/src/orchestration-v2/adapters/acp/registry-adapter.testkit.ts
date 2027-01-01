@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as ProviderAdapterRegistry from "../../provider/adapter-registry.ts";
 import type { ProviderReplayGate } from "@t3tools/provider-testing/replay/gate";
@@ -27,7 +27,7 @@ import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
 } from "@t3tools/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/acp-registry/support";
+import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/support";
 
 const REPLAY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({
   agentId: "replay-agent",

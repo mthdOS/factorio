@@ -6,7 +6,7 @@ import { SymbolView } from "../../components/ui/app/symbol";
 import * as Dialog from "../../components/ui/dialog";
 import { readAloudButtonAction, type ReadAloudHighlight } from "@t3tools/client/read-aloud";
 import { readAloudController, warmReadAloud } from "./playback";
-import { useReadAloudSettings } from "./read-aloud/use-settings";
+import { useReadAloudSettings } from "./use-settings";
 
 /**
  * The block and word being read in message `id` (the button's id), as markdown ranges of the

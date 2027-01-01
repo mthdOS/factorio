@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
-import * as WorktreeMcpService from "../../worktree/mcp-service.ts";
+import * as WorktreeMcpService from "../../worktree-service.ts";
 import { WorktreeToolkit } from "./tools.ts";
 
 const handlers = {

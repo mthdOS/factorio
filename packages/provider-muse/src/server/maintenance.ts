@@ -15,7 +15,7 @@ import {
   type ProviderMaintenanceCapabilitiesResolver,
   resolveMiseProviderMaintenance,
 } from "@t3tools/provider-core/server/maintenance/resolver";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import { parseGenericCliVersion } from "@t3tools/provider-core/server/snapshot/probe";
 
 const DRIVER = ProviderDriverKind.make("muse");

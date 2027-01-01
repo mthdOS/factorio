@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 
 import { writeFileAtomically } from "../../lib/atomic-file";
 import { coalescedRun } from "../../lib/coalesced-run";
-import { SerializedAsyncQueue } from "../../lib/serialized/async-queue";
+import { SerializedAsyncQueue } from "../../lib/serialized-queue";
 
 const DIRECTORY = "artifacts-cache";
 const INDEX_FILE = "index.json";

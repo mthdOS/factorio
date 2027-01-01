@@ -1240,7 +1240,7 @@ export function buildThreadListRowItems<P extends ThreadListPendingTask>(input: 
   });
 }
 
-// threadList.ts re-exports this module and is the entry apps import, so this module runs first:
+// state/thread/list/index.ts re-exports this module and is the entry apps import, so this module runs first:
 // nothing imported from it may be read until a function here is called.
 let sortSettledThreadsReusingLast:
   | ReturnType<typeof createMemoizedSettledThreadSorter<EnvironmentThreadShell>>

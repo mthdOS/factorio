@@ -1,7 +1,7 @@
 import { useMessages, msg } from "gt-react";
 import { lazy, Suspense, useSyncExternalStore } from "react";
 
-import { useTheme } from "../../../../hooks/use-theme";
+import { useTheme } from "../../../../hooks/theme";
 
 import {
   getThemeDefinition,
@@ -9,7 +9,7 @@ import {
   type ThemeAppearance,
   type ThemeDefinition,
 } from "../../../../theme/palette";
-import { leaveNewYearTheme } from "../../../../new-year-theme/index";
+import { leaveNewYearTheme } from "../../../../new-year/index";
 import { stackedThreadToast, toastManager } from "../../../ui/toast/index";
 import { useThemeEditorStore } from "./store";
 

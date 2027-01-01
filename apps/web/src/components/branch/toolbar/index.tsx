@@ -3,10 +3,10 @@ import {
   ClipboardApiUnavailableError,
   ClipboardWriteError,
   writeTextToClipboard,
-} from "../../../hooks/copy-to/use-clipboard";
+} from "../../../hooks/clipboard";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
-import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
+import { formatFilePathForClipboard } from "@t3tools/client/media/actions";
 import { readLocalApi } from "../../../local/api";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { ComposerContextLabel } from "../../composer/context/label";
@@ -36,14 +36,14 @@ import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
   useSetEnvironmentPinned,
-} from "../../../hooks/environment/use-pin";
-import { useOrderWhileOpen } from "../../../hooks/order-while/use-open";
+} from "../../../hooks/environment/pin";
+import { useOrderWhileOpen } from "../../../hooks/order-hold";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { ProjectPinButton } from "../../project/pin-button";
 import { useProject } from "../../../state/entities";
-import { environmentThreadShells } from "../../../state/threads";
+import { environmentThreadShells } from "../../../state/thread/index";
 import {
   ADD_TO_MACHINE_LABEL_CLASS,
   type EnvMode,
@@ -59,21 +59,18 @@ import {
 } from "./index.logic";
 import { BranchToolbarBranchSelector, type BranchToolbarBranchSelectorHandle } from "./selector";
 import { BranchToolbarEnvironmentSelector } from "./environment-selector";
-import { openAddProjectToMachine } from "../../add-project/to/machine-dialog";
-import {
-  type AddProjectTarget,
-  useAddProjectTargets,
-} from "../../../hooks/add-project/use-targets";
-import { BranchToolbarEnvModeSelector } from "./env/mode-selector";
-import { PreviousWorktreeItemContent } from "../../previous-worktree/item-content";
+import { openAddProjectToMachine } from "../../project/machine-dialog";
+import { type AddProjectTarget, useAddProjectTargets } from "../../../hooks/project/add-targets";
+import { BranchToolbarEnvModeSelector } from "./mode-selector";
+import { PreviousWorktreeItemContent } from "../../worktree/previous-item";
 import { WorktreeRepositoriesControl } from "../../worktree/repositories-control";
-import { useWorktreeBaseBranch } from "../../../worktree/repository/choice-store";
+import { useWorktreeBaseBranch } from "../../../worktree/repository-choice";
 import { ThreadDetailsControl } from "../../chat/thread/details/control";
 import {
   THREAD_DETAILS_PANEL_ICON_CLASS,
   THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS,
 } from "../../chat/thread/details/panel/styles";
-import { ComposerControl } from "../../chat/composer/control";
+import { ComposerControl } from "../../chat/composer/controls/base";
 import {
   Menu,
   MenuGroup,
@@ -95,7 +92,7 @@ import { useComposerMenuProps } from "../../chat/composer/event-scope";
 import { cn } from "~/lib/utils";
 
 import { observeResize } from "~/lib/observe/resize";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { textDirection } from "~/text/direction";
 

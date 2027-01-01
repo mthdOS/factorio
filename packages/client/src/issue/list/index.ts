@@ -12,8 +12,8 @@ import type { SourceControlProviderKind } from "@t3tools/contracts/source-contro
 
 import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
 import { pullRequestFilterProjects } from "../../pull-request/project-filter.ts";
-import { mergeIssueListPage } from "../../state/issues.ts";
-import { sourceControlClients } from "../../source/control-clients.ts";
+import { mergeIssueListPage } from "../../state/issue/index.ts";
+import { sourceControlClients } from "../../source-clients.ts";
 import type { EnvironmentProject } from "../../state/shell/index.ts";
 
 export interface EnvironmentIssueEntry extends IssueListEntry {

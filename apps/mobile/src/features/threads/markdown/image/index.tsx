@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { assetImageCacheKey } from "@t3tools/client/state/asset-image-cache-key";
+import { assetImageCacheKey } from "@t3tools/client/state/asset/image-key";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Effect from "effect/Effect";
@@ -20,16 +20,16 @@ import type { FilePreviewSource } from "../../../../components/ui/file-preview/m
 import { MediaActionsMenu } from "../../../../components/media/actions-menu";
 import { PresentationSource } from "../../../../components/ui/native/presentation";
 import { useMediaActions } from "../../../../state/media-actions";
-import type { MediaActionsSource } from "../../../../lib/media-actions/source";
-import { useImageAssetUrlState } from "../../../../state/assets";
+import type { MediaActionsSource } from "../../../../lib/media/actions/source";
+import { useImageAssetUrlState } from "../../../../state/assets/index";
 import { WorkspaceMutationIdContext } from "../../workspace/mutation-id/context";
-import { ZoomableImagePressable } from "../../zoomable/image-pressable";
+import { ZoomableImagePressable } from "../../zoomable-image";
 import { filePreviewSourceIdentifier } from "../../../../lib/file-preview/gallery";
 import {
   decodeDataUriComponent,
   INLINE_SVG_DATA_URL,
   SVG_BASE64_MARKER,
-} from "../../../../lib/svg/data-url";
+} from "../../../../lib/svg-url";
 import {
   MARKDOWN_IMAGE_MAX_WIDTH,
   type MarkdownImageDisplaySize,

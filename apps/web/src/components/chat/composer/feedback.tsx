@@ -1,13 +1,13 @@
-import { codexFeedbackNotice, type CodexFeedbackSubmission } from "@t3tools/client/state/threads";
+import { codexFeedbackNotice, type CodexFeedbackSubmission } from "@t3tools/client/state/thread";
 import { mSource, msg } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 import type { MessageResolver } from "../../../i18n/messages";
 import { Button } from "../../ui/button";
 import { toastManager } from "../../ui/toast/index";
 import type { ComposerBannerStackItem } from "./banner/stack";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 
 export function feedbackBannerItem(
   submission: CodexFeedbackSubmission,

@@ -30,7 +30,7 @@ vi.mock("~/state/entities", () => ({
   useProjects: () => entities.projects,
   useThreadWorkspace: () => null,
 }));
-vi.mock("../hooks/use-settings", async () => {
+vi.mock("../hooks/settings", async () => {
   const { DEFAULT_CLIENT_SETTINGS } = await import("@t3tools/contracts/settings");
   return {
     getClientSettings: () => DEFAULT_CLIENT_SETTINGS,
@@ -39,7 +39,7 @@ vi.mock("../hooks/use-settings", async () => {
     ensureClientSettingsHydrated: () => settingsHydration.promise,
   };
 });
-vi.mock("~/state/environments", () => ({
+vi.mock("~/state/environment/index", () => ({
   readPrimaryEnvironmentId: () => null,
   usePrimaryEnvironmentId: () => null,
 }));

@@ -13,8 +13,8 @@ import {
   startAgentOpenedPreviews,
   resetDeviceSessionBaselinesForTests,
 } from "../components/preview/agent/opened-previews";
-import { usePreviewMiniPlayerStore } from "../preview/mini/player-store";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { usePreviewMiniPlayerStore } from "../preview/mini-player";
+import { appAtomRegistry } from "../atom-registry";
 import { deviceEnvironment, useDeviceState } from "./device";
 
 vi.mock(import("./presentation"), async (original) => ({
@@ -40,7 +40,7 @@ vi.mock(import("./server/index"), async (original) => ({
     ]),
   ),
 }));
-vi.mock(import("../hooks/use-settings"), () => ({
+vi.mock(import("../hooks/settings"), () => ({
   getClientSettings: (() => ({ browserAutoShowFloatingPreview: true })) as never,
   useClientSettings: ((
     select: (settings: { browserAutoShowFloatingPreview: boolean }) => unknown,

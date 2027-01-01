@@ -12,7 +12,7 @@ import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as McpInvocationContext from "../invocation-context.ts";
 import { liveThreadShell } from "../tool/access.testkit.ts";

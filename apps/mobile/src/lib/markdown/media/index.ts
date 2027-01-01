@@ -12,14 +12,14 @@ import {
   mediaFileReference,
   mediaUrlReference,
   mediaReferenceFileName,
-} from "@t3tools/client/media-reference";
+} from "@t3tools/client/media/reference";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "../links";
+import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "../link/index";
 import { resolveMobileMarkdownMediaSource } from "./source";
 
 import type { FilePreviewSource } from "../../../components/ui/file-preview/modal";
 import type { MediaVideoPreviewSource } from "../../video/preview-source";
-import type { MediaActionsSource } from "../../media-actions/source";
+import type { MediaActionsSource } from "../../media/actions/source";
 
 const DOCUMENT_MIME_TYPES: Readonly<Record<string, string>> = {
   ".pdf": "application/pdf",

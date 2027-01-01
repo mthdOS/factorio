@@ -11,7 +11,7 @@ import type { ColorValue, PressableProps } from "react-native";
 import { withUniwind } from "uniwind";
 import { useAppearancePreferences } from "../../../features/settings/appearance/preferences-provider";
 import { withMenuActionIconColors } from "../../../lib/menu/action-colors";
-import { perfProbe } from "../../../features/development/perf/probe-hooks";
+import { perfProbe } from "../../../features/development/perf-probe";
 import type { MenuProps } from "./index.types";
 import { trackedPress } from "../../../features/observability/ui-analytics/index";
 import { longPressMenuTrigger } from "./trigger-analytics";

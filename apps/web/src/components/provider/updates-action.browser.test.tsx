@@ -25,8 +25,8 @@ const state = vi.hoisted(() => ({
   sessions: new Map<EnvironmentId, Atom.Writable<AsyncResult.AsyncResult<AuthSessionState>>>(),
 }));
 
-vi.mock(import("~/state/environments"), async () => {
-  const { reuseProviderUpdateCandidates } = await import("./update/launch-notification.logic");
+vi.mock(import("~/state/environment/index"), async () => {
+  const { reuseProviderUpdateCandidates } = await import("./launch-notification.logic");
   return {
     useEnvironments: (() => ({ environments: state.environments })) as never,
     useProviderUpdateCandidates: () =>
@@ -66,7 +66,7 @@ vi.mock(import("~/state/atom/use-command"), () => ({
     }) as never,
 }));
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { toastManager } from "../ui/toast/index";
 import { useCheckProviderUpdates, useProviderUpdates } from "./updates-action";
 

@@ -13,9 +13,9 @@ import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as EffectOutbox from "../effect/outbox.ts";
 import * as Orchestrator from "../orchestrator.ts";

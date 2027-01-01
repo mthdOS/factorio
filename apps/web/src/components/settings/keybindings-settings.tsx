@@ -39,7 +39,7 @@ import type {
 import {
   mergeWithDefaultKeybindings,
   parseKeybindingWhenExpression,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 
 import { isElectron } from "../../env";
@@ -48,7 +48,7 @@ import { formatShortcutKeyParts, formatShortcutLabel } from "../../keybindings/i
 import { cn } from "../../lib/utils";
 import { serverEnvironment } from "../../state/server/index";
 import { useSettingsScope } from "./scope/context";
-import { useClientSettings } from "../../hooks/use-settings";
+import { useClientSettings } from "../../hooks/settings";
 import { Badge } from "../ui/badge";
 import { Skeleton } from "../ui/skeleton";
 import { Button } from "../ui/button";
@@ -100,7 +100,7 @@ import {
 } from "./keybindings-settings.logic";
 import { SettingsGroup } from "./group";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./layout";
-import { keybindingSearchAnchorId, useSearchableSetting } from "./search";
+import { keybindingSearchAnchorId, useSearchableSetting } from "./search/index";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAtomCommand } from "../../state/atom/use-command";

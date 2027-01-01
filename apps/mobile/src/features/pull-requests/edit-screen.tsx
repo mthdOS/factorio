@@ -1,7 +1,7 @@
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../lib/request-term";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import type { PullRequestComment } from "@t3tools/contracts/pull-request";
@@ -10,14 +10,14 @@ import { useMessages, useGT, select } from "gt-react-native";
 import { useRef, useState } from "react";
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/app/text";
 import { Button } from "../../components/ui/button";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { PullRequestSheetContent } from "./sheet-content";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
+import { usePullRequestPermissions } from "./hooks/permissions";
 import { PullRequestCompletionSuggestions } from "./completion-suggestions";
-import { usePullRequestCompletions } from "./pull-request/use-completions";
+import { usePullRequestCompletions } from "./hooks/completions";
 
 export type PullRequestEditParams = PullRequestParams &
   (

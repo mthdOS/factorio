@@ -5,7 +5,7 @@ import type { ServerSettings } from "@t3tools/contracts/settings";
 import type { StdioServer } from "../stdio/mcp.ts";
 import type { McpGatewayUpstream } from "./index.ts";
 import { REFERENCE } from "../environment-references.ts";
-import { resolveAgentTools } from "../resolve/agent-tools.ts";
+import { resolveAgentTools } from "../agent/tools.ts";
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

@@ -5,7 +5,7 @@ import { useGT, useMessages } from "gt-react";
 
 import { readLocalApi } from "../../../../../apps/web/src/local/api.ts";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
-import { EditorArtifactLinks } from "../../artifacts/ui/editor/artifact-links.tsx";
+import { EditorArtifactLinks } from "../../artifacts/ui/link/editor.tsx";
 import { configureBlockHandle } from "../block-handle.tsx";
 import {
   applySlashCommand,
@@ -15,7 +15,7 @@ import {
   type SlashMenuState,
 } from "./core.ts";
 import { slashCommandsFor } from "../slash-commands.ts";
-import "../markdownEditor.css";
+import "./index.css";
 
 export interface MarkdownEditorProps {
   readonly value: string;

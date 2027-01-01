@@ -93,19 +93,13 @@ import {
   startsForTask,
   TaskAgentService,
 } from "../../../agents/task/service.ts";
-import {
-  RemoteTaskAgentRuns,
-  type RemoteTranscript,
-} from "../../../agents/remote-task/agent-runs.ts";
+import { RemoteTaskAgentRuns, type RemoteTranscript } from "../../../agents/remote-runs.ts";
 import { parseAutomationCron } from "../../../automations/schedule.ts";
 import { automationToolWriteRefusal } from "../../../automations/tool-policy.ts";
 import { normalizeAutomationTemplate } from "../../../automations/writes.ts";
 import { projectAgentQueues } from "../../../context/agent-queues.ts";
-import {
-  compactTaskToolContext,
-  TaskToolContextResolver,
-} from "../../../context/task-tool/context-resolver.ts";
-import { InboxProject } from "../../../inbox/project.ts";
+import { compactTaskToolContext, TaskToolContextResolver } from "../../../context/tool-resolver.ts";
+import { InboxProject } from "../../../inbox-project.ts";
 import { BotService } from "../../../bots/service.ts";
 import {
   callInstructionUpdateTool,
@@ -121,7 +115,7 @@ import {
   composeTaskPromptSettings,
   TaskPromptSettingsStore,
   type TaskPromptChangeOrigin,
-} from "../../../persistence/task/prompt/settings-store.ts";
+} from "../../../persistence/task/prompt-settings.ts";
 import {
   PROMPT_GUIDANCE_EDITING,
   PROMPT_GUIDANCE_SCHEDULING,
@@ -133,7 +127,7 @@ import {
   shortAgentReply,
   shortTaskReply,
 } from "../replies.ts";
-import { toolFailureCode } from "../../../mcp/tool/failure-code.ts";
+import { toolFailureCode } from "../../../mcp/failure-code.ts";
 import { TaskToolService, type TaskToolServiceShape } from "./tag.ts";
 import { setTasksArchived } from "../../../task-archive.ts";
 import { makeFirstUseRecorder } from "../../../telemetry/first-use.ts";

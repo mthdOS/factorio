@@ -26,15 +26,15 @@ import {
 
 import * as ServerConfig from "../config.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import {
   gitLfsDownloadProgressLine,
   isGitFilterProgressLine,
   parseGitCloneProgressLine,
   type GitCloneProgressLine,
-} from "../project/git/clone-progress.ts";
+} from "../project/clone/progress.ts";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
-import * as SourceControlProvider from "@t3tools/source-control-core/server/source-control/provider";
+import * as SourceControlProvider from "@t3tools/source-control-core/server/provider";
 import * as SourceControlProviderRegistry from "./provider-registry.ts";
 import { sourceControlDefinitions } from "./definitions.ts";
 import * as HostProcess from "@t3tools/shared/host/process";

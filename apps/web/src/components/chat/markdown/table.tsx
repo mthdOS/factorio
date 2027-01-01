@@ -2,7 +2,7 @@ import { T, useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef, type ComponentProps } from "react";
 
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
 import {
   serializeTableElementForChat,
   serializeTableElementToCsv,

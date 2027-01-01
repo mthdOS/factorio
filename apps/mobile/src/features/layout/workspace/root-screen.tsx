@@ -1,11 +1,11 @@
 import { WorkspaceNoTabs } from "./no-tabs";
-import { isSharedSlotTab } from "./navigation/tab-order";
-import { SharedSlotTitle } from "./shared/slot-title";
+import { isSharedSlotTab } from "./navigation/order";
+import { SharedSlotTitle } from "./slot-title";
 import { WORKSPACE_TAB_LABELS, useEnabledNavigationTabs } from "./navigation/tabs";
 import { WorkspaceExtraTab } from "./extra-tab";
 import { WorkspaceSettingsList } from "../../settings/route-screen";
 import { WorkspaceSectionToolbar, useSectionHeaderCompose } from "./section-toolbar";
-import { Toolbar } from "../../../components/ui/toolbar";
+import { Toolbar } from "../../../components/ui/toolbar/index";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
 import { use } from "react";
@@ -13,7 +13,7 @@ import { View, useWindowDimensions } from "react-native";
 import { useKeyboardState } from "react-native-keyboard-controller";
 import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { CompactBrandTitle } from "../../../components/compact/brand-title";
+import { CompactBrandTitle } from "../../../components/brand/title";
 import { UpcomputerLogo } from "../../../components/upcomputer-logo";
 import { HeaderItemsWidthContext } from "../../../native/header/items-width";
 import { NativeStackScreenOptions } from "../../../native/stack-header";
@@ -40,9 +40,9 @@ import {
   WorkspaceTabsProvider,
   useWorkspaceTabControls,
   useWorkspaceTabs,
-} from "./tabs/context";
+} from "./tab/context";
 import { WorkspaceToolbar } from "./toolbar";
-import { WORKSPACE_DOCK, workspaceDockBottomClearance, workspaceUsesColumns } from "./tabs/state";
+import { WORKSPACE_DOCK, workspaceDockBottomClearance, workspaceUsesColumns } from "./tab/state";
 import { MoreScreen, useBackToMoreHeaderItems } from "./more/screen";
 import { NotificationsScreen } from "../../notifications/screen";
 import { WorkspaceTabDock } from "./tab/dock";
@@ -50,7 +50,7 @@ import {
   useCompactWorkspaceTabs,
   useSidebarWorkspaceTabs,
   useSystemWorkspaceTabBar,
-} from "./system-workspace/tab/use-bar";
+} from "./tab/bar";
 import { openSettings } from "../../settings/navigation/index";
 import { holdLaunchSplashForHomeRows } from "../../home/launch-splash";
 

@@ -2,11 +2,11 @@ import { useGT } from "gt-react-native";
 import { createContext, use, useSyncExternalStore, type ReactNode } from "react";
 import { Split, Stack } from "react-native-screens";
 
-import { RenderErrorBoundary, RenderFailureView } from "../../../components/render/error-boundary";
+import { RenderErrorBoundary, RenderFailureView } from "../../../components/error-boundary";
 import { PaneContext } from "../../../components/ui/pane/index";
 import { GLASS_HEADER_OPTIONS } from "../../../native/glass/header-options";
 import { NativeColumnContent } from "../../../native/column-content.ios";
-import { V5StackHeader } from "../../../native/v5/stack-header.ios";
+import { V5StackHeader } from "../../../native/v5/stack/header.ios";
 import { WorkspaceSlotOptionsContext } from "../../../native/v5/workspace-context";
 import { InspectorCloseContext, useInspectorBarSlot, type InspectorBarStore } from "./bar-store";
 import { useMountedInspectorPanes, type InspectorContent, type InspectorPane } from "./panes";

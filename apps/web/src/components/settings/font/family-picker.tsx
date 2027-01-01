@@ -1,5 +1,5 @@
 import { foldSearchText } from "@t3tools/shared/path";
-import { useLegendListRef } from "~/hooks/legend-list/use-ref";
+import { useLegendListRef } from "~/hooks/legend-list";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { T, useGT } from "gt-react";
 import { CheckIcon } from "lucide-react";

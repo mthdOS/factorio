@@ -21,7 +21,7 @@ import {
 import {
   CLIENT_GUARDED_RPC_SCOPES,
   clientRpcRequiredScopes,
-} from "@t3tools/contracts/client/rpc-permissions";
+} from "@t3tools/contracts/rpc/permissions";
 import type { DeviceListInput } from "@t3tools/contracts/device";
 import {
   ORCHESTRATION_V2_WS_METHODS,

@@ -1,6 +1,6 @@
 /**
  * Expo's GraphQL API for Expo Simulators sessions. The operations in
- * `ExpoApi.graphql` are the ones eas-cli's `simulator:*` commands send; their
+ * `expo-api.graphql` are the ones eas-cli's `simulator:*` commands send; their
  * client is generated from `schema/expo.graphql` (`vp run generate`).
  */
 import * as Effect from "effect/Effect";
@@ -19,7 +19,7 @@ import * as Headers from "effect/http/Headers";
 import * as HostProcess from "@t3tools/shared/host/process";
 
 import { AGENT_DEVICE_VERSION } from "./toolchain.ts";
-import { ExpoApiGraphQLGroup, type T3EasSimulatorSession } from "./ExpoApi.graphql.ts";
+import { ExpoApiGraphQLGroup, type T3EasSimulatorSession } from "./expo-api.graphql.ts";
 import type { DeviceRunSessionStatus } from "../../schema/expo.graphql.ts";
 
 const EXPO_GRAPHQL_URL = "https://api.expo.dev/graphql";

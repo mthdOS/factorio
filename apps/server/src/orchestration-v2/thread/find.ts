@@ -29,8 +29,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { extractedTextPath } from "../../attachment/paths.ts";
 import { resolveAttachmentPathById } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
-import { JAVASCRIPT_TRIM_WHITESPACE } from "../deferred/command-message.ts";
-import { opensWindowsDrivePaths } from "../../workspace/host/drive-path.ts";
+import { JAVASCRIPT_TRIM_WHITESPACE } from "../deferred-command.ts";
+import { opensWindowsDrivePaths } from "../../workspace/drive/path.ts";
 import {
   ProjectionStoreReadError,
   ProjectionStoreThreadNotFoundError,

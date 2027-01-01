@@ -3,13 +3,13 @@ import * as Layer from "effect/Layer";
 
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import { layerProjectService } from "../../orchestration-v2/runtime/layer.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 import * as ProjectEnrichmentService from "../../project/enrichment-service.ts";
 import * as ProjectFaviconResolver from "../../project/favicon-resolver.ts";
 import * as ProjectService from "../../project/service.ts";
-import * as RepositoryIdentityResolver from "../../project/repository/identity-resolver.ts";
-import * as T3ProjectFileLoader from "../../project/t3-project/file-loader.ts";
+import * as RepositoryIdentityResolver from "../../project/repository-identity.ts";
+import * as T3ProjectFileLoader from "../../project/file-loader.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as WorkspacePaths from "../../workspace/paths.ts";
 

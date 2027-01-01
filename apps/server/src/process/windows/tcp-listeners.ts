@@ -6,7 +6,7 @@ import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 
-import type * as ProcessRunner from "../../process-runner.ts";
+import type * as ProcessRunner from "../runner.ts";
 
 const NETSTAT_TIMEOUT = Duration.seconds(5);
 /** `netstat -ano` lists every connection, not just listeners; ~80 bytes per row, sized for ~200k rows. */

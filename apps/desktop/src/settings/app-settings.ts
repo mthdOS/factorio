@@ -23,7 +23,7 @@ import {
   DEFAULT_LINUX_PASSWORD_STORE,
   normalizeLinuxPasswordStorePreference,
   type LinuxPasswordStorePreference,
-} from "../linux/secret-storage.ts";
+} from "../linux-secrets.ts";
 import { desktopUpdateChannelOf } from "@t3tools/shared/cli/release";
 import { isValidDistroName } from "../wsl/path-parsing.ts";
 

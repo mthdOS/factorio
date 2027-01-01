@@ -1,7 +1,7 @@
 import { hydratePartialDiff } from "@pierre/diffs";
 import { describe, expect, it } from "vite-plus/test";
 import type { MessageResolver } from "../../i18n/messages";
-import { resolveDiffReviewPosition } from "../../review/comment-context";
+import { resolveDiffReviewPosition } from "../../review-comments";
 import {
   buildFileDiffContentVersion,
   buildFileDiffEntries,

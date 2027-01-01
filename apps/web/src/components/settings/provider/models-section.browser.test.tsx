@@ -7,7 +7,7 @@ import "~/index.css";
 import { act, render } from "../../../../test/render";
 import { ProviderModelsSection } from "./models-section";
 
-vi.mock("../../chat/global-voice/input-indicator", () => ({
+vi.mock("../../chat/voice/global-indicator", () => ({
   GlobalVoiceInputIndicator: () => null,
 }));
 

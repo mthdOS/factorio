@@ -107,12 +107,12 @@ vi.mock(import("../../../local/api"), async (importOriginal) => ({
   ...(await importOriginal()),
   readLocalApi: (() => ({ shell: mocks.shell })) as never,
 }));
-vi.mock(import("../../../port/discovery-state"), async (importOriginal) => ({
+vi.mock(import("../../../port-discovery"), async (importOriginal) => ({
   ...(await importOriginal()),
   useThreadDiscoveredPorts: () => servers,
 }));
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { act, render } from "../../../../test/render";
 import { ThreadServersPanel } from "./servers-panel";
 

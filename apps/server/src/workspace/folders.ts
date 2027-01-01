@@ -2,7 +2,7 @@ import { graphemePrefix } from "@t3tools/shared/graphemes";
 
 import type { ProjectId } from "@t3tools/contracts/base-schemas";
 import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@t3tools/contracts/project";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3/project-file";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
 import {
   type TaskFolder,
   type WorkspaceFolder,
@@ -15,7 +15,7 @@ import {
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { fromLenientJson } from "@t3tools/shared/schema/json";
-import { parseT3ProjectFile } from "@t3tools/shared/t3/project-file";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import { directoryCandidateNames } from "@t3tools/shared/directory-entries";
@@ -33,7 +33,7 @@ import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import { parseGitfileTarget } from "../project/worktree/container.ts";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
 import { isWithinRoot } from "./known-workspaces.ts";
-import * as TaskFolderStore from "./task/folder-store.ts";
+import * as TaskFolderStore from "./task-folders/store.ts";
 
 /** A tracked folder a thread works in, besides its own cwd. */
 export interface ThreadFolder {

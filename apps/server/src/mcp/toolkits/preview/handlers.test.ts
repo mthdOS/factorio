@@ -18,7 +18,7 @@ import * as ServerConfig from "../../../config.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
 import { liveThreadsLayer } from "../../tool/access.testkit.ts";
-import * as PreviewAutomationBroker from "../../preview/automation-broker.ts";
+import * as PreviewAutomationBroker from "../../preview-broker.ts";
 import { claimPreviewRecording, layerStandard } from "./handlers.ts";
 import { PreviewStandardToolkit } from "./tools.ts";
 

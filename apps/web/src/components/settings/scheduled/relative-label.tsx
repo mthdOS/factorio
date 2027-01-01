@@ -1,6 +1,6 @@
 import { useMessages } from "gt-react";
 
-import { useNowMinute } from "../../../hooks/now/use-minute";
+import { useNowMinute } from "../../../hooks/now/minute";
 import { scheduledRelativeLabel } from "./tasks-settings.logic";
 
 // Use the label's minute tick because the compiler caches render-time Date.now() on the timestamp.

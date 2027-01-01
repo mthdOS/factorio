@@ -1,5 +1,5 @@
 import { PrimaryConnectionTarget } from "@t3tools/client/connection";
-import { createEnvironmentThreadShellAtoms } from "@t3tools/client/state/threads";
+import { createEnvironmentThreadShellAtoms } from "@t3tools/client/state/thread";
 import {
   applyShellStreamEvent,
   createEnvironmentSnapshotAtom,
@@ -32,7 +32,7 @@ import type {
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { onTestFinished, vi } from "vite-plus/test";
 
-import { buildIncomingShareDraft } from "../../features/sharing/incoming-share/model";
+import { buildIncomingShareDraft } from "../../features/sharing/model";
 import { composerContextSendBlockReason } from "../../lib/composer/context/index";
 
 const composerDraftFileMocks = vi.hoisted(() => {
@@ -140,9 +140,9 @@ const pickMedia = vi.hoisted(() => vi.fn());
 vi.mock("expo-image-picker", () => ({ launchImageLibraryAsync: pickMedia }));
 
 const incomingShareStorageMocks = vi.hoisted(() => ({
-  load: vi.fn<
-    typeof import("../../features/sharing/incoming-share/storage").loadIncomingShareDrafts
-  >(async () => []),
+  load: vi.fn<typeof import("../../features/sharing/storage").loadIncomingShareDrafts>(
+    async () => [],
+  ),
 }));
 
 vi.mock("expo-file-system", () => ({
@@ -152,13 +152,13 @@ vi.mock("expo-file-system", () => ({
   Paths: { document: { uri: "file:///documents" } },
 }));
 
-vi.mock("../../lib/composer/images", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../lib/composer/images")>()),
+vi.mock("../../lib/composer/image/index", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../lib/composer/image/index")>()),
   removePersistedComposerAttachmentFile: composerAttachmentCleanupMocks.remove,
 }));
 
 vi.mock("../../lib/uuid", () => ({ uuidv4: () => "uuid" }));
-vi.mock("../assets", () => ({ assetEnvironment: {} }));
+vi.mock("../assets/index", () => ({ assetEnvironment: {} }));
 vi.mock("../attachments", () => ({ attachmentEnvironment: {} }));
 vi.mock("../session", () => ({ environmentSession: {} }));
 vi.mock("@t3tools/client/state/runtime", () => ({
@@ -176,14 +176,14 @@ vi.mock("../../lib/attachment/upload", () => ({
   releasePendingAttachmentUploads: composerAttachmentCleanupMocks.releaseUploads,
 }));
 
-vi.mock("../../features/sharing/incoming-share/storage", () => ({
+vi.mock("../../features/sharing/storage", () => ({
   loadIncomingShareDrafts: incomingShareStorageMocks.load,
 }));
 
-import type { DraftComposerAttachment } from "../../lib/composer/images";
+import type { DraftComposerAttachment } from "../../lib/composer/image/index";
 import { formatComposerContextReference } from "@t3tools/shared/composer/context/references";
-import { appAtomRegistry } from "../atom-registry";
-import { moveQuestionAttachmentsToThread } from "../question/attachment-preparation";
+import { appAtomRegistry } from "../atom/registry";
+import { moveQuestionAttachmentsToThread } from "../question-attachments/preparation";
 import { threadOutboxManager } from "../thread/outbox/index";
 import {
   appendComposerDraftAttachments,
@@ -1956,7 +1956,7 @@ describe("mobile composer drafts", () => {
     });
     vi.resetModules();
     const fresh = await import("./use-drafts");
-    const freshRegistry = (await import("../atom-registry")).appAtomRegistry;
+    const freshRegistry = (await import("../atom/registry")).appAtomRegistry;
 
     await fresh.releaseUnusedComposerAttachmentFiles([file]);
 

@@ -25,17 +25,17 @@ import { IssueTrackerAccount } from "@t3tools/source-control-core/server/issue-t
 import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as RuntimeLayer from "../orchestration-v2/runtime/layer.ts";
-import * as IssueTrackerBindings from "../persistence/issue/tracker-bindings.ts";
+import * as IssueTrackerBindings from "../persistence/tracker-bindings.ts";
 import IssueTrackerBindingsMigration from "../persistence/migrations/097_IssueTrackerBindings.ts";
 import IssueTrackerAdditionalScopesMigration from "../persistence/migrations/103_IssueTrackerAdditionalScopes.ts";
 import IssueTrackerAccountsMigration from "../persistence/migrations/109_IssueTrackerAccounts.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import { normalizeGitRemoteUrl } from "@t3tools/shared/git";
 
 import * as ProjectEnrichmentService from "../project/enrichment-service.ts";
 import * as ProjectFaviconResolver from "../project/favicon-resolver.ts";
-import * as RepositoryIdentityResolver from "../project/repository/identity-resolver.ts";
-import * as T3ProjectFileLoader from "../project/t3-project/file-loader.ts";
+import * as RepositoryIdentityResolver from "../project/repository-identity.ts";
+import * as T3ProjectFileLoader from "../project/file-loader.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as WorkspacePaths from "../workspace/paths.ts";
 import * as IssueService from "./service.ts";

@@ -1,7 +1,7 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { chooseVoiceDestination, voiceGrantAtom, voiceRouteAtom } from "./destination";
 import { readVoiceGrant } from "./grant-storage";
 

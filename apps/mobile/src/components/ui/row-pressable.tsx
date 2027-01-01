@@ -3,7 +3,7 @@ import { Platform, Pressable, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
 import { cn } from "../../lib/cn";
-import { useHoverGesture } from "../../lib/hover/use-gesture";
+import { useHoverGesture } from "../../lib/hover-gesture";
 import { trackedPress } from "../../features/observability/ui-analytics/index";
 
 // iPhones do not emit pointer hover events; skipping Gesture.Hover() avoids mounting a native

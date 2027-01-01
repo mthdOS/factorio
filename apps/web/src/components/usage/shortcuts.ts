@@ -1,6 +1,6 @@
 import { msg } from "gt-react";
 import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
-import type { UsageChartMetric } from "./provider-chart";
+import type { UsageChartMetric } from "./provider/chart";
 import { resolveShortcutCommand, type ShortcutEventLike } from "../../keybindings/index";
 
 export type UsageMetric = UsageChartMetric | "limits";

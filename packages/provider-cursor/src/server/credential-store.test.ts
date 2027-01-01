@@ -6,8 +6,8 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import * as Layer from "effect/Layer";
 import { makeCursorCredentialStore } from "./credential-store.ts";
 

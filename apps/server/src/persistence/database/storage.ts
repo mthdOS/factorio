@@ -23,7 +23,7 @@ import * as ServerConfig from "../../config.ts";
 import * as ProjectionMaintenance from "../../orchestration-v2/projection/maintenance.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as DatabaseMaintenance from "./maintenance.ts";
-import { WAL_SIZE_LIMIT_BYTES } from "../sqlite.ts";
+import { WAL_SIZE_LIMIT_BYTES } from "../sqlite/index.ts";
 import { forkParked } from "../../activation.ts";
 
 // Without a backlog, new writes soon reuse free pages, so return only a few each minute.

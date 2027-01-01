@@ -1,4 +1,4 @@
-import { pullRequestReviewerEntries } from "@t3tools/client/pull-request-reviewers";
+import { pullRequestReviewerEntries } from "@t3tools/client/pull-request/reviewers";
 import type {
   PullRequestActivity,
   PullRequestCheck,

@@ -1,17 +1,17 @@
 import { formatModelSlugName } from "@t3tools/shared/model";
-import { useSharedThreadPullRequestBadge } from "~/state/pull-requests";
+import { useSharedThreadPullRequestBadge } from "~/state/pull-request/index";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { asLaunchingThread } from "@t3tools/client/state/thread-inbox";
-import { ThreadHoverCard, ThreadHoverCardTrigger } from "../../thread/hover-card";
+import { asLaunchingThread } from "@t3tools/client/state/thread/inbox";
+import { ThreadHoverCard, ThreadHoverCardTrigger } from "../../thread/hover-card/index";
 import { ThreadTerminalStatusButton } from "../../thread/status-indicators";
-import { discardComposerDraft } from "../../../lib/discard/composer-draft";
+import { discardComposerDraft } from "../../../lib/draft/discard";
 import { formatWorktreePathForDisplay } from "../../../worktree/cleanup";
 import { projectIconTintClassName } from "../../../project/icon/colors";
 import { contextMenuSourceOf } from "../../../context-menu/source";
-import { requestCustomSnooze } from "../../custom-snooze/dialog/store";
-import { useSupportsMultiplePullRequests } from "~/hooks/supports-multiple/pull/use-requests";
-import { useDeadlinePassed } from "~/hooks/use-deadline";
-import { resolveThreadCurrentPullRequestLink } from "@t3tools/client/thread-pull-requests";
+import { requestCustomSnooze } from "../../custom-snooze/store";
+import { useSupportsMultiplePullRequests } from "~/hooks/pull-request/multiple";
+import { useDeadlinePassed } from "~/hooks/deadline";
+import { resolveThreadCurrentPullRequestLink } from "@t3tools/client/thread/pull-requests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -19,12 +19,12 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/settled";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@t3tools/client/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/sort";
+import { type EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread/search";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
@@ -77,15 +77,15 @@ import { msg, T, useGT, useMessages, Var, plural, part, n } from "gt-react";
 import type { MessageResolver } from "../../../i18n/messages";
 
 import { useRightPanelStore } from "../../../right-panel/store";
-import { useOpenPrLink } from "../../../lib/open/pull/request-link";
+import { useOpenPrLink } from "../../../lib/open/pr-link";
 import { useUiStateStore } from "../../../ui/state-store";
 import { useThreadSelectionStore } from "../../../thread/selection-store";
-import { useNowMinute } from "../../../hooks/now/use-minute";
+import { useNowMinute } from "../../../hooks/now/minute";
 import { vcsEnvironment, vcsBranchRevalidation } from "../../../state/vcs";
 import { useIssuesShown } from "../../../issues-setting/issues-shown";
 import { useSubagentsShown } from "../../../subagents-setting/subagents/shown";
 import { useEnvironmentQuery } from "../../../state/query";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import {
   readEnvironmentScope,
   useEnvironmentScope,
@@ -94,15 +94,15 @@ import {
 import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { parseTimestampDate } from "../../../timestamp-format";
 import { ProductThreadRowAccessory } from "../../../product/slots";
-import { SidebarCompactThreadRow } from "../../../sidebar-thread-row/sidebar/compact/thread-row";
+import { SidebarCompactThreadRow } from "../../../sidebar/thread-row/compact/index";
 import {
   isThreadListSettingShown,
   useSidebarThreadRowSurface,
-} from "../../../sidebar-thread-row/thread/list/setting";
+} from "../../../sidebar/thread-row/list/setting/index";
 import {
   resolveThreadStatusLabel,
   ThreadStatusLabel,
-} from "../../../sidebar-thread-row/thread/status-label";
+} from "../../../sidebar/thread-row/status-label";
 import type { SidebarThreadSummary } from "../../../types";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { cn } from "~/lib/utils";
@@ -122,7 +122,7 @@ import {
   resolveThreadListRowStatus,
   shouldRecedeThreadListRow,
   type ThreadListStatus,
-} from "@t3tools/client/state/thread-status";
+} from "@t3tools/client/state/thread/status";
 import {
   animateSidebarLayoutChanges,
   resolveSidebarRowAccessibility,
@@ -187,7 +187,7 @@ import { observeVisibleAnimation } from "~/lib/visible/animation";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { visibleClock } from "~/lib/visible/clock";
 import { useThreadHasUnsentDraft } from "../../../composer/draft-store";
-import { useThreadIntentPrefetch } from "../thread-intent/use-prefetch";
+import { useThreadIntentPrefetch } from "./intent-prefetch";
 
 // The fields thread rows show. Provider status pushes refresh `checkedAt`,
 // status and auth on every provider; leaving those out keeps each

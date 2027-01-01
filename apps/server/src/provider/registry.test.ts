@@ -57,18 +57,18 @@ import * as BackgroundPolicy from "../background/policy.ts";
 import * as AntigravityInstallation from "./antigravity/installation.ts";
 import * as ModelManifest from "./model-manifest.ts";
 import { applyProviderCompatibility } from "./compatibility.ts";
-import * as ResetCreditCoordinator from "./reset/credit-coordinator.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ResetCreditCoordinator from "./credit-coordinator.ts";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/opencode/runtime";
-import * as OpenCodeServerLedger from "@t3tools/provider-opencode/server/opencode/ledger";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/runtime";
+import * as OpenCodeServerLedger from "@t3tools/provider-opencode/server/ledger";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as ProviderInstallationGate from "./installation/gate.ts";
 import * as ProviderInstanceRegistryHydration from "./instance-registry/hydration.ts";
 import * as PortScanner from "../preview/port-scanner.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerSettingsModule from "../settings/index.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import {
   readProviderStatusCache,
   resolveProviderStatusCachePath,

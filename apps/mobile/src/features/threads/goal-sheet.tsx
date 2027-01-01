@@ -1,4 +1,4 @@
-import type { ProviderGoalPresentation } from "@t3tools/client/state/thread-execution";
+import type { ProviderGoalPresentation } from "@t3tools/client/state/thread/execution";
 import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
@@ -8,7 +8,7 @@ import { ListActionRow } from "../../components/ui/list/action-row";
 import { ListSection } from "../../components/ui/list/section";
 import { Sheet } from "../../components/ui/sheet/index";
 import { SheetScrollView } from "../../components/ui/sheet/scroll-view";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
 
 export function ThreadGoalSheet(props: {
   readonly presentation: ProviderGoalPresentation;

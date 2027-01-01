@@ -12,7 +12,7 @@ import { and, eq, exists, inArray, isNull, lt, ne, notExists } from "drizzle-orm
 import { QueryBuilder } from "drizzle-orm/pg-core";
 
 import * as RelayDb from "../db/index.ts";
-import { relayEnvironmentCredentials, relayEnvironmentLinks } from "../persistence/schema.ts";
+import { relayEnvironmentCredentials, relayEnvironmentLinks } from "../schema.ts";
 
 export class EnvironmentCredentialCreatePersistenceError extends Schema.TaggedError<EnvironmentCredentialCreatePersistenceError>()(
   "EnvironmentCredentialCreatePersistenceError",

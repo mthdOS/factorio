@@ -8,11 +8,11 @@ import * as Atom from "effect/reactivity/Atom";
 import type {
   PendingThreadTriage,
   PendingThreadTriages,
-} from "../../platform/thread/triage/outbox-store.ts";
+} from "../../platform/thread/triage-outbox.ts";
 import {
   isBranchPullRequestLinkedElsewhere,
   shareBranchPullRequestLinks,
-} from "../../thread/pull/requests.ts";
+} from "../../thread/pull-requests/index.ts";
 import { type AtomCommand, provideAtomRuntime } from "../runtime.ts";
 import { getShellArrayReplacementIndex, replaceShellArrayAt } from "../shell/reducer.ts";
 import {
@@ -21,7 +21,7 @@ import {
   pendingThreadIds,
   ThreadCommandQueue,
   type ThreadShellUpdate,
-} from "./command-queue.ts";
+} from "./command/queue.ts";
 import { applyQueuedTriages, queuedThreadIds } from "./triage-outbox.ts";
 
 type Target<Input> = { readonly environmentId: EnvironmentId; readonly input: Input };

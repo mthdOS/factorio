@@ -1,7 +1,7 @@
 import type { AgentFeedbackMode } from "@t3tools/contracts/settings";
 
-import type { ProviderAdapterRuntimePolicy } from "./provider/adapter.ts";
-import { pullRequestAgentToolsRegistered } from "./pull-request/agent-tools.ts";
+import type { ProviderAdapterRuntimePolicy } from "./adapter/index.ts";
+import { pullRequestAgentToolsRegistered } from "./pr-tools.ts";
 import { currentUserInstructionsBlock } from "./user-instructions.ts";
 
 /** Omit feedback instructions when the tool is disabled. */

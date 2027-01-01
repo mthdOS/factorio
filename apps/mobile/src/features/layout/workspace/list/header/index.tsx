@@ -3,10 +3,10 @@ import { useEffect, useRef } from "react";
 import type { SearchBarCommands } from "react-native-screens";
 
 import { NativeStackScreenOptions } from "../../../../../native/stack-header";
-import { useHardwareKeyboardCommand } from "../../../../keyboard/hardware-keyboard/commands";
+import { useHardwareKeyboardCommand } from "../../../../keyboard/hardware-commands/index";
 import { getConnectionAwareBrandHeaderOptions } from "../../brand/header-options";
 import { createWorkspaceListHeaderItems } from "./items";
-import { useRememberThreadSearch } from "../../../../home/thread-search/use-history";
+import { useRememberThreadSearch } from "../../../../home/thread/search-history";
 import { workspaceListFilterIcon, type WorkspaceListHeaderProps } from "./index.types";
 
 export function WorkspaceListHeader(props: WorkspaceListHeaderProps) {

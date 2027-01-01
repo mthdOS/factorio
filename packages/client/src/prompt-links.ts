@@ -22,12 +22,12 @@ import {
   parseNewThreadLink as parseNewThreadLinkWith,
 } from "@t3tools/shared/prompt-links/copy";
 import { mSource, type M } from "gt-i18n";
-import { sourceControlClients } from "./source/control-clients.ts";
+import { sourceControlClients } from "./source-clients.ts";
 import {
   threadPullRequestKeyOf,
   threadPullRequestsOf,
   visibleThreadPullRequests,
-} from "./thread/pull/requests.ts";
+} from "./thread/pull-requests/index.ts";
 
 // Only a move to another host applies, as from Cursor Origin's web pages to its git host. A
 // same-host page route could cut a repository path that contains `src/branch/`.

@@ -15,19 +15,19 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/provider/replay/harness.ts";
-import * as CursorAgentSdk from "@t3tools/provider-cursor/server/cursor/agent-sdk";
+import * as CursorAgentSdk from "@t3tools/provider-cursor/server/agent-sdk";
 import {
   CURSOR_DEFAULT_INSTANCE_ID,
   cursorSdkModelSelection,
   makeCursorAgentOptions,
   makeCursorAdapter,
 } from "@t3tools/provider-cursor/testing";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import type { RuntimePolicyV2Override } from "../runtime/policy.ts";
 
 const CursorAgentSdkReplayTranscript = Schema.Struct({

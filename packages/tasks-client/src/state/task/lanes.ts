@@ -1,7 +1,7 @@
 import type { TaskChange, TaskPageInput, TaskStatusCount } from "@t3tools/tasks-contracts/v1";
 
 import { statusGroupKey } from "../../task/status/groups.ts";
-import type { TasksStateTarget } from "../tasks-state.ts";
+import type { TasksStateTarget } from "./state.ts";
 
 export interface TaskQueryLane {
   /** Stable identity of the query lane (environment + optional project + search). */

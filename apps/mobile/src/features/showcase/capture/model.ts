@@ -1,5 +1,5 @@
 import type { MobileThemeId, MobileThemeIds } from "../../../lib/theme/index";
-import type { ShowcaseScene } from "../native/showcase-scene";
+import type { ShowcaseScene } from "../native-scene";
 import { isShowcaseNativeContentReady, type ShowcaseRenderSignal } from "../render-signal";
 
 export const SHOWCASE_THREAD_ID = "remote-command-center";

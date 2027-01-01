@@ -2,9 +2,9 @@ import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { T, useGT } from "gt-react";
 
 import { SettingResetButton, SettingsRow } from "../components/settings/layout";
-import { useSearchableSetting } from "../components/settings/search";
+import { useSearchableSetting } from "../components/settings/search/index";
 import { Switch } from "../components/ui/switch";
-import { updateClientSettings, useClientSettings } from "../hooks/use-settings";
+import { updateClientSettings, useClientSettings } from "../hooks/settings";
 import { isSubagentsSettingShown } from "./subagents/shown";
 
 /** Settings, General, Sidebar: "Subagents" turns on upstream's subagents panel and rows. */

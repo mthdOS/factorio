@@ -3,7 +3,7 @@ import {
   getClientSettings,
   updateClientSettings,
   useClientSettings,
-} from "../../../../../hooks/use-settings";
+} from "../../../../../hooks/settings";
 import {
   MenuCheckboxItem,
   MenuGroup,

@@ -6,7 +6,7 @@ import {
   threadFamilyRead,
   type ThreadSyncError,
   visibilityParentKey,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Option from "effect/Option";
 import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
@@ -22,14 +22,18 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "
 import { SidebarInset } from "../ui/sidebar/index";
 import { useComposerDraftStore } from "../../composer/draft-store";
 import { isElectron } from "../../env";
-import { useSidebarPendingFileDropStore } from "../../sidebar/pending-file/drop-store";
+import { useSidebarPendingFileDropStore } from "../../sidebar/file-drops";
 import { useThreadPopout } from "../../thread/popout/store";
 import { useAnyEnvironmentHiding, useQuietThreadShell } from "../../state/entities";
 import { environmentUnreachableAtom } from "../../state/presentation";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { useEnvironmentQuerySelector } from "../../state/query";
 import { useEnvironmentShellStatus } from "../../state/shell";
-import { environmentThreadShells, threadFamilies, useEnvironmentThread } from "../../state/threads";
+import {
+  environmentThreadShells,
+  threadFamilies,
+  useEnvironmentThread,
+} from "../../state/thread/index";
 import {
   buildThreadRouteParams,
   isThreadRouteSnapshotAuthoritative,

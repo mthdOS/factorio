@@ -3,8 +3,8 @@ import { type ComposerCommandItem } from "./menu/index";
 import {
   type ComposerDispatchMode,
   resolveComposerDispatchMode,
-} from "@t3tools/client/state/composer-dispatch";
-import { type ComposerPromptEditorHandle } from "../../../composer/prompt/editor-tiptap";
+} from "@t3tools/client/state/composer/dispatch";
+import { type ComposerPromptEditorHandle } from "../../../composer/prompt-editor";
 import {
   type ComposerPromptHistory,
   type ComposerPromptHistoryMentions,
@@ -17,7 +17,7 @@ import {
   collapseExpandedComposerCursor,
   composerSubmissionIntentForKey,
 } from "../../../../composer/logic";
-import { promptSuggestionToAccept } from "../../prompt/use-suggestion";
+import { promptSuggestionToAccept } from "../../prompt-suggestion";
 import type {
   EnvironmentContextRecord,
   ThreadContextRecord,
@@ -28,7 +28,7 @@ import {
   listContinuationForEnter,
   listIndentForTab,
   listOutdentForTab,
-} from "@t3tools/client/composer-editor/list-continuation";
+} from "@t3tools/client/composer/editor/list-continuation";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 
 const continueListForEnter = (value: string, start: number, end: number) =>

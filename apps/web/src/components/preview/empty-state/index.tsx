@@ -8,9 +8,9 @@ import type { BrowserHistoryEntry } from "~/browser/history-store";
 import { Empty, EmptyDescription, EmptyMedia, EmptyTitle } from "~/components/ui/empty";
 import { DiscoveryList } from "../../ui/discovery-list";
 
-import { PreviewLocalServerCard } from "../local/server-card";
-import { PreviewRecentUrlCard } from "../recent/url-card";
-import { useDiscoveredLocalServers } from "../discovered-local/use-servers";
+import { PreviewLocalServerCard } from "../local-server/card";
+import { PreviewRecentUrlCard } from "../recent-url";
+import { useDiscoveredLocalServers } from "../local-server/use-discovered";
 
 interface Props {
   threadRef: ScopedThreadRef;

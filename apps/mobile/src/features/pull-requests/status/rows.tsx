@@ -1,17 +1,17 @@
-import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-request";
 import { parsePullRequestAnchor } from "@t3tools/shared/pull-request/anchor";
-import { usePullRequestConnected } from "../pull-request/use-connected";
+import { usePullRequestConnected } from "../hooks/connected";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
 import type { PullRequestAction, PullRequestDetail } from "@t3tools/contracts/pull-request";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import Animated from "react-native-reanimated";
 import { PR_ROW_LAYOUT, PR_DISCLOSURE_ENTER, PR_ROW_EXIT } from "../animations";
 import { T, useGT, useMessages, select, plural, part } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { Menu } from "../../../components/ui/menu/index";
@@ -19,9 +19,9 @@ import { PullRequestAvatar } from "../presentation";
 import { PullRequestCardRow } from "../controls";
 import { PullRequestAgentRow } from "../agent/row";
 import { PullRequestGlyph } from "../glyphs";
-import { composerPullRequests } from "../../../state/pull/requests";
+import { composerPullRequests } from "../../../state/pull-requests/index";
 import { useEnvironmentQuery } from "../../../state/query/index";
-import { allowedPullRequestUpdateMethods } from "@t3tools/client/pull-request-actions";
+import { allowedPullRequestUpdateMethods } from "@t3tools/client/pull-request/actions";
 import { PR_ACTION_ICONS, pullRequestActionLabel } from "../actions";
 import {
   checkStatus,
@@ -31,9 +31,9 @@ import {
   pullRequestReviewSummary,
   pullRequestStatus,
 } from "./index";
-import { pullRequestTarget, type PullRequestParams } from "../pull-request/use-diff";
-import { usePullRequestAction } from "../pull-request/use-action";
-import { usePullRequestAgentActions } from "../pull-request/agent/use-actions";
+import { pullRequestTarget, type PullRequestParams } from "../hooks/diff";
+import { usePullRequestAction } from "../hooks/action";
+import { usePullRequestAgentActions } from "../hooks/agent-actions";
 
 type RowProps = { readonly pr: PullRequestDetail; readonly params: PullRequestParams };
 const STATUS_ACTIONS: readonly PullRequestAction[] = [

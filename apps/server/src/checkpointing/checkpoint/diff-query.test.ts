@@ -43,7 +43,7 @@ import {
   makeCheckpoint,
   makeCheckpointScope,
 } from "../../../testkit/checkpoint-fixtures.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as VcsDriverRegistry from "../../vcs/driver/registry.ts";
 import * as VcsProcess from "../../vcs/process.ts";

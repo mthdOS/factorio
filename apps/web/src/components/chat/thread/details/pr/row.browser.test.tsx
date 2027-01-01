@@ -57,7 +57,7 @@ vi.mock(import("~/state/entities"), async (importOriginal) => ({
   useQuietThreadShell: ((ref: unknown) =>
     ref === null ? null : { branch: null, pullRequests: state.pullRequests }) as never,
 }));
-vi.mock(import("~/state/pull-requests"), async (importOriginal) => {
+vi.mock(import("~/state/pull-request/index"), async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
@@ -70,7 +70,7 @@ vi.mock(import("~/state/pull-requests"), async (importOriginal) => {
     },
   };
 });
-vi.mock(import("~/state/issues"), () => ({ useLinkedIssueDetail: () => null }));
+vi.mock(import("~/state/issue/index"), () => ({ useLinkedIssueDetail: () => null }));
 // Upstream's Issues, which the Up.computer product leaves off until a setting turns them on.
 vi.mock(import("~/issues-setting/issues-shown"), () => ({
   isIssuesSettingShown: () => false,
@@ -124,13 +124,13 @@ vi.mock(import("~/state/query"), async (importOriginal) => ({
     isPending: false,
   })) as never,
 }));
-vi.mock(import("../../../../pull-request/pull-request/use-actions"), async (importOriginal) => ({
+vi.mock(import("../../../../pull-request/use-actions"), async (importOriginal) => ({
   ...(await importOriginal()),
   usePullRequestDefaultMergeMethodResolver: ((_environmentId: unknown, projectId: unknown) => () =>
     state.projectMergeMethods[String(projectId)]) as never,
 }));
 
-vi.mock(import("~/hooks/handle-new/use-thread"), async (original) => ({
+vi.mock(import("~/hooks/thread/handle-new"), async (original) => ({
   ...(await original()),
   useNewThreadHandler: (() => state.newThread) as never,
 }));
@@ -158,9 +158,9 @@ import { act, render as renderUi } from "../../../../../../test/render";
 import { useComposerDraftStore } from "~/composer/draft-store";
 import { removeThreadDetailsExpanded } from "~/thread/details/expanded-store";
 import { useUiStateStore } from "~/ui/state-store";
-import { setPullRequestsOptedIn } from "~/pull-requests-setting/pull-requests/opt-in";
+import { setPullRequestsOptedIn } from "~/pr-setting/opt-in/index";
 import { ThreadDetailsPrRow } from "./row";
-import { ThreadDetailsThreadPrRows } from "./rows";
+import { ThreadDetailsThreadPrRows } from "./list";
 
 const threadRef: ScopedThreadRef = {
   environmentId: EnvironmentId.make("environment"),

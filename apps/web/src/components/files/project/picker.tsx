@@ -1,20 +1,17 @@
 import { useAtomValue } from "@effect/atom-react";
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState, type ReactNode } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";
 
-import {
-  useActiveProjectTarget,
-  type ActiveProjectTarget,
-} from "~/hooks/active-project/use-target";
-import { useDelayedStatus } from "~/hooks/delayed/use-status";
-import { useTheme } from "~/hooks/use-theme";
+import { useActiveProjectTarget, type ActiveProjectTarget } from "~/hooks/project/active-target";
+import { useDelayedStatus } from "~/hooks/delayed-status";
+import { useTheme } from "~/hooks/theme";
 import { useRightPanelStore } from "~/right-panel/store";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
 
-import { PierreEntryIcon } from "../../chat/pierre/entry-icon";
+import { PierreEntryIcon } from "../../chat/entry-icon";
 import { Spinner } from "../../ui/spinner";
 import { CommandPaletteContent } from "../../command/palette/content";
 import { type CommandPaletteActionItem } from "../../command/palette/index.logic";

@@ -96,18 +96,18 @@ vi.mock("expo-widgets", () => ({
   addPushToStartTokenListener: vi.fn(() => ({ remove: vi.fn() })),
 }));
 
-vi.mock("../../widgets/publish/agent/activity-widget", () => ({
+vi.mock("../../widgets/publish/agent-activity", () => ({
   publishAgentActivityWidget: publishWidgetMock,
 }));
 
-vi.mock("./agent/live-activity", () => ({
+vi.mock("./live-activity/index", () => ({
   dismissEndedAgentLiveActivities: widgetMocks.dismissEnded,
   getAgentLiveActivities: widgetMocks.getInstances,
   startAgentLiveActivity: widgetMocks.start,
 }));
 
 // Avoid importing the native connection stack; this gate only needs configs.
-vi.mock("../../state/atom-registry", () => ({
+vi.mock("../../state/atom/registry", () => ({
   appAtomRegistry: {
     get: () => environmentConfigsMock.configs,
   },

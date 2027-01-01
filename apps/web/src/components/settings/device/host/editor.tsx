@@ -17,7 +17,7 @@ import {
   DialogFooter,
 } from "../../../ui/dialog/index";
 import { DeviceHostAvailability } from "../../../device/host/availability";
-import { useHostConnectionChecks } from "../../host-connection/use-checks";
+import { useHostConnectionChecks } from "../../host-checks";
 import {
   deviceHostConnectionKey,
   parseDeviceHostDraft,

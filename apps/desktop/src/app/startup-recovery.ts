@@ -20,7 +20,7 @@ import * as DesktopEnvironment from "./environment.ts";
 import * as DesktopObservability from "./observability.ts";
 import * as DesktopState from "./state/index.ts";
 import { escapeHtml, renderHtml } from "../html.ts";
-import recoveryTemplate from "./startupRecovery.html?raw";
+import recoveryTemplate from "./startup-recovery.html?raw";
 
 const RELEASES_URL = "https://github.com/krl-gr/upcomputer/releases";
 // Buttons are plain links to this host; will-navigate cancels them and runs the action.

@@ -17,7 +17,7 @@ import {
 } from "@t3tools/contracts/orchestration/v2";
 import type { ThreadPullRequestLink } from "@t3tools/contracts/thread/pull-request";
 import { subagentHoldsCompletion } from "@t3tools/provider-core/server/subagent-projection";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import * as DateTime from "effect/DateTime";
 import {
   latestRootProviderFailure,

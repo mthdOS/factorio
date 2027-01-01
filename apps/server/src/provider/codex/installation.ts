@@ -3,7 +3,7 @@ import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ProviderInstallState } from "@t3tools/contracts/provider/setup";
 import type { ServerProviderCompatibilityAdvisory } from "@t3tools/contracts/server";
 import { VERSION_PROBE_TIMEOUT_MS } from "@t3tools/provider-core/server/snapshot/probe";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/app/image/runtime-env";
+import { stripAppImageRuntimeEnv } from "@t3tools/shared/appimage-env";
 import { cliArchiveTarCommand, parseChecksums } from "@t3tools/shared/cli/release";
 import { compareSemverVersions } from "@t3tools/shared/semver";
 import * as HostProcess from "@t3tools/shared/host/process";
@@ -35,7 +35,7 @@ import {
   isLauncherExecutable,
   localBinaryFingerprint,
   makeLocalBinaryProbeCache,
-} from "../local/binary-probe.ts";
+} from "../binary-probe.ts";
 import { selectManagedRelease } from "../managed-release.ts";
 import * as ModelManifest from "../model-manifest.ts";
 

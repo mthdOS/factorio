@@ -1,7 +1,7 @@
 import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestration/v2";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import type { TerminalAttachStreamEvent, TerminalEvent } from "@t3tools/contracts/terminal";
-import { SOCKET_BYTE_WINDOWED_STREAMS } from "@t3tools/shared/socket/frame-parts";
+import { SOCKET_BYTE_WINDOWED_STREAMS } from "@t3tools/shared/frame-parts";
 import type * as Arr from "effect/Array";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";

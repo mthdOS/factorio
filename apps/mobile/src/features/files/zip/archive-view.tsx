@@ -11,7 +11,7 @@ import {
   errorDisplayMessage,
   Marked,
 } from "@t3tools/client/errors";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,
@@ -19,7 +19,7 @@ import {
   boundedZip,
 } from "@t3tools/client/zip/bounded-zip";
 import { isZipError } from "@t3tools/client/zip/error";
-import { zipErrorText } from "@t3tools/client/zip/error-messages";
+import { zipErrorText } from "@t3tools/client/zip/error/messages";
 import {
   buildZipTree,
   flattenZipTree,
@@ -54,9 +54,9 @@ import {
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Keyboard, Pressable, ScrollView, TextInput, View } from "react-native";
 
-import { PierreEntryIcon } from "../../../components/pierre/entry-icon";
+import { PierreEntryIcon } from "../../../components/entry-icon";
 import { AppBar } from "../../../components/ui/app/bar/index";
-import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar-inset";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { Button } from "../../../components/ui/button";
@@ -74,8 +74,8 @@ import { attachmentDocumentPresentation } from "../../../lib/attachment/document
 import {
   createComposerFileAttachment,
   removePersistedComposerAttachmentFile,
-} from "../../../lib/composer/images";
-import { useNewSession } from "../../../state/assets";
+} from "../../../lib/composer/image/index";
+import { useNewSession } from "../../../state/assets/index";
 import { appendComposerDraftAttachments } from "../../../state/composer/use-drafts";
 import { AttachmentDocumentBody, nativeViewerKind } from "../attachment/document-body";
 import { FilePreviewLoading } from "../preview-feedback";

@@ -8,8 +8,8 @@ import ImageViewing from "react-native-image-viewing";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { openAttachmentInViewer } from "../../../lib/attachment/download";
-import { nativeSvgPreviewUri } from "../../../lib/svg/data-url";
-import { useRefreshAssetUrl } from "../../../state/assets";
+import { nativeSvgPreviewUri } from "../../../lib/svg-url";
+import { useRefreshAssetUrl } from "../../../state/assets/index";
 import { useMediaActions } from "../../../state/media-actions";
 import type {
   FilePreviewImages,

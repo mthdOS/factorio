@@ -1,5 +1,5 @@
 import { mSource, msg } from "gt-react";
-import type { MarkdownExtensions } from "~/markdown/words-hast";
+import type { MarkdownExtensions } from "~/markdown/words/hast";
 import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
 import { markdownProseDirection, type TextDirection } from "~/text/direction";
 import { formatWorkspaceRelativePath } from "../../../../file/path-display";

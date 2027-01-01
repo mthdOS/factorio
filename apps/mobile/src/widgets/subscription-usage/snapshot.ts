@@ -1,4 +1,4 @@
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -11,7 +11,7 @@ import { type M, mSource, msg, plural, part } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";
 
-import { providerColors } from "../../features/usage/provider-colors";
+import { providerColors } from "../../features/usage/provider/colors";
 import type { WidgetTheme } from "../theme";
 
 /**

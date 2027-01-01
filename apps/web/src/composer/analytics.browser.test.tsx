@@ -20,9 +20,9 @@ import { cdp, page, userEvent } from "vite-plus/test/browser";
 // Loaded here so its first transform stays out of a test's timeout.
 import "~/components/chat/view";
 import { composerAnalytics, startSendingDraft } from "~/composer/analytics";
-import { draftFanoutSelectionsAtom, draftSendState } from "~/components/chat/view-send";
+import { draftFanoutSelectionsAtom, draftSendState } from "~/components/chat/send";
 import { DraftId, useComposerDraftStore } from "~/composer/draft-store";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import {
   answerRpc,
   CODEX_PROVIDER,

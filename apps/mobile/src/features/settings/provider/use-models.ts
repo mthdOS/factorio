@@ -3,14 +3,14 @@ import {
   describeProviderInstance,
   providerInstanceFailureText,
   selectedProjectIds,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import {
   type ModelPreferenceWrite,
   outstandingModelWrites,
   providerModelLists,
   providerModelLocks,
   settleModelWrite,
-} from "@t3tools/client/provider-models";
+} from "@t3tools/client/provider/models";
 import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
@@ -19,13 +19,13 @@ import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 
 import * as Dialog from "../../../components/ui/dialog";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { mobilePreferencesAtom } from "../../../state/preferences";
 import { serverEnvironment } from "../../../state/server";
 import { useEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { type SettingsTarget, useSettingsEnvironmentFilter } from "../environment/filter";
-import { useProviderInstanceEditor } from "../provider-instance/use-editor";
+import { useProviderInstanceEditor } from "./instance-editor";
 
 /** A provider's models and the changes to them, or null once the provider is gone. */
 export function useProviderModels(

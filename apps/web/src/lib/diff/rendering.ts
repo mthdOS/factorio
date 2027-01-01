@@ -18,7 +18,7 @@ import {
   notifyThemeSyntaxListeners,
   subscribeToThemeSyntax,
 } from "../../theme/palette";
-import { READABLE_LIGHT_THEME_NAME } from "../readable/syntax-theme";
+import { READABLE_LIGHT_THEME_NAME } from "../syntax/readable-theme";
 
 // Light mode uses a darker pierre-light so syntax stays readable on every code surface.
 export const DIFF_THEME_NAMES = {

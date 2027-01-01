@@ -2,10 +2,7 @@ import { environmentPresentations } from "../../../../state/presentation";
 import { useAtomValue } from "@effect/atom-react";
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import { toServerClock } from "@t3tools/client/clock";
-import {
-  createdPairingLinksAtom,
-  rememberCreatedPairingLink,
-} from "@t3tools/client/created-pairing-links";
+import { createdPairingLinksAtom, rememberCreatedPairingLink } from "@t3tools/client/pairing-links";
 import {
   delegatableScopes,
   matchingPairingScopePreset,
@@ -14,13 +11,13 @@ import {
   pairingScopeHint,
   selectedPairingScopes,
   togglePairingScopeSelection,
-} from "@t3tools/client/environment-access";
+} from "@t3tools/client/environment/access";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { rereadAuthAccess } from "@t3tools/client/state/auth";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthGrantScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/auth/scope-options";
+import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/auth-scopes";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -32,16 +29,16 @@ import { ListChoiceRow } from "../../../../components/ui/list/choice-row";
 import { ListInputRow } from "../../../../components/ui/list/input-row";
 import { ListToggleRow } from "../../../../components/ui/list/toggle-row";
 import { ScreenScrollView } from "../../../../components/ui/screen/scroll-view";
-import { useContentTopInset } from "../../../../components/ui/bar/use-inset";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { useContentTopInset } from "../../../../components/ui/bar-inset";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { authEnvironment } from "../../../../state/auth";
 import { readEnvironmentScope } from "../../../../state/session";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { SettingsScreen } from "../../components/screen";
 import { SettingsSection } from "../../components/section";
-import { accessEnvironmentsAtom } from "../clients";
+import { accessEnvironmentsAtom } from "../client/index";
 import { PairingLinkDetails } from "./details";
-import { useEnvironmentAccess } from "../environment/use-access";
+import { useEnvironmentAccess } from "../use-environment";
 
 export function SettingsPairingLinkRouteScreen({
   route,

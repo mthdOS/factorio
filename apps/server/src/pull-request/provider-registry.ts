@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 
-import * as BuiltInDrivers from "../source-control/built/in-drivers.ts";
+import * as BuiltInDrivers from "../source-control/builtin-drivers.ts";
 import type { PullRequestProviderApi } from "@t3tools/source-control-core/server/pull-request/provider";
 
 export class PullRequestProviderRegistry extends Context.Service<

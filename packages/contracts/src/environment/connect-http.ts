@@ -1,4 +1,4 @@
-// The part of an environment's HTTP API the relay calls. It stays apart from environmentHttp.ts
+// The part of an environment's HTTP API the relay calls. It stays apart from http.ts
 // because the relay Worker evaluates everything it imports at startup, under a CPU limit.
 import * as Schema from "effect/Schema";
 import * as HttpApi from "effect/http-api/HttpApi";

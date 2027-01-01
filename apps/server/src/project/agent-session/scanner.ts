@@ -39,13 +39,13 @@ import * as Stream from "effect/Stream";
 import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@t3tools/shared/git";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { isAbsolutePath, normalizeProjectPathForComparison } from "@t3tools/shared/path";
-import { repositoryPathFromRemoteUrl } from "@t3tools/source-control-core/server/source-control/provider";
+import { repositoryPathFromRemoteUrl } from "@t3tools/source-control-core/server/provider";
 
 import * as ServerConfig from "../../config.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
 import { CLAUDE_COMPACTION_TITLE } from "../../orchestration-v2/adapters/claude/prepared-compaction.ts";
-import * as ProviderSessionRuntime from "../../persistence/provider/session-runtime.ts";
+import * as ProviderSessionRuntime from "../../persistence/session-runtime.ts";
 import { resolveCodexHomeLayout } from "../../provider/drivers/codex/home-layout.ts";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";

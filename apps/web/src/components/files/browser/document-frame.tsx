@@ -28,7 +28,7 @@ import {
   isMacPlatform,
   matchesKeybindingShortcut,
   normalizeEventKey,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import {
   lazy,
   type ReactNode,
@@ -48,11 +48,11 @@ import type { PdfViewState } from "../pdf/viewer";
 import { useOpenLink } from "~/browser/open/use-link";
 import { ExpandedImageDialog } from "~/components/chat/expanded-image/dialog";
 import type { ExpandedImagePreview } from "~/components/chat/expanded-image/preview";
-import { useHtmlRenderReveal } from "~/hooks/html-render/use-reveal";
-import { useHtmlRenderTheme } from "~/hooks/html-render/use-theme";
+import { useHtmlRenderReveal } from "~/hooks/html-render/reveal";
+import { useHtmlRenderTheme } from "~/hooks/html-render/theme";
 import { shortcutConflictKey } from "~/keybindings/index";
 import { useOpenIssueLink } from "~/lib/open/issue-link";
-import { useOpenChangeRequestLink } from "~/lib/open/pull/request-link";
+import { useOpenChangeRequestLink } from "~/lib/open/pr-link";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { readLocalApi } from "~/local/api";
 import { cn } from "~/lib/utils";

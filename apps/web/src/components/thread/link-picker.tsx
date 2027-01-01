@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { filterSearchableThreads } from "@t3tools/client/state/thread-search";
+import { filterSearchableThreads } from "@t3tools/client/state/thread/search";
 import {
   threadLinkCandidates,
   threadLinkMatcher,
   threadLinkPickerNotice,
-} from "@t3tools/client/thread-link-picker";
+} from "@t3tools/client/thread/link-picker";
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { type ThreadIssueLink, threadIssueKeysEqual } from "@t3tools/contracts/issue";
 import type { ThreadPullRequestLink } from "@t3tools/contracts/thread/pull-request";
@@ -20,13 +20,13 @@ import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
 import { useProjects } from "~/state/entities";
-import { useConnectedEnvironmentIds, useEnvironmentLabel } from "~/state/environments";
+import { useConnectedEnvironmentIds, useEnvironmentLabel } from "~/state/environment/index";
 import { useThreadSearch } from "~/state/queries";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import { textDirection } from "~/text/direction";
 
 import { Command, CommandInput, CommandItem, CommandList } from "../ui/command";
-import { PickerRowContent } from "../ui/picker/row-content";
+import { PickerRowContent } from "../ui/picker-row";
 
 function sameThreadIssues(
   previous: readonly ThreadIssueLink[] | undefined,

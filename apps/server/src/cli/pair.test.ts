@@ -31,7 +31,7 @@ import {
   SERVICE_LAUNCHER_PROTOCOL,
 } from "../cloud/service/protocol.ts";
 import * as ServiceLauncherClient from "../cloud/service/launcher-client.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ServerOwnership from "../ownership.ts";
 import {
   makePersistedServerRuntimeState,

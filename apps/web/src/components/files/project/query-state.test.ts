@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const registryTasks = vi.hoisted(() => new Set<() => void>());
 
-vi.mock("~/rpc/atom-registry", async () => {
+vi.mock("~/atom-registry", async () => {
   const { AtomRegistry } = await import("effect/reactivity");
   return {
     appAtomRegistry: AtomRegistry.make({

@@ -8,7 +8,7 @@ import {
   failEnvironmentInternal,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import { traceLocalHandlerWork } from "../cloud/relay/request-trace.ts";
 import * as ThreadBrowser from "./thread-browser.ts";
 
 export const layer = HttpApiBuilder.group(

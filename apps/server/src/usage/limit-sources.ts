@@ -12,8 +12,8 @@ import {
   type ServerSettings,
 } from "@t3tools/contracts/settings";
 import { settingsSecretLiteral } from "@t3tools/contracts/settings/secret-value";
-import type { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background/activity-settings";
+import type { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
+import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background-activity";
 import { hubRoutes, windowLimitsModel } from "@t3tools/shared/usage/limits";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -35,7 +35,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as BackgroundPolicy from "../background/policy.ts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import * as SecretResolverLayer from "../secrets/resolver.ts";
-import { resolveSettingsSecrets } from "../secrets/settings/secret-value.ts";
+import { resolveSettingsSecrets } from "../secrets/value.ts";
 import * as Settings from "../settings/index.ts";
 import { makeCliproxyApi } from "./cliproxy-api.ts";
 

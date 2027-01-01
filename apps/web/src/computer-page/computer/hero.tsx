@@ -1,5 +1,5 @@
 import type { HostPressure } from "@t3tools/contracts/resource-telemetry";
-import { percentOf } from "@t3tools/client/host-storage";
+import { percentOf } from "@t3tools/client/host/storage";
 import { plural, part, useGT } from "gt-react";
 import type { ReactNode } from "react";
 
@@ -9,7 +9,7 @@ import {
   COMPUTER_STATUS_DOT_CLASS,
   type ComputerStatus,
   type SidebarComputer,
-} from "../../sidebar-computers/sidebar/use-computers";
+} from "../../sidebar/computers/use-computers";
 import { textDirection } from "../../text/direction";
 import {
   computerCondition,

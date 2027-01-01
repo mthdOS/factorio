@@ -5,9 +5,9 @@ import {
 import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";
-import * as BitbucketDataCenterApi from "./bitbucket-data/center/api.ts";
-import * as BitbucketDataCenterPullRequestProvider from "./bitbucket-data/center/pull/request-provider.ts";
-import * as BitbucketDataCenterSourceControlProvider from "./bitbucket-data/center/source/control-provider.ts";
+import * as BitbucketDataCenterApi from "./api.ts";
+import * as BitbucketDataCenterPullRequestProvider from "./pull-request.ts";
+import * as BitbucketDataCenterSourceControlProvider from "./provider.ts";
 
 const makeInstance = Effect.all({
   sourceControl: BitbucketDataCenterSourceControlProvider.make,

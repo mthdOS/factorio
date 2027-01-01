@@ -16,15 +16,15 @@ import {
 const APPEARANCES = ["light", "dark"] as const;
 const GENERATED_CSS_PATH = NodePath.resolve(
   import.meta.dirname,
-  "../../generated-uniwind-themes.css",
+  "../../uniwind/themes.generated.css",
 );
 const GENERATED_NAMES_PATH = NodePath.resolve(
   import.meta.dirname,
-  "../../generated-uniwind-theme-names.json",
+  "../../uniwind/names.generated.json",
 );
 const GENERATED_DEFAULT_VARIABLES_PATH = NodePath.resolve(
   import.meta.dirname,
-  "../../generated-uniwind-default-theme-variables.json",
+  "../../uniwind/variables.generated.json",
 );
 const GENERATED_CLERK_THEME_PATH = NodePath.resolve(import.meta.dirname, "../../clerk-theme.json");
 

@@ -3,9 +3,9 @@ import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@t3tools/client/state/provider-instance-display";
-import { resolveSubagentMetadata } from "@t3tools/client/state/subagent-display";
-import { formatSubagentEffort } from "@t3tools/client/state/thread-execution";
+} from "@t3tools/client/state/instance-display";
+import { resolveSubagentMetadata } from "@t3tools/client/state/subagent/display";
+import { formatSubagentEffort } from "@t3tools/client/state/thread/execution";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
 import type {

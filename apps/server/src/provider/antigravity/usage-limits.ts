@@ -20,7 +20,7 @@ import type * as Scope from "effect/Scope";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collect/stream-text";
+import { collectUint8StreamText } from "@t3tools/provider-core/server/stream-text";
 import {
   clampPercent,
   makeUnavailableUsageLimits,

@@ -6,7 +6,7 @@ import { SymbolView } from "../ui/app/symbol";
 import { wholeUploadPercent } from "@t3tools/client/upload-progress";
 import { imageMimeType } from "@t3tools/shared/image";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { ThreadInlineFilePreview } from "../../features/threads/inline/file-preview";
+import { ThreadInlineFilePreview } from "../../features/threads/inline-preview";
 import { videoMimeType } from "@t3tools/shared/video";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -17,17 +17,17 @@ import { Image, Pressable, ScrollView, View } from "react-native";
 import { AppText as Text } from "../ui/app/text";
 import { AppActivityIndicator } from "../ui/app/activity-indicator";
 import { MaterializedPreviewKey, materializedPreviewAtom } from "../../lib/composer/image/preview";
-import { PierreEntryIcon } from "../pierre/entry-icon";
+import { PierreEntryIcon } from "../entry-icon";
 import {
   isFileBackedComposerAttachment,
   type DraftComposerAttachment,
   type DraftComposerFileAttachment,
   type DraftComposerImageAttachment,
-} from "../../lib/composer/images";
+} from "../../lib/composer/image/index";
 import { resolveOwnedComposerAttachmentFileUri } from "../../lib/composer/attachment/files";
-import { rememberDraftImage } from "../../lib/sent/image-handoff";
+import { rememberDraftImage } from "../../lib/image-handoff";
 import { VideoAttachmentTile } from "../video/attachment-tile";
-import { type MediaActionsSource } from "../../lib/media-actions/source";
+import { type MediaActionsSource } from "../../lib/media/actions/source";
 import { PresentationSource } from "../ui/native/presentation";
 import type { FilePreviewSource } from "../ui/file-preview/modal";
 import { isPdfFile } from "../../lib/file-preview/index";
@@ -35,7 +35,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   retryComposerAttachmentUpload,
   useComposerAttachmentUploadState,
-} from "../../state/composer/attachment-uploads";
+} from "../../state/composer/attachment/uploads";
 
 export interface ComposerAttachmentStripProps {
   readonly environmentId?: EnvironmentId;

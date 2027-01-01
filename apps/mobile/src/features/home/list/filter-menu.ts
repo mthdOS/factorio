@@ -6,7 +6,7 @@ import * as Order from "effect/Order";
 
 import { mSource, msg } from "gt-react-native";
 
-import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../../components/environment/machine-symbol";
+import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../../components/machine-symbol";
 import type { AppBarMenuItem } from "../../../components/ui/app/bar/index.types";
 import type { MessageResolver } from "../../../i18n/messages";
 import type { WorkspaceEnvironment } from "../../../state/workspace/model";

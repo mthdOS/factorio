@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { vi } from "vite-plus/test";
 
-import type { LinuxColorScheme } from "./linux/color-scheme.ts";
+import type { LinuxColorScheme } from "./color-scheme.ts";
 
 const { nativeTheme } = vi.hoisted(() => ({
   nativeTheme: { themeSource: "system" as "system" | "light" | "dark" },

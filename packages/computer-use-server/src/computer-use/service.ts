@@ -16,8 +16,8 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { ServerConfig } from "../../../../apps/server/src/config.ts";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collect/stream-text";
-import { readSettingsSections } from "../settings/computer-use/settings-file.ts";
+import { collectUint8StreamText } from "@t3tools/provider-core/server/stream-text";
+import { readSettingsSections } from "../settings-file.ts";
 import { evaluateComputerUsePolicy, type ComputerUseInteractionMode } from "./policy.ts";
 import { normalizeComputerUseBackendArgs } from "./backend-args.ts";
 import {
@@ -25,10 +25,10 @@ import {
   COMPUTER_USE_TOOL_PREFIX,
   getComputerUseToolDefinition,
 } from "./tool-definitions.ts";
-import { McpComputerUseClient, type McpToolCallResult, type McpToolContent } from "./mcp/client.ts";
+import { McpComputerUseClient, type McpToolCallResult, type McpToolContent } from "./mcp-client.ts";
 import { stopComputerUseAppAgent } from "./app-agent.ts";
-import { resolveManagedComputerUseBinaryPath } from "./managed/sidecar.ts";
-import { isMacScreenLocked, SCREEN_LOCKED_MESSAGE } from "./mac/screen-lock.ts";
+import { resolveManagedComputerUseBinaryPath } from "./managed-sidecar.ts";
+import { isMacScreenLocked, SCREEN_LOCKED_MESSAGE } from "./screen-lock.ts";
 
 const decodeSettings = Schema.decodeUnknownSync(ComputerUseSettingsSchema);
 const DOCTOR_TIMEOUT = "20 seconds" as const;

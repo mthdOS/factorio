@@ -57,8 +57,8 @@ import {
   wakeOf,
   type Woke,
   type WorkflowDefinition,
-} from "./workflow.ts";
-import { issueReference, noteFor, stepReferences, subjectSet } from "./run-references.ts";
+} from "./run/context.ts";
+import { issueReference, noteFor, stepReferences, subjectSet } from "./run/references.ts";
 import {
   forStep,
   KeyValues,
@@ -66,7 +66,7 @@ import {
   EngineLink,
   layerEngineLink,
 } from "./step-services.ts";
-import { WorkflowAgents } from "./agents.ts";
+import { WorkflowAgents } from "./agent/service.ts";
 import { answerProblem, settleTurn, TurnEnd, TurnWatch } from "./agent/index.ts";
 import {
   answersPullRequestQuery,
@@ -90,7 +90,7 @@ import {
   WorkflowNotRegisteredError,
   WorkflowRunNotFoundError,
   Workflows,
-} from "./workflows.ts";
+} from "./service.ts";
 import * as WorkflowStore from "./store.ts";
 import { routineSpan, withoutRoutineSpans } from "@t3tools/shared/observability";
 

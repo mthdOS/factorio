@@ -7,11 +7,11 @@ import {
   getDesktopUpdateDownloadedVersion,
   getDesktopUpdateReleaseHistoryUrl,
   getDesktopUpdateReleaseUrl,
-} from "../../desktop-update.logic";
+} from "../../desktop/update.logic";
 import type { MessageResolver } from "../../../i18n/messages";
 import { cn } from "../../../lib/utils";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
-import { openDesktopUpdateReleaseNotes } from "../../desktop-update.toast";
+import { openDesktopUpdateReleaseNotes } from "../../desktop/update.toast";
 
 type DesktopUpdateShell = Pick<DesktopBridge, "openExternal">;
 

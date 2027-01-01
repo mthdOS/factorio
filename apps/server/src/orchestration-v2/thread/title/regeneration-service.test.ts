@@ -19,7 +19,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../persistence/sqlite/index.ts";
 import * as ProjectStore from "../../project/store.ts";
 import * as TextGeneration from "../../../text-generation/index.ts";
 import * as EffectOutbox from "../../effect/outbox.ts";
@@ -36,8 +36,8 @@ import {
   providerThreadUpdatedEvent,
   runEvent,
 } from "../../../../testkit/persistence/fixtures.ts";
-import { placeholderThreadTitle } from "../../placeholder/thread-title.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import { placeholderThreadTitle } from "../../placeholder-title.ts";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CodexProviderCapabilities } from "../../adapters/codex/support.ts";
 
 const projectId = ProjectId.make("project:title-regeneration");

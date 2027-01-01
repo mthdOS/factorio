@@ -1,7 +1,7 @@
 import {
   acknowledgedThreadMessagesAtom,
   pruneCaughtUpAcknowledgedThreadMessages,
-} from "../../acknowledged/thread-messages";
+} from "../acknowledged-messages";
 import * as Effect from "effect/Effect";
 import {
   CommandId,
@@ -72,7 +72,7 @@ vi.mock("expo-file-system", () => ({
   Paths: { document: "/documents" },
 }));
 
-vi.mock("../../../lib/composer/images", () => ({
+vi.mock("../../../lib/composer/image/index", () => ({
   removePersistedComposerAttachmentFile: harness.removePersistedFile,
 }));
 
@@ -83,9 +83,9 @@ vi.mock("../../../lib/uuid", () => ({
 vi.mock("../../../lib/attachment/upload", () => ({
   prepareTurnAttachments: harness.prepareTurnAttachments,
 }));
-vi.mock("../../composer/attachment-uploads", () => ({ uploadComposerAttachmentShared: vi.fn() }));
+vi.mock("../../composer/attachment/uploads", () => ({ uploadComposerAttachmentShared: vi.fn() }));
 
-vi.mock("../../projects", () => ({ environmentProjects: {} }));
+vi.mock("../../project/index", () => ({ environmentProjects: {} }));
 
 vi.mock("../../workspace/index", () => ({ workspaceConnections: {} }));
 
@@ -105,7 +105,7 @@ vi.mock("../../orchestration", async () => {
   };
 });
 
-vi.mock("../../threads", async () => {
+vi.mock("../index", async () => {
   const { Atom } = await import("effect/reactivity");
   const Option = await import("effect/Option");
   harness.threadState = Atom.make({
@@ -136,7 +136,7 @@ vi.mock("../use-outbox", async () => {
 
 vi.mock("./index", async () => {
   const { createThreadOutboxManager } = await import("./manager");
-  const { appAtomRegistry } = await import("../../atom-registry");
+  const { appAtomRegistry } = await import("../../atom/registry");
   harness.manager = createThreadOutboxManager({
     registry: appAtomRegistry,
     storage: {
@@ -158,12 +158,12 @@ vi.mock("./index", async () => {
 
 import * as Option from "effect/Option";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { appAtomRegistry } from "../../atom-registry";
+import { appAtomRegistry } from "../../atom/registry";
 import { pendingThreadCreationOutcomesAtom } from "../../pending/thread-creation";
-import { threadComposerErrorsAtom } from "../composer-error";
+import { threadComposerErrorsAtom } from "../composer/error";
 import type { QueuedThreadMessage } from "./model";
 import * as composerDrafts from "../../composer/use-drafts";
-import { recoverFailedThreadDraft } from "../../recover-failed/thread-draft";
+import { recoverFailedThreadDraft } from "../recover-draft";
 import { editingQueuedMessageIdsAtom } from "../use-outbox";
 import {
   completeQueuedMessageDelivery,

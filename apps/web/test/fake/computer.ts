@@ -24,7 +24,7 @@ import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 
 import { environmentCatalog } from "~/connection/catalog";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { answerRpc } from "./environment";
 
 const MB = 1024 ** 2;

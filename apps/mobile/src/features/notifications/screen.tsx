@@ -17,7 +17,7 @@ import { ScreenScrollView as ScrollView } from "../../components/ui/screen/scrol
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { MORE_PAGE_COLUMN } from "../layout/workspace/more/tab";
-import { useWorkspaceTabs } from "../layout/workspace/tabs/context";
+import { useWorkspaceTabs } from "../layout/workspace/tab/context";
 import { openSettings } from "../settings/navigation/index";
 import type { ProviderUpdate } from "./model";
 import { useNotifications } from "./use-notifications";

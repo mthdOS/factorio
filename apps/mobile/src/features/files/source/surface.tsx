@@ -19,26 +19,23 @@ import { WebView } from "react-native-webview";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { LoadingStrip } from "../../../components/ui/loading-strip";
-import { useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../../components/ui/bar-inset";
 import { useNativeColumnLayoutMetrics } from "../../../native/layout/metrics";
-import {
-  type NativeReviewDiffViewProps,
-  resolveNativeReviewDiffView,
-} from "../../diffs/native-review/diff/surface";
-import { createNativeReviewDiffTheme } from "../../review/native-review/diff-adapter";
+import { type NativeReviewDiffViewProps, resolveNativeReviewDiffView } from "../../diffs/surface";
+import { createNativeReviewDiffTheme } from "../../review/native-review/adapter";
 import { renderVisibleWhitespace } from "../../review/diff/rendering";
-import type { HighlightedToken } from "../../../lib/highlights";
+import type { HighlightedToken } from "../../../lib/highlight/grammars";
 import { cn } from "../../../lib/cn";
 import type { ResolvedMobileCodeSurface } from "../../../lib/appearance-preferences";
-import { useAppearanceCodeSurface } from "../../settings/appearance/appearance-code/use-surface";
+import { useAppearanceCodeSurface } from "../../settings/appearance/code-surface";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { codePageTheme } from "../../layout/workspace/flat/screen-chrome";
 import {
   buildNativeSourceTokens,
   NATIVE_SOURCE_CONTENT_WIDTH,
   nativeSourceRowId,
-} from "../native-source/file-adapter";
+} from "./native-adapter";
 import { SourceText } from "@t3tools/mobile-source-text";
 
 import {

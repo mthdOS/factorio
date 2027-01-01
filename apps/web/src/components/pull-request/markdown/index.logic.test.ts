@@ -1,7 +1,7 @@
 import type { Element, Root } from "hast";
 import { describe, expect, it } from "vite-plus/test";
 
-import { wordsHast } from "~/markdown/words-hast";
+import { wordsHast } from "~/markdown/words/hast";
 import {
   pullRequestCommentPreview,
   pullRequestFootnoteExtensions,

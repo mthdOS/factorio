@@ -10,7 +10,7 @@ import { type M, mSource, msg, part, plural } from "gt-i18n";
 
 import { thrownErrorMessage } from "../../errors/translatable.ts";
 import { getProviderRestartNotice, isProviderUpdateActive } from "./index.ts";
-import type { ProvidersEnvironment } from "../../providers-matrix.ts";
+import type { ProvidersEnvironment } from "../matrix.ts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,

@@ -18,7 +18,7 @@ export const COMPUTER_USE_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/browser-use",
       order: 10,
       icon: Globe2Icon,
-      load: () => import("./settings/browser-use/settings-page.tsx"),
+      load: () => import("./settings/browser-use.tsx"),
     },
     {
       id: "computer-use",
@@ -26,7 +26,7 @@ export const COMPUTER_USE_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/computer-use",
       order: 20,
       icon: MonitorCogIcon,
-      load: () => import("./settings/computer-use/settings-page.tsx"),
+      load: () => import("./settings/computer-use/page.tsx"),
     },
   ],
 });

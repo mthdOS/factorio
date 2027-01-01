@@ -1,7 +1,7 @@
 import { T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { toastManager } from "~/components/ui/toast/index";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
@@ -28,8 +28,8 @@ import {
 } from "lucide-react";
 import * as Schema from "effect/Schema";
 import { memo, type MouseEvent, useContext, useEffect, useRef, useState } from "react";
-import { useCodeViewFileReveal } from "../../diffs/code-view/file/use-reveal";
-import { useCodeViewScrollRestore } from "../../diffs/code-view/scroll/use-restore";
+import { useCodeViewFileReveal } from "../code-view/file-reveal";
+import { useCodeViewScrollRestore } from "../code-view/scroll-restore";
 import { useFilesystemReadAccess } from "~/state/filesystem";
 import { useOpenInPreferredEditor } from "../../../editor/preferences";
 import { useFileContextMenuHandler } from "../../../file/context-menu";
@@ -39,7 +39,7 @@ import {
   openDiffFilePrimaryAction,
   resolveDiffPathForWorkspace,
 } from "../../../diff/file-actions";
-import { toolCallDiff } from "../../../lib/tool/call-diff";
+import { toolCallDiff } from "../../../lib/diff/tool-call";
 import { useCheckpointDiff, useTurnItemDetail } from "~/state/queries";
 import {
   branchChangesStatusRevision,
@@ -57,15 +57,15 @@ import {
   useDiffPanelSessionStore,
   useDiffPanelStore,
 } from "../../../diff/panel-store";
-import { useLocalStorage } from "../../../hooks/local/use-storage";
-import { isTestChangedFile } from "@t3tools/shared/changed/file-kind";
+import { useLocalStorage } from "../../../hooks/local-storage";
+import { isTestChangedFile } from "@t3tools/shared/file/kind";
 import { workspaceRelativeFilePath } from "@t3tools/shared/path";
 import { isWorkspaceImagePreviewPath } from "@t3tools/shared/media-preview";
 import { ChatMarkdownAssetImage } from "../../chat/markdown/media";
 import { workspaceAssetResource } from "../../files/preview/mode";
-import { useHideTestFiles } from "../../diffs/hide-test/use-files";
-import { useRenderedAppearance } from "../../../hooks/use-theme";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useHideTestFiles } from "../hide-tests";
+import { useRenderedAppearance } from "../../../hooks/theme";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import {
   buildFileDiffEntries,
   getDiffLineStat,
@@ -74,13 +74,13 @@ import {
   useDiffThemeName,
   resolveFileDiffPath,
 } from "../../../lib/diff/rendering";
-import { PREFERRED_HIGHLIGHTER } from "../../../lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "../../../lib/syntax/highlighting";
 import {
   areAllDiffFilesCollapsed,
   toggleAllDiffFiles,
   withNewFilesFolded,
 } from "../../../lib/diff/collapse";
-import { LIVE_REFRESH_MIN_INTERVAL_MS, useLiveRefresh } from "../../../hooks/live/use-refresh";
+import { LIVE_REFRESH_MIN_INTERVAL_MS, useLiveRefresh } from "../../../hooks/live/refresh";
 import {
   useProject,
   useThreadCheckpointSummaries,
@@ -88,21 +88,18 @@ import {
   useQuietThreadVisibleTurnItems,
   useQuietThreadProjection,
 } from "../../../state/entities";
-import { useClientSettings, updateClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings, updateClientSettings } from "../../../hooks/settings";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { formatShortTimestamp } from "../../../timestamp-format";
-import { DiffFilePathCopyButton } from "../file-path/copy-button";
+import { DiffFilePathCopyButton } from "../path-copy";
 import { DiffPanelLoadingState, DiffPanelShell, type DiffPanelMode } from "./shell";
-import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../worker/pool-provider";
-import { DiffStatLabel } from "../../chat/diff/stat-label";
-import {
-  AnnotatableCodeView,
-  type AnnotatableCodeViewHandle,
-} from "../../diffs/annotatable/code-view";
-import { DiffFileTree } from "../../diffs/file/tree";
+import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../worker-pool";
+import { DiffStatLabel } from "../../chat/diff-stats";
+import { AnnotatableCodeView, type AnnotatableCodeViewHandle } from "../code-view/annotatable";
+import { DiffFileTree } from "../file/tree";
 import { FileExplorerPane } from "../../files/explorer-pane";
-import { diffFileTreeEntries } from "../../diffs/file/tree.logic";
-import { getDiffHeaderClickAction } from "../../diffs/header-click";
+import { diffFileTreeEntries } from "../file/tree.logic";
+import { getDiffHeaderClickAction } from "../header-click";
 import { Button, InlineButton } from "../../ui/button";
 import { ToggleGroup, Toggle } from "../../ui/toggle/group";
 import { Switch } from "../../ui/switch";
@@ -134,14 +131,14 @@ import { serverEnvironment } from "../../../state/server/index";
 import { reviewEnvironment } from "../../../state/review";
 import { filesystemEnvironment } from "../../../state/filesystem";
 import { vcsEnvironment } from "../../../state/vcs";
-import { buildBaseRefChoices, filterBaseRefChoices } from "../../../lib/base/ref-choices";
+import { buildBaseRefChoices, filterBaseRefChoices } from "../../../lib/base-refs";
 import { createGitDiffFileContentsLoader } from "../../../lib/diff/file-contents";
 
 import { observeIntersection } from "~/lib/observe/intersection";
-import { useReviewFilePatches } from "../../diffs/review-file/use-patches";
-import { DiffFileLoadingBoundary } from "../../diffs/file/loading-boundary";
-import { DiffFileStatus } from "../../diffs/file/status";
-import { projectCommitUrl } from "@t3tools/client/change-request-links";
+import { useReviewFilePatches } from "../file/use-patches";
+import { DiffFileLoadingBoundary } from "../file/loading-boundary";
+import { DiffFileStatus } from "../file/status";
+import { projectCommitUrl } from "@t3tools/client/request-links";
 import {
   isRelativePathInsideFolder,
   repositorySectionForPath,
@@ -149,7 +146,7 @@ import {
   threadGitRepositories,
   turnDiffSections,
   type TurnDiffSection,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 import { useOpenLink } from "../../../browser/open/use-link";
 
 type DiffThemeType = "light" | "dark";

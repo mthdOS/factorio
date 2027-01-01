@@ -1,10 +1,10 @@
 import { PermissionChecklist, PermissionContinueButton } from "../../permissions/checklist";
-import { usePermissionStatus } from "../../permissions/permission/use-status";
+import { usePermissionStatus } from "../../permissions/use-status";
 import type { DesktopSnapShotSetupAction, DesktopSnapShotState } from "@t3tools/contracts/ipc";
 import { isModifierPairShortcut } from "@t3tools/contracts/settings";
 import { useState, type ReactNode } from "react";
 import { MacAccessibilityIcon, MacScreenRecordingIcon } from "../../icons";
-import { CaptureShortcutConfig } from "../capture/shortcut-config";
+import { CaptureShortcutConfig } from "../capture-shortcut";
 import { Button } from "../../ui/button";
 import { Dialog, DialogDescription } from "../../ui/dialog/index";
 import { WizardSteps, WizardPopup, WizardHeader, WizardPanel, WizardFooter } from "../../ui/wizard";

@@ -5,7 +5,7 @@ import { ChevronRightIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part, Var } from "gt-react";
 import { Fragment, type ReactNode, type RefObject, useRef } from "react";
 
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import {
   AlertDialog,
   AlertDialogClose,

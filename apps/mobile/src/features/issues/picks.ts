@@ -1,4 +1,4 @@
-import { noIssuePicks } from "@t3tools/client/issue-selection";
+import { noIssuePicks } from "@t3tools/client/issue/selection";
 import type { IssueAssigneeCandidate, IssueLabelCandidate } from "@t3tools/contracts/issue";
 import * as Atom from "effect/reactivity/Atom";
 

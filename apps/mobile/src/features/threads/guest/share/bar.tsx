@@ -19,7 +19,7 @@ import { AppText as Text } from "../../../../components/ui/app/text";
 import { SymbolView } from "../../../../components/ui/app/symbol";
 import * as Dialog from "../../../../components/ui/dialog";
 import { useEnvironmentScope } from "../../../../state/session";
-import { environmentThreadDetails, threadEnvironment } from "../../../../state/threads";
+import { environmentThreadDetails, threadEnvironment } from "../../../../state/thread/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { GUEST_PENDING_BUBBLE_CLASS_NAME, GuestMessageName } from "../message-style";
 

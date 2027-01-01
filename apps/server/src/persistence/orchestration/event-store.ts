@@ -34,14 +34,14 @@ import * as Schema from "effect/Schema";
 import * as SchemaAST from "effect/SchemaAST";
 import * as Stream from "effect/Stream";
 
-import { replayAndBufferProjectedLiveEvents } from "../../orchestration-v2/live/stream-budget.ts";
+import { replayAndBufferProjectedLiveEvents } from "../../orchestration-v2/stream-budget.ts";
 import { makeShellChangeLog, type ShellChanges } from "../../orchestration-v2/shell/change-log.ts";
 
 import {
   toPersistenceDecodeError,
   toPersistenceSqlError,
   type OrchestrationEventStoreError,
-} from "../errors.ts";
+} from "../error/index.ts";
 
 /** Projection metadata rows: events at or below the pruned-through sequence may be gone. */
 export const EVENT_LOG_PRUNED_THROUGH = "event-log-pruned-through";

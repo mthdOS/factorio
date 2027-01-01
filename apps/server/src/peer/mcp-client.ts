@@ -17,7 +17,7 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import * as ServerEnvironment from "../environment/index.ts";
 import * as McpInvocationContext from "../mcp/invocation-context.ts";
-import * as PeerLinks from "./links.ts";
+import * as PeerLinks from "./link/index.ts";
 
 /** The only MCP protocol version a T3 Code `/mcp` registers. */
 const PROTOCOL_VERSION = "2025-06-18";

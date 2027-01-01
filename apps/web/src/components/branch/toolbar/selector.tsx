@@ -35,24 +35,27 @@ import {
   type ComposerThreadTarget,
   type DraftId,
 } from "../../../composer/draft-store";
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 import { useIssuesShown } from "../../../issues-setting/issues-shown";
 import { readLocalApi } from "../../../local/api";
-import { useOpenPrLink } from "../../../lib/open/pull/request-link";
+import { useOpenPrLink } from "../../../lib/open/pr-link";
 import { usePaginatedBranches } from "../../../state/queries";
-import { useProjectClone } from "../../../state/project-clones";
+import { useProjectClone } from "../../../state/project/clones";
 import { readThreadShell, useProject, useQuietThreadShell } from "../../../state/entities";
 import { useEnvironmentQuery } from "../../../state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { threadEnvironment, useBranchPullRequestLinkedElsewhere } from "../../../state/threads";
+import {
+  threadEnvironment,
+  useBranchPullRequestLinkedElsewhere,
+} from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { vcsEnvironment } from "../../../state/vcs";
 import { cn } from "../../../lib/utils";
 import { THREAD_DETAILS_PANEL_ICON_CLASS } from "../../chat/thread/details/panel/styles";
-import { ThreadDetailsThreadPrRows } from "../../chat/thread/details/pr/rows";
+import { ThreadDetailsThreadPrRows } from "../../chat/thread/details/pr/list";
 import { ThreadDetailsThreadIssueRows } from "../../chat/thread/details/issue-rows";
-import { parsePullRequestReference } from "@t3tools/client/pull-request-link-input";
-import { getSourceControlPresentation } from "../../../source/control-presentation";
+import { parsePullRequestReference } from "@t3tools/client/pull-request/link-input";
+import { getSourceControlPresentation } from "../../../source-presentation";
 import { changeRequestTermKind } from "../../pull-request/change/request-term";
 import { useComposerMenuProps } from "../../chat/composer/event-scope";
 import {
@@ -81,10 +84,10 @@ import {
 } from "../../thread/status-indicators";
 
 import { ComboboxItem, ComboboxTrigger } from "../../ui/combobox";
-import { ComposerControl } from "../../chat/composer/control";
+import { ComposerControl } from "../../chat/composer/controls/base";
 import { MiddleTruncate } from "../../ui/middle-truncate";
 import { closeOpenPopups } from "../../ui/open-popups";
-import { PickerRowContent } from "../../ui/picker/row-content";
+import { PickerRowContent } from "../../ui/picker-row";
 import { BranchPicker, BranchPickerRefItem } from "../picker";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { describeError } from "@t3tools/client/errors";

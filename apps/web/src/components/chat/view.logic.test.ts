@@ -1,7 +1,7 @@
 import { deriveRevertTurnCountByUserMessageId } from "../../session-logic";
-import { findRevertCheckpoint } from "@t3tools/client/state/thread-checkpoints";
-import { rewindFileRestore } from "@t3tools/client/state/thread-repositories";
-import { rewindToMessage } from "./view-send";
+import { findRevertCheckpoint } from "@t3tools/client/state/thread/checkpoints";
+import { rewindFileRestore } from "@t3tools/client/state/thread/repositories";
+import { rewindToMessage } from "./send";
 import * as session from "../../state/session";
 import {
   environmentContextReference,
@@ -55,13 +55,13 @@ import { deriveProviderInstanceEntries } from "../../provider/instances";
 import {
   ensureInlineContextReferences,
   formatInlineContextReference,
-} from "@t3tools/client/composer-editor/inline-context-references";
+} from "@t3tools/client/composer/editor/context-references";
 import * as Option from "effect/Option";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
-import { appAtomRegistry } from "../../rpc/atom-registry";
-import { environmentThreadDetails } from "../../state/threads";
+import { appAtomRegistry } from "../../atom-registry";
+import { environmentThreadDetails } from "../../state/thread/index";
 
 import type { Thread } from "../../types";
 import { useComposerDraftStore } from "../../composer/draft-store";
@@ -78,7 +78,7 @@ import {
   hasServerAcknowledgedLocalDispatch,
   waitForRevertedMessage,
 } from "./view.logic";
-import { getLocalStorageItem } from "../../hooks/local/use-storage";
+import { getLocalStorageItem } from "../../hooks/local-storage";
 
 const environmentId = EnvironmentId.make("environment-local");
 const projectId = ProjectId.make("project-1");

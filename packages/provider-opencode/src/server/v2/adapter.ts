@@ -68,20 +68,20 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
-import * as OpenCode2Client from "./opencode2/client/index.ts";
-import * as OpenCode2Server from "./opencode2/server.ts";
-import * as OpenCodeRuntime from "../opencode/runtime.ts";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
+import * as OpenCode2Client from "./client/index.ts";
+import * as OpenCode2Server from "./server.ts";
+import * as OpenCodeRuntime from "../runtime.ts";
 import {
   isFreeZenModel,
   servedZenModel,
   ZEN_PROVIDER_ID,
   type ZenModel,
 } from "../automatic-models.ts";
-import { readableProviderErrorMessage } from "../provider/error-message.ts";
+import { readableProviderErrorMessage } from "../error-message.ts";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import { currentFreeAgentSetupBlock } from "@t3tools/provider-core/server/free/agent-setup";
+import { currentFreeAgentSetupBlock } from "@t3tools/provider-core/server/free-agent";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestration-instructions";
 import { splitsSurrogatePair } from "@t3tools/shared/assistant-citations";
@@ -93,7 +93,7 @@ import {
   sentMessageFromToolItem,
 } from "@t3tools/shared/tool/output";
 import { compareSemverVersions } from "@t3tools/shared/semver";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
 import { causeErrorTag } from "@t3tools/shared/observability";
 
@@ -106,7 +106,7 @@ import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
 } from "@t3tools/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   makeNativeProviderFailure,
   makeProviderCrashFailure,
@@ -120,7 +120,7 @@ import {
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
 } from "@t3tools/provider-core/server/subagent-projection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import {
   OPENCODE_PROVIDER,

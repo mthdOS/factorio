@@ -16,7 +16,7 @@ import {
   parseUpdateManifest,
   serializeUpdateManifest,
   type UpdateManifest,
-} from "../lib/update-manifest.ts";
+} from "../lib/update/manifest.ts";
 
 const UpdateManifestPlatform = Schema.Literals(["mac", "win"]);
 export type UpdateManifestPlatform = typeof UpdateManifestPlatform.Type;

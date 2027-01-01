@@ -22,7 +22,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import { encodeThreadSnapshotBody } from "./snapshot-body.ts";
 import { projectThreadProjectionForWire } from "../wire-projection.ts";

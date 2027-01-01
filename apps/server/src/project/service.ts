@@ -10,7 +10,7 @@ import {
   type ProjectSnapshot,
 } from "@t3tools/contracts/project";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as Clock from "effect/Clock";
 import { isWslSharePath, normalizeProjectPathForComparison } from "@t3tools/shared/path";
 import * as Context from "effect/Context";
@@ -28,7 +28,7 @@ import * as Semaphore from "effect/Semaphore";
 import { withCommandMetrics } from "../observability/metrics.ts";
 import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/thread-importer.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import {
   decodeProjectCommandRejection,
@@ -40,9 +40,9 @@ import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as ThreadCommandExecutor from "../orchestration-v2/thread/command-executor.ts";
 import { planThreadDeletion } from "../orchestration-v2/thread/deletion.ts";
 import * as ServerSettings from "../settings/index.ts";
-import { deletedProjectOverridePatch } from "../provider/project-settings/override-sweep.ts";
+import { deletedProjectOverridePatch } from "../provider/override-sweep.ts";
 import { makeIsManagedWorktreePath } from "../worktrees-directory.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ProjectEnrichmentService from "./enrichment-service.ts";
 import { makeIsWorktreeContainer } from "./worktree/container.ts";
 import { isWithinRoot } from "../workspace/known-workspaces.ts";

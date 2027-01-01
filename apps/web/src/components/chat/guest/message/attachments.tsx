@@ -1,13 +1,13 @@
 import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { cn } from "~/lib/utils";
 import { type ChatFileAttachment, isFileAttachment, isImageAttachment } from "../../../../types";
 import { AttachmentImage } from "../../../media/attachment-image";
-import { PierreEntryIcon } from "../../pierre/entry-icon";
+import { PierreEntryIcon } from "../../entry-icon";
 import { textDirection } from "../../../../text/direction";
 
 const IMAGE_FRAME =

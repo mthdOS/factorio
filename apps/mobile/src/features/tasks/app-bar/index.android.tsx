@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 import { AndroidHeaderIconButton } from "../../../components/ui/android/screen-header.android";
 import { CountBadge } from "../../../components/ui/count-badge";
-import { WorkspaceAppBar } from "../../../components/ui/workspace/app-bar.android";
+import { WorkspaceAppBar } from "../../../components/ui/app/bar/workspace.android";
 import { BOT_CHAT_PANEL_CAPSULE } from "../../bots/chat/panel/app-bar";
 import { useInBotChatPanel } from "../../bots/chat/panel/context";
 import { ChromeCapsule } from "../../bots/chat/chrome/capsule";

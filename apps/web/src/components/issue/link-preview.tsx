@@ -5,7 +5,7 @@ import { T, Var } from "gt-react";
 import { useRef, useState, type ComponentPropsWithoutRef, type ReactElement } from "react";
 
 import { RelativeTime } from "~/components/relative-time";
-import { issueEnvironment } from "~/state/issues";
+import { issueEnvironment } from "~/state/issue/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { textDirection } from "~/text/direction";
 

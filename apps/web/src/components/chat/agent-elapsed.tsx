@@ -6,7 +6,7 @@ import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestration/v2
 import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestration/timing";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
-import { tickTextContent } from "~/lib/tick/text-content";
+import { tickTextContent } from "~/lib/tick-text";
 
 function formatElapsedSeconds(totalSeconds: number, resolve: MessageResolver): string {
   const seconds = Math.max(0, Math.floor(totalSeconds));

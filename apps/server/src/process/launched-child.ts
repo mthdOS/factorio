@@ -11,7 +11,7 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as NonBlockingSpawner from "./non/blocking-spawner.ts";
+import * as NonBlockingSpawner from "./spawner.ts";
 
 export interface LaunchOptions {
   readonly cwd?: string | undefined;

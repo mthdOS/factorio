@@ -3,7 +3,7 @@ import { useCallback } from "react";
 import { BackHandler, Keyboard, Platform } from "react-native";
 import { returnToAndroidWorkspaceList } from "../../../../lib/android/workspace-navigation";
 import { useAdaptiveWorkspaceLayout } from "../../adaptive-workspace/context";
-import { useWorkspaceTabControls } from "../tabs/context";
+import { useWorkspaceTabControls } from "../tab/context";
 
 export function useWorkspaceBackNavigation() {
   const navigation = useNavigation();

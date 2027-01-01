@@ -28,9 +28,12 @@ import { isDesktopLocalConnectionTarget } from "~/connection/desktop-local";
 import { cn } from "~/lib/utils";
 import { relayEnvironmentDiscovery } from "~/state/relay";
 import { textDirection } from "~/text/direction";
-import { useRelayEnvironmentDiscovery, useRetainedRelayEnvironments } from "~/state/environments";
+import {
+  useRelayEnvironmentDiscovery,
+  useRetainedRelayEnvironments,
+} from "~/state/environment/index";
 import { useAtomCommand } from "~/state/atom/use-command";
-import { ConnectionStatusDot } from "../../connection/status-dot";
+import { ConnectionStatusDot } from "../../connection-dot";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { ITEM_ROW_CLASSNAME, ITEM_ROW_INNER_CLASSNAME } from "../../settings/item-rows";
 import { Checkbox } from "../../ui/checkbox";

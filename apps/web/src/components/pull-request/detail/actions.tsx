@@ -20,7 +20,7 @@ import { useId, useState, type ReactNode } from "react";
 import { AnimatedWidth } from "~/components/animated/width";
 
 import { cn } from "~/lib/utils";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { Badge } from "../../ui/badge";
@@ -45,7 +45,7 @@ import {
   usePendingReviewComments,
   usePullRequestReviewStore,
 } from "../review/store";
-import { useInlineActionConfirm } from "../inline-action/use-confirm";
+import { useInlineActionConfirm } from "../action/use-confirm";
 
 import type { ChangeRequestTermKind } from "../change/request-term";
 

@@ -6,7 +6,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { useState } from "react";
 
 import { connectPairingUrl, reachesEnvironment } from "../connection/onboarding";
-import { linkedEnvironmentPrefillAtom } from "../features/connection/linked/environment-prefill";
+import { linkedEnvironmentPrefillAtom } from "../features/connection/linked-environments/prefill";
 import { buildPairingUrl } from "../features/connection/pairing";
 import { environmentPresentations } from "./presentation";
 import { peerLinkEnvironment, useLinkedEnvironments } from "./peer/links";

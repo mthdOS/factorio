@@ -14,11 +14,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppActivityIndicator } from "../../../components/ui/app/activity-indicator";
 import * as Dialog from "../../../components/ui/dialog";
-import { useBarOverlap, useContentBottomInset } from "../../../components/ui/bar/use-inset";
+import { useBarOverlap, useContentBottomInset } from "../../../components/ui/bar-inset";
 import { UpIcon } from "../../../components/up-icons/index";
 import { useHardwareBack } from "../../../lib/back-handler";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 import { insertComposerDraftContext } from "../../../state/composer/use-drafts";
 import { BotChatPanelContext } from "../../bots/chat/panel/context";
 import { useArtifactActions } from "../actions";
@@ -46,7 +46,7 @@ import {
   ArtifactPillText,
 } from "../pill";
 import { useOpenArtifactLink } from "../open-artifact";
-import { useReturnToComposer } from "../return/to-composer";
+import { useReturnToComposer } from "../composer-return";
 import { artifactViewerState } from "./state";
 
 /** Between the viewer's controls, and from them to the edges of a bot chat's card or the screen's bottom. */

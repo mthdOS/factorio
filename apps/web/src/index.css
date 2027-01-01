@@ -1,7 +1,7 @@
 /* Clerk injects its component styles into the clerk layer (clerkAppearance.cssLayerName). */
 @layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
-@import "./theme.upcomputer.css";
+@import "./theme/upcomputer.css";
 /* Tailwind scans only apps/web by default; these feature packages render here too. */
 @source "../../../packages/tasks-web/src";
 @source "../../../packages/computer-use-web/src";
@@ -139,7 +139,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --control-radius: 0.5rem;
   --sidebar-content-inset: 0.5rem;
   --sidebar-control-gap: 0.5rem;
-  /* Every sidebar icon's size (Tailwind's size-4); see sidebarMetrics.ts. */
+  /* Every sidebar icon's size (Tailwind's size-4); see sidebar/metrics/index.ts. */
   --sidebar-icon-size: 1.125rem;
   --sidebar-icon-color: color-mix(
     in srgb,
@@ -152,7 +152,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   --floating-content-inset: 0.75rem;
   /* App layer order: the bottom terminal drawer (45, above the timeline minimap),
      docked sheets, then the floating preview player (47–49, see
-     previewMiniPlayerLayout.ts) and the main sidebar's sheet, then dialogs and popovers (50 and up), including the
+     preview/mini-player/layout.ts) and the main sidebar's sheet, then dialogs and popovers (50 and up), including the
      thread details card when it opens as a popover and the composer suggestion menu. */
   --z-sheet: 46;
   --z-sheet-raised: 49;
@@ -2992,7 +2992,7 @@ code {
 }
 
 /* A workspace area with no control of its own takes F6 focus itself; keep that visible.
-   workspaceFocus.ts marks those, since :focus-visible also matches a clicked area after a key press.
+   lib/workspace-focus.ts marks those, since :focus-visible also matches a clicked area after a key press.
    The conversation's timeline takes it instead, and its top fade mask would hide its own ring. */
 [data-workspace-area]:focus-visible {
   outline: none;

@@ -7,7 +7,7 @@ import {
   type ProjectReadFileResult,
   ProjectReadFileError,
 } from "@t3tools/contracts/project";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3/project-file";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -15,10 +15,10 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import type { MessageResolver } from "~/i18n/messages";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { useFilesystemReadAccess } from "~/state/filesystem";
-import { projectEnvironment } from "~/state/projects";
-import type { OptimisticProjectFile } from "@t3tools/client/state/projects";
+import { projectEnvironment } from "~/state/project/index";
+import type { OptimisticProjectFile } from "@t3tools/client/state/project";
 import { useProjectPathSearch } from "~/state/queries";
 import { revisionedQuery } from "@t3tools/client/state/revisioned-query";
 import { fileContentRevision } from "@t3tools/shared/file/content-revision";

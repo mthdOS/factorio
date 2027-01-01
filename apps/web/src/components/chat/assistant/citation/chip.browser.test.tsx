@@ -15,11 +15,11 @@ import { act, render } from "../../../../../test/render";
 import {
   ComposerPromptEditorTiptap,
   type ComposerPromptEditorHandle,
-} from "../../../composer/prompt/editor-tiptap";
+} from "../../../composer/prompt-editor";
 import { ComposerContextActionsContext } from "../../../composer/context/actions";
 import { chooseAudioDestination } from "../../../../speech/voice/consent";
 import { HiddenThreadContext } from "../../background/thread";
-import { GlobalVoiceInputIndicator } from "../../global-voice/input-indicator";
+import { GlobalVoiceInputIndicator } from "../../voice/global-indicator";
 
 const mocks = vi.hoisted(() => ({
   observeSource: vi.fn(),
@@ -45,7 +45,7 @@ vi.mock(import("../../../../state/session"), async (importOriginal) => ({
       ? Option.some(preparedConnection)
       : Option.none()) as never,
 }));
-vi.mock(import("../../../../state/environments"), async (importOriginal) => ({
+vi.mock(import("../../../../state/environment/index"), async (importOriginal) => ({
   ...(await importOriginal()),
   useEnvironment: ((environmentId: string | null) =>
     environmentId === environment.environmentId ? environment : null) as never,
@@ -69,7 +69,7 @@ vi.mock(import("../../../../state/presentation"), async (importOriginal) => {
     },
   };
 });
-vi.mock(import("../../../../speech/run/environment-speech"), () => ({
+vi.mock(import("../../../../speech/run-speech"), () => ({
   runEnvironmentSpeech: Effect.runPromise as never,
 }));
 vi.mock(import("@t3tools/client/voice-input"), async (importOriginal) => ({

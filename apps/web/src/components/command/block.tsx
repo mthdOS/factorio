@@ -1,7 +1,7 @@
 import { msg, useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 
-import { useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "~/hooks/clipboard";
 import { cn } from "~/lib/utils";
 
 import { Button } from "../ui/button";

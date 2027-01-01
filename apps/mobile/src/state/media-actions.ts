@@ -1,26 +1,26 @@
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Dialog from "../components/ui/dialog";
-import type { AttachPreviewFile, MediaActionsSource } from "../lib/media-actions/source";
+import type { AttachPreviewFile, MediaActionsSource } from "../lib/media/actions/source";
 import { useNavigation } from "@react-navigation/native";
 import { useMessages, msg, useGT } from "gt-react-native";
 
-import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media-actions";
+import { formatFilePathForClipboard, type MediaActionId } from "@t3tools/client/media/actions";
 import {
   AuthFilesystemReadScope,
   sessionGrantsScope,
   type SessionGrantInput,
 } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { normalizeNativeMarkdownUrl } from "../lib/markdown/links";
+import { normalizeNativeMarkdownUrl } from "../lib/markdown/link/index";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, ToastAndroid } from "react-native";
 
-import { useRefreshAssetUrl } from "./assets";
-import { appAtomRegistry } from "./atom-registry";
+import { useRefreshAssetUrl } from "./assets/index";
+import { appAtomRegistry } from "./atom/registry";
 import { useEnvironmentQuery } from "./query/index";
 import { environmentSession } from "./session";
 import {
@@ -28,9 +28,9 @@ import {
   downloadAttachmentForPreview,
   shareLocalAttachment,
 } from "../lib/attachment/download";
-import { copyTextWithHaptic } from "../lib/copy/text/with-haptic";
-import { loadLocalAttachmentPreview } from "../lib/local/attachment-preview";
-import { mediaLibraryKind, saveToMediaLibrary } from "../lib/save-to/media-library";
+import { copyTextWithHaptic } from "../lib/copy/text-haptic";
+import { loadLocalAttachmentPreview } from "../lib/attachment/local-preview";
+import { mediaLibraryKind, saveToMediaLibrary } from "../lib/media/library";
 
 type MediaMenuActionId = MediaActionId | "add-to-chat";
 

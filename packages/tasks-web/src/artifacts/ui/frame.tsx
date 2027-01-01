@@ -8,7 +8,7 @@ import {
 } from "@t3tools/tasks-client/artifacts/page-messages";
 import type { ArtifactKind, ArtifactStateInput } from "@t3tools/tasks-contracts/v1";
 
-import { useHtmlRenderTheme } from "../../../../../apps/web/src/hooks/html-render/use-theme.ts";
+import { useHtmlRenderTheme } from "../../../../../apps/web/src/hooks/html-render/theme.ts";
 import { FLOATING_ACTIONS_CLEARANCE_CLASS } from "../../ui/floating-actions.tsx";
 import { ArtifactMarkdown } from "./markdown.tsx";
 

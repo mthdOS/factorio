@@ -1,4 +1,4 @@
-import { isClientHostEnvironment } from "./client/host-environment";
+import { isClientHostEnvironment } from "./host-environment";
 import {
   PrimaryConnectionTarget,
   SshConnectionTarget,

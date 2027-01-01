@@ -12,9 +12,9 @@ import { T, useGT, Var } from "gt-react";
 import { Maximize2Icon } from "lucide-react";
 import { type ComponentProps, useEffect, useState } from "react";
 
-import { useAssetUrlRefresh } from "~/assets/urls";
-import { useLongLivedAssetUrl } from "~/assets/long-lived/asset-urls";
-import { useOpenAssetUrlState } from "~/assets/open/asset-url";
+import { useAssetUrlRefresh } from "~/assets/url/index";
+import { useLongLivedAssetUrl } from "~/assets/url/long-lived";
+import { useOpenAssetUrlState } from "~/assets/url/use-open";
 
 import { HtmlRenderDocument } from "../../files/browser/document-frame";
 import { Button } from "../../ui/button";

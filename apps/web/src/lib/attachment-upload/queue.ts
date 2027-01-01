@@ -7,18 +7,18 @@ import {
 } from "@t3tools/contracts/chat-attachment";
 import { parseScopedThreadKey } from "@t3tools/client/environment";
 import { translatableError, errorDisplayMessage } from "@t3tools/client/errors";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import {
   ATTACHMENT_UPLOADS_PER_ENVIRONMENT,
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@t3tools/client/state/attachment-uploads";
+} from "@t3tools/client/state/attachment/uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
@@ -33,13 +33,13 @@ import {
   type ComposerImageAttachment,
   type ComposerThreadTarget,
 } from "../../composer/draft-store";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { environmentCatalog } from "../../connection/catalog";
 import { assetEnvironment } from "../../state/assets";
 import { attachmentEnvironment } from "../../state/attachments";
 import { readEnvironmentScope, readPreparedConnection } from "../../state/session";
 import type { AttachmentUploadState, ReadyAttachmentUpload } from "./state";
-import { forgetVoiceRecording, readVoiceRecording } from "../voice/recording-store";
+import { forgetVoiceRecording, readVoiceRecording } from "../voice-recordings";
 
 const UPLOAD_STALL_TIMEOUT_MS = 5 * 60_000;
 

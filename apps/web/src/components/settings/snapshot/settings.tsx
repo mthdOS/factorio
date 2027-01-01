@@ -16,7 +16,7 @@ import * as Cause from "effect/Cause";
 import { useContext, useRef, useState } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";
 
-import { useClientSettings, updateClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings, updateClientSettings } from "../../../hooks/settings";
 import { getDesktopSnapShotBridge } from "../../../lib/desktop/snapshot";
 import {
   saveSnapShotSetupResume,
@@ -52,7 +52,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "../layout";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import { Button } from "../../ui/button";
 import {
   Menu,
@@ -65,7 +65,7 @@ import {
 import { SelectButton } from "../../ui/select";
 import { Switch } from "../../ui/switch";
 import { SnapShotSetupDialog } from "./setup-dialog";
-import { useSnapShotShortcutRecorder } from "../snapshot-shortcut/use-recorder";
+import { useSnapShotShortcutRecorder } from "./shortcut-recorder";
 import {
   captureSetupAccessReady,
   captureSetupInitialStep,

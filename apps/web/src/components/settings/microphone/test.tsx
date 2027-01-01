@@ -5,14 +5,14 @@ import { MicIcon, PauseIcon, PlayIcon, RotateCcwIcon, SquareIcon, XIcon } from "
 import { T, useGT, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { requestMicrophone } from "../../../speech/request-microphone";
 import workletUrl from "../../../speech/pcm/worklet.ts?worker&url";
 import { VoiceWaveform } from "../../chat/voice/input/pill";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
 import { SettingsRow } from "../layout";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 
 const LOOPBACK_SECONDS = 10;
 const formatTime = (seconds: number) =>

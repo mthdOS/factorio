@@ -36,17 +36,17 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
-import { resolveEventKeys } from "@t3tools/shared/keybindings";
+import { resolveEventKeys } from "@t3tools/shared/keybinding";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages, part, plural } from "gt-react";
 
 import { mcpFailuresByEnvironmentAtom } from "../../../state/presentation";
-import { useMediaQuery } from "../../../hooks/media/use-query";
+import { useMediaQuery } from "../../../hooks/media-query";
 import { cn } from "../../../lib/utils";
 import { Button } from "../../ui/button";
 import { Kbd } from "../../ui/kbd";
-import { PickerRowContent } from "../../ui/picker/row-content";
+import { PickerRowContent } from "../../ui/picker-row";
 import {
   SidebarContent,
   SidebarFooter,
@@ -57,7 +57,7 @@ import {
   SidebarInput,
 } from "../../ui/sidebar/index";
 import { scrollToSettingsTarget } from "../layout";
-import { useSettingsSectionPrefetch } from "../settings-section/use-prefetch";
+import { useSettingsSectionPrefetch } from "../section/use-prefetch";
 import {
   searchSettings,
   revealSettingsSearchTarget,
@@ -66,12 +66,12 @@ import {
   SETTINGS_SECTION_LABELS,
   type SettingsPath,
   type SettingsSearchItem,
-} from "../search";
+} from "../search/index";
 import {
   useAvailableSettingsSearchItems,
   useHasSecretProvidersEnvironment,
-} from "../available-settings/search/use-items";
-import { handleSettingsSectionKeyDown } from "../section-navigation";
+} from "../search/use-items";
+import { handleSettingsSectionKeyDown } from "../section/navigation";
 import { ProductSettingsNavItems } from "../../../product/slots";
 import { isSettingsPathShown } from "../../../product/flags";
 import { observeResize } from "../../../lib/observe/resize";
@@ -90,12 +90,12 @@ const SnapShotIcon = createLucideIcon("snap-shot", [
 ]);
 
 const T3ConnectSidebarSignIn = lazy(() =>
-  import("../../clerk/t3-connect/sidebar/sign-in").then((module) => ({
+  import("../../clerk/t3-connect/sidebar-auth").then((module) => ({
     default: module.T3ConnectSidebarSignIn,
   })),
 );
 const T3ConnectSidebarAvatar = lazy(() =>
-  import("../../clerk/t3-connect/sidebar/sign-in").then((module) => ({
+  import("../../clerk/t3-connect/sidebar-auth").then((module) => ({
     default: module.T3ConnectSidebarAvatar,
   })),
 );

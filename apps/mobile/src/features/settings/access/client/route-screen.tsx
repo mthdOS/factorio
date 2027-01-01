@@ -14,7 +14,7 @@ import {
   deviceRevocationCopy,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/matrix";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
@@ -24,16 +24,16 @@ import { AuthAccessWriteScope } from "@t3tools/contracts/auth";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 
-import { EnvironmentMachineSymbol } from "../../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../../components/machine-symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";
 import * as Dialog from "../../../../components/ui/dialog";
 import { ListActionRow } from "../../../../components/ui/list/action-row";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { authEnvironment } from "../../../../state/auth";
 import { readEnvironmentScope } from "../../../../state/session";
 import { MatrixListRow } from "../../components/environment/matrix";
 import { SettingsSection } from "../../components/section";
-import { runDeviceRevoke, useAccessClients } from "../clients";
+import { runDeviceRevoke, useAccessClients } from "./index";
 import { PairingLinkDetails } from "../pairing-link/details";
 import { PermissionTable } from "../permission-table";
 import { AccessPage } from "../route-screen";

@@ -13,7 +13,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { yieldToHostTimer } from "../host-yield.ts";
-import { makeJsonRowReader } from "../json/row-reader.ts";
+import { makeJsonRowReader } from "../row-reader.ts";
 import {
   ORCHESTRATION_THREAD_CACHE_SCHEMA_VERSION,
   StoredOrchestrationThreadSnapshot,

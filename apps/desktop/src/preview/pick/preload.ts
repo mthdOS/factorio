@@ -1,6 +1,6 @@
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-timers -- This isolated Electron preload does not run inside an Effect runtime.
 import { ipcRenderer } from "electron";
-import { matchesKeybindingShortcut, resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 import type {
   DesktopPreviewAnnotationTheme,
   DesktopPreviewAnnotationVoiceConfig,
@@ -26,7 +26,7 @@ import {
   strokeBounds,
   type StrokeGeometry,
 } from "../annotation/stroke.ts";
-import { previewAnnotationStyles } from "../AnnotationStyles.generated.ts";
+import { previewAnnotationStyles } from "../annotation/styles.generated.ts";
 import { pageWorld } from "../page-world/bridge.ts";
 import { pickElementAtPoint } from "./target.ts";
 import { withoutPreviewAssetToken } from "../asset-url.ts";

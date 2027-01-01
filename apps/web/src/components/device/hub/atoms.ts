@@ -16,7 +16,7 @@ import {
   subscribeDeviceEventLog,
   subscribeDeviceForeground,
 } from "./api";
-import { AndroidFoldError, readAndroidFold, type AndroidFoldState } from "../fold";
+import { AndroidFoldError, readAndroidFold, type AndroidFoldState } from "../fold/index";
 
 const isAndroidFoldError = Schema.is(AndroidFoldError);
 

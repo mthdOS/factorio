@@ -51,12 +51,12 @@ test(
   WEB,
   async ({ t3, app, browser }) => {
     const agent = await NodeFSP.readFile(
-      NodePath.join(APP_DIR, "apps/server/scripts/dev/replay-agent.ts"),
+      NodePath.join(APP_DIR, "apps/server/scripts/dev/replay/agent.ts"),
       "utf8",
     );
     const project = await t3.project("demo", {
       "replay.ts": agent,
-      "dev-replay/showcase_transcript.ndjson": fixture,
+      "showcase_transcript.ndjson": fixture,
     });
     const instanceId = ProviderInstanceId.make("devReplay");
     const original = await runPromise(

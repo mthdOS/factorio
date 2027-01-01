@@ -37,7 +37,7 @@ import * as Stream from "effect/Stream";
 import * as McpSchema from "effect/ai/McpSchema";
 import type * as Tool from "effect/ai/Tool";
 
-import * as McpToolkitSupport from "../../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../../testkit/toolkit-support.ts";
 import {
   gitManagerTestLayer,
   pullRequestServiceTestLayer,

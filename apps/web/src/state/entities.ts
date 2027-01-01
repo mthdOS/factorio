@@ -18,7 +18,7 @@ import {
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
   type ThreadSyncError,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import { arrayElementsEqual, parseThreadKey, threadKey } from "@t3tools/client/state/entities";
 import type { EnvironmentId, NodeId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -29,10 +29,10 @@ import type {
   OrchestrationV2RemoteTaskChild,
   OrchestrationV2ThreadShell,
 } from "@t3tools/contracts/orchestration/v2";
-import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread-checkpoints";
+import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread/checkpoints";
 import * as Atom from "effect/reactivity/Atom";
-import { appAtomRegistry } from "../rpc/atom-registry";
-import { environmentProjects } from "./projects";
+import { appAtomRegistry } from "../atom-registry";
+import { environmentProjects } from "./project/index";
 import { useEnvironmentQuery } from "./query";
 import { environmentPresentations } from "./presentation";
 import { environmentServerConfigsAtom, serverEnvironment } from "./server/index";
@@ -40,7 +40,7 @@ import {
   allEnvironmentProjectSnapshotsReadyAtom,
   allEnvironmentShellsBootstrappedAtom,
 } from "./shell";
-import { environmentThreadDetails, environmentThreadShells, threadFamilies } from "./threads";
+import { environmentThreadDetails, environmentThreadShells, threadFamilies } from "./thread/index";
 import { waitForAtomValue } from "./wait-for/atom-value";
 import {
   settledEnvironmentIdsAtom,
@@ -53,8 +53,8 @@ import { translatableError } from "@t3tools/client/errors";
 import {
   hasAnyThreadSubagents,
   hasSettledDelegatedChild,
-} from "@t3tools/client/state/thread-subagents";
-import { quietThreadShellList, threadFamilyRead } from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread/subagents";
+import { quietThreadShellList, threadFamilyRead } from "@t3tools/client/state/thread";
 
 const EMPTY_THREAD_REFS: ReadonlyArray<ScopedThreadRef> = Object.freeze([]);
 const EMPTY_VISIBLE_TURN_ITEMS: ReadonlyArray<OrchestrationV2ProjectedTurnItem> = Object.freeze([]);

@@ -15,7 +15,7 @@ import {
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { useAppearancePreferences } from "../features/settings/appearance/preferences-provider";
-import { projectFaviconUrlAtom } from "../state/assets";
+import { projectFaviconUrlAtom } from "../state/assets/index";
 import {
   countGlyphs,
   projectAutoMonogram,

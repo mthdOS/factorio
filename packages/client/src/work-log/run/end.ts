@@ -1,5 +1,5 @@
 import { RUN_STOPPED_BY_USER_REASON } from "@t3tools/contracts/orchestration/v2";
-import { parseTaskAgentRunEndInterruptReason } from "@t3tools/shared/task/agent/run-interrupt";
+import { parseTaskAgentRunEndInterruptReason } from "@t3tools/shared/task/run-interrupt";
 import { msg, type M } from "gt-i18n";
 
 import { runStopReasonLabel } from "../../contract-labels.ts";

@@ -46,7 +46,7 @@ import * as FcmDeliveryQueueSender from "../../src/agent-activity/fcm/delivery-q
 import * as WebPushDeliveryQueueSender from "../../src/agent-activity/web-push/delivery-queue/sender.ts";
 import * as IdentityProvider from "../../src/auth/identity-provider.ts";
 import * as RelayConfiguration from "../../src/config.ts";
-import * as CloudflareApiPause from "../../src/environments/cloudflare/api-pause.ts";
+import * as CloudflareApiPause from "../../src/environments/cloudflare-pause.ts";
 import * as EnvironmentCredentials from "../../src/environments/credentials.ts";
 import * as HostRequests from "../../src/environments/host-requests.ts";
 import * as ManagedEndpointProvider from "../../src/environments/managed/endpoint/provider.ts";
@@ -59,7 +59,7 @@ import * as CloudMintSigner from "../../src/auth/cloud-mint/signer.ts";
 import { refreshDeliveryProof } from "../../src/hooks/delivery-proof.ts";
 import * as MobileTelemetry from "../../src/mobile-telemetry/index.ts";
 import * as RelayRuntime from "../../src/runtime.ts";
-import * as PGliteRelayDb from "../p-glite/relay-db.ts";
+import * as PGliteRelayDb from "../pglite-db.ts";
 import * as Crypto from "./crypto.ts";
 
 const UNREACHABLE_HOOK_STATUSES = new Set([502, 503, 504, Upstream.TUNNEL_OFFLINE_STATUS]);

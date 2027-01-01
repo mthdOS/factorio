@@ -20,7 +20,7 @@ import type {
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
@@ -40,7 +40,7 @@ import {
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import { CloudManagedEndpointRuntime } from "../cloud/managed/endpoint-runtime.ts";
 import * as ServerConfig from "../config.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as CommandOutputHub from "../orchestration-v2/command/output-hub.ts";
 import * as EffectOutbox from "../orchestration-v2/effect/outbox.ts";
 import * as EffectWorker from "../orchestration-v2/effect/worker.ts";
@@ -48,7 +48,7 @@ import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-registry.ts";
-import * as ResourceCleanupService from "../orchestration-v2/resource/cleanup-service.ts";
+import * as ResourceCleanupService from "../orchestration-v2/resource-cleanup.ts";
 import { docxFixture, docxParagraph } from "../../testkit/docx-fixture.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
 import * as DocumentText from "../provider/document-text.ts";

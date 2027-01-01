@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { CursorAgentSdkRunnerError } from "./cursor/agent-sdk/index.ts";
+import { CursorAgentSdkRunnerError } from "./agent-sdk/index.ts";
 import { cursorRunFailure, cursorSdkErrorReason } from "./run-failure.ts";
-import { loadCursorSdk } from "./sdk/index.ts";
+import { loadCursorSdk } from "./sdk/loader.ts";
 
 const { CursorSdkError } = loadCursorSdk();
 

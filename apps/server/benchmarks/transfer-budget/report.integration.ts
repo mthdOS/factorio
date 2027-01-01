@@ -3,14 +3,14 @@ import type { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type {
   HttpTransferMeasurement,
   WebSocketTransferTotals,
-} from "../network/transfer-measurement.integration.ts";
+} from "../network-transfer.integration.ts";
 import {
   TRANSFER_HISTORY_MCP_RESULT_BYTES,
   TRANSFER_HISTORY_TOOLS_PER_TURN,
   TRANSFER_HISTORY_TURN_COUNT,
   TRANSFER_MEASURED_MCP_RESULT_BYTES,
   TRANSFER_MEASURED_TOOLS,
-} from "../fixtures/transferBudget.ts";
+} from "../fixtures/transfer-budget.ts";
 import {
   LONG_TURN_WORK_ROWS,
   SHELL_IDLE_SUBAGENTS,

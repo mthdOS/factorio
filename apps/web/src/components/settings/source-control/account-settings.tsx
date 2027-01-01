@@ -6,8 +6,8 @@ import { BookMarkedIcon, EyeIcon, EyeOffIcon, PlusIcon, UsersIcon, XIcon } from 
 import { type ReactNode, useState } from "react";
 import { T, useGT, Var } from "gt-react";
 
-import { useEnvironmentSettings } from "../../../hooks/use-settings";
-import { environmentProjects } from "../../../state/projects";
+import { useEnvironmentSettings } from "../../../hooks/settings";
+import { environmentProjects } from "../../../state/project/index";
 import { useEnvironmentQuery } from "../../../state/query";
 import { sourceControlEnvironment } from "../../../state/source-control/index";
 import { serverEnvironment } from "../../../state/server/index";
@@ -34,8 +34,8 @@ import {
   sourceControlClients,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@t3tools/client/source-control-clients";
-import { redactedPlaceholder } from "../redacted/sensitive-text";
+} from "@t3tools/client/source-clients";
+import { redactedPlaceholder } from "../redacted-text";
 
 /** Sentinel select value for "follow the CLI's active login"; logins never contain spaces. */
 const ACTIVE_ACCOUNT = "active cli account";

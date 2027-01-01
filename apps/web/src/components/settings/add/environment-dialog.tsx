@@ -9,7 +9,7 @@ import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/cli
 import * as Option from "effect/Option";
 
 import { cn } from "../../../lib/utils";
-import { InlineCodeText } from "../../inline/code-text";
+import { InlineCodeText } from "../../inline-code";
 import { formatDesktopSshTarget } from "../environment/row";
 import { Input } from "../../ui/input/index";
 import { CommandShortcut } from "../../ui/command";
@@ -41,8 +41,11 @@ import {
 } from "~/connection/onboarding";
 import { useEnvironmentQuery } from "~/state/query";
 import { desktopSshHostsStateAtom, filterDiscoveredSshHosts } from "~/state/desktop/ssh-hosts";
-import { type EnvironmentPresentation, useRelayEnvironmentDiscovery } from "~/state/environments";
-import type { AddEnvironmentPrefill } from "~/state/linked/thread-view";
+import {
+  type EnvironmentPresentation,
+  useRelayEnvironmentDiscovery,
+} from "~/state/environment/index";
+import type { AddEnvironmentPrefill } from "~/state/thread/linked-view";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
 import {

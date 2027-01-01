@@ -1,7 +1,7 @@
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { VoiceTranscriptionError } from "@t3tools/client/voice-input";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chat-attachment";
 import {
@@ -17,7 +17,7 @@ import {
   createComposerFileAttachment,
   createGeneratedComposerAttachment,
   removePersistedComposerAttachmentFile,
-} from "../../lib/composer/images";
+} from "../../lib/composer/image/index";
 import { startComposerDraftOperation } from "../../state/composer/draft-operations";
 import { appendComposerDraftAttachments } from "../../state/composer/use-drafts";
 import { decodeRecording } from "./voice/destination";

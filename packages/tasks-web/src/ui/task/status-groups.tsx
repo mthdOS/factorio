@@ -26,8 +26,8 @@ import {
   SIDEBAR_DIM_TEXT,
   SIDEBAR_SECTION_GAP,
   SIDEBAR_SECTION_HEADER_GAP,
-} from "../../../../../apps/web/src/sidebar-metrics/index.ts";
-import { SidebarSectionHeader } from "../../../../../apps/web/src/sidebar-projects/sidebar/section-header.tsx";
+} from "../../../../../apps/web/src/sidebar/metrics/index.ts";
+import { SidebarSectionHeader } from "../../../../../apps/web/src/sidebar/projects/section/header.tsx";
 import { movedGroupOrder, type TaskStatusGroup } from "@t3tools/tasks-client/task/status/groups";
 
 interface GroupDragState {

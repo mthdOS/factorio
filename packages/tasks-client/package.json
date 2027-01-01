@@ -11,13 +11,13 @@
       "types": "./src/state/recent.ts",
       "import": "./src/state/recent.ts"
     },
-    "./state/task/pages": {
-      "types": "./src/state/task/pages.ts",
-      "import": "./src/state/task/pages.ts"
+    "./state/task/page": {
+      "types": "./src/state/task/page/index.ts",
+      "import": "./src/state/task/page/index.ts"
     },
-    "./state/task/page-loader": {
-      "types": "./src/state/task/page-loader.ts",
-      "import": "./src/state/task/page-loader.ts"
+    "./state/task/page/loader": {
+      "types": "./src/state/task/page/loader.ts",
+      "import": "./src/state/task/page/loader.ts"
     },
     "./state/task/lanes": {
       "types": "./src/state/task/lanes.ts",
@@ -31,17 +31,17 @@
       "types": "./src/state/task/list/settings-store.ts",
       "import": "./src/state/task/list/settings-store.ts"
     },
-    "./state/tasks-state": {
-      "types": "./src/state/tasks-state.ts",
-      "import": "./src/state/tasks-state.ts"
+    "./state/task/state": {
+      "types": "./src/state/task/state.ts",
+      "import": "./src/state/task/state.ts"
     },
     "./state/task/status-counts": {
       "types": "./src/state/task/status-counts.ts",
       "import": "./src/state/task/status-counts.ts"
     },
-    "./state/thread/run-counts": {
-      "types": "./src/state/thread/run-counts.ts",
-      "import": "./src/state/thread/run-counts.ts"
+    "./state/run-counts": {
+      "types": "./src/state/run-counts.ts",
+      "import": "./src/state/run-counts.ts"
     },
     "./filter-choice": {
       "types": "./src/filter-choice.ts",
@@ -163,9 +163,9 @@
       "types": "./src/automations/cron-schedule.ts",
       "import": "./src/automations/cron-schedule.ts"
     },
-    "./tags/suggestions": {
-      "types": "./src/tags/suggestions.ts",
-      "import": "./src/tags/suggestions.ts"
+    "./tag-suggestions": {
+      "types": "./src/tag-suggestions.ts",
+      "import": "./src/tag-suggestions.ts"
     },
     "./task/quote-target": {
       "types": "./src/task/quote-target.ts",

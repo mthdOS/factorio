@@ -13,7 +13,7 @@ import * as Schema from "effect/Schema";
 import { pullRequestFilterProjects } from "../project-filter.ts";
 import { combinePullRequestFilters, parsePullRequestQuery } from "../query.ts";
 import { SavedViewIdentity } from "../../saved-views.ts";
-import { sourceControlClients } from "../../source/control-clients.ts";
+import { sourceControlClients } from "../../source-clients.ts";
 
 /** Newest update first, parsing each row's time once; an unreadable time sorts as 0. */
 export function sortByUpdatedAtDesc<T extends Pick<PullRequestListEntry, "updatedAt">>(

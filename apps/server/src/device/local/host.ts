@@ -1,5 +1,5 @@
 import { ensureDeviceDirectory } from "../directory.ts";
-import { pruneLocalDeviceTools } from "../tool-maintenance.ts";
+import { pruneLocalDeviceTools } from "../tool/maintenance.ts";
 import {
   deviceToolInstallMessage,
   LOCAL_DEVICE_HOST_ID,
@@ -37,7 +37,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { writeFileStringAtomically } from "@t3tools/shared/atomic-write";
 import * as ServerConfig from "../../config.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { releaseAgentDeviceSession } from "../agent-device/target.ts";
 import * as DeviceHost from "../host.ts";
 import { makeDeviceHubOperations } from "../hub/operations.ts";

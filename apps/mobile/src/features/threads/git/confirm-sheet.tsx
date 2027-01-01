@@ -2,7 +2,7 @@ import {
   resolveDefaultBranchActionDialogCopy,
   type DefaultBranchConfirmableAction,
 } from "@t3tools/client/state/vcs";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { resolveAutoFeatureBranchName } from "@t3tools/shared/git";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
@@ -20,7 +20,7 @@ import {
   gitRepositoryTargetFromRoute,
   type GitRepositoryRouteParams,
 } from "../../../state/thread/git-target";
-import { vcsEnvironment } from "../../../state/vcs";
+import { vcsEnvironment } from "../../../state/vcs/index";
 import { useReturnToThread } from "../inspector/navigation";
 import { SheetActionButton } from "./sheet-components";
 

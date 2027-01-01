@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER } from "@t3tools/client/provider-environment-variables";
-import type { ProviderInstanceDescription } from "@t3tools/client/provider-instance-settings";
+import { ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER } from "@t3tools/client/provider/environment-variables";
+import type { ProviderInstanceDescription } from "@t3tools/client/provider/instance/settings";
 import {
   keepsStoredVariable,
   providerSecretDraft,
@@ -10,7 +10,7 @@ import {
   settleProviderSecret,
   settleProviderVariable,
   withoutProviderVariable,
-} from "@t3tools/client/provider-secret-forms";
+} from "@t3tools/client/provider/secret-forms";
 import {
   type SecretRequestSource,
   type SecretSettingDraft,
@@ -32,11 +32,11 @@ import { ListInputRow } from "../../../components/ui/list/input-row";
 import { ListSection } from "../../../components/ui/list/section";
 import { ListToggleRow } from "../../../components/ui/list/toggle-row";
 import { Sheet } from "../../../components/ui/sheet/index";
-import { SheetFormScrollView } from "../../../components/ui/sheet/form/scroll-view";
+import { SheetFormScrollView } from "../../../components/ui/sheet/form/scroll";
 import { serverEnvironment } from "../../../state/server";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import type { SettingsTarget } from "../environment/filter";
-import type { useProviderInstanceEditor } from "../provider-instance/use-editor";
+import type { useProviderInstanceEditor } from "./instance-editor";
 
 type Save = ReturnType<typeof useProviderInstanceEditor>["save"];
 

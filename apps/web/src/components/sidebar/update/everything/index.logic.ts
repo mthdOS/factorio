@@ -20,8 +20,8 @@ import {
 import {
   countUpdatedProviders,
   type ProviderUpdateRunOutcome,
-} from "@t3tools/client/provider-update-all";
-import type { ServerUpdateOutcome, ServerUpdateTarget } from "../../../server/update-action";
+} from "@t3tools/client/provider/update/all";
+import type { ServerUpdateOutcome, ServerUpdateTarget } from "../../../update-action";
 
 export interface UpdateEverythingMachine {
   readonly environmentId: EnvironmentId;

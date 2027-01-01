@@ -13,11 +13,11 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
-import * as AgentSourceControlEnvironment from "../source-control/agent-source/control-environment.ts";
+import * as AgentSourceControlEnvironment from "../source-control/agent-environment.ts";
 import * as WorkspaceFolders from "../workspace/folders.ts";
 import * as ProviderInstanceRegistry from "../provider/instance-registry/index.ts";
 import { CodexProviderCapabilities } from "./adapters/codex/support.ts";
@@ -30,7 +30,7 @@ import * as Orchestrator from "./orchestrator.ts";
 import * as ProjectionStore from "./projection/store.ts";
 import * as ProjectStore from "./project/store.ts";
 import * as RuntimePolicy from "./runtime/policy.ts";
-import { registerThreadProjectMoveGate } from "./thread/project/move-gate.ts";
+import { registerThreadProjectMoveGate } from "./thread/move-gate.ts";
 import * as ProviderAdapterRegistry from "./provider/adapter-registry.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
 

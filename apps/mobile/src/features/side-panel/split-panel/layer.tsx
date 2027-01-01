@@ -12,7 +12,7 @@ import { BotChatTabStrip } from "../../bots/chat/bar";
 import { BOT_CHAT_BAR_HEIGHT } from "../../bots/chat/chrome/index";
 import { BotChatPanelContext } from "../../bots/chat/panel/context";
 import { StillKeyboard } from "../../bots/chat/panel/layer";
-import { COMPOSER_CAPSULE_INSET } from "../../bots/chat/floating/control-layout";
+import { COMPOSER_CAPSULE_INSET } from "../../bots/chat/control-layout";
 import { watchTaps } from "../../bots/chat/panel/taps";
 import { readSplitPanelChat, useSplitPanelChat } from "./chat/index";
 

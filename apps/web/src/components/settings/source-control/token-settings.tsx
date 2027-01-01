@@ -8,12 +8,12 @@ import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useEnvironmentSettings } from "../../../hooks/use-settings";
+import { useEnvironmentSettings } from "../../../hooks/settings";
 import {
   readHostCredentialSettings,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { Button, InlineButton } from "../../ui/button";

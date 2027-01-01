@@ -5,9 +5,9 @@ import { memo } from "react";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 
 import { useAtomValue } from "@effect/atom-react";
-import { useEnvironmentIdentificationMode } from "../../../hooks/use-settings";
-import { useHiddenNavigationEntries } from "../../../hooks/hidden-navigation/use-entries";
-import { isHomeDraftOpen } from "../../../home-draft";
+import { useEnvironmentIdentificationMode } from "../../../hooks/settings";
+import { useHiddenNavigationEntries } from "../../../hooks/hidden-navigation";
+import { isHomeDraftOpen } from "../../../home-draft/index";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
 import {
   navigateHistory,
@@ -18,7 +18,7 @@ import { hasMcpFailuresAtom } from "../../../state/presentation";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { cn } from "../../../lib/utils";
 import { productSurface } from "../../../product/flags";
-import { useIssuesSupported, usePullRequestsSupported } from "../../../state/environments";
+import { useIssuesSupported, usePullRequestsSupported } from "../../../state/environment/index";
 import { useIssuesShown } from "../../../issues-setting/issues-shown";
 import { T3Wordmark } from "../../t3-wordmark";
 import {
@@ -38,15 +38,15 @@ import {
   useSidebarMobile,
 } from "../../ui/sidebar/index";
 import { readPullRequestListPreferences } from "../../pull-request/list/preferences";
-import { useShownPathname } from "../../../hooks/shown/use-pathname";
+import { useShownPathname } from "../../../hooks/shown-pathname";
 import { readIssueListPreferences } from "../../issue/list/preferences";
 import { IssueGlyph } from "../../issue/presentation";
-import { isSidebarUtilityPage, useNavigateToMainApp } from "../main/app-location";
+import { isSidebarUtilityPage, useNavigateToMainApp } from "../app-location";
 import { SidebarFooterNotices } from "../footer-notices.upcomputer";
 import { SidebarThreadUndoNotice } from "../thread/undo-notice/index";
-import { SidebarNotifications } from "~/sidebar-notifications/index";
-import { SidebarHostPressureWarning } from "../host/pressure-warning";
-import { SidebarProviderUpdatePill } from "../provider/update-pill";
+import { SidebarNotifications } from "~/sidebar/notifications/index";
+import { SidebarHostPressureWarning } from "../pressure-warning";
+import { SidebarProviderUpdatePill } from "../update/provider-pill";
 import { SidebarUpdateArchitectureWarning, SidebarUpdatePill } from "../update/pill";
 import { PullRequestGlyph } from "~/components/pull-request/icons";
 import { APP_BASE_NAME } from "~/branding";

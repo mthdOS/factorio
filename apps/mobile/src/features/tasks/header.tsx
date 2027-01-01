@@ -4,8 +4,8 @@ import { use, useLayoutEffect } from "react";
 import { Platform } from "react-native";
 
 import { AppText as Text } from "../../components/ui/app/text";
-import { Toolbar } from "../../components/ui/toolbar";
-import { useAndroidControlSizing } from "../../components/ui/android-control/use-sizing";
+import { Toolbar } from "../../components/ui/toolbar/index";
+import { useAndroidControlSizing } from "../../components/ui/android/control-sizing";
 import { BotChatTabActionsContext } from "../bots/chat/panel/context";
 import { TasksAppBar } from "./app-bar/index";
 import { trackedPress } from "../observability/ui-analytics/index";

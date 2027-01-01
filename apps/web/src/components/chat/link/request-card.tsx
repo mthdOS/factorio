@@ -15,7 +15,7 @@ import {
   linkRequestTarget,
   linkRequestTargetName,
   rankMachinesByHint,
-} from "@t3tools/client/link-request";
+} from "@t3tools/client/link/request";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
@@ -34,7 +34,7 @@ import {
 import { mintPairingCodeOn } from "../../../state/peer/pairing-code";
 import { peerLinkEnvironment, useLinkableMachines } from "../../../state/peer/links";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { accessConfig } from "../../auth/connect/agent-surface";
+import { accessConfig } from "../../auth/connect-agent";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { LinkAccessPicker } from "../../settings/link/access-picker";
 import {

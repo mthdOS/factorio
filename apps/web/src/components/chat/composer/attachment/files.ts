@@ -13,7 +13,7 @@ import {
 import {
   directFileAttachmentUploadBytes,
   uploadTooLargeMessage,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { mSource, msg } from "gt-react";
 
 import type {

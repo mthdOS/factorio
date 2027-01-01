@@ -1,4 +1,4 @@
-import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-request";
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
 import { isAtomCommandInterrupted } from "@t3tools/client/state/runtime";
 import { T, useMessages, Var } from "gt-react";
@@ -16,8 +16,8 @@ import {
 } from "react";
 
 import { RelativeTime } from "~/components/relative-time";
-import { pullRequestEnvironment, useSharedPullRequestSummary } from "~/state/pull-requests";
-import { useAtomQueryRunner } from "~/state/atom-query/use-runner";
+import { pullRequestEnvironment, useSharedPullRequestSummary } from "~/state/pull-request/index";
+import { useAtomQueryRunner } from "~/state/atom/query-runner";
 import { useEnvironmentQuery } from "~/state/query";
 import { textDirection } from "~/text/direction";
 

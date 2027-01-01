@@ -10,7 +10,7 @@ import {
 import { scopeThreadRef, scopedThreadKey } from "../../../environment/scoped.ts";
 import { threadKey as threadEntityKey } from "../../entities.ts";
 import type { EnvironmentThreadShell } from "../../models.ts";
-import type { OlderSettledScope } from "../../older/settled-threads.ts";
+import type { OlderSettledScope } from "../older-settled.ts";
 import { isThreadWorking, sortInboxThreadsByReturn, sortWorkingThreadsBySend } from "../inbox.ts";
 import {
   insertLead,

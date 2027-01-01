@@ -5,8 +5,8 @@ import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as IssueTrackerBindings from "../issue/tracker-bindings.ts";
-import { runMigrations } from "../migrations.ts";
+import * as IssueTrackerBindings from "../tracker-bindings.ts";
+import { runMigrations } from "./index.ts";
 
 it.layer(NodeSqliteClient.layer({ filename: ":memory:" }))(
   "103_IssueTrackerAdditionalScopes",

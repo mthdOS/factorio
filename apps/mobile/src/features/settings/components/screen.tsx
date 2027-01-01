@@ -5,12 +5,12 @@ import { Platform, View } from "react-native";
 import type { AppBarProps } from "../../../components/ui/app/bar/index.types";
 import { AppBar } from "../../../components/ui/app/bar/index";
 import { ScreenContent as SettingsScreenContent } from "../../../components/ui/screen/content";
-import { useWorkspaceTabControls } from "../../layout/workspace/tabs/context";
+import { useWorkspaceTabControls } from "../../layout/workspace/tab/context";
 import { useDeviceType } from "../../../native/layout/metrics";
-import { useCompactWorkspaceTabs } from "../../layout/workspace/system-workspace/tab/use-bar";
+import { useCompactWorkspaceTabs } from "../../layout/workspace/tab/bar";
 import { useSelectWorkspaceTab } from "../../layout/workspace/select-workspace/use-tab";
 import { MORE_TAB } from "../../layout/workspace/more/tab";
-import { useSettingsPageBack } from "../settings-page/use-back";
+import { useSettingsPageBack } from "../page-back";
 import {
   FlatScreenChromeContext,
   FlatSettingsChrome,

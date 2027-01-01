@@ -9,13 +9,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../../../apps/web/src/components/ui/select.tsx";
-import type { SidebarProjectSnapshot } from "../../../../../../apps/web/src/sidebar/project-grouping.ts";
+import type { SidebarProjectSnapshot } from "../../../../../../apps/web/src/sidebar/projects/grouping.ts";
 import {
   AllProjectsIcon,
   NoProjectIcon,
   ProjectRowIcon,
   useSidebarScratchProject,
-} from "../../../../../../apps/web/src/sidebar-projects/icons.tsx";
+} from "../../../../../../apps/web/src/sidebar/projects/icons.tsx";
 import { ALL_FILTER } from "../../page-filters.ts";
 
 interface ProjectOption {

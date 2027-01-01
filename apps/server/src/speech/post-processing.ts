@@ -11,7 +11,7 @@ import { resolveSpeechPostProcessingModelSelection } from "@t3tools/shared/serve
 import * as ProviderRegistry from "../provider/registry.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as TextGeneration from "../text-generation/index.ts";
-import { buildTranscriptionPostProcessingPrompt } from "../text-generation/transcription/post-processing.ts";
+import { buildTranscriptionPostProcessingPrompt } from "../text-generation/post-processing.ts";
 import { applySpeechAliases } from "./custom-words.ts";
 import { SpeechOperationError } from "./service.ts";
 

@@ -5,7 +5,7 @@ import {
   useThreadFilesMutationId,
   useThreadWorkspaceRevision,
   useWorkspaceMutationId,
-} from "../../../../hooks/workspace/use-revision";
+} from "../../../../hooks/workspace/revision";
 import { FilePreviewDialogHost } from "../../../files/preview/dialog";
 import { WorkspaceMutationIdContext } from "../../markdown/media";
 import { RightPanelSurfaceContent } from "../../right-panel/surface/content";

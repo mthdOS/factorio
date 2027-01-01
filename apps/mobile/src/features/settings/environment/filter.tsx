@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { buildProjectGroups } from "@t3tools/client/state/project-grouping";
-import { isSettingsScopeConfigPending } from "@t3tools/client/state/shared-settings";
+import { buildProjectGroups } from "@t3tools/client/state/project/grouping";
+import { isSettingsScopeConfigPending } from "@t3tools/client/state/shared/settings";
 import { useLocale, useMessages } from "gt-react-native";
 import {
   createContext,
@@ -14,7 +14,7 @@ import {
 } from "react";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import { useEnvironments, type EnvironmentPresentation } from "../../../state/environments";
+import { useEnvironments, type EnvironmentPresentation } from "../../../state/environment/index";
 import { useProjects } from "../../../state/entities";
 import { useMobileProjectGroupingSettings } from "../../../state/project/grouping";
 import { toggleSettingsEnvironment } from "./filter.logic";

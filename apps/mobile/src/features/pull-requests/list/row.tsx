@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import { useGT, useMessages, select } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, View } from "react-native";

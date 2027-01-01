@@ -1,6 +1,6 @@
 import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
-import { groupIconFallbacks } from "@t3tools/client/state/project-grouping";
+import { groupIconFallbacks } from "@t3tools/client/state/project/grouping";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
 import { ChevronDownIcon, PinIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
@@ -10,7 +10,7 @@ import { observeResize } from "~/lib/observe/resize";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
 import { contextMenuSourceOf } from "../../../context-menu/source";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
 import { useUiStateStore } from "../../../ui/state-store";
 import { resolveSidebarFolderDot, resolveThreadLastVisitedAt } from "../index.logic";
 import { ProjectFavicon } from "../../project/favicon";

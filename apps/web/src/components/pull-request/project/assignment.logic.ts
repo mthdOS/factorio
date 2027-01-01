@@ -1,7 +1,7 @@
 import {
   pullRequestRepositoryKey,
   type AssignableProject,
-} from "@t3tools/client/pull-request-list-merge";
+} from "@t3tools/client/pull-request/list/merge";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 

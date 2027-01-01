@@ -78,7 +78,7 @@ import {
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "../source-control/thread/pull-requests.ts";
+} from "../source-control/thread-requests.ts";
 import { sourceControlDefinitions } from "../source-control/definitions.ts";
 
 import {
@@ -95,19 +95,19 @@ import {
 } from "../text-generation/presets.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
-import * as ProjectSetupScriptRunner from "../project/setup/script-runner.ts";
+import * as ProjectSetupScriptRunner from "../project/setup-script.ts";
 import type { ProviderChangeRequestActivity } from "@t3tools/source-control-core/server/pull-request/provider";
 import * as PullRequestService from "../pull-request/service.ts";
-import { createdPullRequestKey } from "./link-created/pull-request.ts";
+import { createdPullRequestKey } from "./pull-request/link-created.ts";
 import * as ProviderRegistry from "../provider/registry.ts";
 import { extractBranchNameFromRemoteRef } from "./remote-refs.ts";
-import { detachStackFrame } from "./detach/stack-frame.ts";
+import { detachStackFrame } from "./detach-frame.ts";
 import * as ServerSettings from "../settings/index.ts";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
 import { isAliasOfUpstreamHead, isNonRepositoryGitStderr } from "../vcs/git/driver/core.ts";
-import * as SourceControlProvider from "@t3tools/source-control-core/server/source-control/provider";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+import * as SourceControlProvider from "@t3tools/source-control-core/server/provider";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
 import type { WithLocalChanges } from "../workspace/lease.ts";
 

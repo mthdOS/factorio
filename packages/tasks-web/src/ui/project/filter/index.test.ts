@@ -3,7 +3,7 @@ import { test } from "vite-plus/test";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 
 import { planStatusGroupLanes } from "@t3tools/tasks-client/state/task/lanes";
-import type { TasksStateTarget } from "@t3tools/tasks-client/state/tasks-state";
+import type { TasksStateTarget } from "@t3tools/tasks-client/state/task/state";
 import {
   filterByProjectFilter,
   planTaskQueryLanes,

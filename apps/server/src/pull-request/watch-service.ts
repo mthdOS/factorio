@@ -4,7 +4,7 @@ import type {
   PullRequestUnavailableError,
 } from "@t3tools/contracts/pull-request";
 import type { PullRequestWatchUntil } from "@t3tools/contracts/thread/pull-request";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -29,7 +29,7 @@ import {
   threadPullRequestKeyOf,
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
-} from "../source-control/thread/pull-requests.ts";
+} from "../source-control/thread-requests.ts";
 
 export class PullRequestWatchFailedError extends Schema.TaggedError<PullRequestWatchFailedError>()(
   "PullRequestWatchFailedError",

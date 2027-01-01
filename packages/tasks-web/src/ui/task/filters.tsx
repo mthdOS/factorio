@@ -20,8 +20,8 @@ import {
   SIDEBAR_ROW_INSET,
   SIDEBAR_SECTION_GAP,
   SIDEBAR_SECTION_HEADER_GAP,
-} from "../../../../../apps/web/src/sidebar-metrics/index.ts";
-import { SidebarSectionHeader } from "../../../../../apps/web/src/sidebar-projects/sidebar/section-header.tsx";
+} from "../../../../../apps/web/src/sidebar/metrics/index.ts";
+import { SidebarSectionHeader } from "../../../../../apps/web/src/sidebar/projects/section/header.tsx";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
 import {
   ALL_CHOICE,

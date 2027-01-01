@@ -27,15 +27,15 @@ import * as Layer from "effect/Layer";
 import * as Tracer from "effect/Tracer";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { makeMcpTestBaseLayer } from "../../../testkit/mcp/toolkit-support.ts";
+import { makeMcpTestBaseLayer } from "../../../testkit/toolkit-support.ts";
 import {
   gitManagerTestLayer,
   pullRequestServiceTestLayer,
 } from "../../../testkit/pull-request/fixtures.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProjectService from "../../project/service.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import * as PendingSettleScripts from "../pending/settle-scripts.ts";
+import * as PendingSettleScripts from "../settle-scripts.ts";
 import * as ProjectionStore from "./store.ts";
 import * as ThreadSettlementService from "../thread/settlement-service.ts";
 

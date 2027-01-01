@@ -3,7 +3,7 @@ import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   ServerSettingsError,
 } from "@t3tools/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background/activity-settings";
+import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background-activity";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -20,7 +20,7 @@ import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
 import * as Tracer from "effect/Tracer";
 
-import * as ProviderHost from "./provider/host.ts";
+import * as ProviderHost from "./host.ts";
 import {
   applyUsageLimitsUpdate,
   makeUsageLimits,

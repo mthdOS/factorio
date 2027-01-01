@@ -23,16 +23,16 @@ import {
   type ExperimentalWebThreadRowAccessoryProps,
 } from "../../../apps/web/src/product/feature/index.ts";
 import { TasksWebRpcGroup } from "@t3tools/tasks-client/rpc";
-import { RememberedBotChatsHold } from "./bots/remembered/bot-chats.ts";
+import { RememberedBotChatsHold } from "./bots/remembered-chats.ts";
 import { TASK_TAB_FAMILY, taskTabTitles } from "./ui/task/tab-titles.ts";
 
 const LazyNavigationRunCounts = lazy(() =>
-  import("./ui/task/navigation/run-counts.tsx").then((module) => ({
+  import("./ui/task/navigation-counts.tsx").then((module) => ({
     default: module.TaskNavigationRunCounts,
   })),
 );
 const LazyTaskReminderNotifications = lazy(() =>
-  import("./planner/reminders/task/reminder-notifications.tsx").then((module) => ({
+  import("./planner/reminder-notifications.tsx").then((module) => ({
     default: module.TaskReminderNotifications,
   })),
 );
@@ -116,7 +116,7 @@ function BotEmptyChatSlot(props: ExperimentalWebEmptyChatProps) {
 }
 
 const LazyBotMentionNotificationCard = lazy(() =>
-  import("./bots/mention/notification-card.tsx").then((module) => ({
+  import("./bots/mention-card.tsx").then((module) => ({
     default: module.BotMentionNotificationCard,
   })),
 );
@@ -217,7 +217,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       path: "/settings/instructions",
       order: 40,
       icon: MessageSquareTextIcon,
-      load: () => import("./settings/instructions/page.tsx"),
+      load: () => import("./settings/page.tsx"),
     },
   ],
   rightPanelSurfaces: [
@@ -228,7 +228,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       description: msg("Your tasks and routines, with the week on top."),
       shortcut: "K",
       icon: CalendarDaysIcon,
-      load: () => import("./ui/tasks/panel/index.tsx"),
+      load: () => import("./ui/task/panel/index.tsx"),
     },
     // One entry per list, each without the planner's header. Letters free of core's.
     {
@@ -238,7 +238,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "Y",
       icon: UserIcon,
       load: () =>
-        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.MyTasksPanel })),
+        import("./ui/task/panel/index.tsx").then((module) => ({ default: module.MyTasksPanel })),
     },
     {
       id: "tasks.workers",
@@ -247,7 +247,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "W",
       icon: BotIcon,
       load: () =>
-        import("./ui/tasks/panel/index.tsx").then((module) => ({
+        import("./ui/task/panel/index.tsx").then((module) => ({
           default: module.WorkerTasksPanel,
         })),
     },
@@ -259,7 +259,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "U",
       icon: CalendarClockIcon,
       load: () =>
-        import("./ui/tasks/panel/index.tsx").then((module) => ({
+        import("./ui/task/panel/index.tsx").then((module) => ({
           default: module.AutomationsEntryPanel,
         })),
     },
@@ -270,7 +270,7 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       shortcut: "R",
       icon: RepeatIcon,
       load: () =>
-        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.RoutinesPanel })),
+        import("./ui/task/panel/index.tsx").then((module) => ({ default: module.RoutinesPanel })),
     },
   ],
   // A task as a tab of its own, opened from Tasks.
@@ -282,14 +282,14 @@ export const TASKS_WEB_FEATURE = defineExperimentalWebFeature({
       subscribeTitles: taskTabTitles.subscribe,
       icon: SquareCheckIcon,
       load: () =>
-        import("./ui/tasks/panel/index.tsx").then((module) => ({ default: module.TaskTabPanel })),
+        import("./ui/task/panel/index.tsx").then((module) => ({ default: module.TaskTabPanel })),
     },
   ],
   routes: [
     { id: "planner", path: "/planner", load: () => import("./ui/planner-route.tsx") },
-    { id: "tasks", path: "/tasks", load: () => import("./ui/tasks/route.tsx") },
-    { id: "workers", path: "/workers", load: () => import("./ui/agents/route.tsx") },
-    { id: "agents", path: "/agents", load: () => import("./ui/agents/redirect-route.tsx") },
+    { id: "tasks", path: "/tasks", load: () => import("./ui/task/route.tsx") },
+    { id: "workers", path: "/workers", load: () => import("./ui/agent/route.tsx") },
+    { id: "agents", path: "/agents", load: () => import("./ui/agent/redirect-route.tsx") },
     { id: "bots", path: "/bots", load: () => import("./bots/page.tsx") },
     // Automations are a section of Tasks; old links redirect there.
     { id: "automations", path: "/automations", load: () => import("./ui/automations/route.tsx") },

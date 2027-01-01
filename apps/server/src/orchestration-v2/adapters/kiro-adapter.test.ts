@@ -32,7 +32,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import {
   ProviderAdapterTurnStartError,
@@ -41,7 +41,7 @@ import {
   type ProviderAdapterTurnInput,
   ProviderCompactionUnsupportedError,
   ProviderAdapterRuntimePolicy,
-} from "@t3tools/provider-core/server/provider/adapter";
+} from "@t3tools/provider-core/server/adapter";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,

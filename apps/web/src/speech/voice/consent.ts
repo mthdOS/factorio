@@ -17,7 +17,7 @@ import {
   subscribeLocalStorageKey,
   useLocalStorage,
   writeLocalStorageValue,
-} from "../../hooks/local/use-storage";
+} from "../../hooks/local-storage";
 
 export type { AudioDestination };
 

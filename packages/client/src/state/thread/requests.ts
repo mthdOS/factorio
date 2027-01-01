@@ -20,7 +20,7 @@ import {
   replaceProjectionArrayItem,
 } from "../orchestration/v2/projection.ts";
 import type { EnvironmentThreadShell } from "../models.ts";
-import type { PendingUserInputDraftAnswer } from "../pending/user-input.ts";
+import type { PendingUserInputDraftAnswer } from "../user-input.ts";
 import * as DateTime from "effect/DateTime";
 import type { AtomCommandResult } from "../runtime.ts";
 import type { ThreadStructure, ThreadStructureVisibleTurnItem } from "../models.ts";

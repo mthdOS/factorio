@@ -1,18 +1,18 @@
-import type { ProjectFaviconTarget } from "@t3tools/client/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@t3tools/client/project/favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
-} from "@t3tools/client/state/assets";
+} from "@t3tools/client/state/asset";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atom-registry";
-import { projectFaviconCache } from "../assets/project/favicon-cache";
+import { appAtomRegistry } from "../atom-registry";
+import { projectFaviconCache } from "../assets/favicon-cache";
 import { isElectron } from "../env";
 import { subscribeDocumentReturn } from "../lib/document-activity";
 import { primaryEnvironmentIdAtom } from "./primary-environment";
-import { environmentProjectClonesAtom } from "./project-clones";
+import { environmentProjectClonesAtom } from "./project/clones";
 import { environmentSession } from "./session";
 
 const localMediaEnvironment = Atom.make((get) => {

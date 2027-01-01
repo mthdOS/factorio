@@ -1,5 +1,5 @@
 import { MessageId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import { normalizeSearchText } from "@t3tools/shared/search-ranking";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";

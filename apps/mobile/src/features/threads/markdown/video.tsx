@@ -1,7 +1,7 @@
 import { useGT } from "gt-react-native";
 import { createContext, useContext } from "react";
 import { MediaVideoPlayer } from "../../../components/media/video-player";
-import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets";
+import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets/index";
 import {
   mediaVideoPreviewUri,
   mediaVideoThumbnailKey,

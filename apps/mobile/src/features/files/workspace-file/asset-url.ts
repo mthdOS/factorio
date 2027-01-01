@@ -2,7 +2,7 @@ import type { AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { useMemo } from "react";
 
-import { useImageAssetUrlState, useRefreshAssetUrl } from "../../../state/assets";
+import { useImageAssetUrlState, useRefreshAssetUrl } from "../../../state/assets/index";
 import {
   isAbsolutePath,
   isAudioPreviewFile,

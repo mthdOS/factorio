@@ -6,12 +6,12 @@ import {
   questionAttachmentDraftKey,
   questionAttachmentDraftPrefix,
   questionAttachmentPreparationAtom,
-} from "../question/attachments";
+} from "../question-attachments/index";
 import {
   appendUnsentQuestionAttachments,
   moveQuestionAttachmentsToThread,
   resolveQuestionImagePreparations,
-} from "../question/attachment-preparation";
+} from "../question-attachments/preparation";
 import { scopedThreadKey } from "../../lib/scoped-entities";
 import {
   clearComposerDraft,
@@ -24,7 +24,7 @@ import {
   composerAttachmentUploadsAtom,
   composerAttachmentUploadBlockReason,
   composerAttachmentsStillUploading,
-} from "../composer/attachment-uploads";
+} from "../composer/attachment/uploads";
 import { useAtomValue } from "@effect/atom-react";
 import { useRef, useState } from "react";
 
@@ -43,17 +43,17 @@ import {
   seedUserInputDraftAnswers,
   unsentCustomAnswers,
   userInputDraftKey,
-} from "@t3tools/client/state/thread-requests";
+} from "@t3tools/client/state/thread/requests";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentThreadDetails, threadEnvironment } from "../threads";
+import { environmentThreadDetails, threadEnvironment } from "../thread/index";
 import {
   buildPendingUserInputAnswers,
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
   type PendingUserInputDraftAnswer,
-} from "@t3tools/client/state/pending-user-input";
-import { appAtomRegistry } from "../atom-registry";
+} from "@t3tools/client/state/user-input";
+import { appAtomRegistry } from "../atom/registry";
 import { useSelectedThreadPendingRequests } from "../thread/use-detail";
 import { useThreadSelection } from "../thread/use-selection";
 import { useAtomCommand } from "../atom/use-command";

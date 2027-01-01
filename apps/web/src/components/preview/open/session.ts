@@ -13,10 +13,7 @@ import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { resolveBrowserDefaults } from "~/browser/defaults";
-import {
-  BrowserSettingsReadError,
-  isBrowserSettingsReadError,
-} from "~/browser/open-file/in-preview";
+import { BrowserSettingsReadError, isBrowserSettingsReadError } from "~/browser/open/file";
 import { previewRuntimeFor } from "~/browser/preview/runtime/index";
 import { applyPreviewServerSnapshot, rememberPreviewUrl } from "~/preview/state-store";
 

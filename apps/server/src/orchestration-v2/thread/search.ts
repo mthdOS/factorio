@@ -49,7 +49,7 @@ import {
   nonPlaceholderMessageCondition,
   plainSearchText,
   searchableThreadCondition,
-} from "../message/search-index.ts";
+} from "../message-search.ts";
 import { loadOlderSettledThreadsPage } from "../shell/stream.ts";
 import { withoutWebhookUrlToken } from "../../scheduled-tasks/webhook/url-token.ts";
 

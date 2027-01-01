@@ -4,7 +4,7 @@ import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { resolveShortcutCommand } from "../../keybindings/index";
 import type { MessageResolver } from "../../i18n/messages";
 

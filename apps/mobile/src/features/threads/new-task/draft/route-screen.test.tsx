@@ -73,7 +73,7 @@ vi.mock("../context/presentation", () => ({
 vi.mock("../flow/provider", () => ({
   useNewTaskFlow: () => harness,
 }));
-vi.mock("../../checkout-new/task-branch", () => ({ checkoutNewTaskBranch: harness.checkout }));
+vi.mock("../../task-checkout", () => ({ checkoutNewTaskBranch: harness.checkout }));
 // Main-comparison mocks: this screen no longer uses them, but main's screen
 // did (deferThreadSelectionUntil, useAtomCommand, useNavigation). They stay so
 // this test can run against main's screen and fail there for the right reason
@@ -86,10 +86,10 @@ vi.mock("../../../../state/entities", () => ({ useProjects: () => useSnapshot().
 vi.mock("../../../../state/workspace/index", () => ({
   useWorkspaceState: () => ({ state: useSnapshot().catalog }),
 }));
-vi.mock("../../environment-projects/use-loading", () => ({
+vi.mock("../../project/use-loading", () => ({
   useEnvironmentProjectsLoading: () => false,
 }));
-vi.mock("../../../../state/vcs", () => ({ vcsEnvironment: { readRefs: {}, switchRef: {} } }));
+vi.mock("../../../../state/vcs/index", () => ({ vcsEnvironment: { readRefs: {}, switchRef: {} } }));
 vi.mock("@react-navigation/native", () => ({
   CommonActions: { goBack: () => ({ type: "GO_BACK" }) },
   createNavigationContainerRef: () => ({ current: null }),

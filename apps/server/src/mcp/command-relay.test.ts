@@ -17,11 +17,11 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as CommandRelay from "./command-relay.ts";
 import * as McpClientOAuth from "./client/oauth.ts";
 import * as McpGateway from "./gateway/index.ts";
-import { agentTools } from "./resolve/agent-tools.ts";
+import { agentTools } from "./agent/tools.ts";
 import { makeSharedStdioRoute, makeStdioRoute } from "./stdio/mcp.ts";
 
 const rpc = (method: string, params: object = {}) =>

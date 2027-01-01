@@ -12,7 +12,7 @@ import {
 import { selectThreadPanelOpen, useRightPanelStore } from "../../../right-panel/store";
 import { observeResize } from "../../../lib/observe/resize";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { isNarrowChat } from "../../../narrow-chat/index";
+import { isNarrowChat } from "../../../narrow-chat";
 
 function panelWidthTransitions(element: HTMLElement) {
   const panels = element

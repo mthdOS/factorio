@@ -12,7 +12,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as SecretResolverLayer from "../../secrets/resolver.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as CloudSpeech from "../cloud-speech.ts";
-import { localSynthesisLanguage, localSynthesisRuntime } from "../local/synthesis/index.ts";
+import { localSynthesisLanguage, localSynthesisRuntime } from "./local/index.ts";
 import {
   encodeMp3,
   pcm16Mono,

@@ -20,7 +20,7 @@ import * as McpToolAccess from "../../mcp/tool/access.ts";
 import { newCommandId, readCaller, unavailable } from "../../mcp/thread/access.ts";
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ProjectService from "../../project/service.ts";
 import * as Queries from "./queries.ts";
 

@@ -10,7 +10,7 @@ import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as OrchestrationEventStore from "./event-store.ts";
-import * as SqlitePersistence from "../sqlite.ts";
+import * as SqlitePersistence from "../sqlite/index.ts";
 
 const layerEventStore = OrchestrationEventStore.layer.pipe(
   Layer.provideMerge(SqlitePersistence.layerMemory),

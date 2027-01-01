@@ -1,4 +1,4 @@
-import { rankModelPickerSearch } from "@t3tools/client/model-search";
+import { rankModelPickerSearch } from "@t3tools/client/model/search";
 import type { ModelOption, ProviderGroup } from "../../../../lib/model-options";
 import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";

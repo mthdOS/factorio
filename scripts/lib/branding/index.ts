@@ -296,7 +296,7 @@ const HOME_VARIABLE_IN_PROSE =
 
 /**
  * Upstream's app URL schemes in user docs and copy. Ours are `upcomputer://` and
- * `upcomputer-dev://` (upcomputerIdentity.ts); code elsewhere may still name upstream's.
+ * `upcomputer-dev://` (upcomputer/identity.ts); code elsewhere may still name upstream's.
  */
 const UPSTREAM_SCHEME = /(?<![\w-])t3code(?:-dev|-preview)?:\/\//;
 
@@ -531,7 +531,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ['"com.t3tools.t3code', '"T3 Code"', '"Nightly" : "Beta"'],
   },
   {
-    path: "apps/desktop/src/app/early/electron-startup.ts",
+    path: "apps/desktop/src/app/early-startup.ts",
     requires: ["UPCOMPUTER_APP_ID"],
     forbids: ["com.t3tools.T3Code", '"t3code"'],
   },
@@ -564,7 +564,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ['"t3-black-windows.ico"'],
   },
   {
-    path: "apps/desktop/scripts/electron-launcher.mjs",
+    path: "apps/desktop/scripts/electron/launcher.mjs",
     requires: ['"computer.up.upcomputer"', '["upcomputer"]', '"Up.computer (Alpha)"'],
     forbids: ["com.t3tools", '["t3code"]', '"black-macos-1024.png"'],
   },
@@ -612,7 +612,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ["`T3 Code ${"],
   },
   {
-    path: "scripts/resolve/previous/release-tag.ts",
+    path: "scripts/resolve/previous-tag.ts",
     requires: ["(core-)?v", 'namespace: corePrefix ? "core" : "official"'],
   },
   { path: "scripts/dev/runner.ts", requires: ["UPCOMPUTER_HOME_DIRECTORY_NAME"] },
@@ -638,7 +638,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ['"t3code:"', '"t3code-dev"'],
   },
   {
-    path: "packages/shared/src/provider/auth/return-url.ts",
+    path: "packages/shared/src/provider/return-url.ts",
     requires: ["UPCOMPUTER_PROTOCOL_SCHEME"],
     forbids: ['"t3code:"', '"https://app.t3.codes"'],
   },
@@ -702,7 +702,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
   { path: "scripts/lib/public-config.ts", requires: ["applyUpcomputerEnvAliases("] },
   // Links that send users to a repository: stars, issues and help must reach ours.
   {
-    path: "packages/client/src/github/star-prompt.ts",
+    path: "packages/client/src/star-prompt.ts",
     requires: ["GITHUB_STAR_PROMPT_REPOSITORY = UPCOMPUTER_UPDATE_REPOSITORY"],
     forbids: ["pingdotgg/t3code"],
   },
@@ -716,7 +716,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ["pingdotgg/t3code", "t3.codes", "npx t3"],
   },
   {
-    path: "apps/web/src/hooks/start/use-triage.ts",
+    path: "apps/web/src/hooks/start-triage.ts",
     requires: ['TRIAGE_CLI_COMMAND = "up triage"'],
   },
   {
@@ -781,7 +781,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     requires: ["MOBILE_APP_URL = `${UPCOMPUTER_SITE_URL}/download/`"],
   },
   {
-    path: "apps/web/src/components/settings/mobile-app/settings-row.tsx",
+    path: "apps/web/src/components/settings/mobile-app.tsx",
     requires: ["url: UPCOMPUTER_IOS_TESTFLIGHT_URL", "url: MOBILE_APP_URL"],
     forbids: ["apps.apple.com/us/app/t3-code", "id6787819824"],
   },
@@ -797,17 +797,17 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ['label: "T3 Chat"'],
   },
   {
-    path: "apps/mobile/src/features/settings/appearance/sections/theme/appearance-section.tsx",
+    path: "apps/mobile/src/features/settings/appearance/sections/theme.tsx",
     requires: ['"t3-chat": msg({ context: "color theme name" })`Berry`'],
   },
   {
-    path: "apps/web/src/components/desktop-update.logic.ts",
+    path: "apps/web/src/components/desktop/update.logic.ts",
     requires: ["UPCOMPUTER_UPDATE_REPOSITORY", '"core-v"'],
     forbids: ["pingdotgg/t3code"],
   },
   // Packaging artwork and copy outside the codemod's scope.
-  { path: "apps/desktop/resources/dmg/dmg-background-latest.svg", forbids: ["T3 Code"] },
-  { path: "apps/desktop/resources/dmg/dmg-background-nightly.svg", forbids: ["T3 Code"] },
+  { path: "apps/desktop/resources/dmg/background-latest.svg", forbids: ["T3 Code"] },
+  { path: "apps/desktop/resources/dmg/background-nightly.svg", forbids: ["T3 Code"] },
   { path: ".gitignore", requires: [".upcomputer"] },
   { path: ".env.example", forbids: ["relay.t3.codes", "T3CODE_CLERK_PUBLISHABLE_KEY=pk_"] },
   { path: "apps/web/vercel.ts", requires: ['"app.up.computer"'], forbids: ["t3.codes"] },
@@ -818,7 +818,7 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ["/^t3code", 'scheme = "t3code"', "DEFAULT_HOSTED_APP_URL"],
   },
   {
-    path: "apps/web/src/components/prompt-links/hosted-prompt/link-landing.tsx",
+    path: "apps/web/src/components/prompt-links/hosted-landing.tsx",
     forbids: ["t3.codes"],
   },
   // The mobile app: identity in its own config layer, artwork and the thread-link host.
@@ -846,12 +846,12 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     forbids: ["black-ios-1024", "nightly-ios"],
   },
   {
-    path: "apps/mobile/src/components/compact/brand-title.tsx",
+    path: "apps/mobile/src/components/brand/title.tsx",
     requires: ['const WORDMARK_SUFFIX = "Up.computer";'],
   },
-  { path: "apps/mobile/plugins/widget-logo/with-asset.cjs", requires: ['"UpcomputerMark.svg"'] },
+  { path: "apps/mobile/plugins/widget-logo.cjs", requires: ['"upcomputer-mark.svg"'] },
   {
-    path: "apps/mobile/src/features/settings/lib/legal/document-url.ts",
+    path: "apps/mobile/src/features/settings/legal/url.ts",
     forbids: ['"https://t3.codes"'],
   },
   {

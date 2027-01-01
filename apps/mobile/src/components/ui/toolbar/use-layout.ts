@@ -1,8 +1,8 @@
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useScaledTextRole } from "../../../features/settings/appearance/scaled-text/use-role";
-import { useAndroidControlSizing } from "../android-control/use-sizing";
+import { useScaledTextRole } from "../../../features/settings/appearance/text-role";
+import { useAndroidControlSizing } from "../android/control-sizing";
 
 /** Shared Android header geometry; class-based spacing uses the app's 14dp rem. */
 export function useToolbarLayout(embedded = false) {

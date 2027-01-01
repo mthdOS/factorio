@@ -7,7 +7,7 @@ import * as Effect from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
 import type * as Tool from "effect/ai/Tool";
 import * as AssetSigner from "../../../assets/signer.ts";
-import * as PendingUploadOwners from "../../../assets/pending/upload-owners.ts";
+import * as PendingUploadOwners from "../../../assets/upload-owners.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as Upload from "../../../assets/attachment-upload.ts";
 import * as Claims from "../../../orchestration-v2/attachment-claims.ts";

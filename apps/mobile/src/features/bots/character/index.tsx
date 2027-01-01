@@ -12,7 +12,7 @@ import { BotStatusProp } from "./status-props";
 import { botColors, botShapes, type BotCharacterState } from "./catalog";
 
 /**
- * How the desktop's character settles into each state (ConfigurableBotCharacter.css): the body's
+ * How the desktop's character settles into each state (its `bot-character/index.css`): the body's
  * pose and the eyes' move, as SVG transforms about the same origins.
  */
 const POSES: {

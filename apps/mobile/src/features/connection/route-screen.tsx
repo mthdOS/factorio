@@ -9,11 +9,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppBar } from "../../components/ui/app/bar/index";
 import { AppText as Text } from "../../components/ui/app/text";
-import { useRemoteConnections } from "../../state/remote-environment/use-registry";
-import { LocalEnvironmentList } from "./local/environment-list";
-import { PullRequestRoutingSettings } from "./pull-request/routing-settings";
-import { LinkedEnvironmentsSection } from "./linked/environments-section";
-import { LinkSeveralEnvironmentsAction } from "./link/several-environments";
+import { useRemoteConnections } from "../../state/remote/use-registry";
+import { LocalEnvironmentList } from "./local-list";
+import { PullRequestRoutingSettings } from "./pr-routing";
+import { LinkedEnvironmentsSection } from "./linked-environments/section";
+import { LinkSeveralEnvironmentsAction } from "./link-several";
 
 export function ConnectionsRouteScreen() {
   const gt = useGT();

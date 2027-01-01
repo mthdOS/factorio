@@ -1,10 +1,10 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import type { SourceControlDefinition } from "@t3tools/client/source-control-clients";
+import type { SourceControlDefinition } from "@t3tools/client/source-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";
 
-import { useEnvironmentSettings } from "../../../hooks/use-settings";
+import { useEnvironmentSettings } from "../../../hooks/settings";
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { Button } from "../../ui/button";

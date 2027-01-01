@@ -21,7 +21,7 @@ import {
   DIRECTION_MARK,
   hasRightToLeftLetter,
   textDirection,
-} from "@t3tools/shared/text-direction";
+} from "@t3tools/shared/text/direction";
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkKeepWindowsProsePaths);
 export type MarkdownNode = Root | RootContent;

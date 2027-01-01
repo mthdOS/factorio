@@ -7,7 +7,7 @@ import {
 import { findVoiceDecoder } from "@t3tools/shared/m4a";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { hiddenProductCapabilities } from "@t3tools/shared/product-flags";
-import { MAX_SOCKET_ACK_WINDOW } from "@t3tools/shared/socket/frame-parts";
+import { MAX_SOCKET_ACK_WINDOW } from "@t3tools/shared/frame-parts";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -28,11 +28,11 @@ import { resolveServerSelfUpdateCapability } from "../cloud/self-update.ts";
 import { resolveServiceLauncherMode } from "../cloud/service/launcher-client.ts";
 import * as ServerConfig from "../config.ts";
 import { databaseMigrationHead } from "../persistence/database/migration/head.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { ServerProduct } from "../product/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import { isSpeechPlatformSupported } from "../speech/platform.ts";
-import { opensWindowsDrivePaths } from "../workspace/host/drive-path.ts";
+import { opensWindowsDrivePaths } from "../workspace/drive/path.ts";
 import { resolveServerEnvironmentLabel } from "./label.ts";
 import { detectServerEnvironmentMachineKind } from "./machine.ts";
 

@@ -12,11 +12,8 @@ export {
   mediaMimeTypeFromExtension,
 } from "../media-preview.ts";
 import { GENERIC_MIME_TYPES } from "../image/index.ts";
-import { createLegacyTextEncodingDetector } from "../legacy/text-encoding.ts";
-export {
-  createLegacyTextEncodingDetector,
-  type LegacyTextEncoding,
-} from "../legacy/text-encoding.ts";
+import { createLegacyTextEncodingDetector } from "../text/encoding.ts";
+export { createLegacyTextEncodingDetector, type LegacyTextEncoding } from "../text/encoding.ts";
 import { parseUrl } from "../url.ts";
 import { isAsxPlaylistName, videoMimeType } from "../video.ts";
 

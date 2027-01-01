@@ -22,7 +22,7 @@ export function withoutPreviewAssetToken(text: string, origin: string): string {
     const before = absolute
       ? `|${escapeRegExp(form.origin(origin))}|${escapeRegExp(form.origin(absolute[1]!))}`
       : "";
-    // Tokens are `<base64url payload>.<base64url HMAC-SHA256>` (`AssetAccess.ts`), so other
+    // Tokens are `<base64url payload>.<base64url HMAC-SHA256>` (`assets/access.ts`), so other
     // `/api/assets/` paths stay intact. A relative path starts the text or follows a delimiter.
     const address = new RegExp(
       `(^|[\\s"'(=,;>#\`]${before})${separator}api${separator}assets${separator}` +

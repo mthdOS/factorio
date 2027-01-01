@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { useLocalStorage } from "../../../hooks/local/use-storage";
+import { useLocalStorage } from "../../../hooks/local-storage";
 import { WEB_PRODUCT } from "../../entry";
 
 const SHOW_PLANNER_IN_SIDEBAR_KEY = "upcomputer:sidebar:show-planner";

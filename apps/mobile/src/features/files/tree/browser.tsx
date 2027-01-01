@@ -10,9 +10,9 @@ import { Platform, Pressable, View } from "react-native";
 import { RefreshControl } from "../../../components/ui/refresh-control";
 
 import { AppText as Text } from "../../../components/ui/app/text";
-import { PierreEntryIcon } from "../../../components/pierre/entry-icon";
+import { PierreEntryIcon } from "../../../components/entry-icon";
 import { cn } from "../../../lib/cn";
-import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar-inset";
 import {
   buildFileTree,
   flattenFileTree,

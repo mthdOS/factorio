@@ -12,10 +12,10 @@ import {
   type ProjectSettingsOverrides,
   type ServerSettingsPatch,
 } from "@t3tools/contracts/settings";
-import type { T3ProjectFile } from "@t3tools/contracts/t3/project-file";
+import type { T3ProjectFile } from "@t3tools/contracts/project/file";
 import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
-import { isSettingsConfigPending } from "@t3tools/client/state/shared-settings";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background/activity-settings";
+import { isSettingsConfigPending } from "@t3tools/client/state/shared/settings";
+import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background-activity";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,

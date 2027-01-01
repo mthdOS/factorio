@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist-electron/boot.cjs",
   "scripts": {
-    "ensure:electron": "node scripts/ensure/electron-runtime.mjs",
+    "ensure:electron": "node scripts/electron/runtime.mjs",
     "start": "node scripts/start-electron.mjs",
     "i18n:generate": "gt generate"
   },

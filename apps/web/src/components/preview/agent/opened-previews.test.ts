@@ -7,10 +7,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import {
-  browserMiniPlayerSource,
-  usePreviewMiniPlayerStore,
-} from "../../../preview/mini/player-store";
+import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../../../preview/mini-player";
 import {
   __testing as previewStateTesting,
   applyPreviewServerEvent,

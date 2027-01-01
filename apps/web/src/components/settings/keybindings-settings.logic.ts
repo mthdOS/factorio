@@ -15,7 +15,7 @@ import {
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
   US_SHIFTED_TO_UNSHIFTED_KEYS,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { foldSearchText } from "@t3tools/shared/path";
 import { mSource, msg, type Msg } from "gt-react";
 

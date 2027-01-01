@@ -40,7 +40,7 @@ import {
   BackgroundNotices,
   layer as BackgroundNoticesLayer,
 } from "../../../../apps/server/src/background/notices.ts";
-import { runMigrations } from "../../../../apps/server/src/persistence/migrations.ts";
+import { runMigrations } from "../../../../apps/server/src/persistence/migrations/index.ts";
 import type { TurnContextInput } from "../../../../apps/server/src/orchestration-v2/turn/context.ts";
 import { TaskAgentService } from "../agents/task/service.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../persistence/migrations/index.ts";
@@ -1171,7 +1171,7 @@ it.effect("the bot list says whether its chat has tasks, and clients hear when t
         yield* seedBot;
         const hasTasks = Effect.map(bots.list, ([listed]) => listed?.chatHasTasks);
         assert.strictEqual(yield* hasTasks, false);
-        // Clients refetch the bot list on a runs change, as `botData.tsx` does.
+        // Clients refetch the bot list on a runs change, as `bots/data.tsx` does.
         const changes = yield* Queue.unbounded<TaskChange>();
         const subscribed = yield* Deferred.make<void>();
         yield* repository.changes.pipe(

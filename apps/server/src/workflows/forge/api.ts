@@ -6,8 +6,8 @@ import type * as Option from "effect/Option";
 
 import { checkOptions } from "../options.ts";
 import { issuesOpened, pullRequestsOpened } from "../triggers.ts";
-import type { InRun } from "../workflow.ts";
-import { waitAs } from "../workflow.ts";
+import type { InRun } from "../run/context.ts";
+import { waitAs } from "../run/context.ts";
 import {
   type IssueAddress,
   type PullRequestAddress,

@@ -6,12 +6,12 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import type * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import type * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@t3tools/provider-core/server/native/protocol-logging";
-import type * as AcpSessionRuntime from "./acp/session-runtime.ts";
+} from "@t3tools/provider-core/server/protocol-logging";
+import type * as AcpSessionRuntime from "./session/runtime.ts";
 
 function formatRequestLogPayload(event: AcpSessionRuntime.AcpSessionRequestLogEvent) {
   return {

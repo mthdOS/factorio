@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientError from "effect/http/HttpClientError";
 
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
 import { probeOpenCodeBinary, probeOpenCodeRuntime } from "./version-probe.ts";
 import {
   OPENCODE_1_RESPONSES,

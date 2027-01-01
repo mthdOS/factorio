@@ -3,7 +3,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { type ReactNode } from "react";
 import { View } from "react-native";
 
-import { LocalPreviewScreen } from "../../browser/local-preview/route-screen";
+import { LocalPreviewScreen } from "../../browser/preview/screen";
 import { DevicePreviewScreen } from "../../devices/preview/route-screen";
 import {
   WorkspaceContentWidthContext,

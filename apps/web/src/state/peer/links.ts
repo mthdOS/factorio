@@ -4,8 +4,8 @@ import {
   linkedEnvironmentName,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@t3tools/client/link-request";
-import { linkBackOffer, type LinkBackOffer } from "@t3tools/client/link-batch";
+} from "@t3tools/client/link/request";
+import { linkBackOffer, type LinkBackOffer } from "@t3tools/client/link/batch";
 import {
   createPeerLinkEnvironmentAtoms,
   linkThroughRoutes,
@@ -16,10 +16,14 @@ import * as DateTime from "effect/DateTime";
 import * as Atom from "effect/reactivity/Atom";
 import { useContext, useEffect, useEffectEvent } from "react";
 
-import { useNowMinute } from "../../hooks/now/use-minute";
+import { useNowMinute } from "../../hooks/now/minute";
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { environmentAtomList, environmentIdsKey } from "../environment/atom-list";
-import { useEnvironmentIdentities, useEnvironmentLabel, useEnvironments } from "../environments";
+import { environmentAtomList, environmentIdsKey } from "../environment/atoms";
+import {
+  useEnvironmentIdentities,
+  useEnvironmentLabel,
+  useEnvironments,
+} from "../environment/index";
 import { environmentPresentations } from "../presentation";
 import { relayEnvironmentDiscovery } from "../relay";
 import { useEnvironmentQuery } from "../query";

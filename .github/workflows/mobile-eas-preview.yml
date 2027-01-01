@@ -106,7 +106,7 @@ jobs:
           tag="mobile-ios-preview-build/$hash"
           link=""
           if git fetch --quiet origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null; then
-            link="$(git tag -l --format='%(contents)' "$tag" | node "$GITHUB_WORKSPACE/.github/scripts/mobile-ios-preview-record.cjs" read)"
+            link="$(git tag -l --format='%(contents)' "$tag" | node "$GITHUB_WORKSPACE/.github/scripts/mobile/preview/record.cjs" read)"
           fi
           if [ -z "$link" ]; then
             # A client EAS built before this job existed; expired ones are gone.
@@ -311,4 +311,4 @@ jobs:
           IOS_FINGERPRINT: ${{ needs.ios.outputs.fingerprint }}
           IOS_GROUP: ${{ needs.ios.outputs.group }}
           IOS_CLIENT: ${{ needs.ios-build.outputs.client || needs.ios.outputs.client }}
-        run: node .github/scripts/mobile-preview-comment.cjs
+        run: node .github/scripts/mobile/preview/comment.cjs

@@ -13,7 +13,7 @@ import {
   subagentCardDetail,
   subagentDetailPreview,
   summarizeSubagentStatuses,
-} from "@t3tools/client/state/subagent-display";
+} from "@t3tools/client/state/subagent/display";
 import {
   isTerminalSubagentStatus,
   promptTitle,
@@ -23,8 +23,8 @@ import {
 import {
   deriveThreadSubagentsOverview,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client/state/thread-subagents";
-import { subagentRequest, threadFamilyRead } from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread/subagents";
+import { subagentRequest, threadFamilyRead } from "@t3tools/client/state/thread";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -49,11 +49,11 @@ import {
 import { createContext, Fragment, use, useState, type ReactNode } from "react";
 
 import { RelativeTime } from "~/components/relative-time";
-import { useSideThreadTrigger } from "~/hooks/side-thread/use-trigger";
-import { openSideThread } from "~/lib/side/chat-pane";
+import { useSideThreadTrigger } from "~/hooks/thread/side-trigger";
+import { openSideThread } from "~/lib/side-chat";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspace-focus";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { selectThreadRightPanelState, useRightPanelStore } from "~/right-panel/store";
 import {
   readThreadShell,
@@ -68,16 +68,16 @@ import {
 import {
   useEnvironmentConnected,
   useEnvironmentProvidersIgnoringCheckedAt,
-} from "~/state/environments";
-import { useLinkedThreadOpener } from "~/state/linked/thread-view";
-import { orchestrationEnvironment } from "~/state/orchestration";
+} from "~/state/environment/index";
+import { useLinkedThreadOpener } from "~/state/thread/linked-view";
+import { orchestrationEnvironment } from "~/state/orchestration/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { useEnvironmentScope } from "~/state/session";
-import { threadEnvironment, threadFamilies } from "~/state/threads";
+import { threadEnvironment, threadFamilies } from "~/state/thread/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { buildThreadRouteParams } from "~/thread/routes";
 
-import { ThreadHoverCardPopup } from "../../thread/hover-card";
+import { ThreadHoverCardPopup } from "../../thread/hover-card/index";
 import { useOpenThreadFamily } from "../../thread/route-view";
 import { Button } from "../../ui/button";
 import { MiddleTruncate } from "../../ui/middle-truncate";
@@ -87,9 +87,9 @@ import { Spinner } from "../../ui/spinner";
 import { toastManager } from "../../ui/toast/index";
 import { Tooltip, TooltipPopup, TooltipProvider, TooltipTrigger } from "../../ui/tooltip";
 import { AgentElapsed, WorkflowMemberElapsed } from "../agent-elapsed";
-import { SubagentTooltipContent } from "../subagent/tooltip-content";
-import { phaseElapsed } from "./lineage/workflow-row";
-import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "./relationship-icon";
+import { SubagentTooltipContent } from "../subagent-tooltip";
+import { phaseElapsed } from "./lineage-workflow";
+import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "./relationship/icon";
 import { EnvironmentSubagentAvatar } from "../v2/lifecycle-row";
 import {
   resolvePanelSubagentStopTarget,

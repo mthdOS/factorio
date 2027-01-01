@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
 import { ProviderSessionId } from "@t3tools/contracts/base-schemas";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 import { Provider, Story, Thread } from "../testkit/story/index.ts";
 

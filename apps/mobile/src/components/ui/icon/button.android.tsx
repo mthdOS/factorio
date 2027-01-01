@@ -9,7 +9,7 @@ import { semantics, size } from "@expo/ui/jetpack-compose/modifiers";
 import { View } from "react-native";
 
 import { useControlTheme } from "../control/use-theme";
-import { useAndroidControlSizing } from "../android-control/use-sizing";
+import { useAndroidControlSizing } from "../android/control-sizing";
 import { SymbolView } from "../app/symbol";
 import { trackedPress } from "../../../features/observability/ui-analytics/index";
 

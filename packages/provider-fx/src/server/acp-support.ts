@@ -10,13 +10,13 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import { collectSessionConfigOptionValues } from "@t3tools/provider-acp/server/runtime-model";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
 } from "@t3tools/provider-acp/server/client/policy";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 import {
   FX_DEFAULT_EFFORT,

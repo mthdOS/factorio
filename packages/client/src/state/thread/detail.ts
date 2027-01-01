@@ -8,7 +8,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { runAtomCommand } from "../runtime.ts";
-import type { createThreadEnvironmentAtoms } from "./commands.ts";
+import type { createThreadEnvironmentAtoms } from "./command/index.ts";
 import { sameData, sameDataIgnoring } from "../same-data.ts";
 
 import {

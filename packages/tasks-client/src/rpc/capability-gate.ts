@@ -3,7 +3,7 @@ import * as Schema from "effect/Schema";
 /**
  * Whether an environment serves the Tasks RPC groups. V1 read this from the
  * product manifest; on v2 the client asks the server once (see
- * `environmentApi.ts`), and the server's scopes still decide every call.
+ * `environment-api.ts`), and the server's scopes still decide every call.
  */
 export type TasksWebAvailability =
   | "loading"

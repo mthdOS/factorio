@@ -7,13 +7,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { NativeStackScreenOptions } from "../../../../native/stack-header";
 import { ListSection } from "../../../../components/ui/list/section";
 import { ScreenScrollView as ScrollView } from "../../../../components/ui/screen/scroll-view";
-import { upBarIcon } from "../../../../components/up-icons/up/bar-icons";
+import { upBarIcon } from "../../../../components/up-icons/bar-icons";
 import { SettingsRow } from "../../../settings/components/row";
-import { withNativeGlassHeaderItem } from "../../native/glass/header-items";
+import { withNativeGlassHeaderItem } from "../../native/glass-items";
 import { MORE_PAGE_COLUMN, MORE_TAB, openedFromMore } from "./tab";
-import type { NavigationTab } from "../navigation/tab-order";
+import type { NavigationTab } from "../navigation/order";
 import { useSelectWorkspaceTab } from "../select-workspace/use-tab";
-import { useWorkspaceTabs } from "../tabs/context";
+import { useWorkspaceTabs } from "../tab/context";
 
 /** True inside a stack that puts More under its sections, so UIKit draws their Back. */
 export const InMoreStackContext = createContext(false);

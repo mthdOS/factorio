@@ -18,8 +18,8 @@ import { claimedSidebarThreadKeys } from "../../../apps/web/src/product/sidebar/
 import {
   removeLocalStorageItem,
   writeLocalStorageValue,
-} from "../../../apps/web/src/hooks/local/use-storage.ts";
-import { BOT_CHATS_STORAGE_KEY, BotChats } from "./bots/remembered/bot-chats.ts";
+} from "../../../apps/web/src/hooks/local-storage.ts";
+import { BOT_CHATS_STORAGE_KEY, BotChats } from "./bots/remembered-chats.ts";
 import { TASKS_WEB_FEATURE } from "./feature.tsx";
 
 describe("the sidebar's Bots section", () => {

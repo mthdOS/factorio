@@ -10,9 +10,9 @@ import {
   failEnvironmentInvalidRequest,
   requireEnvironmentScope,
 } from "../auth/http.ts";
-import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import { traceLocalHandlerWork } from "../cloud/relay/request-trace.ts";
 import * as ServerRuntimeStartup from "../runtime/startup.ts";
-import * as ProjectCloneTracker from "./clone-tracker.ts";
+import * as ProjectCloneTracker from "./clone/tracker.ts";
 import * as ProjectService from "./service.ts";
 import { mutateProjectWithClone } from "./mutation.ts";
 

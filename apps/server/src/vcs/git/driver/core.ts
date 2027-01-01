@@ -49,13 +49,13 @@ import type {
   ReviewDiffFileStat,
   ReviewDiffPreviewSource,
 } from "@t3tools/contracts/review";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3/project-file";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
 import { createLegacyTextEncodingDetector } from "@t3tools/shared/file/preview";
 import { isOriginRefShadowedByLocal, refSearchMatcher } from "@t3tools/shared/git";
 import { unquoteGitPatchPath } from "@t3tools/shared/git/patch-path";
 import { RAISE_OOM_SCORE_LINE } from "@t3tools/shared/agent/scope";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { compactTraceAttributes } from "@t3tools/shared/observability";
 import { decodeJsonResult } from "@t3tools/shared/schema/json";
 import {
@@ -63,24 +63,21 @@ import {
   resolveSpawnCommand,
   runsGitWithoutConsole,
 } from "@t3tools/shared/shell";
-import { parseT3ProjectFile } from "@t3tools/shared/t3/project-file";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import { resolveProjectFileBackedSetting } from "@t3tools/shared/project/settings";
 import {
   gitCommandDuration,
   gitCommandsTotal,
   withMetrics,
 } from "../../../observability/metrics.ts";
-import { missingMacDeveloperTools } from "../../../process-runner.ts";
-import { collapseBinaryFormatPatches, isBinaryFormat } from "../../binary/format-diff.ts";
-import { gitBool } from "../../checkpoint/capture-index.ts";
+import { missingMacDeveloperTools } from "../../../process/runner.ts";
+import { collapseBinaryFormatPatches, isBinaryFormat } from "../../binary-diff.ts";
+import { gitBool } from "../../capture-index.ts";
 import { indexLockIdentity, releaseIndexLock } from "../index/lock.ts";
 import { branchNameFromHeadRef } from "../refs.ts";
 import * as GitVcsDriver from "./index.ts";
-import {
-  removeEmptyDirectory,
-  type RemoveEmptyDirectoryError,
-} from "../../remove/empty-directory.ts";
-import { VcsAutomaticFetchInterval } from "../../automatic/fetch-interval.ts";
+import { removeEmptyDirectory, type RemoveEmptyDirectoryError } from "../../empty-directory.ts";
+import { VcsAutomaticFetchInterval } from "../../fetch-interval.ts";
 import { CHECKPOINT_REFS_PREFIX } from "../../driver/index.ts";
 import {
   gitConfigEnv,
@@ -99,7 +96,7 @@ import {
 import { makeIsServerInternalPath } from "../../../auth/internal-paths.ts";
 import * as ServerConfig from "../../../config.ts";
 import { sourceControlDefinitions } from "../../../source-control/definitions.ts";
-import { windowsMountFor } from "../../../workspace/windows/drive-mount.ts";
+import { windowsMountFor } from "../../../workspace/drive/mount.ts";
 
 const CHECKPOINT_REFS_PREFIX_SLASH = `${CHECKPOINT_REFS_PREFIX}/`;
 

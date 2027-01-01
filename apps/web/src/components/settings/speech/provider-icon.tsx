@@ -1,4 +1,4 @@
-import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@t3tools/client/provider-clients";
+import { elevenLabsIcon, openRouterIcon, xaiIcon } from "@t3tools/client/provider/clients";
 import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ReadAloudSettings } from "@t3tools/contracts/read-aloud";
 import { CLOUD_SPEECH_LABELS, type CloudSpeechProvider } from "@t3tools/contracts/speech";

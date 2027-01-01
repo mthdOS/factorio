@@ -6,7 +6,7 @@ import * as Exit from "effect/Exit";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { ProviderAdapterRuntimePolicy } from "@t3tools/provider-core/server/provider/adapter";
+import { ProviderAdapterRuntimePolicy } from "@t3tools/provider-core/server/adapter";
 
 import {
   applyFxEffortDefault,

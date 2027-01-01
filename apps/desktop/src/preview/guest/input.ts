@@ -6,8 +6,8 @@ import * as Option from "effect/Option";
 import { KEY_NO_EFFECT_MESSAGE, keyHadEffect, watchKeyEffect } from "./key-effect.ts";
 
 import trackCompositionScript from "../track-composition.js?raw";
-import saveHostFocusScript from "../save/host-focus.js?raw";
-import restoreHostFocusScript from "../restore/host-focus.js?raw";
+import saveHostFocusScript from "../save-focus.js?raw";
+import restoreHostFocusScript from "../restore-focus.js?raw";
 
 const FOCUS_ROUTED_INPUT = new Set([
   "Input.insertText",

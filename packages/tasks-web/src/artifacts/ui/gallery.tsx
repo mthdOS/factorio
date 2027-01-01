@@ -1,5 +1,5 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { previewStreamHostSetupMessage } from "@t3tools/client/preview/server-browser-stream";
+import { previewStreamHostSetupMessage } from "@t3tools/client/preview/browser-stream";
 import { T, useMessages } from "gt-react";
 
 import { composerArtifactDragProps } from "../../../../../apps/web/src/components/chat/composer/task-drag.ts";

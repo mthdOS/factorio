@@ -9,7 +9,7 @@ import * as Redacted from "effect/Redacted";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as RelayConfiguration from "../config.ts";
-import * as ClerkHttpClient from "./clerk/http-client.ts";
+import * as ClerkHttpClient from "./clerk-client.ts";
 import * as IdentityProvider from "./identity-provider.ts";
 
 const NOW = 1_800_000_000;

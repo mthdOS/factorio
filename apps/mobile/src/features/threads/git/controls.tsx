@@ -2,7 +2,7 @@ import { mSource, useGT, useMessages, select } from "gt-react-native";
 import { createContext, use } from "react";
 
 import * as Dialog from "../../../components/ui/dialog";
-import { useOpenPullRequest } from "../../../native/open-pull/use-request";
+import { useOpenPullRequest } from "../../../native/open-pr";
 import type { AppBarMenu, AppBarMenuItem } from "../../../components/ui/app/bar/index.types";
 import { AuthSourceControlWriteScope } from "@t3tools/contracts/auth";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
@@ -18,17 +18,17 @@ import {
   linkedPullRequestMenuTitle,
   selectInlineLinkedPullRequests,
   threadPullRequestKeyOf,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import { useNavigation } from "@react-navigation/native";
 import { compactBranchLabel, resolveCheckoutBranch } from "@t3tools/client/checkout-branch";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 
 import type { MessageResolver } from "../../../i18n/messages";
 import { useThreadShell } from "../../../state/entities";
-import { useReconciledThreadPullRequests } from "../../../state/pull/request-observations";
+import { useReconciledThreadPullRequests } from "../../../state/pull-requests/observations";
 import { useEnvironmentScope } from "../../../state/session";
-import { useRemoteEnvironmentRuntime } from "../../../state/remote-environment/use-registry";
+import { useRemoteEnvironmentRuntime } from "../../../state/remote/use-registry";
 import { PullRequestGlyph } from "../../pull-requests/glyphs";
 import { buildThreadTerminalMenu, type TerminalMenuSession } from "../../terminal/menu";
 import {

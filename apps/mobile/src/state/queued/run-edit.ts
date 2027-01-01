@@ -15,21 +15,21 @@ import {
   restoreTrailingTokenSpace,
 } from "@t3tools/shared/composer/inline-tokens";
 import { markdownMathRanges } from "@t3tools/shared/markdown/math";
-import { collectComposerModelMentions } from "@t3tools/client/composer-model-mentions";
+import { collectComposerModelMentions } from "@t3tools/client/composer/model-mentions";
 import {
   makeQueuedRunEditStore,
   resolveQueuedEditExit,
   type QueuedRunsAtom,
-} from "@t3tools/client/queued-run-edit";
+} from "@t3tools/client/queued-edit";
 
 import {
   referencedComposerContext,
   uploadedComposerContext,
 } from "../../lib/composer/context/index";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { abortComposerDraftOperations } from "../composer/draft-operations";
-import { queuedEditDraftKey } from "./edit/draft-key";
-import { setThreadComposerError } from "../thread/composer-error";
+import { queuedEditDraftKey } from "./draft-key";
+import { setThreadComposerError } from "../thread/composer/error";
 import {
   clearComposerDraft,
   getComposerDraftSnapshot,
@@ -58,7 +58,7 @@ const queuedRunEdits = makeQueuedRunEditStore<QueuedRunEdit>({
   label: "mobile-queued-run-edits",
 });
 
-export { queuedEditDraftKey } from "./edit/draft-key";
+export { queuedEditDraftKey } from "./draft-key";
 
 export const getQueuedRunEdit = queuedRunEdits.get;
 

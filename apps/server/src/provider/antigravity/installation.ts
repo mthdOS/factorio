@@ -1,5 +1,5 @@
 // oxlint-disable effecttsgo/node-builtin-import -- Effect has no incremental digest or free-space query.
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collect/stream-text";
+import { collectUint8StreamText } from "@t3tools/provider-core/server/stream-text";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import * as ModelManifest from "../model-manifest.ts";
 import { cliArchiveTarCommand } from "@t3tools/shared/cli/release";
@@ -56,7 +56,7 @@ import {
   isLauncherExecutable,
   localBinaryFingerprint,
   makeLocalBinaryProbeCache,
-} from "../local/binary-probe.ts";
+} from "../binary-probe.ts";
 
 const DRIVER = ProviderDriverKind.make("antigravity");
 const DOWNLOAD_TIMEOUT = "45 minutes";

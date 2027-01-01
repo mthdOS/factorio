@@ -13,8 +13,8 @@ import {
   useCommandPaletteStore,
 } from "../../command-palette/store";
 import { registerThreadOverlay } from "../../components/chat/thread/overlay-retention";
-import { appAtomRegistry } from "../../rpc/atom-registry";
-import { projectEnvironment } from "../projects";
+import { appAtomRegistry } from "../../atom-registry";
+import { projectEnvironment } from "../project/index";
 import { serverEnvironment } from "../server/index";
 
 export const canMoveThreadWorkspaceAtom = Atom.family((environmentId: EnvironmentId) =>

@@ -6,7 +6,7 @@ import * as Option from "effect/Option";
 
 import { projectWorkspaceState } from "./model";
 import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@t3tools/client/state/presentation";
-import type { EnvironmentPresentation } from "../environments";
+import type { EnvironmentPresentation } from "../environment/index";
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");
 

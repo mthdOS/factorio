@@ -19,10 +19,10 @@ import * as Schema from "effect/Schema";
 import { CLI_RELEASE_BASE_URL_ENV } from "@t3tools/shared/cli/release";
 
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { runStagedServicePreflight } from "./service/preflight.ts";
 import { acquireServiceSelectionLock } from "./service/selection-lock.ts";
-import { RESTORE_OOMD_WATCH_SCRIPT } from "./user/manager-oom.ts";
+import { RESTORE_OOMD_WATCH_SCRIPT } from "./manager-oom.ts";
 import {
   publishServiceLauncher,
   restoreMarkerPath,

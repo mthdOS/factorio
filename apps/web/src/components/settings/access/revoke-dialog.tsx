@@ -7,8 +7,8 @@ import {
   otherClientsRevocationFailure,
   revokeDevice,
   revokeOnEnvironments,
-} from "@t3tools/client/access-matrix";
-import { revokedOtherClientsMessage } from "@t3tools/client/environment-access";
+} from "@t3tools/client/access/matrix";
+import { revokedOtherClientsMessage } from "@t3tools/client/environment/access";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
@@ -20,7 +20,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { type M, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { authEnvironment } from "../../../state/auth";
 import { environmentPresentations } from "../../../state/presentation";
 import { serverEnvironment } from "../../../state/server/index";

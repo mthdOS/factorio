@@ -20,16 +20,16 @@ import {
   makeUnconfirmedSideChatForks,
   sideChatHasStarted,
   sideChatTurnKey,
-} from "@t3tools/client/unconfirmed-side-chat-fork";
+} from "@t3tools/client/chat-fork";
 import { useRef } from "react";
 
 import { newMessageId, newThreadId, randomUUID } from "~/lib/utils";
 import { requestConfirmDialog } from "../../../confirm-dialog";
 import { useComposerDraftStore } from "../../../composer/draft-store";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import { startPanelOpen, useRightPanelStore } from "../../../right-panel/store";
 import { readThreadShell, waitForThreadShell } from "../../../state/entities";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { useOrchestrationCommand } from "../../../state/orchestration/use-command";
 

@@ -12,8 +12,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import { SidebarMenu, SidebarProvider } from "../components/ui/sidebar/index";
 import { ToastProvider, toastManager } from "../components/ui/toast/index";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
-import { SidebarNotifications } from "../sidebar-notifications/index";
+import { AppAtomRegistryProvider } from "../atom-registry";
+import { SidebarNotifications } from "../sidebar/notifications/index";
 import { bot } from "./sidebar/row/fixtures";
 import { captureUiStateSheet, type UiState } from "./sheet";
 
@@ -72,7 +72,7 @@ vi.mock("../../../../packages/tasks-web/src/environment-api.ts", async (importOr
     }),
   };
 });
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   usePrimaryEnvironmentId: () => source.primary,
   useEnvironments: () => ({ environments: [] }),
@@ -95,7 +95,7 @@ vi.mock("../state/desktop/update", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useDesktopUpdateState: () => null,
 }));
-vi.mock("../user-survey/user/use-survey", () => ({ useUserSurvey: () => null }));
+vi.mock("../user-survey/use-survey", () => ({ useUserSurvey: () => null }));
 
 const TODAY = new Date().toISOString();
 const PENNY = bot("bot-penny", "Penny");

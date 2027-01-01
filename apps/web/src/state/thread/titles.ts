@@ -5,7 +5,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { useQuietThreadShellSelector } from "../entities";
-import { orchestrationEnvironment } from "../orchestration";
+import { orchestrationEnvironment } from "../orchestration/index";
 import { environmentPresentations } from "../presentation";
 import { useEnvironmentQuerySelector } from "../query";
 

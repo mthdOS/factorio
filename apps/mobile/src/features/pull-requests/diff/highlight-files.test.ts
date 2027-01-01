@@ -1,21 +1,21 @@
-import { highlightCode } from "../../../lib/highlights";
+import { highlightCode } from "../../../lib/highlight/grammars";
 
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { expect, it, vi } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
-import { highlightNativeReviewDiffVisibleRows } from "../../diffs/native-review/diff/highlighter";
-import type { NativeReviewDiffFile } from "../../diffs/native-review/diff/types";
+import { highlightNativeReviewDiffVisibleRows } from "../../diffs/highlighter";
+import type { NativeReviewDiffFile } from "../../diffs/types";
 import type { ReviewParsedDiff, ReviewRenderableFile } from "../../review/model";
 import { combinePullRequestDiffPages } from "./pages";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import {
   createPullRequestDiffHighlightCache,
   createPullRequestDiffHighlightFiles,
 } from "./highlight-files";
 
 vi.mock("react-native-nitro-modules", async () => {
-  const { createWasmHighlightsModule } = await import("../../../lib/highlights.testing");
+  const { createWasmHighlightsModule } = await import("../../../lib/highlight/grammars.testing");
   const highlights = createWasmHighlightsModule();
   return { NitroModules: { hasHybridObject: () => true, createHybridObject: () => highlights } };
 });

@@ -16,7 +16,7 @@ import {
 } from "@t3tools/shared/server-settings";
 import { type M, type Msg, msg, part, plural } from "gt-i18n";
 
-import { readInstanceCustomModels, supportsCustomModels } from "../custom/model-editor.ts";
+import { readInstanceCustomModels, supportsCustomModels } from "../model/editor.ts";
 import { sortModelsForProviderInstance } from "../model/ordering.ts";
 import { isReasoningControl } from "../model/traits.ts";
 import type { ProviderInstanceDescription } from "./instance/settings.ts";

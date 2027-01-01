@@ -3,7 +3,7 @@ import type { Preferences, PullRequestSavedView } from "../../persistence/prefer
 export {
   pullRequestViewMatches,
   type PullRequestSavedViewScope,
-} from "@t3tools/client/pull-request-list";
+} from "@t3tools/client/pull-request/list";
 
 /** Apply environment and controls in one preference write, retaining other environments' controls. */
 export function pullRequestSavedViewPreferences(current: Preferences, view: PullRequestSavedView) {

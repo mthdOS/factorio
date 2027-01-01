@@ -67,6 +67,6 @@ export class ServerCliBootstrapTooLargeError extends Schema.TaggedError<ServerCl
   },
 ) {
   override get message(): string {
-    return `${this.bootstrapPath} is ${this.bytes} bytes. The CLI was bundled into the executable bootstrap; keep ./binMain.ts external.`;
+    return `${this.bootstrapPath} is ${this.bytes} bytes. The CLI was bundled into the executable bootstrap; keep ./bin-main.ts external.`;
   }
 }

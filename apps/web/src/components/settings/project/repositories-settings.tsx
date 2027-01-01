@@ -7,7 +7,7 @@ import {
   ensureBrowseDirectoryPath,
   getBrowseParentPath,
   suggestedTrackedFolders,
-} from "@t3tools/client/state/projects";
+} from "@t3tools/client/state/project";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { PROJECT_TRACKED_FOLDERS_MAX, type ProjectTrackedFolder } from "@t3tools/contracts/project";
@@ -16,14 +16,14 @@ import { FolderIcon, PlusIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { useId, useState } from "react";
 
-import { checkProjectAccess, reportProjectFailure } from "../../../hooks/project-group/use-update";
-import type { SidebarProjectGroupMember } from "../../../sidebar/project-grouping";
-import { useEnvironments } from "../../../state/environments";
+import { checkProjectAccess, reportProjectFailure } from "../../../hooks/project/group-update";
+import type { SidebarProjectGroupMember } from "../../../sidebar/projects/grouping";
+import { useEnvironments } from "../../../state/environment/index";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../../../state/filesystem";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { useEnvironmentQuery } from "../../../state/query";
 import { useEnvironmentScope } from "../../../state/session";
-import { useAtomQueryRunner } from "../../../state/atom-query/use-runner";
+import { useAtomQueryRunner } from "../../../state/atom/query-runner";
 import { useOrchestrationCommand } from "../../../state/orchestration/use-command";
 import { textDirection } from "../../../text/direction";
 import { getEnvironmentBrowsePlatform } from "../../command/palette/index.logic";

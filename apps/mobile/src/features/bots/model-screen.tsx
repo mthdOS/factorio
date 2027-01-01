@@ -5,10 +5,7 @@ import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 
 import { buildModelOptions, groupByProvider } from "../../lib/model-options";
 import { useEnvironmentServerConfig } from "../../state/entities";
-import {
-  rememberModelOptions,
-  withRememberedModelOptions,
-} from "../../state/model-option/use-memory";
+import { rememberModelOptions, withRememberedModelOptions } from "../../state/model/option-memory";
 import { ThreadSettingsPickerScreen } from "../threads/settings/sheet/index";
 import { changeBotForm, useBotFormChanges } from "./form-store";
 

@@ -20,7 +20,7 @@ import {
 } from "@t3tools/shared/composer/context/references";
 import { filePreviewKind } from "@t3tools/shared/file/preview";
 import { imageMimeType } from "@t3tools/shared/image";
-import { isFileQuoteReviewComment } from "@t3tools/shared/review/comment-format";
+import { isFileQuoteReviewComment } from "@t3tools/shared/comment-format";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { videoMimeType } from "@t3tools/shared/video";
 import { msg } from "gt-i18n";

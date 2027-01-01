@@ -10,8 +10,8 @@ import { createModelCapabilities } from "@t3tools/shared/model";
 import { COMPACT_SLASH_COMMAND } from "@t3tools/provider-core/server/snapshot/probe";
 
 import { buildCursorCapabilitiesFromSdkModel, checkCursorProviderStatus } from "./status.ts";
-import * as CursorSdkCatalog from "./cursor/sdk/catalog.ts";
-import { loadCursorSdk } from "./sdk/index.ts";
+import * as CursorSdkCatalog from "./sdk/catalog.ts";
+import { loadCursorSdk } from "./sdk/loader.ts";
 
 const { CursorSdkError } = loadCursorSdk();
 

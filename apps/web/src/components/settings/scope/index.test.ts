@@ -4,7 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../../sidebar/project-grouping";
+} from "../../../sidebar/projects/grouping";
 import { resolveSettingsScope } from "./index";
 
 const laptopId = EnvironmentId.make("laptop");

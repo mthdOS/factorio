@@ -11,10 +11,10 @@ import {
 } from "./document";
 import { markdownImageSources } from "./image-sources";
 import { markdownFileEmbedLabel, resolveMarkdownMediaPreview } from "./media/index";
-import { resolveMarkdownLinkPresentation } from "./links";
-import { ENRICHED_INLINE_FILE_LINK_REGEX } from "../enriched/link-presentation";
+import { resolveMarkdownLinkPresentation } from "./link/index";
+import { ENRICHED_INLINE_FILE_LINK_REGEX } from "../enriched/link";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { parseEnrichedMarkdown as parseMarkdown } from "../parse/enriched-markdown.test-support";
+import { parseEnrichedMarkdown as parseMarkdown } from "../enriched/markdown.test-support";
 
 describe("HTML in native Markdown", () => {
   it.each([

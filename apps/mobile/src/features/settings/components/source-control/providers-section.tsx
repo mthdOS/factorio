@@ -10,7 +10,7 @@ import {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlHostSettings,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import * as Option from "effect/Option";
@@ -18,7 +18,7 @@ import { useNavigation } from "@react-navigation/native";
 import { type M, msg, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Platform, View } from "react-native";
-import { tryOpenExternalUrl } from "../../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../../lib/external-url";
 
 import { AppText as Text } from "../../../../components/ui/app/text";
 import { Button } from "../../../../components/ui/button";
@@ -28,7 +28,7 @@ import { serverEnvironment } from "../../../../state/server";
 import { sourceControlEnvironment } from "../../../../state/source-control";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { ConnectionFormField } from "../../../connection/form-field";
-import { SourceControlIcon } from "../../../projects/source/control-icon";
+import { SourceControlIcon } from "../../../projects/source-icon";
 import type { SettingsTarget } from "../../environment/filter";
 import { SettingsProviderRow } from "../provider-row";
 import { SettingsSection } from "../section";

@@ -1,11 +1,11 @@
 import { Button } from "../../../components/ui/button";
-import { codexFeedbackNotice, type CodexFeedbackSubmission } from "@t3tools/client/state/threads";
+import { codexFeedbackNotice, type CodexFeedbackSubmission } from "@t3tools/client/state/thread";
 import { useGT, useMessages } from "gt-react-native";
 import { Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
 
 export function ComposerFeedback({
   submission,

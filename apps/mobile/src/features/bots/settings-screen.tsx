@@ -3,7 +3,7 @@ import { scopeThreadRef } from "@t3tools/client/environment";
 import { EnvironmentId, ThreadId, type ProjectId } from "@t3tools/contracts/base-schemas";
 import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import { DEFAULT_RUNTIME_MODE, type RuntimeMode } from "@t3tools/contracts/provider/policy";
-import { buildTraitsTriggerDisplay } from "@t3tools/client/model-traits";
+import { buildTraitsTriggerDisplay } from "@t3tools/client/model/traits";
 import { createAutosave } from "@t3tools/tasks-client/bots/autosave";
 import { isBotArchived } from "@t3tools/tasks-client/bots";
 import { botWriteInput, DEFAULT_BOT_INSTRUCTIONS } from "@t3tools/tasks-client/bots/form";

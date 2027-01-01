@@ -4,7 +4,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 import { type ReactNode } from "react";
 
 import { act, render } from "../../../test/render";
-import { ProviderAccentColorPicker } from "./provider/accent/color-picker";
+import { ProviderAccentColorPicker } from "./provider/accent-picker";
 
 const HUE = "Accent color hue";
 

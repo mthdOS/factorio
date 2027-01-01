@@ -58,7 +58,7 @@ jobs:
         with:
           retries: 3
           script: |
-            const { assertNightlyOrder } = require('./.github/scripts/check-nightly-release.cjs');
+            const { assertNightlyOrder } = require('./.github/scripts/nightly-release.cjs');
             await assertNightlyOrder({ github, context, tag: process.env.RELEASE_TAG });
 
       - name: Create unprivileged build user

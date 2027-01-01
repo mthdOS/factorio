@@ -11,7 +11,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { afterEach, vi } from "vite-plus/test";
 
-import { hostRequestNotice, hostRequestPollMs } from "../host/request-notice.ts";
+import { hostRequestNotice, hostRequestPollMs } from "../host-requests.ts";
 import * as ManagedRelay from "./index.ts";
 import {
   createManagedRelaySession,

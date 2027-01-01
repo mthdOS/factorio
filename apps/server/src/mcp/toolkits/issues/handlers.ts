@@ -13,7 +13,7 @@ import * as Option from "effect/Option";
 import * as IssueService from "../../../issue/service.ts";
 import * as Orchestrator from "../../../orchestration-v2/orchestrator.ts";
 import * as ThreadIssueService from "../../../orchestration-v2/thread/issue-service.ts";
-import { endedNote } from "../../../source-control/merged/list-page.ts";
+import { endedNote } from "../../../source-control/merged-list.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
 import {

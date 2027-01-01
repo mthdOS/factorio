@@ -13,7 +13,7 @@ import {
   findAccessibleWindow,
   isWaylandSession,
   MAX_ACCESSIBILITY_TREE_DEPTH,
-} from "../snapshot.ts";
+} from "../index.ts";
 
 const ACCESSIBILITY_TIMEOUT_MS = 3_000;
 

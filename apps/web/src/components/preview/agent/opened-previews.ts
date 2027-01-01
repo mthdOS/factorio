@@ -8,14 +8,14 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
-import { getClientSettings } from "../../../hooks/use-settings";
+import { getClientSettings } from "../../../hooks/settings";
 import {
   browserMiniPlayerSource,
   type PreviewMiniPlayerSource,
   previewMiniPlayerSourceKey,
   previewMiniPlayerSourceThreadRef,
   usePreviewMiniPlayerStore,
-} from "../../../preview/mini/player-store";
+} from "../../../preview/mini-player";
 import {
   previewNavStatus,
   previewStateAtom,
@@ -30,7 +30,7 @@ import {
   useRightPanelStore,
 } from "../../../right-panel/store";
 import { RIGHT_PANEL_INLINE_LAYOUT_MEDIA_QUERY } from "../../../right-panel/layout";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { deviceEnvironment } from "../../../state/device";
 import { readEnvironmentSupportsServerBrowser } from "../../../state/entities";
 import { environmentSummaries } from "../../../state/presentation";

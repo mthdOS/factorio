@@ -27,7 +27,7 @@ import {
   resolveLauncherPath,
 } from "../../cloud/pinned-runtime.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { repointLauncher, resolveMirrorVersion, resolveNewestVersion, runUpdate } from "./index.ts";
 
 // lsof listing one process, so prune sees a process list in which no runtime is running.

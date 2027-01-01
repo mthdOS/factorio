@@ -84,7 +84,7 @@ import {
   movesEntries,
   reopensTask,
   type FollowedTaskState,
-} from "../../../schedule/follow/task-state.ts";
+} from "../../../schedule/follow-state.ts";
 import { makeScheduleQueries } from "../../schedule-queries.ts";
 import {
   CompleteTaskAutomationRunInput,

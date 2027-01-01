@@ -21,10 +21,10 @@ import * as Fiber from "effect/Fiber";
 import * as Queue from "effect/Queue";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as CloudflareApiPause from "../../src/environments/cloudflare/api-pause.ts";
+import * as CloudflareApiPause from "../../src/environments/cloudflare-pause.ts";
 import * as ManagedEndpointProvider from "../../src/environments/managed/endpoint/provider.ts";
 import * as ManagedEndpointReaper from "../../src/environments/managed/endpoint/reaper.ts";
-import * as RelaySchema from "../../src/persistence/schema.ts";
+import * as RelaySchema from "../../src/schema.ts";
 import type * as Boundaries from "./boundaries.ts";
 import * as Crypto from "./crypto.ts";
 import * as Match from "./match.ts";

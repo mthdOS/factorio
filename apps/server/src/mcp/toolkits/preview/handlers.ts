@@ -33,7 +33,7 @@ import { resolveAttachmentRelativePath } from "../../../attachment/paths.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
-import * as PreviewAutomationBroker from "../../preview/automation-broker.ts";
+import * as PreviewAutomationBroker from "../../preview-broker.ts";
 import { PreviewSnapshotToolkit, PreviewStandardToolkit, PreviewToolkit } from "./tools.ts";
 
 /** Whether a preview the agent

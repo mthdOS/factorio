@@ -4,7 +4,7 @@ import { DefaultThemePreference } from "@t3tools/contracts/settings";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
-import * as EnvironmentTheme from "../../../environment-theme.ts";
+import * as EnvironmentTheme from "../../../environment/theme.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";

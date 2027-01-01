@@ -9,7 +9,7 @@ type AttachmentImageProps = ComponentProps<"img"> & {
 };
 
 // Keep import expressions outside hooks until React Compiler supports them.
-const loadImageDecoder = () => import("../files/decode/image-preview");
+const loadImageDecoder = () => import("../files/image/preview");
 
 export function AttachmentImage({
   name,

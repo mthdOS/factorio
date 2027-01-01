@@ -37,7 +37,7 @@ import * as HostProcess from "@t3tools/shared/host/process";
 
 import * as ServerConfig from "../../config.ts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
-import { requireSettingsSecret } from "../../secrets/settings/secret-value.ts";
+import { requireSettingsSecret } from "../../secrets/value.ts";
 import { releaseAgentDeviceSession } from "../agent-device/target.ts";
 import * as DeviceHost from "../host.ts";
 import { findEasProjectId } from "./project-id.ts";

@@ -3,7 +3,7 @@ import { Platform, Pressable } from "react-native";
 import { useGT } from "gt-react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
 import { ComputerOfflineContext } from "./index";
 
 /** Retry beside a header's "Computer offline" status; nothing otherwise. */

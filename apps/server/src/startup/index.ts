@@ -10,7 +10,7 @@ import * as ServerConfig from "../config.ts";
 import { fixPath } from "../os-jank.ts";
 import * as ProcessLauncher from "../process/launcher.ts";
 import * as SpawnWorker from "../process/spawn/worker.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ServerOwnership from "../ownership.ts";
 
 const layerServer = Layer.unwrap(

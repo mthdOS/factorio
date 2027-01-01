@@ -26,7 +26,7 @@ import {
 import type { PreviewForwardedShortcut } from "@t3tools/contracts/keybindings";
 import type { PreviewAutomationLoadError } from "@t3tools/contracts/preview/automation";
 import * as HostProcess from "@t3tools/shared/host/process";
-import { matchesKeybindingShortcut, resolveEventKeys } from "@t3tools/shared/keybindings";
+import { matchesKeybindingShortcut, resolveEventKeys } from "@t3tools/shared/keybinding";
 import { normalizePreviewUrl } from "@t3tools/shared/preview";
 import {
   BrowserWindow,
@@ -72,8 +72,8 @@ import {
   PREVIEW_PICTURE_IN_PICTURE_FRAME_CHANNEL,
 } from "../ipc/channels.ts";
 import * as DesktopBrowserHost from "./browser/host.ts";
-import { flattenBitmapOntoWhite } from "./flatten/onto-white.ts";
-import * as PreviewPasskeys from "./passkeys.ts";
+import { flattenBitmapOntoWhite } from "./flatten-image.ts";
+import * as PreviewPasskeys from "./passkey/index.ts";
 import * as BrowserSession from "./browser/session.ts";
 import {
   ANNOTATION_CAPTURED_CHANNEL,
@@ -92,11 +92,11 @@ import {
   START_PICK_CHANNEL,
   THUMB_PRESS_CHANNEL,
 } from "./guest/protocol.ts";
-import { isPreviewAnnotationPayload } from "./picked/element-payload.ts";
+import { isPreviewAnnotationPayload } from "./pick/payload.ts";
 import { captureFavicon, safeHttpOrigin, selectFaviconCandidates } from "./favicon-capture.ts";
 import { DEFAULT_RECORDING_INPUT_OPTIONS, type RecordingInputOptions } from "./recording/input.ts";
 import { holdBackgroundThrottlingOff } from "../window/background-throttling.ts";
-import pictureInPictureHtml from "./pictureInPicture.html?raw";
+import pictureInPictureHtml from "./pip/window.html?raw";
 
 export type PreviewNavStatus =
   | { kind: "Idle" }

@@ -58,7 +58,7 @@ import {
 import { AgentScope, agentScopeLauncherScript } from "@t3tools/shared/agent/scope";
 import { writeFileStringAtomically } from "@t3tools/shared/atomic-write";
 import * as HostProcess from "@t3tools/shared/host/process";
-import { appLinkUrl } from "@t3tools/shared/app/links";
+import { appLinkUrl } from "@t3tools/shared/app-links";
 import { normalizePreviewUrl } from "@t3tools/shared/preview";
 import { resolvePreviewViewport } from "@t3tools/shared/preview/viewport";
 import * as NodeCrypto from "node:crypto";
@@ -86,12 +86,12 @@ import { PENDING_ATTACHMENT_THREAD_SEGMENT } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
 import { resolveRootCliCommand } from "../../cli/invocation.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as PreviewAutomationBroker from "../../mcp/preview/automation-broker.ts";
-import * as DesktopBrowserChannel from "../desktop/browser-channel.ts";
+import * as PreviewAutomationBroker from "../../mcp/preview-broker.ts";
+import * as DesktopBrowserChannel from "../desktop-channel.ts";
 import * as PreviewAgentActivity from "../agent-activity.ts";
 import * as PreviewManager from "../manager.ts";
 import * as ServerBrowserPage from "./page.ts";
-import * as PreviewBrowser from "./preview-browser.ts";
+import * as PreviewBrowser from "./index.ts";
 import * as PreviewBrowserHost from "./host.ts";
 import {
   grantPreviewPermissions,
@@ -100,9 +100,9 @@ import {
   ServerBrowserContexts,
 } from "./contexts.ts";
 import { BrowserControlInterrupted, SessionControl } from "../session-control.ts";
-import { installPdfDocumentNavigation, isPdfAssetUrl } from "../pdf/document-navigation.ts";
+import { installPdfDocumentNavigation, isPdfAssetUrl } from "../pdf/navigation.ts";
 import { rawAsset } from "../../raw-asset.ts";
-import { withHiddenTabWarning } from "../hidden-tab/snapshot-warning.ts";
+import { withHiddenTabWarning } from "../hidden-warning.ts";
 
 type ServerBrowserContextsLike = Pick<
   ServerBrowserContexts,
@@ -183,7 +183,7 @@ const DESKTOP_MISSED_WARNING =
 const sleepUntil = (deadline: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, Math.max(0, deadline - Date.now())));
 
-const EDITABLE_AT_POINT_SCRIPT = rawAsset("preview/editable/at-point.raw.js");
+const EDITABLE_AT_POINT_SCRIPT = rawAsset("preview/editable-point.raw.js");
 // Larger selects keep the real press: their options would not fit the 8 MB viewer socket bound.
 const SELECT_MENU_OPTION_LIMIT = 10_000;
 const SELECT_MENU_LABEL_LIMIT = 150;
@@ -193,10 +193,10 @@ const SELECT_MENU_LABEL_LIMIT = 150;
  * Follows same-origin frames; returns null where the native popup should open, including selects
  * in cross-origin, sandboxed, or rotated and skewed frames.
  */
-const GUARD_SELECT_AT_POINT_SCRIPT = rawAsset("preview/guard-select/at-point.raw.js");
+const GUARD_SELECT_AT_POINT_SCRIPT = rawAsset("preview/select/guard.raw.js");
 /** Describes a pressed select in viewport CSS px and keeps the offered options. */
-const OFFER_SELECT_MENU_SCRIPT = rawAsset("preview/offer/select-menu.raw.js");
-const CHOOSE_SELECT_OPTION_SCRIPT = rawAsset("preview/choose/select-option.raw.js");
+const OFFER_SELECT_MENU_SCRIPT = rawAsset("preview/select/offer.raw.js");
+const CHOOSE_SELECT_OPTION_SCRIPT = rawAsset("preview/select/choose.raw.js");
 const UNATTACHED_FILL_VIEWPORT = { width: 1280, height: 800 } as const;
 const NAVIGATION_TIMEOUT_MS = 15_000;
 // Status reads run in the renderer; a busy page must not hold a status past the broker's grace.

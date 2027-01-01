@@ -1,11 +1,11 @@
 import { thrownErrorMessage } from "@t3tools/client/errors";
 import { getMessages, useMessages, msg, T, useGT } from "gt-react";
 import { useEffectEvent, useEffect, useState } from "react";
-import template from "../fontViewer.html?raw";
-import css from "../fontViewer.css?inline";
+import template from "./viewer.html?raw";
+import css from "./viewer.css?inline";
 import { previewHtml } from "../preview/html";
 
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 
 import { FileSurfaceLoading } from "../surface-chrome";
 

@@ -6,8 +6,8 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { deriveAvailableInstanceId, deriveInstanceId } from "@t3tools/client/provider-instance-ids";
-import { acpRegistryAgentConfig } from "@t3tools/client/acp-agents";
+import { deriveAvailableInstanceId, deriveInstanceId } from "@t3tools/client/provider/instance/ids";
+import { acpRegistryAgentConfig } from "@t3tools/client/acp/agents";
 import {
   NEW_PROVIDER_DEFINITIONS,
   newProviderInstance,
@@ -30,10 +30,10 @@ import {
 import {
   useEnvironmentSettings,
   usePersistEnvironmentProviderInstanceMutation,
-} from "../../../../hooks/use-settings";
+} from "../../../../hooks/settings";
 
 import { cn } from "../../../../lib/utils";
-import { managedInstanceLocks } from "@t3tools/client/provider-instance-settings";
+import { managedInstanceLocks } from "@t3tools/client/provider/instance/settings";
 import { useManagedPolicy } from "../../../../state/managed-policy";
 import { readEnvironmentScope, useEnvironmentScope } from "../../../../state/session";
 import { Button } from "../../../ui/button";
@@ -44,10 +44,10 @@ import { Input } from "../../../ui/input/index";
 import { RadioGroup } from "../../../ui/radio-group";
 import { toastManager } from "../../../ui/toast/index";
 import { providerClients } from "../../provider/driver-meta";
-import { ProviderAccentColorPicker } from "../../provider/accent/color-picker";
+import { ProviderAccentColorPicker } from "../../provider/accent-picker";
 import { SettingsGroup } from "../../group";
 import { SettingsRow } from "../../layout";
-import { deriveProviderSettingsFields } from "@t3tools/client/provider-settings-form";
+import { deriveProviderSettingsFields } from "@t3tools/client/provider/settings-form";
 import { ProviderSettingsForm } from "../../provider/form";
 import { WizardPanel, WizardPopup, WizardHeader, WizardFooter } from "../../../ui/wizard";
 import {
@@ -62,9 +62,9 @@ import {
 } from "./dialog.logic";
 import { AddProviderInstanceWizardSteps } from "./wizard-steps";
 import { AcpRegistrySearchStep, useAcpRegistrySearch } from "../../acp/registry/search-step";
-import { ProviderWizardAuthenticationStep } from "../../provider/wizard/authentication-step";
-import { AddManagedCodexAccountDialog } from "../../codex/setup-section";
-import { MultipleAccountsNote } from "../../multiple/accounts-note";
+import { ProviderWizardAuthenticationStep } from "../../provider/wizard-authentication";
+import { AddManagedCodexAccountDialog } from "../../codex-setup";
+import { MultipleAccountsNote } from "../../accounts-note";
 import { ProviderEnvironmentSection } from "../../provider/instance-card";
 import { useSecretSources } from "../../secret/source-input";
 

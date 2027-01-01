@@ -28,7 +28,7 @@ import { agentApprovalAppUrlConfig } from "../../cloud/public-config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as EnvironmentAuth from "../environment-auth/index.ts";
 import * as McpOAuth from "./index.ts";
-import { renderErrorPage } from "./html.ts";
+import { renderErrorPage } from "./error-page.ts";
 
 const APPROVAL_PAGE_PATH = "/connect-agent";
 const HOSTED_APPROVAL_PATH = "/approve-agent";

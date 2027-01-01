@@ -25,7 +25,7 @@ export default defineRule({
         context.report({
           node: node.callee,
           message:
-            "Use observeResize from ~/lib/observeResize. React commits state set in a raw ResizeObserver callback after the paint, so layout derived from the observed size lands one frame late.",
+            "Use observeResize from ~/lib/observe/resize. React commits state set in a raw ResizeObserver callback after the paint, so layout derived from the observed size lands one frame late.",
         });
       },
     };

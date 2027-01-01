@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { mediaReferenceFileName, mediaUrlReference } from "@t3tools/client/media-reference";
-import { makePullRequestMediaKindAtom } from "@t3tools/client/pull-request-markdown";
-import { assetImageCacheKey } from "@t3tools/client/state/asset-image-cache-key";
+import { mediaReferenceFileName, mediaUrlReference } from "@t3tools/client/media/reference";
+import { makePullRequestMediaKindAtom } from "@t3tools/client/pull-request/markdown";
+import { assetImageCacheKey } from "@t3tools/client/state/asset/image-key";
 import { fetch } from "expo/fetch";
 import { useGT } from "gt-react-native";
 import { createContext, useContext, useState } from "react";
@@ -16,14 +16,11 @@ import { videoMimeType } from "@t3tools/shared/video";
 import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { AppText } from "../../../components/ui/app/text";
-import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets";
-import { tryOpenWebLink } from "../../../lib/open/external-url";
+import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets/index";
+import { tryOpenWebLink } from "../../../lib/external-url";
 import { MediaVideoPlayer } from "../../../components/media/video-player";
 import { VideoAttachmentTile } from "../../../components/video/attachment-tile";
-import {
-  VideoPreviewModal,
-  type VideoPreviewSource,
-} from "../../../components/ui/video/preview-modal";
+import { VideoPreviewModal, type VideoPreviewSource } from "../../../components/ui/video-modal";
 import { ThreadMarkdownImageView } from "../../threads/markdown/image/index";
 import {
   FilePreviewModal,

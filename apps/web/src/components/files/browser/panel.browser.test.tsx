@@ -42,13 +42,13 @@ const pathSearch = {
   refresh: () => {},
 };
 
-vi.mock("../directory/use-entries", () => ({ useDirectoryEntries: () => directory }));
+vi.mock("../directory-entries", () => ({ useDirectoryEntries: () => directory }));
 vi.mock("~/state/queries", () => ({ useProjectPathSearch: () => pathSearch }));
 vi.mock("~/file/context-menu", () => ({
   useFileContextMenu: () => ({ buildItems: () => [], activate: () => Promise.resolve() }),
 }));
 const downloadFile = vi.fn();
-vi.mock("../file/use-download", () => ({ useFileDownload: () => downloadFile }));
+vi.mock("../use-download", () => ({ useFileDownload: () => downloadFile }));
 const contextMenuChoice = vi.hoisted(() => ({ value: null as string | null }));
 vi.mock("~/local/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("~/local/api")>();
@@ -60,7 +60,7 @@ vi.mock("~/local/api", async (importOriginal) => {
         : ({ contextMenu: { show: async () => contextMenuChoice.value } } as never),
   };
 });
-vi.mock("~/hooks/workspace-mutation/use-refresh", () => ({
+vi.mock("~/hooks/workspace/mutation-refresh", () => ({
   useWorkspaceMutationRefresh: () => {},
 }));
 

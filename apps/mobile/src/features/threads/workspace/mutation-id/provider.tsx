@@ -3,7 +3,7 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 import type { ReactNode } from "react";
 
-import { environmentThreadDetails } from "../../../../state/threads";
+import { environmentThreadDetails } from "../../../../state/thread/index";
 import { WorkspaceMutationIdContext } from "./context";
 
 const NO_WORKSPACE_MUTATION_ID_ATOM = Atom.make<string | null | undefined>(undefined);

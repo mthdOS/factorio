@@ -3,8 +3,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { render } from "../../../../test/render";
-import { __setClientSettingsForTests, getClientSettings } from "../../../hooks/use-settings";
-import { setPullRequestsOptedIn } from "../../../pull-requests-setting/pull-requests/opt-in";
+import { __setClientSettingsForTests, getClientSettings } from "../../../hooks/settings";
+import { setPullRequestsOptedIn } from "../../../pr-setting/opt-in/index";
 import { SidebarNavigationSettings } from "./navigation-settings";
 
 const STORAGE_KEY = "t3code:hidden-navigation-entries:v1";

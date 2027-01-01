@@ -1,5 +1,5 @@
 import { thrownErrorMessage } from "@t3tools/client/errors";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { ExternalLinkIcon, PackagePlusIcon, PaletteIcon, SearchIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
@@ -8,14 +8,14 @@ import {
   searchOpenVsxThemes,
   type OpenVsxThemeExtension,
   type OpenVsxThemeSort,
-} from "@t3tools/shared/open/vsx-themes";
+} from "@t3tools/shared/openvsx-themes";
 import {
   getCustomThemes,
   getStoredCustomThemeCollection,
   replaceCustomThemeCollection,
   type ThemeDefinition,
 } from "../../../theme/palette";
-import { sourceControlIcon } from "../../../source/control-presentation";
+import { sourceControlIcon } from "../../../source-presentation";
 import {
   AlertDialog,
   AlertDialogClose,

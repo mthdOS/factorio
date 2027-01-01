@@ -13,8 +13,8 @@ import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as DatabaseMaintenance from "./maintenance.ts";
-import { BUILD_MIGRATION_HEAD } from "../migrations.ts";
-import * as Sqlite from "../sqlite.ts";
+import { BUILD_MIGRATION_HEAD } from "../migrations/index.ts";
+import * as Sqlite from "../sqlite/index.ts";
 
 it.layer(DatabaseMaintenance.layer.pipe(Layer.provideMerge(NodeServices.layer)))(
   "DatabaseMaintenance",

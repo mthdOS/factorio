@@ -9,11 +9,11 @@ import {
   deriveThreadPendingBackgroundTasks,
   deriveThreadStructureRuntime,
   type ProviderDrivers,
-} from "@t3tools/client/state/thread-execution";
-import { derivePendingThreadRequests } from "@t3tools/client/state/thread-requests";
-import { stopRequestedRunIds } from "@t3tools/client/state/thread-workflows";
-import { isCompleteTurnItemRow } from "@t3tools/client/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client/state/turn-item-presentation";
+} from "@t3tools/client/state/thread/execution";
+import { derivePendingThreadRequests } from "@t3tools/client/state/thread/requests";
+import { stopRequestedRunIds } from "@t3tools/client/state/thread/workflows";
+import { isCompleteTurnItemRow } from "@t3tools/client/state/thread";
+import { workspacePreparationRetryRunIds } from "@t3tools/client/state/item/presentation";
 import { hasThreadStartCheckpoint } from "../view.logic";
 
 // ChatView reads these through useThreadStructureValue and useQuietThreadVisibleTurnItemsValue,

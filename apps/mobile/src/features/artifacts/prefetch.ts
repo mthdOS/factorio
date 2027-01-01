@@ -3,7 +3,7 @@ import type { ArtifactChat, createArtifactStore } from "@t3tools/tasks-client/ar
 import type { NetworkState } from "expo-network";
 
 import { isUnmeteredNetwork } from "../../connection/network-state";
-import { SerializedAsyncQueue } from "../../lib/serialized/async-queue";
+import { SerializedAsyncQueue } from "../../lib/serialized-queue";
 
 /**
  * Brings what a chat is likely to open next into the cache: its newest artifact, then the ones in

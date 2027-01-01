@@ -2,7 +2,7 @@ import type { ProviderOptionDescriptor } from "@t3tools/contracts/model";
 import { DEFAULT_VARIANT_CHOICE_ID } from "@t3tools/shared/model";
 import { ZapIcon } from "lucide-react";
 
-import type { ComposerControlSize } from "./composer/control";
+import type { ComposerControlSize } from "./composer/controls/base";
 
 const GLYPH_HEIGHT_SM = 14;
 const GLYPH_HEIGHT_XS = 12;

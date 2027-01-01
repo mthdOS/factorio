@@ -29,7 +29,7 @@ import {
   resolveAttachmentPath,
 } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as DocumentText from "../../provider/document-text.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as EventSink from "../event/sink.ts";

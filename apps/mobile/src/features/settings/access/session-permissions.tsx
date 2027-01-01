@@ -4,7 +4,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@t3tools/shared/auth/scope-options";
+} from "@t3tools/shared/auth-scopes";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

@@ -1,10 +1,10 @@
-import "../adaptive-sidebar/adaptiveSidebar.css";
+import "../adaptive-sidebar/index.css";
 
 import { BOTS_ORDER_STORAGE_KEY, BotsSection, botOrderKey } from "@t3tools/tasks-web/bots";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
-import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/sidebar/width-mode";
+import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/width-mode";
 import { SidebarProvider } from "../components/ui/sidebar/index";
 import { act } from "../../test/render";
 import { ENVIRONMENT_ID, bot } from "./sidebar/row/fixtures";

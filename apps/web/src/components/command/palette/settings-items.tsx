@@ -1,10 +1,10 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { composerRequiresModifier } from "@t3tools/client/composer-shortcut-context";
+import { composerRequiresModifier } from "@t3tools/client/composer/shortcut-context";
 import { useAtomValue } from "@effect/atom-react";
 import { mSource, useMessages } from "gt-react";
 import { SettingsIcon } from "lucide-react";
 
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import { shortcutContextForCommand } from "../../../keybindings/index";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { ITEM_ICON_CLASS, type CommandPaletteActionItem } from "./index.logic";
@@ -12,8 +12,8 @@ import {
   settingsForThisPlatform,
   SETTINGS_NAV_LABELS,
   SETTINGS_SECTION_LABELS,
-} from "../../settings/search";
-import { useAvailableSettingsSearchItems } from "../../settings/available-settings/search/use-items";
+} from "../../settings/search/index";
+import { useAvailableSettingsSearchItems } from "../../settings/search/use-items";
 
 const NO_SETTINGS_ITEMS: ReadonlyArray<CommandPaletteActionItem> = [];
 

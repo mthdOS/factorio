@@ -11,7 +11,7 @@ import type {
 } from "@t3tools/contracts/orchestration/v2";
 import * as DateTime from "effect/DateTime";
 
-import { needsWorkspaceBasenameLookup } from "../../workspace/basename-lookup.ts";
+import { needsWorkspaceBasenameLookup } from "../../basename-lookup.ts";
 import {
   deriveTurnRepositoryChanges,
   isRelativePathInsideFolder,

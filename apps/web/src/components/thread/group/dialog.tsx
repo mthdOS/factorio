@@ -8,8 +8,8 @@ import {
   searchableThreadGroups,
   threadGroupName,
   threadGroupSearch,
-} from "@t3tools/client/state/thread-groups";
-import { filterVisibleThreadListThreads } from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/groups";
+import { filterVisibleThreadListThreads } from "@t3tools/client/state/thread/list";
 import type { ThreadGroup } from "@t3tools/contracts/orchestration/v2";
 import * as Option from "effect/Option";
 import * as Atom from "effect/reactivity/Atom";
@@ -19,9 +19,13 @@ import { lazy, Suspense, useState } from "react";
 import { create } from "zustand";
 
 import { environmentCatalog } from "../../../connection/catalog";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { readEnvironmentThreadGroupsEnabled, readThreadShells } from "../../../state/entities";
-import { environmentThreadShells, threadEnvironment, threadFamilies } from "../../../state/threads";
+import {
+  environmentThreadShells,
+  threadEnvironment,
+  threadFamilies,
+} from "../../../state/thread/index";
 import { useOrchestrationCommand } from "../../../state/orchestration/use-command";
 import { textDirection } from "../../../text/direction";
 import { Button } from "../../ui/button";

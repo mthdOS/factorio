@@ -18,11 +18,11 @@ import {
   type MobileThemeId,
 } from "../../../lib/theme/index";
 import { rootNavigationRef } from "../../../lib/root/navigation";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../../state/preferences";
-import { environmentProjects } from "../../../state/projects";
+import { environmentProjects } from "../../../state/project/index";
 import { enqueueThreadOutboxMessage } from "../../../state/thread/outbox/index";
-import { environmentThreadShells } from "../../../state/threads";
+import { environmentThreadShells } from "../../../state/thread/index";
 import { holdEditingQueuedMessage } from "../../../state/thread/use-outbox";
 import { workspaceConnections } from "../../../state/workspace/index";
 import { resolveThemeAppearance } from "../../settings/appearance/preferences-provider";
@@ -34,7 +34,7 @@ import {
   getNativeShowcaseTheme,
   markNativeShowcaseReady,
   type ShowcaseScene,
-} from "../native/showcase-scene";
+} from "../native-scene";
 import { buildShowcaseAgentActivity } from "../agent-activity";
 import {
   isShowcaseThemeApplied,
@@ -51,7 +51,7 @@ import {
   subscribeToShowcaseRenderSignal,
 } from "../render-signal";
 import { retryShowcaseOperation } from "../retry";
-import { stageShowcaseAgentActivity } from "../stage-showcase/agent-activity";
+import { stageShowcaseAgentActivity } from "../stage-activity";
 import { settingsNavigationState } from "../../settings/navigation/index";
 import { selectWorkspaceDetail } from "../../layout/workspace/detail-selection";
 

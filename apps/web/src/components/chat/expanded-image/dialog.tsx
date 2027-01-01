@@ -14,10 +14,10 @@ import { cn } from "~/lib/utils";
 import { Button } from "../../ui/button";
 import { Dialog, DialogPopup, DialogTitle } from "../../ui/dialog/index";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./preview";
-import { resolveExternalWebLinkHost } from "../external-link/context-menu";
+import { resolveExternalWebLinkHost } from "../link/context-menu";
 import { useAssetSrcRecovery } from "../../../assets/src-recovery";
-import { useAssetUrlRefresh, useAssetUrlState } from "../../../assets/urls";
-import { OpenMediaLink } from "../../media/open/media-link";
+import { useAssetUrlRefresh, useAssetUrlState } from "../../../assets/url/index";
+import { OpenMediaLink } from "../../media/link";
 import { MediaActions, type MediaActionSource, useMediaActions } from "../../media/actions";
 import type { AttachPreviewFile } from "../../media/content";
 import { MediaVideoPlayer } from "../../media/video-player";
@@ -27,7 +27,7 @@ import {
   SnapShotCopyButton,
   SnapShotContentsButton,
   snapShotAccessibilityDetails,
-} from "../snapshot/attachment-details";
+} from "../attachment/snapshot-details";
 import { ZoomableImage, type ZoomableImageHandle } from "../zoomable-image";
 import {
   type EditedImage,
@@ -37,10 +37,10 @@ import {
 import { composerFloatingLayerProps } from "../composer/event-scope";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { expandedImageKey } from "./preview";
 import { registerChatOverlay } from "../thread/overlay-retention";
-import { mediaReferenceFileName } from "@t3tools/client/media-reference";
+import { mediaReferenceFileName } from "@t3tools/client/media/reference";
 import { mediaMimeType, mediaMimeTypeFromExtension } from "@t3tools/shared/media-preview";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { useOwnerWindow } from "../../../lib/owner-window";

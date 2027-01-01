@@ -11,7 +11,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
 import { BackgroundThreadContext } from "~/components/chat/background/thread";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { act, render } from "../../../../test/render";
 
 const harness = vi.hoisted(() => ({
@@ -27,7 +27,7 @@ const harness = vi.hoisted(() => ({
   command: vi.fn(),
 }));
 
-vi.mock(import("~/hooks/handle-new/use-thread"), () => ({
+vi.mock(import("~/hooks/thread/handle-new"), () => ({
   useNewThreadHandler: (() => vi.fn()) as never,
 }));
 vi.mock(import("~/state/session"), async (original) => ({
@@ -57,7 +57,7 @@ vi.mock(import("~/state/atom/use-command"), async (original) => ({
   ...(await original()),
   useAtomCommand: (() => harness.command) as never,
 }));
-vi.mock(import("~/state/pull-requests"), async (original) => {
+vi.mock(import("~/state/pull-request/index"), async (original) => {
   const actual = await original();
   const { AsyncResult: AR, Atom: At } = await import("effect/reactivity");
   const idle = At.make(AR.initial<never, never>(false));

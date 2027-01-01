@@ -1,15 +1,15 @@
 import { FilePasswordPrompt } from "../password-prompt";
 /* oxlint-disable react/no-array-index-key -- Spreadsheet rows and columns retain their source positions. */
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 import type { OfficePreviewKind } from "@t3tools/shared/file/preview";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
 import { useEffectEvent, lazy, Suspense, useContext, useEffect, useRef, useState } from "react";
 
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 
-import VirtualTablePreview from "../virtual/table-preview";
+import VirtualTablePreview from "../table/virtual";
 import { PreviewPositionKey } from "../preview/position";
 
 import {
@@ -31,7 +31,7 @@ import {
   type OfficeFileSource,
   type OfficeWorkerResult,
 } from "./preview/protocol";
-import { readBoundedDocument } from "../read/bounded-document";
+import { readBoundedDocument } from "../document/bounded";
 import { previewDownloadFailure, type PreviewFailure } from "../preview/failure/index";
 import { previewErrorText, previewFailureText } from "../preview/failure/messages";
 
@@ -41,7 +41,7 @@ const NotebookPreview = lazy(() => import("../notebook-preview"));
 
 type Workbook = Extract<OfficeWorkerResult, { type: "ods" }>;
 
-const OpenXmlOfficeViewer = lazy(() => import("../open/xml/office-viewer"));
+const OpenXmlOfficeViewer = lazy(() => import("./openxml-viewer"));
 
 export default function OfficeViewer(
   props: OfficeFileSource & {

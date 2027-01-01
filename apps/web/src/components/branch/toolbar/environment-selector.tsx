@@ -1,4 +1,4 @@
-import { ComposerSelectControl } from "../../chat/composer/control";
+import { ComposerSelectControl } from "../../chat/composer/controls/base";
 import { ComposerContextLabel } from "../../composer/context/label";
 import { useAtomValue } from "@effect/atom-react";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
@@ -12,8 +12,8 @@ import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
   useSetEnvironmentPinned,
-} from "../../../hooks/environment/use-pin";
-import { useOrderWhileOpen } from "../../../hooks/order-while/use-open";
+} from "../../../hooks/environment/pin";
+import { useOrderWhileOpen } from "../../../hooks/order-hold";
 import { ADD_TO_MACHINE_LABEL_CLASS, type EnvironmentOption } from "./index.logic";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { ProjectPinButton } from "../../project/pin-button";

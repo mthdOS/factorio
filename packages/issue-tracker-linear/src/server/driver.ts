@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 
-import * as LinearApi from "./linear/api.ts";
-import * as LinearIssueTracker from "./linear/issue-tracker.ts";
+import * as LinearApi from "./api.ts";
+import * as LinearIssueTracker from "./tracker.ts";
 
 /**
  * The Linear tracker over its own API client. Needs the platform HttpClient, and the server's

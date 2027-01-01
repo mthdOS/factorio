@@ -4,14 +4,14 @@ import {
   linkedEnvironmentName,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@t3tools/client/link-request";
+} from "@t3tools/client/link/request";
 import { createPeerLinkEnvironmentAtoms } from "@t3tools/client/state/peer/links";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 import { useContext, useEffect, useEffectEvent, useMemo } from "react";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { useEnvironments } from "../environments";
+import { useEnvironments } from "../environment/index";
 import {
   connectedEnvironmentIdsAtom,
   environmentIdentitiesAtom,

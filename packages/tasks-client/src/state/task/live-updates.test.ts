@@ -10,9 +10,9 @@ import type {
   TaskPageResult,
   TaskId,
 } from "@t3tools/tasks-contracts/v1";
-import { TaskPageLoader, type TaskPageLoadState } from "./page-loader.ts";
-import type { TasksStateTarget } from "../tasks-state.ts";
-import { createTaskChangeSubscription, type TaskChangeListener } from "../../rpc/task-changes.ts";
+import { TaskPageLoader, type TaskPageLoadState } from "./page/loader.ts";
+import type { TasksStateTarget } from "./state.ts";
+import { createTaskChangeSubscription, type TaskChangeListener } from "../../rpc/changes.ts";
 
 const changed = (ids: string[], listChanged = false): TaskChange => ({
   kind: "changed",

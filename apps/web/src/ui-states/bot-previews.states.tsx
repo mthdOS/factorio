@@ -1,13 +1,13 @@
-import "../adaptive-sidebar/adaptiveSidebar.css";
+import "../adaptive-sidebar/index.css";
 
 import type { Bot, BotAppearance, BotLastMessage } from "@t3tools/tasks-contracts/v1";
 import { BotRow } from "@t3tools/tasks-web/bots";
 import { expect, it, vi } from "vite-plus/test";
 
-import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/sidebar/width-mode";
+import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/width-mode";
 import { SidebarMenu, SidebarMenuItem, SidebarProvider } from "../components/ui/sidebar/index";
 import { BOT_MESSAGE_PREVIEWS_KEY } from "../product/bot/row-layout";
-import { SIDEBAR_MENU_SCOPE } from "../sidebar-metrics/index";
+import { SIDEBAR_MENU_SCOPE } from "../sidebar/metrics/index";
 import { ENVIRONMENT_ID, HOUR, MINUTE, bot, iso } from "./sidebar/row/fixtures";
 import { noop, waitForImages } from "./sidebar/row/states";
 import { captureUiStateSheet, type UiState } from "./sheet";

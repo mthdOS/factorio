@@ -15,17 +15,17 @@ import {
 import { unknownThreadLinkLabel } from "@t3tools/shared/thread/links/copy";
 import { resolveLinkedThreadOpen } from "@t3tools/client/linked-thread";
 
-import { threadLinkOrigin } from "../../../thread-links/origin";
+import { threadLinkOrigin } from "../../../thread/link-origin";
 import { useThreadRefs } from "../../../state/entities";
 import { readPreparedConnection } from "../../../state/session";
-import { useEnvironmentConnected, useEnvironmentSaved } from "../../../state/environments";
-import { useSideThreadTrigger } from "../../../hooks/side-thread/use-trigger";
-import { openLinkedThreadRead } from "../../../lib/side/chat-pane";
+import { useEnvironmentConnected, useEnvironmentSaved } from "../../../state/environment/index";
+import { useSideThreadTrigger } from "../../../hooks/thread/side-trigger";
+import { openLinkedThreadRead } from "../../../lib/side-chat";
 import { useLinkedEnvironmentLabel } from "../../../state/peer/links";
 import { configuredHostedAppUrl } from "../../../hosted-pairing";
-import { orchestrationEnvironment } from "../../../state/orchestration";
+import { orchestrationEnvironment } from "../../../state/orchestration/index";
 import { useEnvironmentQuery } from "../../../state/query";
-import { environmentThreadShells } from "../../../state/threads";
+import { environmentThreadShells } from "../../../state/thread/index";
 import { ContextChip, ContextChipLabel } from "../../context/chip/index";
 import { UnresolvedChip } from "../../context/chip/parts";
 import { ThreadContextChip } from "../../thread/context-chip";

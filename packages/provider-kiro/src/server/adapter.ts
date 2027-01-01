@@ -16,7 +16,7 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import {
   makeAcpAdapter,
   type AcpAdapterFlavor,
@@ -29,13 +29,13 @@ import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import type * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import type * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
-import type * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
+import type * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,

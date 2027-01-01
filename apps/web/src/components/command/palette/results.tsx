@@ -1,6 +1,6 @@
 import { startPaletteThreadDrag } from "./index.drag";
-import { useLegendListRef } from "~/hooks/legend-list/use-ref";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useLegendListRef } from "~/hooks/legend-list";
+import { useStableCallback } from "~/hooks/stable-callback";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { ChevronRightIcon } from "lucide-react";
@@ -30,7 +30,7 @@ import { getVirtualizedScrollFadeClassName } from "../../ui/scroll-area";
 import { ProjectPinButton } from "../../project/pin-button";
 import { Spinner } from "../../ui/spinner";
 import { SearchMatchHintLine, ThreadSearchMatchExcerpt } from "../../thread/search-match";
-import { PickerRowContent } from "../../ui/picker/row-content";
+import { PickerRowContent } from "../../ui/picker-row";
 
 /** Kept outside React state so moving the highlight renders two rows, not the whole palette. */
 export const createPaletteHighlight = () => createStore(() => ({ value: null as string | null }));

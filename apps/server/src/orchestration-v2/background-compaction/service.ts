@@ -7,7 +7,7 @@ import type {
   ThreadId,
 } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2DomainEvent } from "@t3tools/contracts/orchestration/v2";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";

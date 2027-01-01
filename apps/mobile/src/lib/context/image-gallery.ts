@@ -3,7 +3,7 @@ import type { ComposerContextRecord } from "@t3tools/contracts/composer-context"
 import { imageMimeType } from "@t3tools/shared/image";
 import type { FilePreviewItem } from "../../components/ui/file-preview/modal.types";
 import { composerImageGallery } from "../composer/image/gallery";
-import type { DraftComposerAttachment } from "../composer/images";
+import type { DraftComposerAttachment } from "../composer/image/index";
 import { remoteAttachmentImageSource } from "../file-preview/gallery";
 
 export function contextImageGallery(

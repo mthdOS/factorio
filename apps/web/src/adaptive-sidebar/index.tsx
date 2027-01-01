@@ -19,12 +19,12 @@ import {
   getLocalStorageItem,
   removeLocalStorageItem,
   setLocalStorageItem,
-} from "../hooks/local/use-storage";
+} from "../hooks/local-storage";
 import { shortcutLabelForCommand } from "../keybindings/index";
 import { observeResize } from "../lib/observe/resize";
 import { productSurface } from "../product/flags";
 import { primaryServerKeybindingsAtom } from "../state/server/index";
-import "./adaptiveSidebar.css";
+import "./index.css";
 import {
   SIDEBAR_COMPACT_THRESHOLD,
   SIDEBAR_COMPACT_WIDTH,
@@ -32,10 +32,10 @@ import {
   moveSidebarWidthDrag,
   resolveInitialFullSidebarWidth,
   startSidebarWidthDrag,
-} from "./sidebar/width-mode";
+} from "./width-mode";
 
 // The adaptive sidebar (surface `sidebarLayout`): compact, the wrapper carries `data-sidebar-compact`
-// and `adaptiveSidebar.css` draws the same sidebar as icons from it. A drag sets that attribute
+// and `index.css` draws the same sidebar as icons from it. A drag sets that attribute
 // itself as it crosses the threshold, so nothing renders mid-drag; React state follows at commit.
 
 const SIDEBAR_COMPACT_STORAGE_KEY = "upcomputer:sidebar-compact";
@@ -136,7 +136,7 @@ function setCompactAttribute(wrapper: HTMLElement, compact: boolean) {
 
 const switchTimers = new WeakMap<HTMLElement, number>();
 
-/** Marks a switch between full and compact for as long as `adaptiveSidebar.css` fades it in. */
+/** Marks a switch between full and compact for as long as `index.css` fades it in. */
 function markSidebarSwitching(wrapper: HTMLElement) {
   wrapper.setAttribute("data-sidebar-switching", "");
   const duration = Number.parseFloat(
@@ -260,7 +260,7 @@ export function sidebarTriggerShown(isMobile: boolean): boolean {
 
 /**
  * The full sidebar's footer overlays its scroll, which pads its end and fades out
- * under the footer by this height (`adaptiveSidebar.css`). A footer ref.
+ * under the footer by this height (`index.css`). A footer ref.
  */
 export function observeSidebarFooterHeight(footer: HTMLElement | null) {
   const sidebar = footer?.closest<HTMLElement>('[data-sidebar="sidebar"]');
@@ -304,7 +304,7 @@ const COMPACT_BUTTON_CLASS =
 
 /**
  * The search row of the compact sidebar, rendered beside the search field and
- * shown in its place by `adaptiveSidebar.css`: the field needs the full width,
+ * shown in its place by `index.css`: the field needs the full width,
  * and the command palette searches without it, as upstream's compact sidebar did.
  */
 export function SidebarCompactSearch() {
@@ -332,7 +332,7 @@ export function SidebarCompactSearch() {
 
 /**
  * New thread in the compact sidebar, which leaves the thread list out: rendered
- * in the Threads header and shown in its place by `adaptiveSidebar.css`.
+ * in the Threads header and shown in its place by `index.css`.
  */
 export function SidebarCompactNewThread(props: {
   readonly tooltip: string;

@@ -25,8 +25,8 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as EventSink from "../event/sink.ts";
 import * as Orchestrator from "../orchestrator.ts";

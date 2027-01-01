@@ -69,7 +69,7 @@ vi.mock(import("~/state/filesystem"), async (original) => ({
   useFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false, error: null }),
 }));
 // A link with a folder opens as written once the host says the file is there.
-vi.mock(import("~/state/atom-query/use-runner"), async (original) => {
+vi.mock(import("~/state/atom/query-runner"), async (original) => {
   const actual = await original();
   const { AsyncResult } = await import("effect/reactivity");
   const { filesystemEnvironment } = await import("~/state/filesystem");
@@ -87,7 +87,7 @@ vi.mock(import("~/remote-open"), async (original) => ({
   useRemoteOpenState: () => ({ mode: "local-exec" }) as never,
   useRemoteOpenResolution: () => ({ state: { mode: "local-exec" }, isResolved: true }) as never,
 }));
-vi.mock(import("~/hooks/workspace-mutation/use-refresh"), () => ({
+vi.mock(import("~/hooks/workspace/mutation-refresh"), () => ({
   useWorkspaceMutationRefresh: vi.fn(),
 }));
 vi.mock(import("../../components/files/breadcrumbs"), () => ({ FileBreadcrumbs: () => <></> }));
@@ -117,7 +117,7 @@ vi.mock(import("../../components/files/project/query-state"), async (original) =
   },
 }));
 // Chat's editable surface (with its comment gutter) would render Pierre's editor instead.
-vi.mock(import("../../components/files/read/only/source-preview"), () => ({
+vi.mock(import("../../components/files/source/preview"), () => ({
   default: (props: { readonly name: string; readonly text: string }) => (
     <div
       data-testid="read-only-source"

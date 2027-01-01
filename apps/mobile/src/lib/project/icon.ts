@@ -1,4 +1,4 @@
-import { isScratchProject } from "@t3tools/client/state/projects";
+import { isScratchProject } from "@t3tools/client/state/project";
 import { ProjectIconColor, type ProjectIconOverride } from "@t3tools/contracts/project";
 import { isProjectFaviconFallbackUrl } from "@t3tools/shared/project/favicon";
 import { projectMonogram } from "@t3tools/shared/project/monogram";

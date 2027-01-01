@@ -6,7 +6,7 @@ import { FormSheet } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { AccountView } from "../cloud/account/view";
 import { hasCloudPublicConfig } from "../cloud/public-config";
 

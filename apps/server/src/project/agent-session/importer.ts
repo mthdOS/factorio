@@ -36,7 +36,7 @@ import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionMaintenance from "../../orchestration-v2/projection/maintenance.ts";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadCommandExecutor from "../../orchestration-v2/thread/command-executor.ts";
-import * as ProviderSessionRuntime from "../../persistence/provider/session-runtime.ts";
+import * as ProviderSessionRuntime from "../../persistence/session-runtime.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as AgentSessionScanner from "./scanner.ts";
 import * as ProjectService from "../service.ts";

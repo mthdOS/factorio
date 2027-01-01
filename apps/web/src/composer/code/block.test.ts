@@ -9,7 +9,7 @@ import {
   exitCodeBlockOnClosingFence,
   exitCodeBlockOnTrailingBlankLines,
   indentedNewlineInCodeBlock,
-} from "@t3tools/client/composer-editor/code-block";
+} from "@t3tools/client/composer/editor/code-block";
 import StarterKit from "@tiptap/starter-kit";
 
 import {
@@ -17,7 +17,7 @@ import {
   ComposerCodeBlockExtension,
   ComposerListExtensions,
   serializeEditorDoc,
-} from "@t3tools/client/composer-editor/rich-text-doc";
+} from "@t3tools/client/composer/editor/rich-text/doc";
 
 const extensions = [
   StarterKit.configure({ codeBlock: false, trailingNode: false }),

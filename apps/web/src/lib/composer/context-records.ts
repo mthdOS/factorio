@@ -1,4 +1,4 @@
-import { capitalizeTerm, sourceControlClients } from "@t3tools/client/source-control-clients";
+import { capitalizeTerm, sourceControlClients } from "@t3tools/client/source-clients";
 import type { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ChatFileAttachment, ChatImageAttachment } from "@t3tools/contracts/chat-attachment";
 import {
@@ -38,12 +38,12 @@ import {
   clampReviewCommentSectionId,
   clampReviewCommentShortString,
   clampReviewCommentText,
-} from "@t3tools/shared/review/comment-format";
+} from "@t3tools/shared/comment-format";
 
 import {
   type ComposerContextReference,
   producerIdFromComposerContextId,
-} from "@t3tools/client/composer-editor/inline-context-references";
+} from "@t3tools/client/composer/editor/context-references";
 import type { ComposerFileAttachment, ComposerImageAttachment } from "~/composer/draft-store";
 import type { AttachmentUploadState } from "../attachment-upload/state";
 import {
@@ -58,7 +58,7 @@ import {
   normalizeTerminalContextText,
   type TerminalContextDraft,
 } from "../terminal/context";
-import type { ReviewCommentContext } from "~/review/comment-context";
+import type { ReviewCommentContext } from "~/review-comments";
 import type { MessageResolver } from "~/i18n/messages";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { changeRequestTermKind } from "~/components/pull-request/change/request-term";

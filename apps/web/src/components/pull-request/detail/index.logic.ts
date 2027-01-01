@@ -4,34 +4,34 @@ import {
   pullRequestLinkCommit,
   resolvePullRequestReviewAnchor,
 } from "@t3tools/shared/pull-request/anchor";
-import { stripInlineContextReferences } from "@t3tools/client/composer-editor/inline-context-references";
+import { stripInlineContextReferences } from "@t3tools/client/composer/editor/context-references";
 import type { PullRequestDetailTab } from "~/right-panel/store";
 import type { Nodes } from "hast";
 import { GITHUB_ALERT_MARKER } from "@t3tools/shared/markdown/github-alerts";
 import { scriptNumber } from "@t3tools/shared/script-number";
 import { graphemeCutIndex, trimCutPrefix } from "@t3tools/shared/string";
-import { expandGithubEmojiAliases } from "@t3tools/client/pull-request-markdown";
-import { pullRequestReviewerEntries } from "@t3tools/client/pull-request-reviewers";
-import { matchesPullRequestCommentFilter } from "@t3tools/client/pull-request-activity-filter";
+import { expandGithubEmojiAliases } from "@t3tools/client/pull-request/markdown";
+import { pullRequestReviewerEntries } from "@t3tools/client/pull-request/reviewers";
+import { matchesPullRequestCommentFilter } from "@t3tools/client/pull-request/activity-filter";
 import { orderByTime } from "@t3tools/client/time-order";
 import {
   allowedPullRequestUpdateMethods,
   canPerformPullRequestAction,
   type PullRequestActionSubject,
-} from "@t3tools/client/pull-request-actions";
+} from "@t3tools/client/pull-request/actions";
 
 import {
   isEscapedAlertQuote,
   isMarkdownHardBreak,
   markdownHtmlComments,
   markdownTree,
-} from "~/markdown/words-hast";
+} from "~/markdown/words/hast";
 import { PREVIEW_BLOCK_TAGS } from "../markdown/index.logic";
 import { markdownProseDirection, type TextDirection } from "~/text/direction";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import * as Schema from "effect/Schema";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
@@ -69,15 +69,12 @@ import {
   resolveThreadCurrentPullRequestLink,
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 
 import { type M, mSource, msg, select } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";
-import {
-  inferReviewCommentFenceLanguage,
-  type ReviewCommentContext,
-} from "~/review/comment-context";
+import { inferReviewCommentFenceLanguage, type ReviewCommentContext } from "~/review-comments";
 
 import { changeRequestTermKind } from "../change/request-term";
 

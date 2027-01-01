@@ -16,7 +16,7 @@ import {
   type FileManagerRevealKind,
   type LaunchEditorInput,
 } from "@t3tools/contracts/editor";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/app/image/runtime-env";
+import { stripAppImageRuntimeEnv } from "@t3tools/shared/appimage-env";
 import { resolveEditorCommand } from "@t3tools/shared/editor";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { isCommandAvailable, resolveSpawnCommand } from "@t3tools/shared/shell";
@@ -34,10 +34,10 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { makeStaleWhileRevalidate } from "../environment/stale/while-revalidate.ts";
+import { makeStaleWhileRevalidate } from "../environment/stale-revalidate.ts";
 import * as WindowsShellOpen from "./windows/shell-open/index.ts";
 import * as DesktopTelemetryReceiver from "../resource-telemetry/desktop/telemetry-receiver.ts";
-import { toHostDrivePath } from "../workspace/host/drive-path.ts";
+import { toHostDrivePath } from "../workspace/drive/path.ts";
 import { WindowsVerbatimSpawn } from "./windows/verbatim-spawn.ts";
 export {
   ExternalLauncherError,

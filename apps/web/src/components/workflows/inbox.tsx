@@ -35,19 +35,19 @@ import {
 import { useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
 import { isCommandPaletteOpen } from "../../command-palette/bus";
-import { useMediaQuery } from "../../hooks/media/use-query";
-import { useNowMinute } from "../../hooks/now/use-minute";
-import { useStableCallback } from "../../hooks/stable/use-callback";
+import { useMediaQuery } from "../../hooks/media-query";
+import { useNowMinute } from "../../hooks/now/minute";
+import { useStableCallback } from "../../hooks/stable-callback";
 import { resolveShortcutCommand } from "../../keybindings/index";
-import { latinLetterKey } from "../../lib/surface/shortcut-key";
+import { latinLetterKey } from "../../lib/surface-shortcut";
 import { cn, isMacPlatform } from "../../lib/utils";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { useEnvironmentQuery } from "../../state/query";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../state/server/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { textDirection } from "../../text/direction";
-import ChatMarkdown from "../chat/markdown";
+import ChatMarkdown from "../chat/markdown/index";
 import { threadShortcutContext } from "../sidebar/index.logic";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input/index";
@@ -59,7 +59,7 @@ import { Spinner } from "../ui/spinner";
 import { Textarea } from "../ui/textarea";
 import type { WorkflowPaneTab } from "./pane.logic";
 import { useOpenReferencePage, WorkflowReferenceChip, WorkflowReferencePanel } from "./references";
-import WorkflowThreadPane from "./thread-pane";
+import WorkflowThreadPane from "./thread/pane";
 import {
   RelativeLabel,
   WorkflowChip,

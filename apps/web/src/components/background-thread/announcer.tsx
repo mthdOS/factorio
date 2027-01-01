@@ -1,14 +1,14 @@
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client/environment";
-import { effectiveSnoozed } from "@t3tools/client/state/thread-settled";
+import { effectiveSnoozed } from "@t3tools/client/state/thread/settled";
 import { isListedThreadLineage } from "@t3tools/contracts/orchestration/v2";
 import type { AnyRouter } from "@tanstack/react-router";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import type { MessageResolver } from "../../i18n/messages";
 import { useComposerDraftStore } from "../../composer/draft-store";
-import { createLiveRegion } from "../../hooks/live/use-region";
+import { createLiveRegion } from "../../hooks/live/region";
 import { liveShellEnvironmentIdsAtom } from "../../state/shell";
-import { environmentThreadShells } from "../../state/threads";
+import { environmentThreadShells } from "../../state/thread/index";
 import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "../../thread/routes";
 import {
   type BackgroundThreadMemory,

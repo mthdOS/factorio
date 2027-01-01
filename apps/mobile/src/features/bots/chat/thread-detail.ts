@@ -3,4 +3,4 @@ export { BotChatBar } from "./bar";
 export { useBotChatChrome } from "./chrome/index";
 export { BotChatPanelLayer } from "./panel/layer";
 export { useBotChatFloatingControls } from "./panel/context";
-export { COMPOSER_CAPSULE_INSET } from "./floating/control-layout";
+export { COMPOSER_CAPSULE_INSET } from "./control-layout";

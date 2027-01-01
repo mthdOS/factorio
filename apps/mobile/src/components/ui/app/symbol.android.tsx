@@ -174,9 +174,9 @@ import type { AndroidSymbol, SFSymbol, SymbolViewProps } from "expo-symbols";
 import { StyleSheet, View } from "react-native";
 import { withUniwind } from "uniwind";
 import { UpIconView, upIconProps } from "../../up-icons/index";
-import { IconFilterCircleFilled } from "../icon/filter/circle-filled.android";
-import { upIconOfSymbol, type UpSymbolName } from "../../up-icons/up/symbol";
-import { upIconOfAndroidSymbol } from "../../up-icons/up/android-symbol";
+import { IconFilterCircleFilled } from "../icon/filter-filled.android";
+import { upIconOfSymbol, type UpSymbolName } from "../../up-icons/symbol";
+import { upIconOfAndroidSymbol } from "../../up-icons/android-symbol";
 
 const ANDROID_ICON_BY_SF_SYMBOL = {
   plusminus: IconPlusMinus,

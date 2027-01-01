@@ -21,13 +21,13 @@ import {
   type ServerSelfUpdateOutcome,
 } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { upcomputerTrackDownloadText } from "../../src/state/upcomputer/track-download.ts";
+import { upcomputerTrackDownloadText } from "../../src/state/track-download.ts";
 import * as Story from "../../testkit/story/index.ts";
 
 const { Server } = Story;

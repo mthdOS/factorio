@@ -1,12 +1,12 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ServerConfig } from "@t3tools/contracts/server";
-import { clampFileAttachmentUploadBytes } from "@t3tools/client/state/attachments";
-import type { AttachmentUploadStatus } from "@t3tools/client/state/attachment-uploads";
+import { clampFileAttachmentUploadBytes } from "@t3tools/client/state/attachment";
+import type { AttachmentUploadStatus } from "@t3tools/client/state/attachment/uploads";
 import { mSource, msg } from "gt-react-native";
 import type { MessageResolver } from "../../../i18n/messages";
 
-import { parseLegacyNewTaskDraftKey } from "../../../state/new/task/draft-key";
-import type { DraftComposerAttachment } from "../images";
+import { parseLegacyNewTaskDraftKey } from "../../../state/new/task-key";
+import type { DraftComposerAttachment } from "../image/index";
 
 export interface ComposerAttachmentUploadRequest {
   readonly environmentId: EnvironmentId;

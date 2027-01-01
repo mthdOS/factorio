@@ -3,7 +3,7 @@ import type { OrchestrationV2RunStatus } from "@t3tools/contracts/orchestration/
 import {
   backgroundWorkHoldsCompletion,
   monitorHoldsWakeCompletion,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 
 import { mSource, msg } from "gt-react";
 
@@ -12,7 +12,7 @@ import type { SidebarThreadSummary } from "../../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@t3tools/client/state/thread-activity-announcement";
+} from "@t3tools/client/state/thread/activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

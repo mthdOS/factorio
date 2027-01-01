@@ -16,7 +16,7 @@ const server = vi.hoisted(() => ({
 vi.mock("../../../state/entities", () => ({
   useEnvironmentServerConfig: () => ({ environment: { capabilities: server.capabilities } }),
 }));
-vi.mock("../../../state/assets", () => ({
+vi.mock("../../../state/assets/index", () => ({
   useNewSession: () => undefined,
   useRefreshAssetUrl: () => server.refresh,
   useFreshAssetUrl: () => AsyncResult.success({ url: "file:///first.zip", authorizedAt: 0 }),
@@ -128,23 +128,23 @@ vi.mock("../../../components/ui/app/bar/index", () => {
     }) => <div>{props.menus?.map((menu) => renderItems(menu.items))}</div>,
   };
 });
-vi.mock("../../../components/ui/bar/use-inset", () => ({
+vi.mock("../../../components/ui/bar-inset", () => ({
   useContentTopInset: () => 0,
   useContentBottomInset: () => 0,
 }));
 vi.mock("../../../components/ui/app/symbol", () => ({ SymbolView: () => null }));
 vi.mock("../../../components/ui/progress", () => ({ Progress: () => null }));
-vi.mock("../../../components/pierre/entry-icon", () => ({ PierreEntryIcon: () => null }));
+vi.mock("../../../components/entry-icon", () => ({ PierreEntryIcon: () => null }));
 vi.mock("../../../components/ui/file-preview/modal", () => ({ FilePreviewModal: () => null }));
-vi.mock("../../../lib/copy/text/with-haptic", () => ({}));
+vi.mock("../../../lib/copy/text-haptic", () => ({}));
 vi.mock("../source/surface", () => ({
   SourceFileSurface: (props: { readonly contents: string }) => <pre>{props.contents}</pre>,
 }));
-vi.mock("../audio/file-preview", () => ({ AudioFilePreview: () => null }));
-vi.mock("../epub/file-preview", () => ({ EpubFilePreview: () => null }));
+vi.mock("../audio-preview", () => ({ AudioFilePreview: () => null }));
+vi.mock("../epub-preview", () => ({ EpubFilePreview: () => null }));
 vi.mock("../markdown-preview", () => ({ FileMarkdownPreview: () => null }));
 vi.mock("../workspace-file/web-preview", () => ({ WorkspaceFileWebPreview: () => null }));
-vi.mock("../../threads/html-render/web-view", () => ({ HtmlRenderWebView: () => null }));
+vi.mock("../../threads/html-render", () => ({ HtmlRenderWebView: () => null }));
 vi.mock("../../settings/appearance/preferences-provider", () => ({
   useAppearancePreferences: () => ({
     appearance: { codeWordBreak: false },
@@ -155,7 +155,7 @@ vi.mock("../../settings/appearance/preferences-provider", () => ({
 
 import { ZipArchiveView } from "./archive-view";
 import { AttachmentFileScreen } from "../attachment/screen";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { composerDraftsAtom } from "../../../state/composer/use-drafts";
 
 function setup() {

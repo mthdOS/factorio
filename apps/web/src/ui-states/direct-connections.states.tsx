@@ -1,10 +1,10 @@
-import type { AccessSettingsEnvironment } from "@t3tools/client/access-settings";
+import type { AccessSettingsEnvironment } from "@t3tools/client/access/settings";
 import { AuthRelayReadScope } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { expect, it } from "vite-plus/test";
 
-import { DirectConnectionsSwitch } from "../components/settings/direct/connections-row";
+import { DirectConnectionsSwitch } from "../components/settings/direct-connections";
 import { captureUiStateSheet, type UiState } from "./sheet";
 
 /*

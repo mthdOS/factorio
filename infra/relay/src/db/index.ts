@@ -38,7 +38,7 @@ export class RelayTransactions extends Context.Service<
 export const PlanetscaleDatabase = Effect.gen(function* () {
   const { stage } = yield* Alchemy.Stack;
   const schema = yield* Drizzle.Schema("RelaySchema", {
-    schema: "./src/persistence/schema.ts",
+    schema: "./src/schema.ts",
     out: "./migrations/postgres",
     dialect: "postgres",
   });

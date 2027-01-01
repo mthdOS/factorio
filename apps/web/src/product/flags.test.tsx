@@ -3,7 +3,7 @@ import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -16,11 +16,11 @@ import {
   filterAvailableSettingsSearchItems,
   searchSettings,
   SETTINGS_SEARCH_ITEMS,
-} from "../components/settings/search";
+} from "../components/settings/search/index";
 import { mSource } from "gt-react";
 import { areIssuesShown } from "../issues-setting/issues-shown";
 import { areSubagentsShown } from "../subagents-setting/subagents/shown";
-import { setPullRequestsOptedIn } from "../pull-requests-setting/pull-requests/opt-in";
+import { setPullRequestsOptedIn } from "../pr-setting/opt-in/index";
 import {
   areReviewGuidesShown,
   isProductFeatureShown,

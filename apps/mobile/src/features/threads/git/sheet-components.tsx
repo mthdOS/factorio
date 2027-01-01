@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { msg, plural, part, select } from "gt-react-native";
 import type { ComponentProps } from "react";

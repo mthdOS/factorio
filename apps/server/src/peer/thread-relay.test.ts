@@ -18,7 +18,7 @@ import {
   PEER_LINK_THREAD_HISTORY_ROUTE,
   PEER_LINK_THREAD_STREAM_ROUTE,
 } from "@t3tools/contracts/peer-link";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -56,11 +56,11 @@ import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-r
 import { encodeThreadHistoryCursor } from "../orchestration-v2/thread/history-paging.ts";
 import * as ThreadManagement from "../orchestration-v2/thread/management-service.ts";
 import * as OrchestrationEventStore from "../persistence/orchestration/event-store.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as LinkThreadHttp from "./link/thread-http.ts";
-import * as PeerLinks from "./links.ts";
-import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./links.testkit.ts";
+import * as PeerLinks from "./link/index.ts";
+import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./link/index.testkit.ts";
 import * as PeerThreadRelay from "./thread-relay.ts";
 
 const laptop = descriptorOf("environment-laptop", "Laptop");

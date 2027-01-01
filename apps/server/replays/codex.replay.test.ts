@@ -7,7 +7,7 @@ import * as Predicate from "effect/Predicate";
 
 import type { ProviderReplayTranscript } from "@t3tools/contracts/orchestration/v2";
 import { materializeReplayTranscriptWorkspace } from "@t3tools/provider-testing/replay/transcript";
-import soundWire from "../src/provider/test-fixtures/codexSoundWire.json" with { type: "json" };
+import soundWire from "../src/provider/codex/fixtures/sound-wire.json" with { type: "json" };
 import { projectionFor } from "../testkit/fixtures/shared.ts";
 import { CodexOrchestratorReplayHarness } from "../src/orchestration-v2/adapters/codex/adapter.testkit.ts";
 import {

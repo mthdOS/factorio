@@ -33,7 +33,7 @@ import * as Electron from "electron";
 
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../index.ts";
-import * as SshOnboardingClaims from "../ssh/onboarding-claims.ts";
+import * as SshOnboardingClaims from "../onboarding-claims.ts";
 import * as DesktopSshEnvironment from "../../ssh/environment.ts";
 import * as DesktopSshPasswordPrompts from "../../ssh/password-prompts.ts";
 

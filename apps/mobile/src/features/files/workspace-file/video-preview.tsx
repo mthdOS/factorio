@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useBarOverlap } from "../../../components/ui/bar/use-inset";
+import { useBarOverlap } from "../../../components/ui/bar-inset";
 import { MediaVideoPlayer } from "../../../components/media/video-player";
 import type { MediaVideoPreviewSource } from "../../../lib/video/preview-source";
 

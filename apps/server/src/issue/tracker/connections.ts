@@ -28,7 +28,7 @@ import {
 } from "@t3tools/source-control-core/server/issue-tracker";
 
 import * as ServerSecretStore from "../../auth/secret-store.ts";
-import * as IssueTrackerBindings from "../../persistence/issue/tracker-bindings.ts";
+import * as IssueTrackerBindings from "../../persistence/tracker-bindings.ts";
 import * as IssueService from "../service.ts";
 import {
   decodeIssueTrackerCredential,

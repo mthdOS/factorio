@@ -19,7 +19,7 @@ import {
   type OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import { boundedSnapshotProjection } from "@t3tools/shared/orchestration/v2/bounded-snapshot";
-import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestration/v2/background-work";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

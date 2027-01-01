@@ -12,7 +12,7 @@ import {
   type StandaloneIssueTrackerApi,
 } from "@t3tools/source-control-core/server/issue-tracker";
 
-import * as BuiltInDrivers from "../../source-control/built/in-drivers.ts";
+import * as BuiltInDrivers from "../../source-control/builtin-drivers.ts";
 import * as IssueTrackerHostLive from "./host-live.ts";
 
 export class IssueTrackerRegistry extends Context.Service<

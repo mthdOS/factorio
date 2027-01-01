@@ -1,4 +1,4 @@
-import { TimelinePendingApprovalRow } from "../pending/approval-row";
+import { TimelinePendingApprovalRow } from "../approval-row";
 import {
   type WorkEntryIconName,
   toolGroupSummaryIconName,
@@ -13,17 +13,17 @@ import {
   workEntriesViewedImagePaths,
 } from "@t3tools/client/work-log/presentation";
 import { resolveWorkGroupScrollAnchor } from "@t3tools/client/work-log/scroll-anchor";
-import { useAssetUrls } from "~/assets/urls";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useAssetUrls } from "~/assets/url/index";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { observeResize } from "~/lib/observe/resize";
-import { tickTextContent } from "~/lib/tick/text-content";
+import { tickTextContent } from "~/lib/tick-text";
 import { observeVisibleAnimation } from "../../../../lib/visible/animation";
 import { T, useGT, useMessages, plural, part } from "gt-react";
 import { memo, use, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import { workEntryDisplayIndicatesToolFailure } from "../../../../session-logic";
-import ChatMarkdown from "../../markdown";
-import { escapeAsterisksOutsideMath } from "~/markdown/words-hast";
+import ChatMarkdown from "../../markdown/index";
+import { escapeAsterisksOutsideMath } from "~/markdown/words/hast";
 import { assetMediaActionsSource } from "../../markdown/media";
 import { ChevronDownIcon, ChevronRightIcon, Minimize2Icon, XIcon } from "lucide-react";
 import { Button } from "../../../ui/button";
@@ -34,7 +34,7 @@ import {
   shouldFollowWorkGroupAppend,
   workEntryIsVisibleInGroup,
   type MessagesTimelineRow,
-} from "../../messages-timeline.logic";
+} from "../index.logic";
 import { Popover, PopoverPopup, PopoverTrigger } from "../../../ui/popover";
 import { Spinner } from "../../../ui/spinner";
 import { WorktreeSetupCard } from "../../worktree/setup-card";
@@ -55,7 +55,7 @@ import {
   failedToolIconClassName,
   toolIconAcceptsTint,
   ToolActivityIconView,
-} from "../tool/activity-icon";
+} from "../activity-icon";
 import {
   useThreadReadTarget,
   threadReadLabel,
@@ -69,7 +69,7 @@ import {
   thoughtPreviewMarkdown,
 } from "./entry-row.logic";
 import { formatWorkingTimerNow } from "./group-rows.logic";
-import { useMcpServerIcon } from "../../mcp/server/icons-context";
+import { useMcpServerIcon } from "../../mcp/icons-context";
 
 export const WorkGroupSection = memo(function WorkGroupSection({
   anchorKey,

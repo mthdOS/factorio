@@ -7,13 +7,13 @@ import {
   clearComposerDraftHistory,
   clearComposerDraftHistoryWhere,
   forgetComposerDraftEditorState,
-} from "@t3tools/client/composer-editor/draft-history-cache";
+} from "@t3tools/client/composer/editor/draft-history/cache";
 import {
   clearPendingKeysWhere,
   hasPendingKeys,
   movePendingKeys,
 } from "../components/chat/pending/keys";
-import { countPreparingComposerImages } from "../components/chat/preparing/composer-images";
+import { countPreparingComposerImages } from "../components/chat/composer/image/preparing";
 import { base64Bytes } from "../lib/base64";
 import { elementContextToPreviewAnnotation } from "../lib/element-context";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
@@ -74,7 +74,7 @@ import * as Option from "effect/Option";
 import type { EnvironmentShellState, EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { subscribeMovedThreadDrafts } from "@t3tools/client/state/peer/links";
 import { waitForDraftHeroTransition } from "../components/chat/draft/hero/transition";
-import { getLocalStorageItem } from "../hooks/local/use-storage";
+import { getLocalStorageItem } from "../hooks/local-storage";
 import { readThreadPreviewState } from "../preview/state-store";
 import {
   readInstanceCustomModels,
@@ -99,7 +99,7 @@ import {
   ensureInlineContextReferences,
   formatInlineContextReference,
   removeInlineContextReference,
-} from "@t3tools/client/composer-editor/inline-context-references";
+} from "@t3tools/client/composer/editor/context-references";
 import {
   fileContextReference,
   previewAnnotationContextId,
@@ -113,7 +113,7 @@ import {
 import { create } from "zustand";
 import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
 import { useShallow } from "zustand/react/shallow";
-import { draftModelSelectionApplies } from "../lib/chat/thread-actions";
+import { draftModelSelectionApplies } from "../lib/thread/chat-actions";
 import { createDeferredStorage, createMemoryStorage } from "../lib/storage";
 import { getDefaultServerModel } from "../provider/models";
 import {
@@ -124,7 +124,7 @@ import {
 import { UnifiedSettings } from "@t3tools/contracts/settings";
 
 const isElementContextDetails = Schema.is(ElementContextDetails);
-import { ReviewCommentContextSchema, type ReviewCommentContext } from "../review/comment-context";
+import { ReviewCommentContextSchema, type ReviewCommentContext } from "../review-comments";
 const isRuntimeMode = Schema.is(RuntimeMode);
 const isProviderDriverKind = Schema.is(ProviderDriverKind);
 const isReviewCommentContext = Schema.is(ReviewCommentContextSchema);

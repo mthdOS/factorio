@@ -60,7 +60,7 @@ import {
 } from "./provider/secret-forms.ts";
 import { deriveProviderSettingsFields } from "./provider/settings-form.ts";
 import { getProviderSummary } from "./provider/status/index.ts";
-import type { ProvidersEnvironment } from "./providers-matrix.ts";
+import type { ProvidersEnvironment } from "./provider/matrix.ts";
 import {
   isBlankSecretDraft,
   type SecretSettingDraft,
@@ -71,7 +71,7 @@ import {
   isProviderCheckPending,
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
-} from "./state/provider/instance-display.ts";
+} from "./state/instance-display.ts";
 
 const ACP_REGISTRY_DRIVER = "acpRegistry";
 const CODEX_DRIVER = ProviderDriverKind.make("codex");

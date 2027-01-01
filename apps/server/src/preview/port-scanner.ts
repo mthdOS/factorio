@@ -32,12 +32,12 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 
 import * as BackgroundPolicy from "../background/policy.ts";
-import * as MacProcessEnvironment from "../process/mac/process-environment.ts";
+import * as MacProcessEnvironment from "../process/mac-environment.ts";
 import * as ProcessLauncher from "../process/launcher.ts";
 import * as WindowsProcessEnvironment from "../process/windows/environment.ts";
 import * as WindowsProcessNames from "../process/windows/names.ts";
 import * as WindowsTcpListeners from "../process/windows/tcp-listeners.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { rawAsset } from "../raw-asset.ts";
 import { withoutParentSpan } from "../activation.ts";
 
@@ -1027,12 +1027,9 @@ export const make = Effect.gen(function* PortDiscoveryMake() {
     acquire: Effect.acquireRelease(
       Effect.try({
         try: () => {
-          const worker = new NodeWorkerThreads.Worker(
-            rawAsset("preview/proc/socket-owners.raw.cjs"),
-            {
-              eval: true,
-            },
-          );
+          const worker = new NodeWorkerThreads.Worker(rawAsset("preview/socket-owners.raw.cjs"), {
+            eval: true,
+          });
           // A worker can die between walks, when no walk is listening for it.
           const exited = Deferred.makeUnsafe<null>();
           worker.on("error", () => {});

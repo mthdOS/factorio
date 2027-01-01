@@ -4,7 +4,7 @@ import { useGT } from "gt-react";
 
 import { Button } from "../../../../../apps/web/src/components/ui/button.tsx";
 import { Popover, PopoverPopup } from "../../../../../apps/web/src/components/ui/popover.tsx";
-import { tagsWithAdded, typedTag } from "@t3tools/tasks-client/tags/suggestions";
+import { tagsWithAdded, typedTag } from "@t3tools/tasks-client/tag-suggestions";
 import { TablePill } from "../table/pill.tsx";
 import type { TagSuggestion } from "./suggestions.ts";
 

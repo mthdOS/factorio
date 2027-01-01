@@ -77,12 +77,12 @@ import {
   ServerSettingsUpdateResult,
   applyServerSettingsWirePatch,
 } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   KEYBINDINGS_DEFAULTS_DIGEST,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import * as Deferred from "effect/Deferred";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -120,21 +120,21 @@ import {
   applyThreadStreamItem,
   initialThreadStreamState,
 } from "../../../packages/client/src/state/thread/stream.ts";
-import * as EnvironmentTheme from "./environment-theme.ts";
+import * as EnvironmentTheme from "./environment/theme.ts";
 import * as DirectEndpoints from "./environment/direct/endpoints.ts";
 import * as EnvironmentAuth from "./auth/environment-auth/index.ts";
-import * as ManagedProjectFolders from "./project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "./project/managed-folders.ts";
 import * as Orchestrator from "./orchestration-v2/orchestrator.ts";
-import * as PairingGrantStore from "./auth/pairing/grant-store.ts";
+import * as PairingGrantStore from "./auth/pairing-grants.ts";
 import * as RpcAuthorization from "./auth/rpc-authorization.ts";
 import * as ProviderInstanceRegistry from "./provider/instance-registry/index.ts";
 import * as ProviderRegistry from "./provider/registry.ts";
-import * as RemoteOpenTargets from "./environment/remote/open-targets.ts";
+import * as RemoteOpenTargets from "./environment/open-targets.ts";
 import * as ServerEnvironment from "./environment/index.ts";
 import * as SessionStore from "./auth/session-store.ts";
 import * as UsageLimitSources from "./usage/limit-sources.ts";
 import * as Keybindings from "./keybindings.ts";
-import * as EventLoopMonitor from "./observability/event/loop-monitor.ts";
+import * as EventLoopMonitor from "./observability/loop-monitor.ts";
 import * as RpcInstrumentation from "./observability/rpc-instrumentation.ts";
 import * as HostResources from "./resource-telemetry/host-resources.ts";
 import * as SecretResolver from "./secrets/resolver.ts";
@@ -153,7 +153,7 @@ import * as ExternalLauncher from "./process/external-launcher.ts";
 import * as ProjectEnrichment from "./project/enrichment-service.ts";
 import * as ProjectService from "./project/service.ts";
 import * as BackgroundNotices from "./background/notices.ts";
-import { makeMcpTestBaseLayer } from "../testkit/mcp/toolkit-support.ts";
+import { makeMcpTestBaseLayer } from "../testkit/toolkit-support.ts";
 import {
   makeMessage,
   makeProviderSession,

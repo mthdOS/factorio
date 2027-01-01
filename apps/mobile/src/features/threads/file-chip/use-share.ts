@@ -1,6 +1,6 @@
 import * as Dialog from "../../../components/ui/dialog";
 import { errorDisplayMessage } from "@t3tools/client/errors";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import * as Option from "effect/Option";
@@ -15,11 +15,11 @@ import {
   downloadAndShareAttachment,
   downloadAttachmentForPreview,
 } from "../../../lib/attachment/download";
-import { mediaLibraryKind, saveToMediaLibrary } from "../../../lib/save-to/media-library";
-import { assetEnvironment } from "../../../state/assets";
+import { mediaLibraryKind, saveToMediaLibrary } from "../../../lib/media/library";
+import { assetEnvironment } from "../../../state/assets/index";
 import { usePreparedConnection } from "../../../state/session";
-import { useAtomQueryRunner } from "../../../state/atom-query/use-runner";
-import { fileChipShareSource, type FileChipTarget } from "../file/chip-menu";
+import { useAtomQueryRunner } from "../../../state/atom/query-runner";
+import { fileChipShareSource, type FileChipTarget } from "./menu";
 
 export function useFileChipShare(
   environmentId: EnvironmentId,

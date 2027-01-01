@@ -1,5 +1,5 @@
 import { ClientSettingsSchema, type ClientSettings } from "@t3tools/contracts/settings";
-import { decodeClientSettingsJson } from "@t3tools/shared/client/settings-file";
+import { decodeClientSettingsJson } from "@t3tools/shared/settings-file";
 import { fromLenientJson } from "@t3tools/shared/schema/json";
 import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
 import * as Context from "effect/Context";

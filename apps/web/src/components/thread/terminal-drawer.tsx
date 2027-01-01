@@ -51,9 +51,9 @@ import {
 } from "react";
 import { Popover, PopoverPopup, PopoverTrigger } from "~/components/ui/popover";
 import { Button } from "~/components/ui/button";
-import { PanelTabCloseButton } from "~/components/ui/panel-tab/close-button";
+import { PanelTabCloseButton } from "~/components/ui/tab-close";
 import { stackedThreadToast, toastManager } from "~/components/ui/toast/index";
-import { readTextFromClipboard, writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { readTextFromClipboard, writeTextToClipboard } from "~/hooks/clipboard";
 import { cn } from "~/lib/utils";
 import { type TerminalContextSelection } from "~/lib/terminal/context";
 import {
@@ -88,20 +88,20 @@ import {
 import { readLocalApi } from "~/local/api";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { confirmTerminalClose } from "~/lib/terminal/close/confirm";
-import { useClientSettings } from "../../hooks/use-settings";
-import { getFileMetadataQueryAtom } from "../../hooks/file/use-metadata";
-import { FileMetadataThreadContext } from "../../hooks/file-metadata/thread-provider";
-import { useLocalStorage } from "../../hooks/local/use-storage";
+import { useClientSettings } from "../../hooks/settings";
+import { getFileMetadataQueryAtom } from "../../hooks/file-metadata/index";
+import { FileMetadataThreadContext } from "../../hooks/file-metadata/provider";
+import { useLocalStorage } from "../../hooks/local-storage";
 import { attachedTerminalSessionAtom } from "../../state/terminal/sessions";
 import { reportTerminalViewportGrid } from "../../state/terminal/spawn-gate.upcomputer";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { serverEnvironment } from "../../state/server/index";
 import { previewEnvironment } from "../../state/preview/index";
 import { readEnvironmentScope } from "../../state/session";
 import { terminalEnvironment } from "../../state/terminal/index";
 import { useEnvironmentScope } from "../../state/session";
-import { openTerminalLinkInPreview } from "../preview/open/terminal-link/in-preview";
-import { useOpenInSystemBrowser } from "../../browser/open-in/system/use-browser";
+import { openTerminalLinkInPreview } from "../preview/open/terminal-link";
+import { useOpenInSystemBrowser } from "../../browser/open/use-system";
 import { isLegacyPlainWriteAbort, terminalInputWriter } from "../terminal/input-writer";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { preventTerminalCloseShortcut } from "../../lib/terminal/close/shortcut";
@@ -119,7 +119,7 @@ import {
   TYPOGRAPHY_ADVANCED_STORAGE_KEY,
 } from "../../appearance/fonts";
 import { isPressMove } from "~/lib/press-pointer";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 
 const MIN_DRAWER_HEIGHT = 180;
 const MAX_DRAWER_HEIGHT_RATIO = 0.75;

@@ -3,7 +3,7 @@ import type { ComposerHandleRef } from "../../../composer/handle-context";
 import type { BranchToolbarHandle } from "../../branch/toolbar/index";
 import { closeOpenPopups } from "../../ui/open-popups";
 import type { ChatComposerHandle } from "./index";
-import type { ChatShortcutCommands, ChatShortcutHandler } from "../chat/use-shortcuts";
+import type { ChatShortcutCommands, ChatShortcutHandler } from "../use-shortcuts";
 
 const COMPOSER_SHORTCUT_KEYS = [
   "modelPicker.toggle",

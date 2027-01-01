@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ServerSettings, UsageLimitSourceConfig } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import { parseUrl } from "@t3tools/shared/url";
 import { type M, mSource, msg } from "gt-i18n";
 
@@ -17,7 +17,7 @@ import {
   sortMatrixRows,
   writeToEnvironments,
 } from "./environment/matrix.ts";
-import { type ProvidersEnvironment, providerSettingLock } from "./providers-matrix.ts";
+import { type ProvidersEnvironment, providerSettingLock } from "./provider/matrix.ts";
 import {
   isBlankSecretDraft,
   type SecretSettingDraft,

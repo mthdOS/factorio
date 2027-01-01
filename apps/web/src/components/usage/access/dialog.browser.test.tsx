@@ -29,8 +29,8 @@ vi.mock(import("../../../state/atom/use-command"), async (original) => ({
   useAtomCommand: ((command: "mutateProviderInstance") => state[command]) as never,
 }));
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
-import type { UsageAccessPrompt } from "@t3tools/client/state/usage-access";
+import { appAtomRegistry } from "../../../atom-registry";
+import type { UsageAccessPrompt } from "@t3tools/client/state/usage/access";
 import { UsageAccessQuestion } from "./dialog";
 
 const environmentId = EnvironmentId.make("primary");

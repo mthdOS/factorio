@@ -172,7 +172,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "Feedback subjects match the agent-facing schema's `t3` command paths, not CLI copy.",
   },
   {
-    path: "packages/contracts/src/t3/project-file.ts",
+    path: "packages/contracts/src/project/file.ts",
     line: /T3_PROJECT_FILE_SCHEMA_URL = "https:\/\/t3\.codes\/schema\/t3\.json"/,
     reason: SCHEMA_URL,
   },
@@ -183,7 +183,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: AUDIO_CPP,
   },
   {
-    path: "apps/server/src/speech/local/synthesis/index.ts",
+    path: "apps/server/src/speech/synthesis/local/index.ts",
     line: /"pingdotgg\/audio\.cpp"|github\.com\/pingdotgg\/audio\.cpp\/releases\/download\//,
     reason: AUDIO_CPP,
   },
@@ -208,7 +208,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: MANAGED_POLICY,
   },
   {
-    path: "packages/shared/src/managed/policy-file.ts",
+    path: "packages/shared/src/policy-file.ts",
     line: /com\.t3tools\.t3code/,
     reason: MANAGED_POLICY,
   },
@@ -244,7 +244,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "The vendored module's provenance note.",
   },
   {
-    path: "apps/mobile/plugins/android-fresh/launch/with-intent.cjs",
+    path: "apps/mobile/plugins/android/launch-intent.cjs",
     line: /com\.t3tools\.t3code\.(STATE_)?LAUNCH_INTENT_CONSUMED/,
     reason: "Intent extra keys shared with T3NativeControlsModule.kt.",
   },
@@ -302,7 +302,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "A git trailer in stored checkpoints; renaming it loses the ones already written.",
   },
   {
-    path: "apps/server/src/background/keep-awake.ts",
+    path: "apps/server/src/background/keep-awake/index.ts",
     line: /-Namespace T3 -PassThru/,
     reason: POWERSHELL_TYPE,
   },
@@ -373,10 +373,10 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "Demo rows that only screenshot builds show.",
   },
 
-  { path: "apps/web/src/t3-code-import/", reason: T3_CODE_IMPORT },
-  { path: "apps/server/src/t3-code-import/", reason: T3_CODE_IMPORT },
+  { path: "apps/web/src/t3-import/", reason: T3_CODE_IMPORT },
+  { path: "apps/server/src/t3-import/", reason: T3_CODE_IMPORT },
   {
-    path: "apps/web/src/components/settings/search.ts",
+    path: "apps/web/src/components/settings/search/index.ts",
     line: /"Import from T3 Code"/,
     reason: T3_CODE_IMPORT,
   },
@@ -399,13 +399,13 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     todo: true,
   },
   {
-    path: "apps/web/src/components/t3/app-icon.tsx",
+    path: "apps/web/src/components/app/icon.tsx",
     line: /t3-black-web-apple-touch-180\.png/,
     reason: GITHUB_APP,
     todo: true,
   },
   {
-    path: "apps/mobile/src/features/triage/start/use-triage.ts",
+    path: "apps/mobile/src/features/triage/use-start.ts",
     line: /CLI_COMMAND = "npx t3 triage"/,
     reason: TRIAGE_COMMAND,
   },
@@ -418,7 +418,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   { path: "apps/web/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
   { path: "apps/mobile/src/i18n/translations/", line: /T3 Chat|t3\.chat/, reason: T3_CHAT },
   { path: "packages/client/src/relay/", line: /T3 Chat/, reason: T3_CHAT },
-  { path: "infra/relay/src/t3chat/", line: /T3 Chat/, reason: T3_CHAT },
+  { path: "infra/relay/src/t3chat-accounts.ts", line: /T3 Chat/, reason: T3_CHAT },
   { path: "infra/relay/src/worker.ts", line: /"https:\/\/t3\.chat"/, reason: T3_CHAT },
   {
     path: "infra/relay/src/environments/managed/tunnel/limits.ts",
@@ -426,7 +426,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: T3_CHAT,
   },
   {
-    path: "apps/web/src/components/install/t3-commands.tsx",
+    path: "apps/web/src/components/install-commands.tsx",
     line: /t3\.codes\/install\./,
     reason:
       "Upstream's installer; the standaloneCli product flag shows the desktop download instead.",
@@ -465,7 +465,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   { path: "apps/mobile/README.md", reason: MAINTAINER_DOC },
   { path: "apps/web/deps/README.md", reason: MAINTAINER_DOC },
   { path: "infra/relay/README.md", reason: MAINTAINER_DOC },
-  { path: "scripts/mobile-behavior/README.md", reason: MAINTAINER_DOC },
+  { path: "scripts/mobile/behavior/README.md", reason: MAINTAINER_DOC },
   { path: ".agents/skills/", reason: "Upstream's maintainer agent skills, used by contributors." },
   {
     path: "skills/t3-workflows/SKILL.md",
@@ -508,12 +508,12 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "Upstream's PR preview builds, guarded to pingdotgg/t3code.",
   },
   {
-    path: ".github/scripts/asc-next-build-number.mjs",
+    path: ".github/scripts/mobile/next-build.mjs",
     line: /com\.t3tools\.nitrotrial/,
     reason: NITRO,
   },
   {
-    path: ".github/scripts/mirror-play-apk.cjs",
+    path: ".github/scripts/mobile/play-apk.cjs",
     line: /T3 Code for Android beta/,
     reason: "Upstream's Play mirror job, guarded to pingdotgg/t3code.",
   },
@@ -557,19 +557,19 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
     reason: "A maintainer's push smoke test.",
   },
   {
-    path: "apps/server/scripts/migrate/dev-db.ts",
+    path: "apps/server/scripts/migrate-db.ts",
     line: /~\/\.t3/,
     reason:
       "The dev database tool reads upstream's ~/.t3 seed data by design (AGENTS.md, Test data).",
   },
   {
-    path: "apps/server/scripts/t3/sqlite-state.ts",
+    path: "apps/server/scripts/sqlite-state.ts",
     line: /~\/\.t3/,
     reason:
       "The dev database tool reads upstream's ~/.t3 seed data by design (AGENTS.md, Test data).",
   },
   {
-    path: "scripts/seed-issue-21397.py",
+    path: "scripts/seed-21397.py",
     line: /~\/\.t3/,
     reason: "A maintainer repro script for upstream's data folder.",
   },
@@ -599,7 +599,7 @@ export const BRANDING_EXCEPTIONS: ReadonlyArray<BrandingException> = [
   },
   { path: "scripts/metrics/", reason: "Benchmarks; bench@t3.codes commits to throwaway repos." },
   { path: "scripts/e2e.config.ts", line: /com\.t3tools\.t3code\.dev/, reason: MOBILE_TOOLING },
-  { path: "scripts/mobile-e2e/", reason: MOBILE_TOOLING },
+  { path: "scripts/mobile/e2e/", reason: MOBILE_TOOLING },
   { path: "scripts/mobile/native/client.ts", reason: MOBILE_TOOLING },
   { path: "scripts/mobile/showcase/index.ts", reason: MOBILE_TOOLING },
   { path: "scripts/mobile/showcase/environment.ts", reason: MOBILE_TOOLING },

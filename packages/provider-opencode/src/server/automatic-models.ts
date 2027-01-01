@@ -1,11 +1,7 @@
 import type { OpencodeClient, ProviderListResponse } from "@opencode-ai/sdk/v2";
 import * as Effect from "effect/Effect";
 
-import {
-  parseOpenCodeModelSlug,
-  runOpenCodeSdk,
-  type ParsedOpenCodeModelSlug,
-} from "./opencode/runtime.ts";
+import { parseOpenCodeModelSlug, runOpenCodeSdk, type ParsedOpenCodeModelSlug } from "./runtime.ts";
 
 export const ZEN_PROVIDER_ID = "opencode";
 // UpComputer: Zen's free models that keep no data, preferred in this order.

@@ -6,12 +6,12 @@ import { useState } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { getLocalFileManagerName, isWindowsPlatform } from "~/lib/utils";
 import { CommandPaletteContent } from "../../../command/palette/content";
 import type { CommandPaletteActionItem } from "../../../command/palette/index.logic";
 import { CommandPaletteResults } from "../../../command/palette/results";
-import { PierreEntryIcon } from "../../../chat/pierre/entry-icon";
+import { PierreEntryIcon } from "../../../chat/entry-icon";
 import {
   getProjectFilePickerMatches,
   PROJECT_FILE_PICKER_RESULT_LIMIT,
@@ -20,7 +20,7 @@ import { useProjectFilePickerQuery } from "../../../files/project/query-state";
 import { CommandDialog, CommandDialogPopup, CommandFooterAction } from "../../../ui/command";
 import { toastManager } from "../../../ui/toast/index";
 import { ProjectFaviconThumbnail } from "./thumbnail";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 
 function emptyMessage(
   query: string,

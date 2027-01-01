@@ -7,7 +7,7 @@ import {
 import { useEffect, useState } from "react";
 import { Platform, View } from "react-native";
 
-import { T3ConnectProfilePage } from "../t3-connect/profile-page";
+import { T3ConnectProfilePage } from "../profile-page";
 
 const USER_PROFILE_CUSTOM_PAGES = [
   {

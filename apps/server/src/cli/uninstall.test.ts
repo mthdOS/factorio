@@ -15,7 +15,7 @@ import * as NetService from "@t3tools/shared/net";
 import packageJson from "../../package.json" with { type: "json" };
 import * as BootService from "../cloud/boot-service.ts";
 import { posixLauncherScript } from "../cloud/pinned-runtime.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import {
   findOwnedLauncher,
   findRecordedLaunchers,

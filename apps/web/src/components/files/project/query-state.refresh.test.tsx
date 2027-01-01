@@ -1,4 +1,4 @@
-import type { OptimisticProjectFile } from "@t3tools/client/state/projects";
+import type { OptimisticProjectFile } from "@t3tools/client/state/project";
 import { AuthFilesystemReadScope, type AuthSessionState } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ProjectReadFileError, type ProjectReadFileResult } from "@t3tools/contracts/project";
@@ -90,7 +90,7 @@ vi.mock("react", async (importOriginal) => {
   };
 });
 
-vi.mock("~/state/projects", () => ({
+vi.mock("~/state/project/index", () => ({
   projectEnvironment: projectMocks,
 }));
 

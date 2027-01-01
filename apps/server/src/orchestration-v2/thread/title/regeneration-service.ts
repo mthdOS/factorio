@@ -34,7 +34,7 @@ import {
 } from "../../projection/store.ts";
 import * as ThreadManagementService from "../management-service.ts";
 
-import { formatThreadTitleContext } from "@t3tools/provider-core/server/thread/title-context";
+import { formatThreadTitleContext } from "@t3tools/provider-core/server/title-context";
 import { timeoutResponse } from "@t3tools/provider-core/server/text-generation/operations";
 
 export class ThreadTitleRegenerationService extends Context.Service<

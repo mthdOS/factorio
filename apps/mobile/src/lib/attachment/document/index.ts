@@ -27,11 +27,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useEffect, useRef, useState } from "react";
 
-import type { FileBackedComposerAttachment } from "../../composer/images";
-import {
-  localAttachmentPreviewAtom,
-  localAttachmentPreviewState,
-} from "../../local/attachment-preview";
+import type { FileBackedComposerAttachment } from "../../composer/image/index";
+import { localAttachmentPreviewAtom, localAttachmentPreviewState } from "../local-preview";
 import { downloadAndShareAttachment, shareLocalAttachment } from "../download";
 import {
   type AuthorizedAssetUrl,
@@ -39,8 +36,8 @@ import {
   useFreshAssetUrl,
   useNewSession,
   useRefreshAssetUrl,
-} from "../../../state/assets";
-import { useShownValue } from "../../shown/use-value";
+} from "../../../state/assets/index";
+import { useShownValue } from "../../shown-value";
 import { attachmentDocumentPresentation } from "./presentation";
 
 const isLocalUri = (uri: string) => /^(file|content):/.test(uri);

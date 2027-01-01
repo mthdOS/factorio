@@ -22,9 +22,9 @@ import {
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import { PROMPT_SUGGESTION_INSTRUCTION } from "@t3tools/provider-core/server/prompt-suggestion";
 import { handoffBudget } from "@t3tools/provider-core/server/handoff-budget";
 import {

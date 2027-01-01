@@ -1,8 +1,8 @@
 import { pullRequestCommentPreview } from "../markdown/index.logic";
 import { parsePullRequestAnchor } from "@t3tools/shared/pull-request/anchor";
-import { holdLinkedNodeInView, holdScrollTop } from "../hold-linked/node/in-view";
+import { holdLinkedNodeInView, holdScrollTop } from "../hold-node";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { workflowRunsAboutPullRequest } from "@t3tools/client/workflows";
 import { useAtomCommand } from "~/state/atom/use-command";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
@@ -38,14 +38,14 @@ import {
 
 import { type MessageResolver } from "~/i18n/messages";
 
-import { pullRequestEnvironment } from "~/state/pull-requests";
-import { useLocalStorage } from "~/hooks/local/use-storage";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
+import { useLocalStorage } from "~/hooks/local-storage";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection } from "~/text/direction";
 import { LRUCache } from "~/lib/lru-cache";
 import { useOpenLink } from "~/browser/open/use-link";
 import { RelativeTime } from "~/components/relative-time";
-import { useClientSettings } from "~/hooks/use-settings";
+import { useClientSettings } from "~/hooks/settings";
 import { formatFullTimestamp } from "~/timestamp-format";
 
 import { Button } from "../../ui/button";
@@ -75,7 +75,7 @@ import {
 } from "../presentation";
 import { PullRequestLabelPicker } from "../label-picker";
 import { PullRequestReviewerPicker } from "../reviewer-picker";
-import { PullRequestActivityUnavailableState } from "../activity/unavailable-state";
+import { PullRequestActivityUnavailableState } from "../activity-unavailable";
 import {
   filterPullRequestConversationItems,
   latestPullRequestReviewOutcomes,
@@ -99,7 +99,7 @@ import {
   settleDescriptionSave,
   startDescriptionSave,
   type DescriptionDraft,
-} from "@t3tools/client/pull-request-editing";
+} from "@t3tools/client/pull-request/editing";
 import { setMarkdownTaskChecked } from "@t3tools/shared/markdown/task/edits";
 import { PullRequestMarkdown } from "../markdown/index";
 import { PullRequestCommentBody } from "../comment/body";
@@ -107,14 +107,14 @@ import { PullRequestMoreReplies } from "../more-replies";
 import { PullRequestMarkdownEditor } from "../markdown/editor";
 import { type PullRequestCompletionScope, pullRequestCompletionScope } from "../markdown/textarea";
 import { PullRequestReactionBar } from "../reactions";
-import { isGitLabApprovalWithdrawal } from "@t3tools/client/pull-request-activity-filter";
-import { canReactPullRequestComment } from "@t3tools/client/pull-request-reactions";
-import { PullRequestResolveThreadButton } from "../resolve/thread-button";
+import { isGitLabApprovalWithdrawal } from "@t3tools/client/pull-request/activity-filter";
+import { canReactPullRequestComment } from "@t3tools/client/pull-request/reactions";
+import { PullRequestResolveThreadButton } from "../resolve-button";
 import { PullRequestConversationGhost } from "../ghosts";
 import { sectionCollapseAnchorScrollTop } from "./scroll.logic";
 
 import { changeRequestTermKind } from "../change/request-term";
-import { WorkflowRunsAbout } from "../../workflows/runs-about";
+import { WorkflowRunsAbout } from "../../workflows/run/about";
 
 function reviewerKey(login: string): string {
   return login.toLowerCase();

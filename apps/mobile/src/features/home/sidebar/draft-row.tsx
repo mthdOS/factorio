@@ -1,5 +1,5 @@
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
-import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
+import type { SidebarRowLayout } from "@t3tools/client/thread/row/layout";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { useGT } from "gt-react-native";
 import { memo, type ComponentProps } from "react";
@@ -16,14 +16,14 @@ import {
   pendingDraftBranchNeedsRefs,
   resolvePendingDraftBranch,
   type PendingDraftTask,
-} from "../../../state/pending/new/tasks-model";
+} from "../../../state/pending/tasks-model";
 import { useBranches } from "../../../state/queries";
 import { useThreadRowMetrics, type ThreadRowItemContent } from "../../threads/list/items";
 import { selectedThreadRowColors } from "../../threads/list/row-appearance";
-import { useNewTaskProjectDefaults } from "../../threads/new-task/project/use-defaults";
-import { useSwipeRowDormant } from "../swipe/row-activation";
+import { useNewTaskProjectDefaults } from "../../threads/new-task/project/defaults";
+import { useSwipeRowDormant } from "../swipe-activation";
 import { ThreadSwipeable } from "../thread/swipe-actions";
-import { NoProjectIcon } from "./no/project-icon";
+import { NoProjectIcon } from "./projectless/icon";
 import { SidebarRowLines } from "./row/lines";
 import { sidebarRowLayoutHasItem } from "./row/layout";
 import { useSelectedRowColor, useSidebarSurface } from "./surface";

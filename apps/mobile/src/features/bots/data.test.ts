@@ -16,7 +16,7 @@ vi.mock("../tasks/rpc", () => ({
     tasks: { subscribe: () => () => {} },
   }),
 }));
-vi.mock("./saved/bot-lists", () => ({
+vi.mock("./saved-lists", () => ({
   savedBotLists: { read: () => null, save: () => {}, subscribe: () => () => {}, version: () => 0 },
 }));
 vi.mock("../../state/workspace/index", () => ({ useWorkspaceState: () => ({ environments: [] }) }));

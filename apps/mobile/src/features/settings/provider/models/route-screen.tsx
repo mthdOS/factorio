@@ -3,12 +3,12 @@ import {
   type CustomModelMode,
   supportsCustomModels,
   withCustomModels,
-} from "@t3tools/client/custom-model-editor";
+} from "@t3tools/client/model/editor";
 import {
   classifyProviderEnvironmentAccess,
   providerEnvironmentUnavailableText,
   resolveRemoteOperateAccess,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import {
   favoriteModelPatch,
   forgetModelPatch,
@@ -19,7 +19,7 @@ import {
   orderModelsPatch,
   providerModelCounts,
   providerModelsNote,
-} from "@t3tools/client/provider-models";
+} from "@t3tools/client/provider/models";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { StaticScreenProps } from "@react-navigation/native";
@@ -30,11 +30,11 @@ import { useState } from "react";
 import { AppText as Text } from "../../../../components/ui/app/text";
 import * as Dialog from "../../../../components/ui/dialog";
 import { ScreenScrollView } from "../../../../components/ui/screen/scroll-view";
-import { type EnvironmentPresentation, useEnvironments } from "../../../../state/environments";
+import { type EnvironmentPresentation, useEnvironments } from "../../../../state/environment/index";
 import { environmentSession } from "../../../../state/session";
 import { SettingsScreen } from "../../components/screen";
-import { CustomModelSheet } from "../../custom/model-sheet";
-import { ProviderModelList } from "../model-list";
+import { CustomModelSheet } from "../../model-sheet";
+import { ProviderModelList } from "./list";
 import type { SettingsTarget } from "../../environment/filter";
 import { useProviderModels } from "../use-models";
 

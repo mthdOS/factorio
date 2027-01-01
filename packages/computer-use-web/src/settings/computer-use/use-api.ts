@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { usePrimaryEnvironmentId } from "../../../../../apps/web/src/state/environments.ts";
-import { createComputerUseWebRpcClient } from "../../rpc/computer-use/rpc-client.ts";
+import { usePrimaryEnvironmentId } from "../../../../../apps/web/src/state/environment/index.ts";
+import { createComputerUseWebRpcClient } from "../../rpc-client.ts";
 
 /** The browser and computer-use settings API of the primary environment. */
 export function useComputerUseApi() {

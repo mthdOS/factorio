@@ -3,10 +3,10 @@ import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { FileSurfaceAction } from "../surface-chrome";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState } from "react";
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { observeResize } from "~/lib/observe/resize";
-import template from "../documentPages.html?raw";
-import css from "../documentPages.css?inline";
+import template from "./pages.html?raw";
+import css from "./pages.css?inline";
 import { previewHtml } from "../preview/html";
 
 export function sanitizeDocumentHtml(source: string): string {

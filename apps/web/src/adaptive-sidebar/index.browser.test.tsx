@@ -1,5 +1,5 @@
 import "../index.css";
-import "./adaptiveSidebar.css";
+import "./index.css";
 
 import { ArrowLeftIcon } from "lucide-react";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -13,15 +13,15 @@ import {
   SidebarMenuButton,
   SidebarProvider,
 } from "../components/ui/sidebar/index";
-import { SidebarEmptyRow } from "../sidebar-projects/sidebar/empty-row";
-import { SidebarProjectRow } from "../sidebar-projects/row";
-import { SidebarSectionHeader } from "../sidebar-projects/sidebar/section-header";
+import { SidebarEmptyRow } from "../sidebar/projects/empty-row";
+import { SidebarProjectRow } from "../sidebar/projects/row";
+import { SidebarSectionHeader } from "../sidebar/projects/section/header";
 import {
   SidebarCompactNewThread,
   SidebarCompactTooltip,
   observeSidebarFooterHeight,
 } from "./index";
-import { SIDEBAR_COMPACT_WIDTH } from "./sidebar/width-mode";
+import { SIDEBAR_COMPACT_WIDTH } from "./width-mode";
 
 const SECTIONS = [
   { title: "Projects", open: true },

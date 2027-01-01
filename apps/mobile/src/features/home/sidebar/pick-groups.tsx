@@ -7,19 +7,19 @@ import type { ReactNode } from "react";
 import { Platform, Pressable, useWindowDimensions, View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
 import { UpIcon } from "../../../components/up-icons/index";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { Menu } from "../../../components/ui/menu/index";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import { cn } from "../../../lib/cn";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
 import { openSettings } from "../../settings/navigation/index";
 import { TaskProjectBadge } from "../../tasks/project-badge";
-import { NoProjectIcon } from "./no/project-icon";
+import { NoProjectIcon } from "./projectless/icon";
 import { ThreadSwipeable } from "../thread/swipe-actions";
-import { SidebarGroupHeader } from "./group-header";
-import { toggleSidebarGroup, useSidebarGroupsOpen } from "./groups-open";
+import { SidebarGroupHeader } from "./group/header";
+import { toggleSidebarGroup, useSidebarGroupsOpen } from "./group/open";
 import { previewProjects } from "./list-items";
 import { useSelectedRowColor, useSidebarSurface } from "./surface";
 

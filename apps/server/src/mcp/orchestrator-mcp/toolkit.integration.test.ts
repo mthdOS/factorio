@@ -20,7 +20,7 @@ import {
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   decodeProviderReplayNdjson,
   materializeReplayTranscriptWorkspace,
@@ -37,7 +37,7 @@ import * as Tracer from "effect/Tracer";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
@@ -47,11 +47,11 @@ import * as CommandReceiptStore from "../../orchestration-v2/command/receipt-sto
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "../../peer/links.ts";
-import { descriptorOf } from "../../peer/links.testkit.ts";
+import * as PeerLinks from "../../peer/link/index.ts";
+import { descriptorOf } from "../../peer/link/index.testkit.ts";
 import * as PeerMcpClient from "../../peer/mcp-client.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
-import * as ProviderRegistryMock from "../../provider/test-utils/registry-mock.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
+import * as ProviderRegistryMock from "../../provider/testing/mock-registry.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as McpHttpServer from "../http-server.ts";
 import * as McpInvocationContext from "../invocation-context.ts";

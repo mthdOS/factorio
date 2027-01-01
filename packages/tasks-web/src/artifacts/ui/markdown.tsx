@@ -3,7 +3,7 @@ import { inlineArtifactAssets } from "@t3tools/tasks-contracts/artifact/document
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
 import { AssistantMessageMarkdown } from "../../../../../apps/web/src/components/chat/assistant/message-markdown.tsx";
-import { HostImageUrlContext } from "../../../../../apps/web/src/components/chat/host/image-url.ts";
+import { HostImageUrlContext } from "../../../../../apps/web/src/components/chat/image/host-url.ts";
 
 /** Stands for the version's own files in its Markdown; nothing is read from this path. */
 const FILES_ROOT = "/artifact-files/";

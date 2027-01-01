@@ -6,12 +6,12 @@ import {
   resolveModelSwitchLabel,
   type HandoffEndpoints,
 } from "@t3tools/client/handoff";
-import { resolveModelShortName } from "@t3tools/client/provider-clients";
+import { resolveModelShortName } from "@t3tools/client/provider/clients";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@t3tools/client/state/provider-instance-display";
+} from "@t3tools/client/state/instance-display";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
   OrchestrationV2ModelSwitch,
@@ -26,9 +26,9 @@ import { Pressable, View, type ColorValue } from "react-native";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { ProviderIcon, ProviderInstanceIcon } from "../../../components/provider-icon";
-import { environmentThreadDetails } from "../../../state/threads";
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
-import { useEnvironments } from "../../../state/environments";
+import { environmentThreadDetails } from "../../../state/thread/index";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
+import { useEnvironments } from "../../../state/environment/index";
 import { serverEnvironment } from "../../../state/server";
 import { ThreadContextDivider } from "../context-divider";
 

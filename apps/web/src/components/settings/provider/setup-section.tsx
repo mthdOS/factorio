@@ -6,7 +6,7 @@ import {
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client/state/runtime";
-import { providerRuntimeState, vendorInstallerNote } from "@t3tools/client/provider-install";
+import { providerRuntimeState, vendorInstallerNote } from "@t3tools/client/provider/install";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider } from "@t3tools/contracts/server";

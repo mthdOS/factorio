@@ -5,7 +5,11 @@ import { WEB_PRODUCT } from "../../../product/entry";
 import { isSettingsPathShown } from "../../../product/flags";
 import { SidebarProvider } from "../../ui/sidebar/index";
 import { SettingsSidebarNav } from "./nav";
-import { type SettingsSearchItem, settingsNavGroups, SETTINGS_SECTION_LABELS } from "../search";
+import {
+  type SettingsSearchItem,
+  settingsNavGroups,
+  SETTINGS_SECTION_LABELS,
+} from "../search/index";
 
 const THEME_ITEM: SettingsSearchItem = { id: "theme", title: "Theme", to: "/settings/appearance" };
 const settingsSearch = vi.hoisted((): { items: ReadonlyArray<SettingsSearchItem> } => ({
@@ -16,11 +20,11 @@ function setup(items: ReadonlyArray<SettingsSearchItem> = [THEME_ITEM]) {
   settingsSearch.items = items;
 }
 
-vi.mock("../available-settings/search/use-items", () => ({
+vi.mock("../search/use-items", () => ({
   useAvailableSettingsSearchItems: () => settingsSearch.items,
   useHasSecretProvidersEnvironment: () => false,
 }));
-vi.mock("../../chat/global-voice/input-indicator", () => ({
+vi.mock("../../chat/voice/global-indicator", () => ({
   GlobalVoiceInputIndicator: () => null,
 }));
 

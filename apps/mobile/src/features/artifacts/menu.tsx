@@ -12,7 +12,7 @@ import { useProjects } from "../../state/entities";
 import { useBotChatRaisedStyle } from "../bots/chat/surface";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
 import { TaskProjectBadge } from "../tasks/project-badge";
-import { TaskTagChip } from "../tasks/tag-chip";
+import { TaskTagChip } from "../tasks/tag/chip";
 import { ArtifactAuthor } from "./author";
 
 export type ArtifactViewMode = "preview" | "data";

@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
-import { appAtomRegistry } from "../../atom-registry";
+import { appAtomRegistry } from "../../atom/registry";
 import { threadOutboxManager } from "./index";
 import type { QueuedThreadMessage } from "./model";
 import {

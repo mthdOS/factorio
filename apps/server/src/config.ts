@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 
 import type { OtlpEndpointSource } from "@t3tools/contracts/server";
 import { sweepStalePendingAttachments } from "./attachment/store.ts";
-import { markNoCopyOnWrite } from "./no-copy/on-write.ts";
+import { markNoCopyOnWrite } from "./no-cow.ts";
 import {
   DEFAULT_SIGNAL_EXPORT,
   nodeProcessRuntimeAttributes,

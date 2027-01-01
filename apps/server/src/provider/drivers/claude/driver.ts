@@ -18,12 +18,12 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { makeUnavailableUsageLimits } from "@t3tools/provider-core/server/usage/limits";
 
-import { makeClaudeTextGeneration } from "../../../text-generation/claude/text-generation.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import { makeClaudeTextGeneration } from "../../../text-generation/claude.ts";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as ServerConfig from "../../../config.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazy-adapter";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import {
@@ -38,7 +38,7 @@ import {
   recordClaudeUsageResponse,
 } from "../../claude/usage-limits.ts";
 import * as ClaudeResetCredits from "../../claude/reset-credits.ts";
-import * as ResetCreditCoordinator from "../../reset/credit-coordinator.ts";
+import * as ResetCreditCoordinator from "../../credit-coordinator.ts";
 import {
   checkClaudeProviderStatus,
   makePendingClaudeProvider,
@@ -55,7 +55,7 @@ import {
 import {
   makeClaudeCodeModelRoutes,
   resolveClaudeModelSettingsKey,
-} from "../../claude/code/model-routes.ts";
+} from "../../claude/model/routes.ts";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,

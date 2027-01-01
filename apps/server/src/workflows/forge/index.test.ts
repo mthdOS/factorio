@@ -10,7 +10,7 @@ import type {
   TrackerIssueDetail,
 } from "@t3tools/source-control-core/server/issue-tracker";
 import type { ProviderChangeRequestDetail } from "@t3tools/source-control-core/server/pull-request/provider";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-source/control-driver";
+import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-driver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -19,11 +19,11 @@ import * as Layer from "effect/Layer";
 import { makePullRequestServiceHarness } from "../../../testkit/pull-request/service-harness.ts";
 import * as IssueService from "../../issue/service.ts";
 import * as IssueTrackerRegistry from "../../issue/tracker/registry.ts";
-import * as IssueTrackerBindings from "../../persistence/issue/tracker-bindings.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as IssueTrackerBindings from "../../persistence/tracker-bindings.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProjectService from "../../project/service.ts";
-import * as RepositoryIdentityResolver from "../../project/repository/identity-resolver.ts";
-import { StepReferences } from "../run-references.ts";
+import * as RepositoryIdentityResolver from "../../project/repository-identity.ts";
+import { StepReferences } from "../run/references.ts";
 import * as WorkflowForge from "./index.ts";
 import type { ReferenceInput } from "../store.ts";
 

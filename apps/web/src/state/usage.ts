@@ -6,7 +6,7 @@ import { refreshUsage, usageSummaryInput } from "@t3tools/client/state/usage";
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@t3tools/client/state/usage-access";
+} from "@t3tools/client/state/usage/access";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { msg, mSource, useLocale, useMessages } from "gt-react";
@@ -16,8 +16,8 @@ import type { MergedUsage } from "@t3tools/shared/usage/merge";
 import {
   selectEnvironmentUsage,
   type EnvironmentUsageStatus,
-} from "@t3tools/client/state/usage-selection";
-import { appAtomRegistry } from "../rpc/atom-registry";
+} from "@t3tools/client/state/usage/selection";
+import { appAtomRegistry } from "../atom-registry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server/index";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "./session";

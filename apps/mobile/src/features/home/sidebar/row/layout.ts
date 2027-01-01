@@ -7,8 +7,8 @@ import {
   type SidebarRowLine,
   type SidebarRowToken,
   type StoredSidebarRowLayout,
-} from "@t3tools/client/thread-row-layout";
-import type { DefaultStoredSidebarRowLayout } from "@t3tools/shared/sidebar/row-layout";
+} from "@t3tools/client/thread/row/layout";
+import type { DefaultStoredSidebarRowLayout } from "@t3tools/shared/row-layout";
 
 const LINES: ReadonlyArray<SidebarRowLine> = ["top", "middle", "bottom", "hidden"];
 const VISIBLE_LINES = ["top", "middle", "bottom"] as const;

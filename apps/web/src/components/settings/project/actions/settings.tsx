@@ -4,15 +4,15 @@ import { useScopedSettingsWriteAllowed } from "../../scoped/use-settings";
 import { scopedSettingsTargetMember } from "../../scoped/settings";
 import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import type { T3ProjectFileScript } from "@t3tools/contracts/t3/project-file";
+import type { T3ProjectFileScript } from "@t3tools/contracts/project/file";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { useMessages, T, useGT } from "gt-react";
 import { useState } from "react";
-import { useT3ProjectFileState } from "../../../../hooks/t3-project/file/use-scripts";
+import { useT3ProjectFileState } from "../../../../hooks/project/file-scripts";
 import { textDirection } from "../../../../text/direction";
-import { useEnvironments } from "../../../../state/environments";
+import { useEnvironments } from "../../../../state/environment/index";
 import {
   EMPTY_PROJECT_SCRIPT_INPUT,
   editorRequestForScript,
@@ -20,7 +20,7 @@ import {
   ScriptIcon,
   type NewProjectScriptInput,
   type ProjectScriptEditorRequest,
-} from "../../../project/script-editor";
+} from "../../../project/script/editor";
 import { Button } from "../../../ui/button";
 import {
   Menu,
@@ -32,7 +32,7 @@ import {
   MenuTrigger,
 } from "../../../ui/menu";
 import { ProjectActionsList } from "./list";
-import { useProjectScriptSettings } from "../../project-script/use-settings";
+import { useProjectScriptSettings } from "../script-settings";
 import {
   SettingsInertControl,
   SettingsRow,
@@ -45,7 +45,7 @@ import {
   listedProjectActions,
   listedProjectActionsDiffer,
   showsSetupActionsOnly,
-} from "../../../../project-setup-actions/setup/actions/only";
+} from "../../../../project/setup/actions/only";
 
 const ACTION_SETTING_KEYS = ["defaultProjectScripts"] as const;
 

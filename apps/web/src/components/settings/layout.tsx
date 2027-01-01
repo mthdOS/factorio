@@ -3,7 +3,7 @@ import { textDirection } from "../../text/direction";
 import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import { isManagedSettingPath } from "@t3tools/contracts/managed-policy";
 import type { ServerSettings } from "@t3tools/contracts/settings";
-import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environments";
+import { usePrimaryEnvironmentId, usePrimaryEnvironment } from "../../state/environment/index";
 import { useEnvironmentScope, useEnvironmentsWithScope } from "../../state/session";
 import { useServerConfigs } from "../../state/entities";
 import { InfoIcon, Undo2Icon } from "lucide-react";
@@ -20,7 +20,7 @@ import {
 import {
   PRIMARY_SETTINGS_UNAVAILABLE_MESSAGE,
   usePrimarySettingsAvailable,
-} from "../../hooks/use-settings";
+} from "../../hooks/settings";
 import { cn } from "../../lib/utils";
 import { WorkspacePageContainer, type WorkspacePageWidth } from "../workspace/page/container";
 import { Button } from "../ui/button";

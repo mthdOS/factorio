@@ -1,5 +1,5 @@
 import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
-import { excerptExpansionOldContents, type DiffRow } from "@t3tools/client/review-guide-tour";
+import { excerptExpansionOldContents, type DiffRow } from "@t3tools/client/review/guide-tour";
 import type { PullRequestReviewGuideExcerpt } from "@t3tools/contracts/pull-request/review-guide";
 
 // Other hunks shift old-side context; expand against an excerpt-matching old side.

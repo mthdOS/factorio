@@ -34,7 +34,7 @@ import {
   makePullRequestRoutingPermissions,
   PullRequestRoutingPermissions,
   type StoredPullRequestRoutingPermission,
-} from "../../src/connection/pull-request/routing-permissions.ts";
+} from "../../src/connection/pr-routing.ts";
 import * as Connectivity from "../../src/connection/connectivity.ts";
 import * as ConnectionWakeups from "../../src/connection/wakeups.ts";
 import * as ClientCapabilities from "../../src/platform/capabilities.ts";

@@ -14,10 +14,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import { vi } from "vite-plus/test";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as sdk from "./sdk.ts";
 import { MuseDriver } from "./driver.ts";
 

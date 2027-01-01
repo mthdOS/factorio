@@ -2,7 +2,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { useGT } from "gt-react";
 
-import type { SidebarProjectSnapshot } from "~/sidebar/project-grouping";
+import type { SidebarProjectSnapshot } from "~/sidebar/projects/grouping";
 import { EnvironmentMachineIcon } from "../environment/machine-icon";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

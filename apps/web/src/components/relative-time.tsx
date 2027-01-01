@@ -1,4 +1,4 @@
-import { useRelativeTimeState } from "../hooks/relative-time/use-state";
+import { useRelativeTimeState } from "../hooks/relative-time";
 
 // Use a live clock because the compiler caches inline formatting on the timestamp.
 export function RelativeTime(props: { timestamp: string }) {

@@ -26,7 +26,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import { mobileThreadTriageOutboxStore } from "../state/thread/triage/outbox-storage";
+import { mobileThreadTriageOutboxStore } from "../state/thread/outbox/triage-storage";
 import * as CatalogStore from "./catalog/store";
 
 function targetPersistenceError(

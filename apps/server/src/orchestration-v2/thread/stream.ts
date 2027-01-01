@@ -16,7 +16,7 @@ import { omitLocalVisibleTurnItems } from "@t3tools/shared/orchestration/v2/boun
 import { dedupeSnapshotBodies } from "@t3tools/shared/orchestration/v2/deduped-bodies";
 
 import { extendsPrefix } from "../assistant-streaming.ts";
-import { estimateSerializedBytes } from "../live/stream-budget.ts";
+import { estimateSerializedBytes } from "../stream-budget.ts";
 import {
   buildBoundedThreadProjection,
   type BoundedProjectionResult,

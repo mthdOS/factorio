@@ -34,7 +34,7 @@ import * as CloudMintSigner from "./auth/cloud-mint/signer.ts";
 import * as DpopProofs from "./auth/dpop-proofs.ts";
 import * as RelayTokens from "./auth/tokens.ts";
 import * as RelayDb from "./db/index.ts";
-import * as CloudflareApiPause from "./environments/cloudflare/api-pause.ts";
+import * as CloudflareApiPause from "./environments/cloudflare-pause.ts";
 import * as EnvironmentConnector from "./environments/connector.ts";
 import * as EnvironmentCredentials from "./environments/credentials.ts";
 import * as EnvironmentLinker from "./environments/linker.ts";
@@ -52,7 +52,7 @@ import * as RelayHttpApi from "./http/api.ts";
 import * as DocsPage from "./http/docs-page.ts";
 import * as MobileTelemetry from "./mobile-telemetry/index.ts";
 import * as Observability from "./observability.ts";
-import * as T3ChatAccounts from "./t3chat/t3/chat-accounts.ts";
+import * as T3ChatAccounts from "./t3chat-accounts.ts";
 import * as WebCrypto from "./web-crypto.ts";
 
 export const layerWebcrypto = Layer.mergeAll(

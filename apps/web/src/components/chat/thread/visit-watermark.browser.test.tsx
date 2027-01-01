@@ -5,7 +5,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { expect, it, vi } from "vite-plus/test";
 
 import { fakeTimers, render } from "../../../../test/render";
-import { AppAtomRegistryProvider, appAtomRegistry } from "../../../rpc/atom-registry";
+import { AppAtomRegistryProvider, appAtomRegistry } from "../../../atom-registry";
 
 const mocks = vi.hoisted(() => ({
   visitRun: vi.fn(),
@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 
 const shellKey = (ref: ScopedThreadRef) => `${ref.environmentId}:${ref.threadId}`;
 
-vi.mock(import("../../../state/threads"), async (original) => {
+vi.mock(import("../../../state/thread/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,

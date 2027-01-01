@@ -1,5 +1,5 @@
 import { T, useGT, useLocale, useMessages, plural, part } from "gt-react";
-import { useLegendListRef } from "~/hooks/legend-list/use-ref";
+import { useLegendListRef } from "~/hooks/legend-list";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   type ResolvedKeybindingsConfig,
@@ -29,7 +29,7 @@ import {
 import { ChevronRightIcon } from "lucide-react";
 import { ModelListRow } from "../list-row";
 import { ModelPickerSidebar } from "./sidebar";
-import { useProviderWorkspaceSnapshotRefresh } from "../../provider-workspace/snapshot/use-refresh";
+import { useProviderWorkspaceSnapshotRefresh } from "../../provider/snapshot-refresh";
 import { getProviderStatusMessage, hasProviderSetup } from "../../provider/status-banner";
 import {
   modelPickerLegacySectionKey,
@@ -38,7 +38,7 @@ import {
   parseModelPickerLegacySectionKey,
   parseModelPickerModelKey,
 } from "./keys";
-import { rankModelPickerSearch } from "@t3tools/client/model-search";
+import { rankModelPickerSearch } from "@t3tools/client/model/search";
 import {
   Combobox,
   ComboboxEmpty,
@@ -60,7 +60,7 @@ import {
 import {
   useEnvironmentModelPreferences,
   useToggleEnvironmentModelFavorite,
-} from "~/hooks/use-settings";
+} from "~/hooks/settings";
 import { announce } from "~/lib/announce";
 import { cn } from "~/lib/utils";
 import { getVirtualizedScrollFadeClassName } from "../../../ui/scroll-area";
@@ -74,7 +74,7 @@ import {
   shouldShowInstanceBadge,
   type ProviderInstanceEntry,
 } from "../../../../provider/instances";
-import { providerModelKey, sortProviderModelItems } from "@t3tools/client/model-ordering";
+import { providerModelKey, sortProviderModelItems } from "@t3tools/client/model/ordering";
 import { hasRuntimeModelCatalog } from "../../../../provider/models";
 
 type ModelPickerItem = {

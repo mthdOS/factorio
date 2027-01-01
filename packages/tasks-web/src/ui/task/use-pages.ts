@@ -3,11 +3,11 @@ import { msg } from "gt-react";
 import {
   type ClientNoticeInput,
   useHeldClientNotices,
-} from "../../../../../apps/web/src/sidebar-notifications/client-notices.ts";
+} from "../../../../../apps/web/src/sidebar/notifications/client-notices.ts";
 import {
   compareScopedTaskOrder,
   type TasksStateTarget,
-} from "@t3tools/tasks-client/state/tasks-state";
+} from "@t3tools/tasks-client/state/task/state";
 import {
   disposeLoaders,
   planStatusGroupLanes,
@@ -18,12 +18,12 @@ import {
 import {
   TaskPageLoader,
   type TaskPageLoadState,
-} from "@t3tools/tasks-client/state/task/page-loader";
+} from "@t3tools/tasks-client/state/task/page/loader";
 import {
   recentTaskPages,
   type TaskPageState,
   type ScopedTaskListItem,
-} from "@t3tools/tasks-client/state/task/pages";
+} from "@t3tools/tasks-client/state/task/page";
 import {
   recentStatusCounts,
   TaskStatusCountsLoader,
@@ -37,10 +37,7 @@ import {
 } from "../project/filter/index.ts";
 import { choiceShowsStatus, matchesTaskFilters, type TasksPageFilters } from "../page-filters.ts";
 import { statusGroupKey } from "@t3tools/tasks-client/task/status/groups";
-import {
-  resolveTaskPagesStatus,
-  useTasksInitialWaitOver,
-} from "../../planner/ui/tasks/view-gate.ts";
+import { resolveTaskPagesStatus, useTasksInitialWaitOver } from "../../planner/ui/view/gate.ts";
 
 const PAGE_SIZE = 100;
 

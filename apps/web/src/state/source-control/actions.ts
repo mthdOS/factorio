@@ -25,7 +25,7 @@ import type {
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 
 import { gitEnvironment } from "../git";
 import { useEnvironmentQuery } from "../query";

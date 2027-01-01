@@ -13,8 +13,8 @@ import * as Schema from "effect/Schema";
 import * as ServerConfig from "../../../config.ts";
 import * as ServerSettings from "../../../settings/index.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
 import * as PortScanner from "../../../preview/port-scanner.ts";
 import * as ProviderAdapterRegistry from "../../provider/adapter-registry.ts";
 import {

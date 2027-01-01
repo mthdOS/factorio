@@ -128,7 +128,7 @@ vi.mock("../ui/app/text", () => ({
 }));
 vi.mock("./context/sheet", () => ({ ComposerContextSheet: () => null }));
 const quoteSheet = vi.hoisted(() => ({ remove: null as (() => void) | null }));
-vi.mock("../assistant/citation-sheet", () => ({
+vi.mock("../citation-sheet", () => ({
   AssistantCitationSheet: (props: { onRemove?: () => void }) => {
     quoteSheet.remove = props.onRemove ?? null;
     return null;
@@ -139,7 +139,7 @@ vi.mock("../../features/threads/open-thread/use-link", () => ({
 }));
 vi.mock("../../features/artifacts/open-artifact", () => ({ useOpenArtifact: () => vi.fn() }));
 vi.mock("../../state/peer/links", () => ({ useLinkedEnvironments: () => [] }));
-vi.mock("../../state/model-mentions", () => ({ useModelMentions: () => [] }));
+vi.mock("../../state/model/mentions", () => ({ useModelMentions: () => [] }));
 vi.mock("../../state/preferences", async () => {
   const { Atom } = await import("effect/reactivity");
   return { mobilePreferencesAtom: Atom.make({ _tag: "Initial" }) };
@@ -147,7 +147,7 @@ vi.mock("../../state/preferences", async () => {
 vi.mock("../../lib/composer/context/clipboard", () => ({
   importComposerContextClipboard: vi.fn(),
 }));
-vi.mock("../../lib/uniwind/use-theme", () => ({
+vi.mock("../../lib/uniwind-theme", () => ({
   useUniwindTheme: () => ({
     "--color-screen": "#ffffff",
     "--color-user-bubble": "#ffffff",
@@ -156,15 +156,15 @@ vi.mock("../../lib/uniwind/use-theme", () => ({
   }),
 }));
 vi.mock("../../lib/native/composer-theme", () => ({ createNativeComposerTheme: () => ({}) }));
-vi.mock("../../lib/context/chip/icon-source", () => ({ contextChipIconUri: () => "" }));
+vi.mock("../../lib/context/chip/source", () => ({ contextChipIconUri: () => "" }));
 vi.mock("../../features/settings/appearance/preferences-provider", () => ({
   useAppearancePreferences: () => ({ fontFamilies: { regular: "System" } }),
 }));
-vi.mock("../../features/settings/appearance/scaled-text/use-role", () => ({
+vi.mock("../../features/settings/appearance/text-role", () => ({
   useComposerTextRole: () => ({ fontSize: 16, lineHeight: 22 }),
 }));
 vi.mock("../../lib/uuid", () => ({ uuidv4: () => "uuid" }));
-vi.mock("../../state/assets", () => ({ assetEnvironment: {} }));
+vi.mock("../../state/assets/index", () => ({ assetEnvironment: {} }));
 vi.mock("../../state/attachments", () => ({ attachmentEnvironment: {} }));
 vi.mock("../../state/session", () => ({ environmentSession: {} }));
 vi.mock("@t3tools/client/state/runtime", () => ({
@@ -174,7 +174,7 @@ vi.mock("@t3tools/client/state/runtime", () => ({
 }));
 import { serializeAssistantCitation } from "@t3tools/shared/assistant-citations";
 import { taskTitleCitation } from "@t3tools/shared/task/title-citation";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import {
   clearComposerDraftContent,
   getComposerDraftSnapshot,

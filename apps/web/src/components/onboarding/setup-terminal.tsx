@@ -6,7 +6,7 @@ import * as Schema from "effect/Schema";
 import type { ReactNode } from "react";
 
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearance/fonts";
-import { useLocalStorage } from "../../hooks/local/use-storage";
+import { useLocalStorage } from "../../hooks/local-storage";
 import { TerminalViewport } from "../thread/terminal-drawer";
 
 const CHAT_TERMINAL_FONT_SIZE = 14;

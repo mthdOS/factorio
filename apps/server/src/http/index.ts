@@ -58,17 +58,17 @@ import * as OtlpSerialization from "effect/observability/OtlpSerialization";
 
 import * as ServerConfig from "../config.ts";
 import { ASSET_ROUTE_PREFIX, readMcpAppHtml, resolveAsset } from "../assets/access.ts";
-import { sourceControlMediaResponse } from "../assets/source-control/media-response.ts";
-import { statMediaFile, streamMediaFile, type OpenMediaFile } from "../assets/media-file.ts";
+import { sourceControlMediaResponse } from "../assets/media/response.ts";
+import { statMediaFile, streamMediaFile, type OpenMediaFile } from "../assets/media/file.ts";
 import {
   ATTACHMENT_UPLOAD_ROUTE_PREFIX,
   storeAttachmentUpload,
   validateAttachmentUploadToken,
 } from "../assets/attachment-upload.ts";
-import * as BrowserTraceCollector from "../observability/browser/trace-collector.ts";
+import * as BrowserTraceCollector from "../observability/browser-traces.ts";
 import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
 import { isDirectRouteRequest } from "../auth/utils.ts";
-import { traceRelayRequest } from "../cloud/trace/relay-request.ts";
+import { traceRelayRequest } from "../cloud/relay/request-trace.ts";
 import {
   annotateEnvironmentRequest,
   failEnvironmentScopeRequired,
@@ -85,7 +85,7 @@ import {
   MCP_HTTP_PATH,
 } from "./cors.ts";
 import { matchesConditionalHeaders, matchesIfNoneMatch, weakFileEtag } from "./conditional.ts";
-import { allowLongUpload } from "./response/error-guard.ts";
+import { allowLongUpload } from "./error-guard.ts";
 import { requestUrl } from "../request-url.ts";
 
 const OTLP_TRACES_PROXY_PATH = "/api/observability/v1/traces";

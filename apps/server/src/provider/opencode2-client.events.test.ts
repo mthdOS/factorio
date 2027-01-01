@@ -7,7 +7,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { describe } from "vite-plus/test";
 
-import * as OpenCode2Client from "@t3tools/provider-opencode/server/v2/opencode2/client";
+import * as OpenCode2Client from "@t3tools/provider-opencode/server/v2/client";
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 

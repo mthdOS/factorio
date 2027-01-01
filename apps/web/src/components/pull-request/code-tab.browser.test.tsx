@@ -5,7 +5,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
-import { __setClientSettingsForTests } from "../../hooks/use-settings";
+import { __setClientSettingsForTests } from "../../hooks/settings";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 
 const diffAtoms = await vi.hoisted(async () => {
@@ -137,7 +137,7 @@ vi.mock(import("~/components/relative-time"), () => ({
     return null;
   },
 }));
-vi.mock(import("./pull-request/files/use-viewed"), async () => {
+vi.mock(import("./files-viewed/use-viewed"), async () => {
   const { useSyncExternalStore } = await import("react");
   const subscribe = (listener: () => void) => {
     mocks.viewedListeners.add(listener);
@@ -164,7 +164,7 @@ vi.mock(import("./pull-request/files/use-viewed"), async () => {
     },
   };
 });
-vi.mock(import("~/state/pull-requests"), async (original) => {
+vi.mock(import("~/state/pull-request/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,

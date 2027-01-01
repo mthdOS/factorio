@@ -12,7 +12,7 @@ import {
 } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
-import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/auth/scope-options";
+import { AUTH_SCOPE_OPTIONS } from "@t3tools/shared/auth-scopes";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";

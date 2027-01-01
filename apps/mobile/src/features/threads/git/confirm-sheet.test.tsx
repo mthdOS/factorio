@@ -57,7 +57,7 @@ vi.mock("../../../state/selected-thread/git/use-actions", () => ({
     },
   }),
 }));
-vi.mock("../../../state/vcs", () => ({ vcsEnvironment: { status: () => null } }));
+vi.mock("../../../state/vcs/index", () => ({ vcsEnvironment: { status: () => null } }));
 vi.mock("../inspector/navigation", () => ({ useReturnToThread: () => () => {} }));
 vi.mock("./sheet-components", () => ({
   SheetActionButton: (props: ActionProps) => {

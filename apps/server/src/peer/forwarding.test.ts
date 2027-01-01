@@ -22,7 +22,7 @@ import { OrchestratorMcpThreadListItem } from "@t3tools/contracts/orchestrator-m
 import { Project } from "@t3tools/contracts/project";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { SourceControlCloneRepositoryInput } from "@t3tools/contracts/source-control";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -35,7 +35,7 @@ import * as McpSchema from "effect/ai/McpSchema";
 import * as Schema from "effect/Schema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
@@ -52,15 +52,15 @@ import type { ProjectionTimelinePageOptions } from "../orchestration-v2/projecti
 import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadLaunch from "../orchestration-v2/thread/launch-service.ts";
 import * as ThreadManagement from "../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
-import * as ManagedProjectFolders from "../project/managed/project-folders.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
+import * as ManagedProjectFolders from "../project/managed-folders.ts";
 import * as ProjectService from "../project/service.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as SourceControlRepositoryService from "../source-control/repository-service.ts";
 import * as PeerForwarding from "./forwarding.ts";
-import * as PeerLinks from "./links.ts";
+import * as PeerLinks from "./link/index.ts";
 import * as PeerMcpClient from "./mcp-client.ts";
-import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./links.testkit.ts";
+import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./link/index.testkit.ts";
 
 const laptop = descriptorOf("environment-laptop", "Laptop");
 const box = descriptorOf("environment-box", "Box");

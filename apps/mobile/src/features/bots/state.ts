@@ -23,7 +23,7 @@ import { scopedThreadKey } from "../../lib/scoped-entities";
 import {
   resolveThreadListRowStatus,
   threadHasUnseenCompletion,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 
 /** One computer's bots, or where its list stands. */
 export type BotSection =

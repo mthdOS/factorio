@@ -5,7 +5,7 @@ import { SettingsIcon } from "lucide-react";
 import { shortcutLabelForCommand } from "../../../../keybindings/index";
 import { commandForProjectScript } from "../../../../project/scripts";
 import { textDirection } from "../../../../text/direction";
-import { ScriptIcon } from "../../../project/script-editor";
+import { ScriptIcon } from "../../../project/script/editor";
 import { Button } from "../../../ui/button";
 import { SettingsRow } from "../../layout";
 

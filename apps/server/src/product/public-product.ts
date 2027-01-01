@@ -3,7 +3,7 @@ import { TASKS_SERVER_FEATURE } from "@t3tools/tasks-server/feature";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
 
 import { LINKED_PROJECTS_SERVER_FEATURE } from "../linked-projects/feature.ts";
-import { T3_CODE_IMPORT_SERVER_FEATURE } from "../t3-code-import/feature.ts";
+import { T3_CODE_IMPORT_SERVER_FEATURE } from "../t3-import/feature.ts";
 import { USER_SURVEYS_SERVER_FEATURE } from "../user-surveys/feature.ts";
 
 import { composeExperimentalServerFeatures } from "./index.ts";

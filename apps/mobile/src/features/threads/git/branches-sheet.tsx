@@ -16,8 +16,8 @@ import { useThreadSelection } from "../../../state/thread/use-selection";
 import { useSelectedThreadGitActions } from "../../../state/selected-thread/git/use-actions";
 import { useSelectedThreadGitState } from "../../../state/selected-thread/git/use-state";
 import { useSelectedThreadWorktree } from "../../../state/selected-thread/use-worktree";
-import { vcsEnvironment } from "../../../state/vcs";
-import { useRefreshBranchesOnFocus } from "../refresh-branches/on/use-focus";
+import { vcsEnvironment } from "../../../state/vcs/index";
+import { useRefreshBranchesOnFocus } from "../branch-refresh";
 import { SheetActionButton } from "./sheet-components";
 
 type GitBranchesSheetProps = StaticScreenProps<{

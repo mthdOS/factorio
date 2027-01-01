@@ -1,5 +1,5 @@
 import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
 import { environmentSession } from "../../../state/session";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { AppBar } from "../../../components/ui/app/bar/index";
@@ -12,8 +12,8 @@ import { useEnvironmentQuery } from "../../../state/query/index";
 import { useEnvironmentConnection } from "../../../state/presentation";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import { FileTreeBrowser } from "../tree/browser";
-import { useFileTreeEntries } from "../file-tree/use-entries";
-import { preloadWorkspaceFileContents } from "../preload/workspace-file";
+import { useFileTreeEntries } from "../tree/use-entries";
+import { preloadWorkspaceFileContents } from "../workspace-file/preload";
 
 export function ThreadFileNavigatorPane(props: {
   readonly cwd: string;

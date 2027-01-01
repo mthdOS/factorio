@@ -17,8 +17,8 @@ import {
 
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
-import * as IssueTrackerBindings from "../../persistence/issue/tracker-bindings.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as IssueTrackerBindings from "../../persistence/tracker-bindings.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as IssueTrackerConnections from "./connections.ts";
 import * as IssueTrackerRegistry from "./registry.ts";
 

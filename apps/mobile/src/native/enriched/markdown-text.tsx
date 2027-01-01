@@ -14,27 +14,27 @@ import {
   type TextSelectionMenuConfig,
 } from "react-native-enriched-markdown";
 import { codeFenceRenderer } from "../code-block/markdown";
-import { HighlightedCodeBlock } from "../highlighted/code-block";
-import { MermaidCodeBlock } from "../mermaid/code-block";
-import type { SelectableMarkdownTextProps } from "../selectable/markdown-text.types";
+import { HighlightedCodeBlock } from "../code-block/highlighted";
+import { MermaidCodeBlock } from "../code-block/mermaid";
+import type { SelectableMarkdownTextProps } from "../selectable-markdown.types";
 
 import { useAppearancePreferences } from "../../features/settings/appearance/preferences-provider";
 import { Menu } from "../../components/ui/menu/index";
 import { inlineCodeFileLinkRegexFor } from "@t3tools/shared/markdown/links";
-import { useEnrichedLinkVariants } from "../enriched-link/use-variants";
-import { useRetryingImageSource } from "../retrying-image/use-source";
+import { useEnrichedLinkVariants } from "./link-variants";
+import { useRetryingImageSource } from "../image/retrying-source";
 import * as Dialog from "../../components/ui/dialog";
 import { attachComposerContextClipboard } from "../../lib/composer/context/clipboard";
-import { notifyClipboardWriteStart } from "../../lib/clipboard/write-observer";
-import { writeCopiedSelectionComposerContext } from "../selection-copy/composer-context";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
-import type { HighlightScheme } from "../../lib/highlights";
+import { notifyClipboardWriteStart } from "../../lib/clipboard-observer";
+import { writeCopiedSelectionComposerContext } from "../selection-copy";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
+import type { HighlightScheme } from "../../lib/highlight/grammars";
 import {
   enrichedTextLinkRegex,
   enrichedModelDetails,
   enrichedModelReference,
   enrichedLinkVariantPattern,
-} from "../../lib/enriched/link-presentation";
+} from "../../lib/enriched/link";
 
 function enrichedStyle(
   style: SelectableMarkdownTextProps["textStyle"],

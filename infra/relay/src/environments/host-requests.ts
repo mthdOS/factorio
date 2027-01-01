@@ -40,7 +40,7 @@ import * as DpopProofs from "../auth/dpop-proofs.ts";
 import * as RelayTokens from "../auth/tokens.ts";
 import * as RelayConfiguration from "../config.ts";
 import * as RelayDb from "../db/index.ts";
-import { relayHostRequestAddresses, relayHostRequests } from "../persistence/schema.ts";
+import { relayHostRequestAddresses, relayHostRequests } from "../schema.ts";
 import * as EnvironmentLinker from "./linker.ts";
 
 /** Pending requests and unclaimed approvals expire after this; proofs stay at five minutes. */

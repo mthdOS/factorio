@@ -1,12 +1,12 @@
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@t3tools/shared/composer/pull/request-matches";
+} from "@t3tools/shared/composer/pr-matches";
 import { foldPullRequestCompletionSearch } from "@t3tools/shared/pull-request/composer-trigger";
 import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
 import { environmentSession } from "./session";
@@ -29,7 +29,7 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/search";
 import { messageSearchTokens } from "@t3tools/shared/palette-search";
 import { normalizeThreadSearchQuery } from "@t3tools/shared/string";
 import { useAtomValue } from "@effect/atom-react";
@@ -40,18 +40,18 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import { useEffect, useMemo, useState } from "react";
 
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 import { orchestrationEnvironment } from "./orchestration";
-import { olderSettledThreads, threadFamilies } from "./threads";
-import { projectEnvironment } from "./projects";
+import { olderSettledThreads, threadFamilies } from "./thread/index";
+import { projectEnvironment } from "./project/index";
 import { useEnvironmentQuery } from "./query/index";
 import { msg, useMessages } from "gt-react-native";
-import { vcsEnvironment } from "./vcs";
-import { composerPullRequests } from "./pull/requests";
+import { vcsEnvironment } from "./vcs/index";
+import { composerPullRequests } from "./pull-requests/index";
 import {
   buildCheckpointDiffTargets,
   type CheckpointDiffTarget,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import { normalizeComposerPathSearchQuery } from "./query/targets";
 
 const COMPOSER_PATH_SEARCH_DEBOUNCE_MS = 200;

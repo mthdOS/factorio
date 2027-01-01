@@ -8,10 +8,10 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import { PersistenceDecodeError } from "../errors.ts";
+import { PersistenceDecodeError } from "../error/index.ts";
 import { toShellApplicationEvent } from "../../orchestration-v2/shell/stream.ts";
 import * as OrchestrationEventStore from "./event-store.ts";
-import * as SqlitePersistence from "../sqlite.ts";
+import * as SqlitePersistence from "../sqlite/index.ts";
 const isPersistenceDecodeError = Schema.is(PersistenceDecodeError);
 
 const layerTest = OrchestrationEventStore.layer.pipe(

@@ -30,14 +30,14 @@ import * as Ref from "effect/Ref";
 import * as Stream from "effect/Stream";
 import type * as Tool from "effect/ai/Tool";
 
-import * as McpToolkitSupport from "../../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../../testkit/toolkit-support.ts";
 import * as IssueService from "../../../issue/service.ts";
 import * as IssueTrackerRegistry from "../../../issue/tracker/registry.ts";
 import * as EventSink from "../../../orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../../../orchestration-v2/orchestrator.ts";
 import * as ProjectStore from "../../../orchestration-v2/project/store.ts";
 import * as ThreadIssueService from "../../../orchestration-v2/thread/issue-service.ts";
-import * as IssueTrackerBindings from "../../../persistence/issue/tracker-bindings.ts";
+import * as IssueTrackerBindings from "../../../persistence/tracker-bindings.ts";
 import * as ProjectService from "../../../project/service.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";

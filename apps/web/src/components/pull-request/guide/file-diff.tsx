@@ -9,11 +9,11 @@ import {
 import { FileDiff } from "@pierre/diffs/react";
 import { useState } from "react";
 
-import { useRenderedAppearance } from "~/hooks/use-theme";
+import { useRenderedAppearance } from "~/hooks/theme";
 import { useDiffThemeName } from "~/lib/diff/rendering";
-import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax/highlighting";
 
-import { DIFF_VIEW_UNSAFE_CSS } from "../../diffs/styled-diff/code-view";
+import { DIFF_VIEW_UNSAFE_CSS } from "../../diff/code-view/styled-diff";
 import {
   explainUnanchoredReviewSelection,
   getReviewPositionAnchor,

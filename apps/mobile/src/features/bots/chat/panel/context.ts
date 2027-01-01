@@ -2,7 +2,7 @@ import { createContext, use } from "react";
 import type { SharedValue } from "react-native-reanimated";
 
 import type { UpIconName } from "../../../../components/up-icons/index";
-import { floatingControlLayout } from "../floating/control-layout";
+import { floatingControlLayout } from "../control-layout";
 
 /**
  * Set inside the phone's bot chat panel layer, which fills the screen: the composer and the tab

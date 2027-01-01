@@ -1,5 +1,5 @@
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
-import { isMacPlatform } from "@t3tools/shared/keybindings";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
+import { isMacPlatform } from "@t3tools/shared/keybinding";
 import {
   countThreadSearchOccurrences,
   findThreadSearchOccurrences,

@@ -10,12 +10,12 @@ import { presentThreadShell } from "@t3tools/client/state/shell";
 import {
   deriveLatestThreadRun,
   deriveThreadStructureRuntime,
-} from "@t3tools/client/state/thread-execution";
+} from "@t3tools/client/state/thread/execution";
 import * as Atom from "effect/reactivity/Atom";
 
 import { scopedThreadKey } from "../../lib/scoped-entities";
 import { useProject, useQuietThreadShell } from "../entities";
-import { environmentThreadDetails } from "../threads";
+import { environmentThreadDetails } from "./index";
 import {
   resolvePendingThreadCreation,
   pendingThreadCreationOutcomesAtom,
@@ -23,10 +23,7 @@ import {
   selectThreadCreationDetail,
   type PendingThreadCreation,
 } from "../pending/thread-creation";
-import {
-  useRemoteEnvironmentRuntime,
-  useSavedRemoteConnection,
-} from "../remote-environment/use-registry";
+import { useRemoteEnvironmentRuntime, useSavedRemoteConnection } from "../remote/use-registry";
 import { useThreadOutboxMessages } from "./use-outbox";
 type ThreadSelectionRouteParams = {
   readonly environmentId?: string | string[];

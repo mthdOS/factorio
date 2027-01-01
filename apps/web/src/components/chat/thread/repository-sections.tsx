@@ -7,7 +7,7 @@ import {
   threadRepositorySections,
   type ThreadRepositorySection,
   type ThreadRepositorySections as RepositorySections,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -30,16 +30,13 @@ import { filesystemEnvironment, useFilesystemReadAccess } from "~/state/filesyst
 import { useEnvironmentQuery } from "~/state/query";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { vcsEnvironment } from "~/state/vcs";
-import {
-  useThreadRepositoryPins,
-  useThreadRepositoryPinsStore,
-} from "~/thread/repository/pins-store";
+import { useThreadRepositoryPins, useThreadRepositoryPinsStore } from "~/thread/repository-pins";
 
-import { GitActionsControl } from "../../git/actions-control";
+import { GitActionsControl } from "../../git-actions";
 import { Menu, MenuItem, MenuItemLabel, MenuPopup, MenuTrigger } from "../../ui/menu";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
-import { useDiffTotalFormat } from "../diff/stat-label";
+import { useDiffTotalFormat } from "../diff-stats";
 import { ThreadDetailsControl } from "./details/control";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,

@@ -10,7 +10,7 @@ import {
 import { type ConnectionTarget, PersistedConnectionTarget } from "../connection/model.ts";
 import { connectionRouteId } from "../connection/routes.ts";
 import * as TokenStore from "../authorization/token-store.ts";
-import { StoredPullRequestRoutingPermission } from "../connection/pull-request/routing-permissions.ts";
+import { StoredPullRequestRoutingPermission } from "../connection/pr-routing.ts";
 
 export const StoredConnectionCredential = Schema.Struct({
   connectionId: Schema.String,

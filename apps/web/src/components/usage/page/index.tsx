@@ -21,7 +21,7 @@ import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageLoadingState,
-} from "@t3tools/client/state/usage-progress";
+} from "@t3tools/client/state/usage/progress";
 
 import {
   isCompatibleUsageContractVersion,
@@ -36,17 +36,17 @@ import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
   useSetEnvironmentPinned,
-} from "../../../hooks/environment/use-pin";
-import { useOrderWhileOpen } from "../../../hooks/order-while/use-open";
-import { usePrimarySettings } from "../../../hooks/use-settings";
+} from "../../../hooks/environment/pin";
+import { useOrderWhileOpen } from "../../../hooks/order-hold";
+import { usePrimarySettings } from "../../../hooks/settings";
 import { resolveHour12 } from "../../../timestamp-format";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { environmentPresentations } from "../../../state/presentation";
 import { primaryServerKeybindingsAtom, serverEnvironment } from "../../../state/server/index";
 import { isCommandPaletteOpen } from "../../../command-palette/bus";
 import { isModelPickerOpen } from "../../../model/picker-visibility";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
-import type { EnvironmentUsageStatus } from "@t3tools/client/state/usage-selection";
+import type { EnvironmentUsageStatus } from "@t3tools/client/state/usage/selection";
 import { useUsage } from "../../../state/usage";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import {
@@ -89,11 +89,11 @@ import {
   WorkspaceBreadcrumbText,
 } from "../../workspace/breadcrumb";
 import { WorkspacePageContainer } from "../../workspace/page/container";
-import type { UsageAccessPrompt } from "@t3tools/client/state/usage-access";
+import type { UsageAccessPrompt } from "@t3tools/client/state/usage/access";
 import { UsageAccessQuestion } from "../access/dialog";
 import { UsageLimitsSection } from "../limits/index";
 import { UsagePriceOverrides } from "../price/overrides";
-import { UsageProviderChart } from "../provider-chart";
+import { UsageProviderChart } from "../provider/chart";
 import { SpeedPremium, UsageModelDialog } from "../model-dialog";
 import { UsageShareBar } from "../share-bar";
 import {
@@ -115,7 +115,7 @@ import {
   PROVIDER_PRESENTATION,
   providersWithUsage,
   rankProvidersByMetric,
-} from "../providers";
+} from "../provider/index";
 import {
   readUsagePagePreferences,
   saveUsagePagePreferences,

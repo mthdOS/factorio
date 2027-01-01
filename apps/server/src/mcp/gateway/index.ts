@@ -18,7 +18,7 @@ import { gatewayStillAllows } from "./policy.ts";
 import type { McpThreadInvocationScope } from "../invocation-context.ts";
 import { parseCredentialDestination } from "../upstream-destination.ts";
 import { StdioRoutes, type StdioServer } from "../stdio/mcp.ts";
-import { agentTools } from "../resolve/agent-tools.ts";
+import { agentTools } from "../agent/tools.ts";
 
 export const MCP_GATEWAY_PATH_PREFIX = "/mcp/up/";
 

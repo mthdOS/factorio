@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { forgetSavedTabs, readSavedTabs } from "./saved-side/panel-tabs";
+import { forgetSavedTabs, readSavedTabs } from "./saved-tabs";
 import { createSidePanels, type SidePanelState } from "./state";
 
 const panels = createSidePanels(readSavedTabs);

@@ -106,4 +106,4 @@ export function compatibleRuntimeModeForChoices(
     : (choices[0]?.mode ?? runtimeMode);
 }
 
-export { selectableProviderOptionChoices as selectableChoices } from "@t3tools/client/model-traits";
+export { selectableProviderOptionChoices as selectableChoices } from "@t3tools/client/model/traits";

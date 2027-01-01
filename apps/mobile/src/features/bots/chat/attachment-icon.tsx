@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
 
 /** A phone bot chat's attachment button: the desktop's paperclip in a filled 40pt circle. */
 export function BotChatAttachmentIcon() {

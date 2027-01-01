@@ -4,7 +4,7 @@ import {
   editIssueCommentDraft,
   finishIssueCommentPost,
   issueCommentDraftAtom,
-} from "@t3tools/client/state/issues";
+} from "@t3tools/client/state/issue";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { IssueCommentAudience } from "@t3tools/contracts/issue";
 import { useMessages, useGT } from "gt-react-native";
@@ -28,14 +28,14 @@ import {
 import { ComposerActionButton, ComposerInlineControl } from "../../components/composer/toolbar";
 import { AppText as Text } from "../../components/ui/app/text";
 import { Menu } from "../../components/ui/menu/index";
-import { useComposerTextRole } from "../settings/appearance/scaled-text/use-role";
+import { useComposerTextRole } from "../settings/appearance/text-role";
 import {
   ComposerDictationButton,
   ComposerDictationError,
   ComposerDictationLevelPill,
   VoiceWaveform,
-} from "../voice-input/composer/dictation-control";
-import { useVoiceInputController } from "../voice-input/voice-input/use-controller";
+} from "../voice-input/dictation-control";
+import { useVoiceInputController } from "../voice-input/use-controller";
 import { resolveVoiceComposerPresentation } from "../voice-input/presentation";
 
 // The thread composer's editor starts after its attachment button; this keeps the same text inset.

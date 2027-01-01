@@ -8,7 +8,7 @@ import { SecretProviderKind } from "@t3tools/contracts/settings";
 import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import type { AnyProviderDriver, ProviderInstance } from "@t3tools/provider-core/server/driver";
 import { makeManualOnlyProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenance/resolver";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import { defineSecretProviderDriver } from "@t3tools/secret-provider-core/server/driver";
 import { defineSecretProvider } from "@t3tools/secret-provider-core/shared/definition";

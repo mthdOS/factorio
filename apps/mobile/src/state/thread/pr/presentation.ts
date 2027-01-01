@@ -8,15 +8,15 @@ import type {
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+} from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 
 import {
   legacyThreadPullRequestKey,
   resolveThreadCurrentPullRequestLink,
   resolveThreadPullRequestBadge,
   threadPullRequestKeyOf,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import { mSource, msg, select, part, plural } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";

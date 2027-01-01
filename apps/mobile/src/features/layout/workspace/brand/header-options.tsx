@@ -2,7 +2,7 @@ import type { NativeStackNavigationOptions } from "@react-navigation/native-stac
 import { mSource, msg } from "gt-react-native";
 import { Platform } from "react-native";
 
-import { brandTitleOffset, CompactBrandTitle } from "../../../../components/compact/brand-title";
+import { brandTitleOffset, CompactBrandTitle } from "../../../../components/brand/title";
 import { WorkspaceConnectionTitle } from "../../../home/workspace-connection/title";
 import type { MessageResolver } from "../../../../i18n/messages";
 

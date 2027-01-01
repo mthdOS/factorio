@@ -40,9 +40,9 @@ import {
 } from "../../../../../apps/server/src/extension-api.ts";
 import type { ThreadManagementSendInput } from "../../../../../apps/server/src/orchestration-v2/thread/management-service.ts";
 import * as ServerSettings from "../../../../../apps/server/src/settings/index.ts";
-import { RemoteTaskAgentRuns } from "../remote-task/agent-runs.ts";
-import { runTaskV1Cutover } from "../../cutover/v1-cutover.ts";
-import { AllChatsInstructionsLive } from "../../persistence/all/chats-instructions.ts";
+import { RemoteTaskAgentRuns } from "../remote-runs.ts";
+import { runTaskV1Cutover } from "../../v1-cutover.ts";
+import { AllChatsInstructionsLive } from "../../persistence/chats-instructions.ts";
 import {
   TaskRepository,
   type TaskRepositoryShape,
@@ -52,10 +52,10 @@ import {
   TaskPromptSettingsStore,
   TaskPromptSettingsStoreLive,
   type TaskPromptSettingsStoreShape,
-} from "../../persistence/task/prompt/settings-store.ts";
+} from "../../persistence/task/prompt-settings.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../../persistence/migrations/index.ts";
-import { TaskToolContextResolver } from "../../context/task-tool/context-resolver.ts";
-import { InboxProject } from "../../inbox/project.ts";
+import { TaskToolContextResolver } from "../../context/tool-resolver.ts";
+import { InboxProject } from "../../inbox-project.ts";
 import { TaskScheduleService } from "../../schedule/task/service.ts";
 import { TaskToolServiceLive } from "../../tools/task/service/index.ts";
 import { TaskToolService } from "../../tools/task/service/tag.ts";

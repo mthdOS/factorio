@@ -10,7 +10,7 @@ import { clearPendingKeysWhere, hasPendingKeys, usePendingKeys } from "../chat/p
 import {
   addPreparingComposerImages,
   countPreparingComposerImages,
-} from "../chat/preparing/composer-images";
+} from "../chat/composer/image/preparing";
 import { toastManager } from "../ui/toast/index";
 import { placeLinkedPrompt } from "./linked-prompt";
 

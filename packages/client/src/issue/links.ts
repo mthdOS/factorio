@@ -11,7 +11,7 @@ import {
   parseLinearIssueUrl,
 } from "@t3tools/issue-tracker-linear/shared/issue-url";
 
-import { sourceControlClients } from "../source/control-clients.ts";
+import { sourceControlClients } from "../source-clients.ts";
 import type { EnvironmentProject } from "../state/shell/index.ts";
 
 type LinkProject = Pick<EnvironmentProject, "id" | "environmentId" | "repositoryIdentity">;

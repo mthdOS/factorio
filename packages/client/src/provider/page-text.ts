@@ -4,7 +4,7 @@ import { type M, mSource, msg } from "gt-i18n";
 import type { ProviderInstanceEnablement } from "./instance/settings.ts";
 import { matrixStateLabel } from "../environment/matrix.ts";
 import { getProviderVersionLabel } from "./status/index.ts";
-import { providerCellState } from "../providers-matrix.ts";
+import { providerCellState } from "./matrix.ts";
 import { providerVersionState } from "./update/index.ts";
 
 /**

@@ -10,7 +10,7 @@ import { ensureLocalApi } from "../../../local/api";
 import { formatUpcomingTimestamp } from "../../../timestamp-format";
 import { Button } from "../../ui/button";
 import { providerClients } from "../../settings/provider/driver-meta";
-import { RedactedSensitiveText } from "../../settings/redacted/sensitive-text";
+import { RedactedSensitiveText } from "../../settings/redacted-text";
 import { LimitWindows, ResetCredits } from "../../usage/limits/index";
 import { ComposerBanner } from "./banner/index";
 import type { ComposerBannerStackItem } from "./banner/stack";

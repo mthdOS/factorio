@@ -1,10 +1,10 @@
-import { threadReferenceRef } from "@t3tools/client/thread-origin";
+import { threadReferenceRef } from "@t3tools/client/thread/origin";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2ThreadReference } from "@t3tools/contracts/orchestration/v2";
 import { useGT } from "gt-react";
 import { use, type KeyboardEvent } from "react";
 
-import { SideThreadsOpenContext } from "../../../hooks/side-thread/use-trigger";
+import { SideThreadsOpenContext } from "../../../hooks/thread/side-trigger";
 import { useThreadTitle } from "../../../state/thread/titles";
 import { textDirection } from "../../../text/direction";
 import { InlineButton } from "../../ui/button";

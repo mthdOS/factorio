@@ -2,7 +2,7 @@ import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 import { SavedViewIdentity } from "@t3tools/client/saved-views";
 
-import type { SavedView, SavedViewsKind } from "../saved/views-menu";
+import type { SavedView, SavedViewsKind } from "../saved-views";
 import {
   pullRequestListPreferences,
   PullRequestListPreferencesSchema,

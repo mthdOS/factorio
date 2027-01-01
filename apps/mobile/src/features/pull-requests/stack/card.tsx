@@ -4,10 +4,10 @@ import { useState } from "react";
 import { View } from "react-native";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { PullRequestCardGroup, PullRequestCardRow } from "../controls";
-import { pullRequestLayerParams } from "@t3tools/client/pull-request-stack";
+import { pullRequestLayerParams } from "@t3tools/client/pull-request/stack";
 import { pullRequestStatus } from "../status/index";
-import type { PullRequestParams } from "../pull-request/use-diff";
-import type { PullRequestStackState } from "../pull-request/use-stack";
+import type { PullRequestParams } from "../hooks/diff";
+import type { PullRequestStackState } from "../hooks/stack";
 import { PullRequestGlyph } from "../glyphs";
 import { withKnownPullRequestSummary } from "../../../state/thread/use-pr";
 

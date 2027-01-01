@@ -18,7 +18,7 @@ import {
   providerModelsFromSettings,
   type ServerProviderDraft,
 } from "@t3tools/provider-core/server/snapshot/probe";
-import * as CursorSdkCatalog from "./cursor/sdk/catalog.ts";
+import * as CursorSdkCatalog from "./sdk/catalog.ts";
 import packageJson from "../../package.json" with { type: "json" };
 
 const CURSOR_PRESENTATION = {

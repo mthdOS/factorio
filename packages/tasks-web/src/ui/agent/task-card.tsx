@@ -22,7 +22,7 @@ import { projectIconColorClassName } from "../../../../../apps/web/src/project/i
 import {
   RunCountNumbers,
   runCountSummary,
-} from "../../../../../apps/web/src/sidebar-thread-row/run/count-badge.tsx";
+} from "../../../../../apps/web/src/sidebar/thread-row/run-badge.tsx";
 import { isInboxRoot } from "../../planner/ui/project/chip.tsx";
 import {
   ROW_CLASS,
@@ -30,10 +30,10 @@ import {
   ROW_HOVER_CLASS,
   ROW_TITLE_CLASS,
 } from "../../planner/ui/row-shell.ts";
-import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/pages";
+import type { ScopedTaskListItem } from "@t3tools/tasks-client/state/task/page";
 import type { TasksWebProject } from "../shared.ts";
 import { groupTaskRunCounts } from "../task/run/presentation.ts";
-import "../agentTaskCard.css";
+import "./task-card.css";
 
 /** The tile's height: the xs runs button's, 28px, and 24px from the `sm` breakpoint. */
 const TILE_SIZE = "size-7 sm:size-6";
@@ -111,7 +111,7 @@ function measureStatusWidth(status: HTMLDivElement | null) {
 /**
  * An agent task in the narrow list, laid out like a notification card: the
  * project's icon, the title over a line of tag chips, then the run counts and
- * the status select, shown on hover (`agentTaskCard.css`), level with its middle.
+ * the status select, shown on hover (`task-card.css`), level with its middle.
  */
 export function AgentTaskCard(props: {
   readonly task: ScopedTaskListItem;

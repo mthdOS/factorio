@@ -46,10 +46,10 @@ import * as Flag from "effect/cli/Flag";
 import * as GlobalFlag from "effect/cli/GlobalFlag";
 
 import * as ServerConfig from "../config.ts";
-import { mcpToolSession, type McpToolSession } from "../mcp/acp-mcp/stdio-bridge.ts";
+import { mcpToolSession, type McpToolSession } from "../mcp/stdio/acp-bridge.ts";
 import { isNativeMaintenanceCommand } from "../orchestration-v2/command/policy.ts";
 import { expandHomePath } from "../os-jank.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { readLiveServerRuntimeState } from "../runtime/state.ts";
 import { unsetInheritedRepositoryEnv } from "../vcs/process.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "./config.ts";

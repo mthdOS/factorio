@@ -1,4 +1,4 @@
-import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-request";
 import { useAtomValue } from "@effect/atom-react";
 import { mSource, msg, T, useGT, useMessages } from "gt-react";
 import { contextMenuSourceOf } from "../../context-menu/source";
@@ -12,7 +12,7 @@ import { scopeThreadRef } from "@t3tools/client/environment";
 import { threadRuntimeIsActive, type EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import * as Atom from "effect/reactivity/Atom";
 import { useProjects, useServerConfigs } from "~/state/entities";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ContextMenuItem } from "@t3tools/contracts/ipc";
 import type { IssueTrackerKind } from "@t3tools/contracts/issue";
@@ -20,7 +20,7 @@ import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
 import type { PullRequestState } from "@t3tools/contracts/pull-request";
 import { getTerminalLabel } from "@t3tools/shared/terminal/labels/copy";
-import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent-display";
+import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent/display";
 import {
   closestCenter,
   DndContext,
@@ -73,18 +73,18 @@ import {
 
 import { isElectron } from "~/env";
 import type { DesktopPreviewOverlay } from "~/preview/state-store";
-import { linkedThreadTitle } from "~/linked/thread-surface";
+import { linkedThreadTitle } from "~/thread/linked-surface";
 import { isPreviewFileSurface, type RightPanelSurface } from "~/right-panel/store";
 import { cn } from "~/lib/utils";
 import { issueStatePresentation } from "~/components/issue/presentation";
-import { issueEnvironment } from "~/state/issues";
+import { issueEnvironment } from "~/state/issue/index";
 import {
   resolveShortcutCommand,
   shortcutLabelForCommand,
   type ShortcutMatchContext,
 } from "~/keybindings/index";
 import { readLocalApi } from "~/local/api";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { Button } from "~/components/ui/button";
 import { AndroidIcon, AppleIcon } from "~/components/icons";
 import { Kbd } from "~/components/ui/kbd";
@@ -100,17 +100,17 @@ import {
 } from "~/components/ui/menu";
 import { useBrowserDefaults } from "~/browser/defaults";
 import { ScrollArea } from "~/components/ui/scroll-area";
-import { PanelTabCloseButton } from "~/components/ui/panel-tab/close-button";
+import { PanelTabCloseButton } from "~/components/ui/tab-close";
 import { faviconUrlForOrigin } from "@t3tools/shared/favicon";
-import { useTheme } from "~/hooks/use-theme";
+import { useTheme } from "~/hooks/theme";
 import { useDeviceState } from "~/state/device";
-import type { PreviewPanelInlineSize } from "~/hooks/preview-panel/inline/use-size";
+import type { PreviewPanelInlineSize } from "~/hooks/preview-size";
 import {
   pullRequestEnvironment,
   pullRequestObservationReference,
   useHasSavedPullRequestSummary,
   useSharedPullRequestSummary,
-} from "~/state/pull-requests";
+} from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 import {
   COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS,
@@ -122,8 +122,8 @@ import { FaviconImage } from "../preview/favicon-icon";
 import { previewBridge } from "../preview/bridge";
 import { dispatchPreviewAction } from "../preview/action-bus";
 import { preventThumbButtonFocus, takeThumbButtonNavigation } from "../preview/thumb-buttons";
-import { PierreEntryIcon } from "../chat/pierre/entry-icon";
-import { outsideComposer, TaskTabComposerDrag } from "../chat/task/tab/composer-drag";
+import { PierreEntryIcon } from "../chat/entry-icon";
+import { outsideComposer, TaskTabComposerDrag } from "../chat/task/composer-drag";
 import { resolvePullRequestState } from "../pull-request/presentation";
 import { resolvePullRequestReferenceHost } from "../pull-request/detail/index.logic";
 import { PullRequestGlyph } from "~/components/pull-request/icons";
@@ -135,7 +135,7 @@ import {
 } from "~/product/slots";
 import { observeResize } from "~/lib/observe/resize";
 import { isElementOfAnyWindow, useOwnerWindow } from "~/lib/owner-window";
-import { surfaceShortcutKey } from "~/lib/surface/shortcut-key";
+import { surfaceShortcutKey } from "~/lib/surface-shortcut";
 import { textDirection } from "~/text/direction";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 

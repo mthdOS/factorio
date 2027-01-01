@@ -26,7 +26,7 @@ import {
   type MobileFontId,
   type MobileMonoFontId,
 } from "../../../lib/font-families";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../../state/preferences";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import type { Preferences } from "../../../persistence/preferences";

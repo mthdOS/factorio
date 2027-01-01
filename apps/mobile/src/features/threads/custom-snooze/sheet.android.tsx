@@ -25,7 +25,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/settled";
 import { requireNativeModule } from "expo";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";
@@ -34,7 +34,7 @@ import { AppState, useWindowDimensions } from "react-native";
 import { OverlayPortal } from "../../../components/ui/overlay-portal";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
-import { useScaledTextRole } from "../../settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../settings/appearance/text-role";
 import {
   applySnoozePickerDate,
   applySnoozePickerTime,

@@ -3,7 +3,7 @@
  * per tracker account. The first account's name is stable across releases so a saved key
  * survives upgrades.
  *
- * @module issue/IssueTrackerHostLive
+ * @module issue/tracker/host-live
  */
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

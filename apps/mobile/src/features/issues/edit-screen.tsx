@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 
 import { AppText as Text, AppTextInput as TextInput } from "../../components/ui/app/text";
 import { Button } from "../../components/ui/button";
-import { issueEnvironment, refreshIssueLists } from "../../state/issues";
+import { issueEnvironment, refreshIssueLists } from "../../state/issue/index";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { PullRequestSheetContent } from "../pull-requests/sheet-content";

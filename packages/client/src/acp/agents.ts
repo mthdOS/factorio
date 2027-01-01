@@ -16,7 +16,7 @@ import { type M, msg, type Msg } from "gt-i18n";
 import { errorDisplayMessage } from "../errors/translatable.ts";
 import { providerClients } from "../provider/clients.ts";
 import { readProviderConfigText } from "../provider/instance/settings.ts";
-import type { ProvidersEnvironment } from "../providers-matrix.ts";
+import type { ProvidersEnvironment } from "../provider/matrix.ts";
 
 const ACP_REGISTRY_DRIVER = "acpRegistry";
 

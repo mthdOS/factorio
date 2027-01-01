@@ -20,12 +20,12 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import * as BackgroundPolicy from "../../background/policy.ts";
-import * as HostPowerMonitor from "../../background/host/power-monitor.ts";
+import * as HostPowerMonitor from "../../background/power-monitor.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as ProviderHostLive from "../host/live.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import { buildAntigravityModelsFromSession, makeAntigravityProvider } from "./provider.ts";
 import { mergeProviderSnapshot } from "../registry.ts";
 

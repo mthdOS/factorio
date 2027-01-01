@@ -4,8 +4,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../test/render";
 import { SidebarMenu, SidebarProvider } from "../components/ui/sidebar/index";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
-import { SidebarNotifications } from "../sidebar-notifications/index";
+import { AppAtomRegistryProvider } from "../atom-registry";
+import { SidebarNotifications } from "../sidebar/notifications/index";
 import { requestSendFeedback } from "./store";
 
 const mocks = vi.hoisted(() => ({
@@ -26,7 +26,7 @@ vi.mock("../state/entities", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useServerConfigs: () => new Map(),
 }));
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useEnvironments: () => ({ environments: [] }),
   useEnvironmentProviders: () => new Map(),
@@ -50,15 +50,15 @@ vi.mock("../components/sidebar/update/use-everything", async (importOriginal) =>
     }),
   };
 });
-vi.mock("../user-survey/user/use-survey", () => ({ useUserSurvey: () => null }));
-vi.mock("./connect/account-email", () => ({
+vi.mock("../user-survey/use-survey", () => ({ useUserSurvey: () => null }));
+vi.mock("./account-email", () => ({
   WithConnectAccountEmail: ({
     children,
   }: {
     readonly children: (accountEmail: string | null) => unknown;
   }) => children("alex@example.com"),
 }));
-vi.mock("./send/use-feedback", async (importOriginal) => ({
+vi.mock("./use-feedback", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useSendFeedback: () => ({
     available: true,

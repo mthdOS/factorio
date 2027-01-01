@@ -13,7 +13,7 @@ import {
   TreeRowDisclosure,
 } from "./tree-row.shared";
 import type { TreeRowProps, TreeRowStop } from "./tree-row.types";
-import { useAndroidControlSizing } from "./android-control/use-sizing";
+import { useAndroidControlSizing } from "./android/control-sizing";
 
 export { TREE_TEXT_INSET, TreeBranch } from "./tree-row.shared";
 

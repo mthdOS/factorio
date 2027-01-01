@@ -3,7 +3,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import { requestConfirmDialog, resetConfirmDialogForTests } from "~/confirm-dialog";
 import { act, render } from "../../../../test/render";
-import { ConfirmDialogHost } from "../../confirm/dialog-host";
+import { ConfirmDialogHost } from "../../confirm-dialog";
 
 describe("dialog initial focus", () => {
   it.each([

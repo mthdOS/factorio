@@ -19,11 +19,11 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as FfiRs from "ffi-rs";
 
 import * as BackgroundPolicy from "../background/policy.ts";
-import * as MacProcessEnvironment from "../process/mac/process-environment.ts";
+import * as MacProcessEnvironment from "../process/mac-environment.ts";
 import * as WindowsProcessEnvironment from "../process/windows/environment.ts";
 import * as WindowsProcessNames from "../process/windows/names.ts";
 import * as WindowsTcpListeners from "../process/windows/tcp-listeners.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as PortScanner from "./port-scanner.ts";
 
 const makeBackgroundPolicy = (shouldRunOpportunisticWork: Effect.Effect<boolean>) =>

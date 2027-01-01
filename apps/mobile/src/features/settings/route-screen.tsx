@@ -1,4 +1,4 @@
-import { overflowNavigationTabs } from "../layout/workspace/navigation/tab-order";
+import { overflowNavigationTabs } from "../layout/workspace/navigation/order";
 import {
   NAVIGATION_TAB_ICONS,
   WORKSPACE_TAB_LABELS,
@@ -9,10 +9,7 @@ import { listedInMore } from "../layout/workspace/more/tab";
 import { currentWorkspaceSelections } from "../layout/workspace/selection-store";
 import { rememberedSettingsPage } from "../layout/workspace/tab/navigation";
 import { useSelectWorkspaceTab } from "../layout/workspace/select-workspace/use-tab";
-import {
-  useWorkspaceTabControls,
-  useWorkspaceTabsSelector,
-} from "../layout/workspace/tabs/context";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../layout/workspace/tab/context";
 import { ScreenScrollView as ScrollView } from "../../components/ui/screen/scroll-view";
 import { EmptyState } from "../../components/ui/empty-state";
 import { useAuth, useUser } from "@clerk/expo";
@@ -28,13 +25,13 @@ import {
   type ViewInstance,
 } from "react-native";
 import { useNativeColumnLayoutMetrics } from "../../native/layout/metrics";
-import { deriveProjectGroupLabel } from "@t3tools/client/state/project-grouping";
+import { deriveProjectGroupLabel } from "@t3tools/client/state/project/grouping";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { hasCloudPublicConfig } from "../cloud/public-config";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace/context";
 import { useFloatingTopBarInset } from "../layout/workspace/flat/screen-chrome";
-import { useSavedRemoteConnections } from "../../state/remote-environment/use-registry";
+import { useSavedRemoteConnections } from "../../state/remote/use-registry";
 import { SettingsRow } from "./components/row";
 import {
   SelectedSettingsRowContext,
@@ -48,7 +45,7 @@ import { useSettingsEnvironmentFilter } from "./environment/filter";
 import { filterSettingsSections, type SettingsSearchRow } from "./search";
 import { usePaneRole } from "../../components/ui/pane/index";
 import { msg, useGT, useMessages } from "gt-react-native";
-import { useUpstreamThreadRows } from "../home/sidebar/upstream-thread/use-rows";
+import { useUpstreamThreadRows } from "../home/sidebar/upstream-rows";
 import { openAccount } from "../layout/account-presentation";
 import { workspaceTabTrack } from "../observability/ui-analytics/index";
 

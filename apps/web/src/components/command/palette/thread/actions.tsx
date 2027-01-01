@@ -26,7 +26,7 @@ import {
   Trash2Icon,
 } from "lucide-react";
 
-import { useThreadActionMenu } from "../../../../hooks/thread-action/use-menu";
+import { useThreadActionMenu } from "../../../../hooks/thread/actions/menu";
 import {
   ADDON_ICON_CLASS,
   ITEM_ICON_CLASS,

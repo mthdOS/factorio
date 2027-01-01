@@ -17,7 +17,7 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
 import * as WorkspacePaths from "../workspace/paths.ts";
-import * as T3ProjectFileLoader from "./t3-project/file-loader.ts";
+import * as T3ProjectFileLoader from "./file-loader.ts";
 
 const FAVICON_CACHE_CAPACITY = 512;
 const ICON_SOURCE_SCAN_BYTES = 128 * 1024;

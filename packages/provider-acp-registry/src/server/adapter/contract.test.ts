@@ -9,7 +9,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import { AcpRegistrySettings } from "../../settings.ts";
-import * as AcpRegistrySupport from "../acp-registry/support.ts";
+import * as AcpRegistrySupport from "../support.ts";
 import { ACP_REGISTRY_PROVIDER, makeAcpRegistryAdapter } from "./index.ts";
 
 const FIXTURE_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({

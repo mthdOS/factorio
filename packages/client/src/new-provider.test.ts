@@ -34,7 +34,7 @@ import {
   updateNewProvider,
   updateNewProviderText,
 } from "./new-provider.ts";
-import type { ProvidersEnvironment } from "./providers-matrix.ts";
+import type { ProvidersEnvironment } from "./provider/matrix.ts";
 
 const claude = {
   key: "claudeAgent",

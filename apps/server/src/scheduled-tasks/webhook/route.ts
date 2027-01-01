@@ -13,8 +13,8 @@ import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import * as Metrics from "../../observability/metrics.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
-import * as Workflows from "../../workflows/workflows.ts";
-import * as RelayDeliveryProof from "../relay/delivery-proof.ts";
+import * as Workflows from "../../workflows/service.ts";
+import * as RelayDeliveryProof from "../delivery-proof.ts";
 import * as ScheduledTaskService from "../service.ts";
 
 /** The relay enforces the same cap. */

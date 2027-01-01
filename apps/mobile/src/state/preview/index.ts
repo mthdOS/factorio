@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client/environment";
-import { PREVIEW_STREAM_BASE_PATH } from "@t3tools/client/preview/server-browser-stream";
+import { PREVIEW_STREAM_BASE_PATH } from "@t3tools/client/preview/browser-stream";
 import { createPreviewEnvironmentAtoms } from "@t3tools/client/state/preview";
 import { resolveDeviceHubAccess } from "@t3tools/client/state/device/hub-access";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
@@ -15,7 +15,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { useEnvironmentQuery } from "../query/index";
 import { environmentSession, usePreparedConnection } from "../session";
 

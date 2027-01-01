@@ -12,17 +12,17 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client/access-settings";
-import type { AccessEnvironment } from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/settings";
+import type { AccessEnvironment } from "@t3tools/client/access/matrix";
 import {
   createCloudLinkCommands,
   createCloudLinkStateAtom,
   requireRelayClient,
 } from "@t3tools/client/cloud-link";
-import { environmentWriteFailure } from "@t3tools/client/environment-matrix";
+import { environmentWriteFailure } from "@t3tools/client/environment/matrix";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { managedRelaySessionAtom } from "@t3tools/client/relay";
-import { scopedSwitch } from "@t3tools/client/scoped-switch";
+import { scopedSwitch } from "@t3tools/client/scoped/switch";
 import * as Effect from "effect/Effect";
 import { getMessages, msg, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
@@ -31,9 +31,9 @@ import { Linking } from "react-native";
 import type { AppSymbolName } from "../../../components/ui/app/symbol";
 import * as Dialog from "../../../components/ui/dialog";
 import { ListRow } from "../../../components/ui/list/row/index";
-import { ScopedSwitchRow } from "../../../components/ui/scoped/switch-row";
+import { ScopedSwitchRow } from "../../../components/ui/switch-row";
 import { connectionAtomRuntime } from "../../../connection/runtime";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { environmentPresentations } from "../../../state/presentation";
 import { relayEnvironmentDiscovery } from "../../../state/relay";
 import { serverEnvironment } from "../../../state/server";
@@ -42,7 +42,7 @@ import { refreshManagedRelayEnvironments } from "../../cloud/managed-relay/state
 import { hasCloudPublicConfig, resolveCloudPublicConfig } from "../../cloud/public-config";
 import { openAccount } from "../../layout/account-presentation";
 import { SettingsSection } from "../components/section";
-import { accessEnvironmentsAtom } from "./clients";
+import { accessEnvironmentsAtom } from "./client/index";
 
 const linkStateAtom = createCloudLinkStateAtom(connectionAtomRuntime);
 

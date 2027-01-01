@@ -3,7 +3,7 @@ import { use } from "react";
 import { RefreshControl as NativeRefreshControl } from "react-native";
 import { View, type RefreshControlProps } from "react-native";
 
-import { BottomSheetContext } from "./bottom/sheet-context";
+import { BottomSheetContext } from "./sheet/bottom-context";
 import { useFloatingTopBarInset } from "../../features/layout/workspace/flat/screen-chrome";
 
 /**

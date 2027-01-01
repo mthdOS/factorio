@@ -6,7 +6,7 @@ import type { ProjectCloneSnapshot } from "@t3tools/contracts/project/clone";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { serverEnvironment } from "../server";
 import { sourceControlEnvironment } from "../source-control";
 

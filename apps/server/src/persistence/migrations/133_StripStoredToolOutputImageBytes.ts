@@ -2,7 +2,7 @@ import type { OrchestrationV2TurnItem } from "@t3tools/contracts/orchestration/v
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { stripUnservedToolOutputImageBytes } from "../../orchestration-v2/tool/output/image-bytes.ts";
+import { stripUnservedToolOutputImageBytes } from "../../orchestration-v2/tool/image-bytes.ts";
 
 const pageSize = 200;
 

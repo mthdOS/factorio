@@ -26,7 +26,7 @@ import {
 } from "@t3tools/client/state/runtime";
 
 import { runtime } from "../../lib/runtime";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { environmentServerConfigsAtom } from "../../state/server";
 import { MobilePreferencesStore, type Preferences } from "../../persistence/preferences";
 import * as MobileStorage from "../../persistence/storage";
@@ -39,12 +39,12 @@ import {
   agentActivityText,
   type AgentActivityWidgetSource,
 } from "../../widgets/agent-activity/timeline";
-import { publishAgentActivityWidget } from "../../widgets/publish/agent/activity-widget";
+import { publishAgentActivityWidget } from "../../widgets/publish/agent-activity";
 import {
   dismissEndedAgentLiveActivities,
   getAgentLiveActivities,
   startAgentLiveActivity,
-} from "./agent/live-activity";
+} from "./live-activity/index";
 import { resolveCloudPublicConfig } from "../cloud/public-config";
 import { supportsAgentAwarenessPush } from "./capabilities";
 import { makeRelayDeviceRegistrationRequest, resolveApsEnvironment } from "./registration-payload";

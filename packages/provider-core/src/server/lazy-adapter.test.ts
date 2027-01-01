@@ -15,7 +15,7 @@ import {
   ProviderAdapter,
   type ProviderAdapterOpenSessionInput,
   type ProviderAdapterSessionRuntime,
-} from "./provider/adapter.ts";
+} from "./adapter/index.ts";
 import { turnScopedSelectionTransition } from "./selection-transition.ts";
 import type { ProviderTextGeneration } from "./text-generation/index.ts";
 

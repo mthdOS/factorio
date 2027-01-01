@@ -1,6 +1,6 @@
 import { scopeThreadRef } from "@t3tools/client/environment";
 import type { EnvironmentShellStatus } from "@t3tools/client/state/shell";
-import type { EnvironmentThreadState, ThreadFamilyRead } from "@t3tools/client/state/threads";
+import type { EnvironmentThreadState, ThreadFamilyRead } from "@t3tools/client/state/thread";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Option from "effect/Option";

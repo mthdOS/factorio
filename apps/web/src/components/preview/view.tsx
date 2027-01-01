@@ -21,7 +21,7 @@ import {
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
 } from "@t3tools/contracts/preview";
-import { previewStreamDownloadUrl } from "@t3tools/client/preview/server-browser-stream";
+import { previewStreamDownloadUrl } from "@t3tools/client/preview/browser-stream";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   normalizePreviewUrl,
@@ -43,8 +43,8 @@ import { type ComposerImageAttachment, useComposerDraftStore } from "~/composer/
 import { capturePreviewAnnotationScreenshot } from "~/lib/preview/annotation";
 import { readComposerImageBytes } from "../chat/composer/attachment/files";
 import { ensureLocalApi } from "~/local/api";
-import { writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
-import { getClientSettings } from "~/hooks/use-settings";
+import { writeTextToClipboard } from "~/hooks/clipboard";
+import { getClientSettings } from "~/hooks/settings";
 import { textDirection } from "~/text/direction";
 import {
   previewNavStatus,
@@ -60,11 +60,11 @@ import {
   useEnvironmentHttpBaseUrl,
   useEnvironmentMachine,
   usePrimaryEnvironmentId,
-} from "~/state/environments";
+} from "~/state/environment/index";
 import { previewEnvironment } from "~/state/preview/index";
 import { usePreviewStreamAccess } from "~/state/preview/stream";
 import { useAtomCommand } from "~/state/atom/use-command";
-import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/preview/mini/player-store";
+import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "~/preview/mini-player";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { startPanelOpen, useRightPanelStore } from "~/right-panel/store";
 
@@ -75,9 +75,9 @@ import { PreviewAnnotationSpeech } from "./annotation-speech";
 import { previewBridge } from "./bridge";
 import { subscribePreviewAction } from "./action-bus";
 import { isHiddenFromPanel } from "./agent/opened-previews";
-import { closePreviewSession } from "./close/preview-session";
+import { closePreviewSession } from "./close-session";
 import { openPreviewSession } from "./open/session";
-import { showPreviewPopup } from "./show/preview-popup";
+import { showPreviewPopup } from "./popup";
 import { PreviewChromeRow } from "./chrome-row";
 import { PreviewEmptyState } from "./empty-state/index";
 import { PreviewMoreMenu, type PreviewMoreMenuActions } from "./more-menu";
@@ -86,15 +86,15 @@ import { browserResponsiveViewportForToggle, useBrowserDefaults } from "~/browse
 import { BrowserDeviceToolbar } from "~/browser/device-toolbar/index";
 import { lockedViewportAspectRatio } from "~/browser/device-toolbar/state";
 import { BROWSER_DEVICE_TOOLBAR_HEIGHT } from "~/browser/viewport/layout";
-import { useBrowserLayoutZoomFactor } from "~/browser/browser-layout/zoom/use-factor";
+import { useBrowserLayoutZoomFactor } from "~/browser/zoom-factor";
 import { previewRuntimeTabId } from "~/browser/preview/runtime/tab-id";
-import { isBrowserSettingsReadError } from "~/browser/open-file/in-preview";
+import { isBrowserSettingsReadError } from "~/browser/open/file";
 import { PreviewFileNotShown, PreviewUnreachable } from "./unreachable";
-import { revealInFileExplorerLabel } from "./file/explorer-label";
+import { revealInFileExplorerLabel } from "./explorer-label";
 import { EnvironmentMachineIcon } from "~/components/environment/machine-icon";
 import { Badge } from "~/components/ui/badge";
 import { BrowserSurfaceSlot } from "~/browser/surface/slot";
-import { toggleDesktopTabDevTools } from "~/browser/desktop/tab-lifetime";
+import { toggleDesktopTabDevTools } from "~/browser/tab-lifetime";
 import {
   alternatePreviewRuntime,
   rendersServerTabNatively,
@@ -104,7 +104,7 @@ import {
 import { ServerBrowserSurface, type ServerBrowserHandle } from "~/browser/server/surface";
 import { cn } from "~/lib/utils";
 import { useBrowserSurfaceStore } from "~/browser/surface/store";
-import { usePreviewSession } from "./preview/use-session";
+import { usePreviewSession } from "./use-session";
 import { ZoomIndicator } from "./zoom-indicator";
 import { AgentBrowserCursor } from "./agent/browser-cursor/index";
 import { PreviewFindBar } from "./find-bar";
@@ -121,9 +121,9 @@ import { useComposerHandleContext } from "~/composer/handle-context";
 import {
   fileAttachmentTooLargeMessage,
   uploadTooLargeMessage,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { observeResize } from "~/lib/observe/resize";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 

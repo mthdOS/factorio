@@ -56,7 +56,7 @@ import {
 import { projectThreadAwarenessV2 } from "@t3tools/shared/agent/awareness";
 import { MCP_APP_OUTPUT_KEY } from "@t3tools/shared/mcp/app";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProjectionStore from "./store.ts";
 import * as ContextHandoffService from "../context/handoff/service.ts";
 import {
@@ -74,7 +74,7 @@ import {
 import { buildBoundedThreadStreamSnapshot } from "../thread/stream.ts";
 import { PULL_REQUEST_WATCH_CANDIDATE_CONDITION } from "../pull-request/watch/index.ts";
 
-import { layerReaderDatabase, traceSqlRouting } from "../../persistence/testkit/sqlite-routing.ts";
+import { layerReaderDatabase, traceSqlRouting } from "../../persistence/sqlite/routing.testkit.ts";
 import {
   makeDynamicToolItem,
   makeMessage,

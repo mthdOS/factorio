@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { PullRequestDiffResult } from "@t3tools/contracts/pull-request";
 import type { ReviewParsedDiff } from "../../review/model";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import {
   combinePullRequestDiffPages,
   retainPullRequestDiffPage,

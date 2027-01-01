@@ -61,7 +61,7 @@ function threadGroupActions(
 }
 
 /**
- * A thread row's long-press menu: the desktop sidebar's thread menu (`threadActionMenu.logic.ts`)
+ * A thread row's long-press menu: the desktop sidebar's thread menu (`components/thread/action-menu.logic.ts`)
  * in its order and words, minus Find in thread and Settle, which the phone doesn't have.
  */
 export function sidebarThreadMenuActions(

@@ -20,7 +20,7 @@ import { connectStdio, StdioRoutes } from "../../../mcp/stdio/mcp.ts";
 import * as LaunchedChild from "../../../process/launched-child.ts";
 import * as SpawnWorker from "../../../process/spawn/worker.ts";
 import { claudeLocalSettingsDirectory } from "../../../provider/drivers/claude/home.ts";
-import { claudeManagedSettingsPaths } from "../../../provider/drivers/claude/skills.ts";
+import { claudeManagedSettingsPaths } from "../../../provider/drivers/claude/skill/index.ts";
 import type { ClaudeAgentSdkQueryOptions } from "./support.ts";
 
 const decodeSettings = Schema.decodeUnknownEffect(

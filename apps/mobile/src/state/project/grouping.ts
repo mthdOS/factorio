@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { mobilePreferencesAtom } from "../preferences";
 import {
   DEFAULT_MOBILE_PROJECT_GROUPING_SETTINGS,

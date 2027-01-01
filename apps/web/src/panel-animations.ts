@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { type PanelAnimationDurationMs } from "@t3tools/contracts/settings";
 
-import { useMediaQuery } from "./hooks/media/use-query";
-import { useClientSettings } from "./hooks/use-settings";
+import { useMediaQuery } from "./hooks/media-query";
+import { useClientSettings } from "./hooks/settings";
 
 const PanelAnimationSuppressionContext = createContext(false);
 

@@ -18,7 +18,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import { transportErrorCode, UNTRUSTED_CERTIFICATE_CODES } from "../../http/client-errors.ts";

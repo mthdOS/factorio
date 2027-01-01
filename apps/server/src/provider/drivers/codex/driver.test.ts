@@ -29,13 +29,13 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as BackgroundPolicy from "../../../background/policy.ts";
-import * as HostPowerMonitor from "../../../background/host/power-monitor.ts";
+import * as HostPowerMonitor from "../../../background/power-monitor.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as ServerSettings from "../../../settings/index.ts";
-import * as ResetCreditCoordinator from "../../reset/credit-coordinator.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ResetCreditCoordinator from "../../credit-coordinator.ts";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as ModelManifest from "../../model-manifest.ts";
 import {
   createProviderVersionAdvisory,
@@ -45,7 +45,7 @@ import { codexAppServerArgs } from "../../codex/launch-args.ts";
 import { CodexDriver, CodexHomeParentWatcher } from "./driver.ts";
 import * as CodexAdapterSupport from "../../../orchestration-v2/adapters/codex/support.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as PortScanner from "../../../preview/port-scanner.ts";
 import * as ProviderCredentialStore from "../../credential-store.ts";
 import * as ProviderHostLive from "../../host/live.ts";

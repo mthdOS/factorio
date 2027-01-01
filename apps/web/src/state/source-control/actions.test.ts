@@ -21,7 +21,7 @@ vi.mock("react", () => ({ useCallback: (callback: unknown) => callback }));
 vi.mock("@effect/atom-react", () => ({
   useAtomValue: () => ({ operation: null, error: null, isRunning: false }),
 }));
-vi.mock("../../rpc/atom-registry", () => ({ appAtomRegistry: {} }));
+vi.mock("../../atom-registry", () => ({ appAtomRegistry: {} }));
 vi.mock("../../components/source-control/app-access/toast", () => ({
   suggestAppAccessForRemote: () => Promise.resolve(),
 }));

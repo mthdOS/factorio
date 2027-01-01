@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
 import { useScreenReaderEnabled } from "../../../../lib/screen-reader";
-import { useHoldToDrag } from "../../../../lib/hold-to/use-drag";
+import { useHoldToDrag } from "../../../../lib/hold-drag";
 import { BotChatPanelContext } from "../panel/context";
 import {
   endTaskDrag,

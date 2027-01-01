@@ -2,7 +2,7 @@ import { createMemoryHistory } from "@tanstack/react-router";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 
 import { AppRoot } from "~/app/root";
-import { __setClientSettingsForTests } from "~/hooks/use-settings";
+import { __setClientSettingsForTests } from "~/hooks/settings";
 import { getRouter } from "~/router";
 import { render } from "./render";
 

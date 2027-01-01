@@ -3,7 +3,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { BuildArch } from "../build/target-arch.ts";
+import type { BuildArch } from "../target-arch.ts";
 
 export class WindowsComputerUseSidecarMissingError extends Schema.TaggedError<WindowsComputerUseSidecarMissingError>()(
   "WindowsComputerUseSidecarMissingError",

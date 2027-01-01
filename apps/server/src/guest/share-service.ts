@@ -60,7 +60,7 @@ import {
   THREAD_HISTORY_PAGE_POLICY,
   THREAD_HISTORY_SNAPSHOT_ROW_LIMIT,
 } from "../orchestration-v2/thread/history-paging.ts";
-import { coalesceThreadLiveStream } from "../orchestration-v2/thread/live/event-coalescer.ts";
+import { coalesceThreadLiveStream } from "../orchestration-v2/thread/event-coalescer.ts";
 import {
   boundedSnapshotResponseFields,
   withLiveTextDeltas,

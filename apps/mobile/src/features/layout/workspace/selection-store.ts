@@ -17,10 +17,13 @@ import { loadPreferences, savePreferencesPatch } from "../../../persistence/impe
 import { rootStackState, type RootStackNavigation } from "../../../lib/root/stack-reset";
 import { workspaceRoutesOf } from "./overlay-routes";
 import type { WorkspaceSelections } from "../../../persistence/preferences";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { environmentPresentations } from "../../../state/presentation";
 import { environmentShell } from "../../../state/shell";
-import { environmentThreadShells, startOpeningEnvironmentThread } from "../../../state/threads";
+import {
+  environmentThreadShells,
+  startOpeningEnvironmentThread,
+} from "../../../state/thread/index";
 import {
   rememberedSettingsPage,
   rememberedThreadReopens,

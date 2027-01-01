@@ -4,7 +4,7 @@
 import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";
-import { macOfficeUnpackPatterns } from "../lib/mac/update-assets.ts";
+import { macOfficeUnpackPatterns } from "../lib/update/assets.ts";
 // plist is CommonJS; Node cannot load its named exports from an ES module.
 import Plist from "plist";
 
@@ -43,14 +43,14 @@ import {
   ReleasePackageManifestError,
   releasePackageFiles,
   updateReleasePackageVersions,
-} from "../update-release/package-versions.ts";
-import { applyWebBrandAssets } from "../apply/web/brand-assets.ts";
+} from "../package-versions.ts";
+import { applyWebBrandAssets } from "../apply/brand-assets.ts";
 import {
   BRAND_ASSET_PATHS,
   resolveWebAssetBrandForChannel,
   type WebAssetBrand,
 } from "../lib/brand-assets.ts";
-import { getDefaultBuildArch } from "../lib/build/target-arch.ts";
+import { getDefaultBuildArch } from "../lib/target-arch.ts";
 import { verifyWindowsComputerUseSidecar } from "../lib/windows/computer-use.ts";
 import {
   computerUseSidecarAsarIgnoreGlobs,
@@ -66,9 +66,9 @@ import {
   selectCliRuntimeExternalDependencies,
 } from "../lib/cli/external-packages.ts";
 import { loadRepoEnv } from "../lib/public-config.ts";
-import { selectDesktopRuntimeExternalDependencies } from "../lib/desktop/external-packages.ts";
+import { selectDesktopRuntimeExternalDependencies } from "../lib/external-packages.ts";
 import { resolveCatalogDependencies } from "../lib/resolve-catalog.ts";
-import { resolveTaggedSourceVersion } from "../lib/tagged/source-version.ts";
+import { resolveTaggedSourceVersion } from "../lib/source-version.ts";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -2809,7 +2809,7 @@ export const stageDesktopDmgBackground = Effect.fn("stageDesktopDmgBackground")(
 ) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const sourcePath = path.join(stageResourcesDir, "dmg", `dmg-background-${channel}.svg`);
+  const sourcePath = path.join(stageResourcesDir, "dmg", `background-${channel}.svg`);
   if (!(yield* fs.exists(sourcePath))) {
     return yield* new DesktopDmgBackgroundSourceMissingError({ channel, sourcePath });
   }
@@ -2821,7 +2821,7 @@ export const stageDesktopDmgBackground = Effect.fn("stageDesktopDmgBackground")(
     const targetPath = path.join(
       stageResourcesDir,
       "dmg",
-      `dmg-background-${channel}${output.suffix}.png`,
+      `background-${channel}${output.suffix}.png`,
     );
     yield* runCommand(
       ChildProcess.make(
@@ -3113,7 +3113,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
   officeUnpack: readonly string[] = [],
 ) {
   const buildConfig: Record<string, unknown> = {
-    afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/prepare-server/compile-cache.cjs"),
+    afterPack: (yield* Path.Path).join(yield* RepoRoot, "scripts/compile-cache.cjs"),
     appId: resolveDesktopAppId(version),
     productName: resolveDesktopProductName(version),
     artifactName: "Up.computer-${version}-${arch}.${ext}",
@@ -3220,7 +3220,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
       },
       protocols: [...resolveDesktopProtocols(version), ...MAC_DEFAULT_BROWSER.protocols],
       ...(signed || macLocalSigningIdentity
-        ? { sign: path.join(repoRoot, "scripts/sign-macos.ts") }
+        ? { sign: path.join(repoRoot, "scripts/macos/sign.ts") }
         : {}),
       ...(macLocalSigningIdentity ? { identity: macLocalSigningIdentity, notarize: false } : {}),
       ...(macPasskeySigning
@@ -3236,7 +3236,7 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
     buildConfig.dmg = {
       // Finder caches DMG backgrounds by volume name; give each installer its own.
       title: `${resolveDesktopProductName(version)} ${version} Installer`,
-      background: `dmg/dmg-background-${updateChannel}.png`,
+      background: `dmg/background-${updateChannel}.png`,
       window: {
         // Finder on macOS 26 ignores the stored window size and opens the
         // installer at its default 920x436, so the artwork is 40px wider than
@@ -3659,7 +3659,7 @@ export const verifyWindowsPrimaryFffNativeLoad = Effect.fn(
 /**
  * The fff probe needs a host of the target's platform and architecture; the
  * bundle self-check needs a Windows host. A cross build defers both to
- * scripts/verify-windows/desktop-artifact.ts.
+ * scripts/verify-windows.ts.
  */
 export const verifyWindowsPackagedRuntime = Effect.fn(
   "desktopArtifact.verifyWindowsPackagedRuntime",
@@ -4411,7 +4411,7 @@ const buildDesktopArtifactUnlocked = Effect.fn("buildDesktopArtifactUnlocked")(f
     version: appVersion,
     buildVersion: appVersion,
     t3codeCommitHash: commitHash,
-    // Read by apps/desktop/src/preview/passkeys.ts; must match the signed entitlements.
+    // Read by apps/desktop/src/preview/passkey/index.ts; must match the signed entitlements.
     ...(macWebAuthn ? { t3codeWebAuthn: macWebAuthn } : {}),
     private: true,
     packageManager: rootPackageJson.packageManager,

@@ -14,10 +14,7 @@ import {
   isManagedEndpointHostname,
   managedEndpointForHostname,
 } from "../../../deployment-config.ts";
-import {
-  relayEnvironmentLinks,
-  relayManagedEndpointAllocations,
-} from "../../../persistence/schema.ts";
+import { relayEnvironmentLinks, relayManagedEndpointAllocations } from "../../../schema.ts";
 
 export interface ManagedEndpointAllocation {
   readonly userId: string;

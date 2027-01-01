@@ -14,7 +14,7 @@ import { useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
 import { Button } from "../../../components/ui/button";
 import { IconButton } from "../../../components/ui/icon/button";
 import { ThemedSwitch } from "../../../components/ui/themed-switch";

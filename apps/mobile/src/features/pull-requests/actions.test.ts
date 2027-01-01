@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { describe, expect, it } from "vite-plus/test";
-import type { PullRequestActionSubject } from "@t3tools/client/pull-request-actions";
+import type { PullRequestActionSubject } from "@t3tools/client/pull-request/actions";
 import { mergeUnavailableReason, resolveMergeMethod } from "./actions";
 
 const GITHUB = sourceControlClients.get("github").changeRequest;

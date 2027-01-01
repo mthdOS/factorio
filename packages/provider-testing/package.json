@@ -9,7 +9,7 @@
     "./replay/gate": "./src/replay/gate.ts",
     "./replay/transcript": "./src/replay/transcript.ts",
     "./replay/workspace": "./src/replay/workspace.ts",
-    "./test/provider-host": "./src/test/provider-host.ts"
+    "./provider-host": "./src/provider-host.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

@@ -5,7 +5,7 @@ import { View } from "react-native";
 import { AppBar } from "../../components/ui/app/bar/index";
 import { KeyboardPaddedBody } from "../../components/ui/keyboard/padded-body";
 import type { AppBarSearch } from "../../components/ui/app/bar/index.types";
-import { useSearchToolbarInset, useUnadjustedBottomInset } from "../../components/ui/bar/use-inset";
+import { useSearchToolbarInset, useUnadjustedBottomInset } from "../../components/ui/bar-inset";
 
 /** A searchable picker over a pull request list or a pull request. */
 export function PullRequestSearchSheet(props: {

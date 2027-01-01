@@ -352,7 +352,7 @@ export const createDevRunnerEnv = Effect.fn("dev-runner.createDevRunnerEnv")(fun
   }
 
   // Managed T3 service shells leak launcher variables that make dev servers fail version checks.
-  // Dev-runner servers are never launcher-managed (serviceLauncherClient.ts resolveStartup).
+  // Dev-runner servers are never launcher-managed (cloud/service/launcher-client.ts resolveStartup).
   delete output.T3_SERVICE_LAUNCHER_CONTEXT;
   delete output.T3_BOOT_SERVICE_UNIT;
 
@@ -701,7 +701,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
             `[dev-runner] seeding ${input.worktreeHome} from ${source} (read-only). --no-seed or T3CODE_DEV_SEED=0 skips this.`,
           );
           yield* runRepoScript(
-            "apps/server/scripts/migrate/dev-db.ts",
+            "apps/server/scripts/migrate-db.ts",
             ["--base-dir", input.worktreeHome, "--source", source],
             input.env,
           );
@@ -750,7 +750,7 @@ const prepareFirstStart = Effect.fn("dev-runner.prepareFirstStart")(function* (i
     input.mode !== "dev:server" &&
     !(yield* exists(path.join(repoRoot, "apps/web/node_modules/.vite/deps/_metadata.json")))
   ) {
-    yield* runRepoScript("apps/web/scripts/warm/dep-cache.ts", [], input.env);
+    yield* runRepoScript("apps/web/scripts/warm-cache.ts", [], input.env);
   }
 });
 
@@ -814,7 +814,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
 
   const hostEnvironment = yield* HostProcess.Environment;
   // A dev server started inside a worktree defaults to that worktree's own
-  // (gitignored) `.t3` — see @t3tools/shared/devHome for why this must
+  // (gitignored) `.t3` — see @t3tools/shared/dev/home for why this must
   // outrank an ambient T3CODE_HOME. `--home-dir` still wins.
   const worktreeHome = yield* resolveWorktreeT3Home(yield* HostProcess.WorkingDirectory);
   // Trim before choosing: `--home-dir ""` is not a selection, and treating it

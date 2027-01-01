@@ -17,12 +17,12 @@ import { flushSync } from "react-dom";
 
 import { useFormattingLocale } from "~/i18n/provider";
 import { isMacPlatform } from "~/lib/utils";
-import type { VoiceInputPersistentDraft } from "~/speech/environment-speech/use-input";
+import type { VoiceInputPersistentDraft } from "~/speech/environment-input";
 import {
   TextFieldDictationCover,
   TextFieldSpeechControls,
   useTextFieldSpeech,
-} from "~/speech/text-field/use-speech";
+} from "~/speech/field-speech";
 import { textDirection } from "~/text/direction";
 
 import { ComposerContextActionsContext } from "../../../../composer/context/actions";

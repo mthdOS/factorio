@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { DeleteProjectInput, UpdateProjectInput } from "@t3tools/client/state/projects";
+import type { DeleteProjectInput, UpdateProjectInput } from "@t3tools/client/state/project";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -9,7 +9,7 @@ import {
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { DEFAULT_SERVER_SETTINGS, DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import {
   createMemoryHistory,
   createRootRoute,
@@ -68,7 +68,7 @@ vi.mock(import("../../../state/assets"), async (original) => ({
   ...(await original()),
   refreshProjectFaviconUrl: state.refreshFavicon,
 }));
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironments: (() => ({ environments })) as never,
   readEnvironment: ((id: EnvironmentId) =>
@@ -94,7 +94,7 @@ vi.mock(import("~/state/entities"), async (original) => ({
     )) as never,
   waitForProjectRemoval: async () => true,
 }));
-vi.mock(import("~/state/projects"), async (original) => {
+vi.mock(import("~/state/project/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -109,7 +109,7 @@ vi.mock(import("~/state/atom/use-command"), async (original) => ({
   ...(await original()),
   useAtomCommand: ((command: "update" | "delete") => state[command]) as never,
 }));
-vi.mock(import("~/hooks/use-settings"), async (original) => ({
+vi.mock(import("~/hooks/settings"), async (original) => ({
   ...(await original()),
   useClientSettings: ((selector?: (settings: typeof DEFAULT_CLIENT_SETTINGS) => unknown) =>
     selector ? selector(DEFAULT_CLIENT_SETTINGS) : DEFAULT_CLIENT_SETTINGS) as never,
@@ -144,10 +144,10 @@ vi.mock(import("../../files/project/query-state"), async (original) => ({
 
 import { scopeProjectRef } from "@t3tools/client/environment";
 import { DraftId, useComposerDraftStore } from "../../../composer/draft-store";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
-import { buildSidebarProjectSnapshots } from "../../../sidebar/project-grouping";
+import { appAtomRegistry } from "../../../atom-registry";
+import { buildSidebarProjectSnapshots } from "../../../sidebar/projects/grouping";
 import { ProjectSettingsPanel } from "./panel";
-import { ProjectsSettings } from "../projects-settings";
+import { ProjectsSettings } from "./settings";
 import { SettingsScopeProvider } from "../scope/context";
 import { validateSettingsScopeSearch, type SettingsScopeSearch } from "../scope/index";
 import { retainSettingsScope, validateSettingsRouteSearch } from "../scope/navigation";

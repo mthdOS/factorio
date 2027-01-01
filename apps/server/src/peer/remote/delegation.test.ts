@@ -51,7 +51,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
@@ -65,21 +65,21 @@ import * as EventSink from "../../orchestration-v2/event/sink.ts";
 import * as EventStore from "../../orchestration-v2/event/store.ts";
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import * as ThreadLaunch from "../../orchestration-v2/thread/launch-service.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ProjectService from "../../project/service.ts";
-import * as RepositoryIdentityResolver from "../../project/repository/identity-resolver.ts";
-import * as ProviderRegistryMock from "../../provider/test-utils/registry-mock.ts";
+import * as RepositoryIdentityResolver from "../../project/repository-identity.ts";
+import * as ProviderRegistryMock from "../../provider/testing/mock-registry.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as PeerForwarding from "../forwarding.ts";
-import * as PeerLinks from "../links.ts";
+import * as PeerLinks from "../link/index.ts";
 import * as PeerMcpClient from "../mcp-client.ts";
-import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "../links.testkit.ts";
+import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "../link/index.testkit.ts";
 import * as RemoteDelegation from "./delegation.ts";
 
 // The laptop's agent delegates a task to the box through a link. The box is

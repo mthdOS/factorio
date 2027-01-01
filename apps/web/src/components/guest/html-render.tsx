@@ -13,8 +13,8 @@ import {
 } from "@t3tools/shared/html-render";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import { useHtmlRenderReveal } from "~/hooks/html-render/use-reveal";
-import { useHtmlRenderTheme } from "~/hooks/html-render/use-theme";
+import { useHtmlRenderReveal } from "~/hooks/html-render/reveal";
+import { useHtmlRenderTheme } from "~/hooks/html-render/theme";
 import { observeResize } from "~/lib/observe/resize";
 import { cn } from "~/lib/utils";
 

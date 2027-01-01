@@ -9,8 +9,8 @@ import type { SidebarProjectGroupingMode, ClientSettings } from "@t3tools/contra
 import { isUncPath } from "@t3tools/shared/path";
 
 import type { EnvironmentProject } from "../models.ts";
-import { normalizeProjectPathForComparison, preferredPathSeparator } from "../projects.ts";
-import { scratchProjectDefaultLabel } from "../scratch/project-title.ts";
+import { normalizeProjectPathForComparison, preferredPathSeparator } from "./index.ts";
+import { scratchProjectDefaultLabel } from "../scratch-title.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

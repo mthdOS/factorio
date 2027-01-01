@@ -10,7 +10,7 @@ import { useSelectedRowColor } from "../../home/sidebar/surface";
 import type { SettingsLegalDocumentTarget, SettingsPageTarget } from "./page-targets";
 import { SelectedSettingsRowContext, SettingsSidebarContext } from "./section";
 import { openSettings, pushSettingsPage } from "../navigation/index";
-import { settingsNavTrack } from "../../observability/settings/nav-track";
+import { settingsNavTrack } from "../../observability/nav-track";
 
 export function SettingsRow(props: {
   readonly disabled?: boolean;

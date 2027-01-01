@@ -34,10 +34,10 @@ import {
   resolveClaudeSdkExecutablePath,
 } from "../../../provider/drivers/claude/executable.ts";
 import * as ClaudeAdapter from "./adapter.ts";
-import { claudeTaskOutputRoot } from "./task/output-tail.ts";
+import { claudeTaskOutputRoot } from "./output-tail.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as ProviderInstallationGate from "../../../provider/installation/gate.ts";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
 import * as ProviderAdapterRegistry from "../../provider/adapter-registry.ts";
 import { randomUuidV4 } from "@t3tools/provider-core/server/random-uuid";
 import {

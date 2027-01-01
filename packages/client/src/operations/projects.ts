@@ -35,10 +35,10 @@ import {
   isExplicitRelativeProjectPath,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "../state/projects.ts";
+} from "../state/project/index.ts";
 import type { EnvironmentProject } from "../state/models.ts";
-import { sourceControlClients } from "../source/control-clients.ts";
-import type { SourceControlDefinition } from "../source/control-clients.ts";
+import { sourceControlClients } from "../source-clients.ts";
+import type { SourceControlDefinition } from "../source-clients.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { sourceControlInstallHintText } from "../contract-labels.ts";

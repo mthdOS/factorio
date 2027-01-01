@@ -11,13 +11,13 @@ import { AppActivityIndicator } from "../../../components/ui/app/activity-indica
 import { AppText as Text } from "../../../components/ui/app/text";
 import { EmptyState } from "../../../components/ui/empty-state";
 import { Menu } from "../../../components/ui/menu/index";
-import { useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../../components/ui/bar-inset";
 import { cn } from "../../../lib/cn";
 import { NativeScrollView } from "../../../native/scroll/view-marker";
 import { useNativeColumnLayoutMetrics } from "../../../native/layout/metrics";
 import { useProjects } from "../../../state/entities";
 import { useSelectWorkspaceDetail } from "../../layout/workspace/select-workspace/use-detail";
-import { useWorkspaceTabs } from "../../layout/workspace/tabs/context";
+import { useWorkspaceTabs } from "../../layout/workspace/tab/context";
 import { RowControl } from "../row-control";
 import { TaskProjectBadge } from "../project-badge";
 import { TasksToolbar } from "../header";

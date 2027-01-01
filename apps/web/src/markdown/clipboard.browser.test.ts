@@ -9,7 +9,7 @@ import {
   serializeTableElementToHtml,
   serializeTableElementToMarkdown,
 } from "@t3tools/shared/markdown/clipboard";
-import { markdownTree, wordsHast } from "./words-hast";
+import { markdownTree, wordsHast } from "./words/hast";
 
 it("keeps checkbox states as text in the rich copy", () => {
   const root = document.createElement("div");

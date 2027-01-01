@@ -14,7 +14,7 @@ const INERT = [
 
 // Shared test setup and vendored mobile dependencies affect every package.
 const RUNS_EVERYTHING = [
-  /^packages\/shared\/src\/(host\/process|testing\/(long\/temp-dir|provider-env|git\/(env|repository-env)))\.ts$/,
+  /^packages\/shared\/src\/(host\/process|testing\/(temp-dir|provider-env|git\/(env|repository-env)))\.ts$/,
   /^apps\/mobile\/deps\//,
 ];
 
@@ -53,7 +53,7 @@ const MOBILE_NATIVE =
 // threads show after launch. Build runs scripts/smoke/desktop-app.ts for them, so they do not
 // first fail in the release launch check.
 const DESKTOP_LAUNCH = [
-  /^apps\/desktop\/src\/((main|boot|compile-cache|server\/compile-cache)\.ts$|(app|backend|window)\/)/,
+  /^apps\/desktop\/src\/((main|boot|compile-cache|server-cache)\.ts$|(app|backend|window)\/)/,
   /^apps\/desktop\/src\/electron\/(app\/index|protocol|window)\.ts$/,
   /^apps\/web\/src\/((main|app\/(root|init))\.tsx|(bootstrap|router)\.ts)$/,
   /^apps\/web\/src\/.*sidebar/is,

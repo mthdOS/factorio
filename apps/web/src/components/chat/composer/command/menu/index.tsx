@@ -1,5 +1,5 @@
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inline-skills";
-import type { ComposerPathSearchTarget } from "@t3tools/client/state/threads";
+import type { ComposerPathSearchTarget } from "@t3tools/client/state/thread";
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
@@ -38,7 +38,7 @@ import { Badge } from "../../../../ui/badge";
 import { Command, CommandGroup, CommandItem, CommandList } from "../../../../ui/command";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../../../ui/tooltip";
 import { EnvironmentMachineIcon } from "../../../../environment/machine-icon";
-import { PierreEntryIcon } from "../../../pierre/entry-icon";
+import { PierreEntryIcon } from "../../../entry-icon";
 import { ProviderInstanceIcon } from "../../../provider/instance-icon";
 import { ComposerBanner } from "../../banner/index";
 import { resolvePullRequestState } from "../../../../pull-request/presentation";

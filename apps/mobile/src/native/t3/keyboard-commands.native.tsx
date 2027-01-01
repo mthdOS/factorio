@@ -2,7 +2,7 @@ import { requireNativeView } from "expo";
 import type { PropsWithChildren } from "react";
 import type { NativeSyntheticEvent, ViewProps } from "react-native";
 
-import type { HardwareKeyboardCommand } from "../../features/keyboard/hardware-keyboard/commands";
+import type { HardwareKeyboardCommand } from "../../features/keyboard/hardware-commands/index";
 
 interface NativeKeyboardCommandsProps extends ViewProps {
   readonly enabledCommands: ReadonlyArray<HardwareKeyboardCommand>;

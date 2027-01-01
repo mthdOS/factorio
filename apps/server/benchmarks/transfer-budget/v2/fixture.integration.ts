@@ -28,7 +28,7 @@ import {
   TRANSFER_MEASURED_TOOLS,
   TRANSFER_HISTORY_MCP_RESULT_BYTES,
   TRANSFER_MEASURED_MCP_RESULT_BYTES,
-} from "../../fixtures/transferBudget.ts";
+} from "../../fixtures/transfer-budget.ts";
 
 export const THREAD_ID = ThreadId.make("transfer-budget-thread");
 type ThreadCreatedEvent = Extract<OrchestrationV2DomainEvent, { readonly type: "thread.created" }>;

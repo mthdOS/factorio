@@ -1,4 +1,4 @@
-// The desktop's bot shapes and colors (apps/web/src/components/bot-character-configurable/catalog.ts),
+// The desktop's bot shapes and colors (apps/web/src/components/bot-character/catalog.ts),
 // without their picker labels.
 
 export const botShapes = [

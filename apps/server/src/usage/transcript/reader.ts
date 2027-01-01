@@ -18,7 +18,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { createTranscriptJsonReader } from "../../project/agent-session/json.ts";
-import { normalizeWindowsPath, windowsMountFor } from "../../workspace/windows/drive-mount.ts";
+import { normalizeWindowsPath, windowsMountFor } from "../../workspace/drive/mount.ts";
 
 export function hashCacheDiscriminator(value: string): string {
   return NodeCrypto.createHash("sha256").update(value).digest("hex");

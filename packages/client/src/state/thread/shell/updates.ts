@@ -11,7 +11,7 @@ import type {
   UnsettleThreadInput,
   UpdateThreadMetadataInput,
 } from "../../../operations/commands.ts";
-import type { ThreadShellUpdate } from "../command-queue.ts";
+import type { ThreadShellUpdate } from "../command/queue.ts";
 
 /** What each thread command does to the thread's shell row, shown before the server answers. */
 

@@ -37,10 +37,10 @@ credential, or authorization behavior.
   boundaries.
 - [`src/environments`](./src/environments) contains environment linking, credentials, endpoint
   provisioning, and connection flows.
-- [`src/agent-activity`](./src/agentActivity) contains mobile device registration, activity state,
+- [`src/agent-activity`](./src/agent-activity) contains mobile device registration, activity state,
   APNs and FCM delivery, and queue processing.
 - [`src/auth`](./src/auth) contains relay token and DPoP proof handling.
-- [`src/persistence/schema.ts`](./src/persistence/schema.ts) defines persisted relay state. Keep
+- [`src/schema.ts`](./src/schema.ts) defines persisted relay state. Keep
   schema and migration changes together.
 
 Shared request and response schemas live in
@@ -61,7 +61,7 @@ vp test run
 To run a smaller test set while iterating:
 
 ```sh
-vp test run stories/auth/and-linking.story.ts
+vp test run stories/auth-linking.story.ts
 ```
 
 Story suites (`stories/*.story.ts`) boot the real relay runtime (`src/runtime.ts`) via

@@ -4,7 +4,7 @@ import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import * as PendingUploadOwners from "../../assets/pending/upload-owners.ts";
+import * as PendingUploadOwners from "../../assets/upload-owners.ts";
 import { createPendingAttachmentId } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../settings/index.ts";

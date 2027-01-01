@@ -1,6 +1,6 @@
 import type { OrchestrationV2ProviderCapabilities } from "@t3tools/contracts/orchestration/v2";
 import { AcpProviderCapabilities } from "@t3tools/provider-acp/server/capabilities";
-import type { AcpSessionModeState } from "@t3tools/provider-acp/server/session-config";
+import type { AcpSessionModeState } from "@t3tools/provider-acp/server/session/config";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

@@ -1,9 +1,9 @@
 import type { PullRequestDetail } from "@t3tools/contracts/pull-request";
 import { Menu } from "../../../components/ui/menu/index";
 import { PullRequestCardRow } from "../controls";
-import type { PullRequestAgentTask } from "@t3tools/client/pull-request-agent-tasks";
-import { usePullRequestAgentActions } from "../pull-request/agent/use-actions";
-import type { PullRequestParams } from "../pull-request/use-diff";
+import type { PullRequestAgentTask } from "@t3tools/client/pull-request/agent-tasks";
+import { usePullRequestAgentActions } from "../hooks/agent-actions";
+import type { PullRequestParams } from "../hooks/diff";
 
 export function PullRequestAgentRow(props: {
   readonly pr: PullRequestDetail;

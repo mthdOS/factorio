@@ -6,7 +6,7 @@ import { useAtomMount } from "@effect/atom-react";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { type ReactNode, useState } from "react";
 
-import { usePreviewMiniPlayerStore } from "~/preview/mini/player-store";
+import { usePreviewMiniPlayerStore } from "~/preview/mini-player";
 import {
   rightPanelHostRef,
   selectThreadRightPanelState,

@@ -11,7 +11,7 @@ import {
   type PreviewStreamFileChooser,
   type PreviewStreamInput,
   type PreviewStreamSelectMenu,
-} from "@t3tools/client/preview/server-browser-stream";
+} from "@t3tools/client/preview/browser-stream";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PreviewStreamHostSetup } from "@t3tools/contracts/preview";
 import {
@@ -33,7 +33,7 @@ import { ListChoiceRow } from "../../../../components/ui/list/choice-row";
 import { Sheet } from "../../../../components/ui/sheet/index";
 import { PdfPreview } from "../../../../components/pdf-preview";
 import { downloadAndShareAttachment } from "../../../../lib/attachment/download";
-import { removeDocumentPickerCacheFiles } from "../../../../lib/composer/images";
+import { removeDocumentPickerCacheFiles } from "../../../../lib/composer/image/index";
 import { beginForegroundHandoff } from "../../../../lib/foreground-handoff";
 import { usePreviewStreamAccess } from "../../../../state/preview/index";
 import { previewPromptText } from "../prompt-text";

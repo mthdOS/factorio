@@ -1,11 +1,11 @@
 import type { WorktreeSubmodules } from "@t3tools/contracts/environment";
 import { MAX_HANDOFF_SUBAGENT_BRANCHES } from "@t3tools/contracts/orchestrator-mcp";
-import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/t3/project-file";
+import { T3_PROJECT_FILE_NAME } from "@t3tools/contracts/project/file";
 import { VcsProcessTimeoutError } from "@t3tools/contracts/vcs";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { resolveProjectFileBackedSetting } from "@t3tools/shared/project/settings";
-import { parseT3ProjectFile } from "@t3tools/shared/t3/project-file";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

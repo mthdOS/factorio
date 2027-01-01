@@ -12,7 +12,7 @@ import * as Path from "effect/Path";
 import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
 
-import type { McpToolSession } from "../mcp/acp-mcp/stdio-bridge.ts";
+import type { McpToolSession } from "../mcp/stdio/acp-bridge.ts";
 import { makePersistedServerRuntimeState, persistServerRuntimeState } from "../runtime/state.ts";
 import { ThreadToolSessionConnector } from "./thread.ts";
 import { workflowCommand } from "./workflow.ts";

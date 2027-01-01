@@ -18,7 +18,7 @@ import { rpcRequestDuration, withMetrics } from "../observability/metrics.ts";
 import * as DesktopTelemetryReceiver from "../resource-telemetry/desktop/telemetry-receiver.ts";
 import * as AnalyticsService from "./analytics-service.ts";
 import * as HealthTelemetry from "./health-telemetry.ts";
-import { countToolNames, toolNameKey } from "./tool-names.ts";
+import { countToolNames, toolNameKey } from "./tool/names.ts";
 
 type Recorded = readonly [event: string, properties: Readonly<Record<string, unknown>> | undefined];
 

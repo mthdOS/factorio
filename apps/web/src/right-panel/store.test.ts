@@ -2,7 +2,7 @@ import { scopeThreadRef } from "@t3tools/client/environment";
 import { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
-import { useClosedViewStore } from "../closed/view-store";
+import { useClosedViewStore } from "../closed-view/store";
 import {
   hostRightPanel,
   isPreviewFileSurface,

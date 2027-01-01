@@ -2,8 +2,8 @@ import {
   environmentWriteFailure,
   type MatrixEnvironment,
   writeToEnvironments,
-} from "@t3tools/client/environment-matrix";
-import { type ChoiceTarget, scopedChoice } from "@t3tools/client/scoped-choice";
+} from "@t3tools/client/environment/matrix";
+import { type ChoiceTarget, scopedChoice } from "@t3tools/client/scoped/choice";
 import type { AtomCommandResult } from "@t3tools/client/state/runtime";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

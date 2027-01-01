@@ -10,7 +10,7 @@ import {
   navigationCustomizationAvailable,
   toggleNavigationTabVisibility,
   resolveHiddenNavigationTabs,
-} from "../../layout/workspace/navigation/tab-order";
+} from "../../layout/workspace/navigation/order";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { IconButton } from "../../../components/ui/icon/button";
 import { Button } from "../../../components/ui/button";
@@ -26,7 +26,7 @@ import {
 } from "../../layout/workspace/navigation/tabs";
 import { SettingsScreen } from "../components/screen";
 import { SettingsSection } from "../components/section";
-import { resolveWorkspaceTabOrder } from "../../layout/workspace/tabs/state";
+import { resolveWorkspaceTabOrder } from "../../layout/workspace/tab/state";
 
 export function SettingsNavigationRouteScreen() {
   const gt = useGT();

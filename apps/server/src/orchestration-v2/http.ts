@@ -21,7 +21,7 @@ import {
   requireEnvironmentScope,
 } from "../auth/http.ts";
 import * as ServerEnvironment from "../environment/index.ts";
-import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import { traceLocalHandlerWork } from "../cloud/relay/request-trace.ts";
 import { matchesIfNoneMatch } from "../http/conditional.ts";
 import * as OrchestrationEventStore from "../persistence/orchestration/event-store.ts";
 import * as ProjectEnrichmentService from "../project/enrichment-service.ts";

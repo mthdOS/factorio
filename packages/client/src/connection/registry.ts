@@ -41,10 +41,7 @@ import * as Persistence from "../platform/persistence.ts";
 import * as EnvironmentSupervisor from "./supervisor.ts";
 import * as ConnectionDriver from "./driver.ts";
 import * as ConnectionWakeups from "./wakeups.ts";
-import {
-  PullRequestRoutingPermissions,
-  pullRequestRoutingConnectionKey,
-} from "./pull-request/routing-permissions.ts";
+import { PullRequestRoutingPermissions, pullRequestRoutingConnectionKey } from "./pr-routing.ts";
 import {
   connectionRouteId,
   connectionRoutes,

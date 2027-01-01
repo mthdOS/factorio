@@ -5,7 +5,7 @@ import {
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import * as AppleSpeech from "../../speech/apple-speech.ts";
+import * as AppleSpeech from "../../apple-speech.ts";
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../index.ts";
 

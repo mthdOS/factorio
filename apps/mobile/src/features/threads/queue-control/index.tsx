@@ -1,11 +1,11 @@
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { makeQueuedRunsAtom, queuedRunEditBlockedReason } from "@t3tools/client/queued-run-edit";
-import { composerModelMentionsToPlainText } from "@t3tools/client/composer-model-mentions";
+import { makeQueuedRunsAtom, queuedRunEditBlockedReason } from "@t3tools/client/queued-edit";
+import { composerModelMentionsToPlainText } from "@t3tools/client/composer/model-mentions";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { queuedRunMoves } from "@t3tools/client/state/thread-workflows";
+import { queuedRunMoves } from "@t3tools/client/state/thread/workflows";
 import {
   resolveUserMessagePresentation,
   withoutVoiceReferences,
@@ -23,7 +23,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import ReanimatedSwipeable, {
   type SwipeableMethods,
 } from "react-native-gesture-handler/ReanimatedSwipeable";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { Button } from "../../../components/ui/button";
@@ -38,23 +38,23 @@ import { SymbolView } from "../../../components/ui/app/symbol";
 import { Menu } from "../../../components/ui/menu/index";
 import { ScreenContent } from "../../../components/ui/screen/content";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { useAssetUrl } from "../../../state/assets";
+import { useAssetUrl } from "../../../state/assets/index";
 import { armAgentAwarenessLiveActivityForLocalWork } from "../../agent-awareness/remote-registration";
-import { useMissingWorkspace } from "../thread/use-workspace";
+import { useMissingWorkspace } from "../use-workspace";
 import { useQuietThreadShell } from "../../../state/entities";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../../state/server";
 import { useEnvironmentScope } from "../../../state/session";
-import { useModelMentions } from "../../../state/model-mentions";
-import { assetImageSource } from "../../../lib/asset/image-source";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { useModelMentions } from "../../../state/model/mentions";
+import { assetImageSource } from "../../../lib/asset-source";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import {
   beginQueuedRunEdit,
   isQueuedRunEditSaving,
   useQueuedRunEdit,
   useQueuedRunEditSaving,
 } from "../../../state/queued/run-edit";
-import { environmentThreadDetails, threadEnvironment } from "../../../state/threads";
+import { environmentThreadDetails, threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import {
   REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL,

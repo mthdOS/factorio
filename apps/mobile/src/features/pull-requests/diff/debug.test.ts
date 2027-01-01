@@ -9,7 +9,7 @@ vi.mock("../../../components/ui/app/activity-indicator", () => ({
 
 import { handlePullRequestDiffDebugEvent, pullRequestDiffInitialPosition } from "./debug";
 import { createReviewDiffHighlightScheduler } from "../../review/diff/highlight-scheduler";
-import type { NativeReviewDiffViewProps } from "../../diffs/native-review/diff/surface";
+import type { NativeReviewDiffViewProps } from "../../diffs/surface";
 
 it.each([true])(
   "starts warm highlighting at the declared file without a JS jump (iOS: %s)",

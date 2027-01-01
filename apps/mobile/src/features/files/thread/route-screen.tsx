@@ -1,5 +1,5 @@
-import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
-import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
+import { formatFilePathForClipboard } from "@t3tools/client/media/actions";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project/entry-path";
 import { resolvePathLinkTarget } from "@t3tools/shared/file/links";
 import { resolveFilesystemReadAccess } from "@t3tools/client/state/filesystem";
 import { environmentSession } from "../../../state/session";
@@ -20,7 +20,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { ProjectReadFileError, type ProjectReadFileResult } from "@t3tools/contracts/project";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
-import { FILE_COMMENT_SECTION_TITLE } from "@t3tools/shared/review/comment-format";
+import { FILE_COMMENT_SECTION_TITLE } from "@t3tools/shared/comment-format";
 import { videoMimeType } from "@t3tools/shared/video";
 import {
   filePreviewKind,
@@ -28,13 +28,13 @@ import {
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
 } from "@t3tools/shared/file/preview";
-import { mediaFileReference } from "@t3tools/client/media-reference";
+import { mediaFileReference } from "@t3tools/client/media/reference";
 
 import { ScreenContent } from "../../../components/ui/screen/content";
 import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimited-preview";
-import { DelimitedFilePreview } from "../delimited/file-preview";
-import { AudioFilePreview } from "../audio/file-preview";
-import { EpubFilePreview } from "../epub/file-preview";
+import { DelimitedFilePreview } from "../delimited-preview";
+import { AudioFilePreview } from "../audio-preview";
+import { EpubFilePreview } from "../epub-preview";
 import { EmptyState } from "../../../components/ui/empty-state";
 import {
   FilePreviewModal,
@@ -42,20 +42,20 @@ import {
 } from "../../../components/ui/file-preview/modal";
 import { LoadingScreen } from "../../../components/loading-screen";
 import { attachmentTextAtom, noAttachmentText } from "../../../lib/attachment/document/index";
-import { useShownValue } from "../../../lib/shown/use-value";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useShownValue } from "../../../lib/shown-value";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import type { MediaVideoPreviewSource } from "../../../lib/video/preview-source";
 import { useMediaActions } from "../../../state/media-actions";
-import { type MediaActionsSource } from "../../../lib/media-actions/source";
+import { type MediaActionsSource } from "../../../lib/media/actions/source";
 import { useThreadSelection } from "../../../state/thread/use-selection";
 import { useSelectedThreadWorktree } from "../../../state/selected-thread/use-worktree";
-import { useFreshAssetUrl, useUnloadedAssetUrl } from "../../../state/assets";
+import { useFreshAssetUrl, useUnloadedAssetUrl } from "../../../state/assets/index";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { useEnvironmentConnection } from "../../../state/presentation";
-import { projectEnvironment } from "../../../state/projects";
-import type { AssetUrlFailureReason } from "../../../state/asset/url-state";
+import { projectEnvironment } from "../../../state/project/index";
+import type { AssetUrlFailureReason } from "../../../state/assets/url-state";
 import {
   Inspector,
   useAdaptiveWorkspaceLayout,
@@ -67,17 +67,17 @@ import { ThreadRouteScreen } from "../../threads/route/screen";
 import { FilePreviewLoading, FilePreviewNotice } from "../preview-feedback";
 import { FileMarkdownPreview } from "../markdown-preview";
 import { FileTreeBrowser } from "../tree/browser";
-import { useFileTreeEntries } from "../file-tree/use-entries";
-import { preloadWorkspaceFileContents } from "../preload/workspace-file";
-import { buildNativeSourceCommentData } from "../native-source/file-adapter";
+import { useFileTreeEntries } from "../tree/use-entries";
+import { preloadWorkspaceFileContents } from "../workspace-file/preload";
+import { buildNativeSourceCommentData } from "../source/native-adapter";
 import { prepareSourceFileDocument } from "../source/document";
 import { SourceFileSurface } from "../source/surface";
 import { ReviewSelectionActionBar } from "../../review/sheet";
-import { useReviewCommentSelectionController } from "../../review/review-comment/selection/use-controller";
+import { useReviewCommentSelectionController } from "../../review/comment/selection/controller";
 import { ThreadFileNavigatorPane } from "./navigator-pane";
 import { AppBar } from "../../../components/ui/app/bar/index";
 import { Toast } from "../../../components/ui/toast";
-import { useContentTopInset, useUnadjustedBottomInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset, useUnadjustedBottomInset } from "../../../components/ui/bar-inset";
 import { WorkspaceFileImagePreview } from "../workspace-file/image-preview";
 import { WorkspaceFilePreviewError } from "../workspace-file/preview-error";
 import { WorkspaceFileVideoPreview } from "../workspace-file/video-preview";
@@ -95,7 +95,7 @@ import {
   needsWorkspaceFileContents,
 } from "../path";
 import { useWorkspaceFileAssetUrlState } from "../workspace-file/asset-url";
-import { MOBILE_FULL_FILE_MAX_BYTES, useFullFileText } from "../full-file/use-text";
+import { MOBILE_FULL_FILE_MAX_BYTES, useFullFileText } from "../full-text";
 
 function FilesBrowserHeader(props: {
   readonly projectName: string;

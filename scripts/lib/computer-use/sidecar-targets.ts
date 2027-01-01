@@ -1,4 +1,4 @@
-import type { BuildArch, BuildPlatform } from "../build/target-arch.ts";
+import type { BuildArch, BuildPlatform } from "../target-arch.ts";
 
 const SIDECAR_DIST = "node_modules/open-computer-use/dist";
 

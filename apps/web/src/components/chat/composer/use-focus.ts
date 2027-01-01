@@ -1,5 +1,5 @@
 import type { ComposerHandleRef } from "../../../composer/handle-context";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import { useOwnerWindow } from "../../../lib/owner-window";
 import { isModelPickerOpen } from "../../../model/picker-visibility";
 

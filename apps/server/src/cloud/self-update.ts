@@ -32,12 +32,12 @@ import packageJson from "../../package.json" with { type: "json" };
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import { resolveMirrorVersion, resolveNewestVersion } from "../cli/update/index.ts";
 import * as ServerConfig from "../config.ts";
-import * as DesktopAppUpdate from "../desktop-update/desktop/app-update.ts";
+import * as DesktopAppUpdate from "../desktop-update/app-update.ts";
 import * as DesktopUpdateMarker from "../desktop-update/marker.ts";
 import { databaseMigrationHead } from "../persistence/database/migration/head.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import { managedUpdateMirror, managedUpdateRefusal } from "../policy/managed/updates.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { forkParked } from "../activation.ts";
 import {
   ensurePinnedRuntimeInstalled,

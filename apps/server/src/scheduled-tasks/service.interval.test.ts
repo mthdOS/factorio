@@ -16,12 +16,9 @@ import * as TestClock from "effect/testing/TestClock";
 import { afterEach, vi } from "vite-plus/test";
 
 import * as EventSink from "../orchestration-v2/event/sink.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { ServerActivation } from "../activation.ts";
-import {
-  makeScheduledTaskServiceLayer,
-  makeStubLaunchResult,
-} from "../../testkit/scheduled/task-harness.ts";
+import { makeScheduledTaskServiceLayer, makeStubLaunchResult } from "../../testkit/task-harness.ts";
 import * as ScheduledTaskService from "./service.ts";
 
 afterEach(() => vi.unstubAllEnvs());

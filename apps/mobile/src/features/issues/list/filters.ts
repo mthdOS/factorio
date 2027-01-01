@@ -1,7 +1,7 @@
-import type { IssueListFilters, IssueProjectFilter } from "@t3tools/client/issue-list";
+import type { IssueListFilters, IssueProjectFilter } from "@t3tools/client/issue/list";
 import * as Atom from "effect/reactivity/Atom";
 
-export { issueSearchQuery, unofferedIssueFilters } from "@t3tools/client/issue-list";
+export { issueSearchQuery, unofferedIssueFilters } from "@t3tools/client/issue/list";
 
 /** Shared by the list and the sheets that search a tracker for a label or person. */
 export const issueListFiltersAtom = Atom.make<IssueListFilters>({

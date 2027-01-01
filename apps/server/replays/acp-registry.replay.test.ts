@@ -27,7 +27,7 @@ import {
 } from "../testkit/provider/replay/fixtures.ts";
 import { makeProviderReplayGate } from "@t3tools/provider-testing/replay/gate";
 import { layerProviderReplay, layerWithRegistry } from "../testkit/provider/replay/harness.ts";
-import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/replay/runtime-instructions.ts";
+import { materializeReplayTranscriptRuntimeInstructions } from "../testkit/runtime-instructions.ts";
 
 describe("ACP registry replay fixtures", () => {
   it.effect("preserves the ACP model-write open failure through orchestration", () =>

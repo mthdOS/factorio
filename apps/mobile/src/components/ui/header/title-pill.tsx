@@ -4,7 +4,7 @@ import { Pressable, View, useWindowDimensions } from "react-native";
 import { HeaderItemsWidthContext } from "../../../native/header/items-width";
 import { useNativeColumnLayoutMetrics } from "../../../native/layout/metrics";
 import type { AppBarTitlePill } from "../app/bar/index.types";
-import { TitlePillLabel } from "../title/pill-label";
+import { TitlePillLabel } from "../pill-label";
 
 // A glass bar button's height and width; the bar counts this item as one button.
 const BAR_BUTTON_SIZE = 44;

@@ -16,7 +16,7 @@ import {
 import { SecretProviderId, type SecretReference } from "@t3tools/contracts/secret/reference";
 import type { ClaudeSettings, CodexSettings } from "@t3tools/contracts/settings";
 import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as DateTime from "effect/DateTime";
@@ -40,15 +40,15 @@ import * as ServerSettings from "../../settings/index.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "../drivers/claude/driver.ts";
 import { CodexDriver, type CodexDriverEnv } from "../drivers/codex/driver.ts";
 import * as ModelManifest from "../model-manifest.ts";
-import * as ResetCreditCoordinator from "../reset/credit-coordinator.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ResetCreditCoordinator from "../credit-coordinator.ts";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeProviderInstanceRegistry } from "./index.ts";
 import { ProviderDriverError } from "../errors.ts";
 import * as ProviderInstallationGate from "../installation/gate.ts";
-import * as ProviderOrchestrationAdapterInfrastructure from "../orchestration/adapter-infrastructure.ts";
+import * as ProviderOrchestrationAdapterInfrastructure from "../adapter-infrastructure.ts";
 import * as PortScanner from "../../preview/port-scanner.ts";
 import * as ProviderHostLive from "../host/live.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import type { AnyProviderDriver, ProviderInstance } from "@t3tools/provider-core/server/driver";
 
@@ -134,16 +134,16 @@ const makeTildeProviderFixtures = Effect.fn(
   const claudePath = path.join(fixtureDir, "claude.mjs");
   const claudeHomePath = path.join(fixtureDir, "claude-home");
   const codexScriptPath = path.join(fixtureDir, "codex-script.json");
-  const codexFixtureDir = path.join(import.meta.dirname, "../test-fixtures");
+  const codexFixtureDir = path.join(import.meta.dirname, "../codex/fixtures");
 
-  yield* fileSystem.copyFile(path.join(codexFixtureDir, "codexCollabMockPeer.sh"), codexPath);
+  yield* fileSystem.copyFile(path.join(codexFixtureDir, "collab-peer.sh"), codexPath);
   yield* fileSystem.copyFile(
-    path.join(codexFixtureDir, "codexCollabMockPeer.mjs"),
-    path.join(fixtureDir, "codexCollabMockPeer.mjs"),
+    path.join(codexFixtureDir, "collab-peer.mjs"),
+    path.join(fixtureDir, "collab-peer.mjs"),
   );
   yield* fileSystem.copyFile(
-    path.join(codexFixtureDir, "codexMultiAgentWire.json"),
-    path.join(fixtureDir, "codexMultiAgentWire.json"),
+    path.join(codexFixtureDir, "agent-wire.json"),
+    path.join(fixtureDir, "agent-wire.json"),
   );
   yield* fileSystem.writeFileString(
     codexScriptPath,
@@ -152,9 +152,7 @@ const makeTildeProviderFixtures = Effect.fn(
   yield* fileSystem.chmod(codexPath, 0o755);
 
   yield* fileSystem.copyFile(
-    yield* path.fromFileUrl(
-      new URL("../testing/instance/registry-live.fixture.mjs", import.meta.url),
-    ),
+    yield* path.fromFileUrl(new URL("../testing/live-registry.fixture.mjs", import.meta.url)),
     claudePath,
   );
   yield* fileSystem.chmod(claudePath, 0o755);

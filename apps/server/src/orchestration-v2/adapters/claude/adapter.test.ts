@@ -52,9 +52,9 @@ import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import { ClaudeSettings } from "@t3tools/contracts/settings";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import type * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
 import {
@@ -64,7 +64,7 @@ import {
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { formatClaudeResumeCompactionQuestion } from "@t3tools/shared/claude-compaction";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import { mcpAppFromToolItem, toolOutputImages } from "@t3tools/shared/tool/output";
 import * as Tool from "effect/ai/Tool";
 import * as Context from "effect/Context";
@@ -87,14 +87,14 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as TestClock from "effect/testing/TestClock";
 
 import { attachmentRelativePath } from "../../../attachment/store.ts";
-import { agentTools } from "../../../mcp/resolve/agent-tools.ts";
+import { agentTools } from "../../../mcp/agent/tools.ts";
 import { StdioRoutes } from "../../../mcp/stdio/mcp.ts";
 import { prepareClaudeStdio } from "./stdio.ts";
 import { EnvironmentToolkit } from "../../../mcp/toolkits/environment/tools.ts";
 import { HtmlToolkit } from "../../../mcp/toolkits/html/tools.ts";
 import { MessageToolkit } from "../../../mcp/toolkits/message/tools.ts";
 import { OrchestratorToolkit } from "../../../mcp/toolkits/orchestrator/tools.ts";
-import { PreviewControlsToolkit } from "../../../mcp/toolkits/preview-controls/tools.ts";
+import { PreviewControlsToolkit } from "../../../mcp/toolkits/preview/controls/tools.ts";
 import { ProjectToolkit } from "../../../mcp/toolkits/project/tools.ts";
 import { ThemeToolkit } from "../../../mcp/toolkits/theme/tools.ts";
 import { HomeWidgetToolkit } from "../../../mcp/toolkits/home-widgets/tools.ts";
@@ -107,7 +107,7 @@ import {
   resolveClaudeModelCatalog,
   withClaudeCodeModelRoutes,
 } from "../../../provider/claude/model/catalog.ts";
-import { ClaudeSettingsLaunchArgError } from "../../../provider/drivers/claude/skills.ts";
+import { ClaudeSettingsLaunchArgError } from "../../../provider/drivers/claude/skill/index.ts";
 import { resolveProviderCatalog } from "../../../provider/model-manifest.ts";
 import * as ProviderInstallationGate from "../../../provider/installation/gate.ts";
 import { withInlineContext } from "../../context/handoff/delivery.ts";
@@ -119,7 +119,7 @@ import {
   makeFakeClaudeQueryRunner,
   type FakeClaudeQueryController,
   type FakeClaudeQueryOptions,
-} from "./query-fake.ts";
+} from "./query/fake.ts";
 import {
   claudeCompactionCutPoint,
   claudePreparedCompactionTail,
@@ -6581,7 +6581,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
       }).pipe(Effect.provide(layerAdapterTest)),
   );
 
-  // UpComputer: runFailure.ts gives plain sentences; the provider's text moves to the detail.
+  // UpComputer: server/run-failure.ts gives plain sentences; the provider's text moves to the detail.
   const REJECTED_400 =
     "Anthropic rejected this request (400). Change the message or its attachments, then send it again.";
 
@@ -7887,7 +7887,7 @@ describe("ClaudeAdapter streaming, thinking, tool outputs, errors, usage & compa
     {
       windowStatus: "allowed",
       expectedClass: "provider_error" as const,
-      // UpComputer: runFailure.ts's plain sentences.
+      // UpComputer: server/run-failure.ts's plain sentences.
       expectedMessage: "This conversation is too long for the model.",
     },
     {
@@ -7973,7 +7973,7 @@ describe("ClaudeAdapter rollback", () => {
         const completed = h.lastProviderThread();
         assert.equal(completed.firstRunOrdinal, 1);
 
-        // Verify rollbackThread wires auto-memory undo for removed turns (core logic covered by claudeAutoMemoryRollback.test.ts).
+        // Verify rollbackThread wires auto-memory undo for removed turns (core logic covered by memory-rollback.test.ts).
         const projectDir = path.join(configDir, "projects", "-repo");
         const memoryDir = path.join(projectDir, "memory");
         yield* fileSystem.makeDirectory(memoryDir, { recursive: true });

@@ -4,7 +4,7 @@ import {
   isSubagentsSettingShown,
   setSubagentsShown,
   useSubagentsShown,
-} from "../threads/subagents/shown";
+} from "../threads/subagent/shown";
 import { SettingsSection } from "./components/section";
 import { SettingsSwitchRow } from "./components/switch-row";
 

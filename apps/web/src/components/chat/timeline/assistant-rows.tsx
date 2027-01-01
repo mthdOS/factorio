@@ -1,4 +1,4 @@
-import { ReadAloudButton, toastReadAloudError } from "../read/aloud/button";
+import { ReadAloudButton, toastReadAloudError } from "../read-aloud/button";
 import {
   clearReadAloudHover,
   hoverReadAloudWord,
@@ -6,33 +6,33 @@ import {
   readAloudHighlightRoot,
 } from "../../../speech/read-aloud/highlight";
 import { MessageId, type TurnItemId } from "@t3tools/contracts/base-schemas";
-import { canForkProjectedAssistantItem } from "@t3tools/client/state/thread-workflows";
+import { canForkProjectedAssistantItem } from "@t3tools/client/state/thread/workflows";
 import {
   agentDelegateWorktrees,
   agentGitDirectories,
   agentWorkingDirectories,
-} from "@t3tools/client/workspace-basename-lookup";
+} from "@t3tools/client/basename-lookup";
 import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../../types";
-import ChatMarkdown from "../markdown";
+import ChatMarkdown from "../markdown/index";
 import { AssistantMessageMarkdown } from "../assistant/message-markdown";
 import { GitForkIcon, LayoutGridIcon, ReplyIcon } from "lucide-react";
 import { captureAssistantMessageOpening } from "~/lib/assistant/text-selection";
 import { responseContextRecord } from "~/lib/composer/context-records";
 import { Button } from "../../ui/button";
-import { ProposedPlanCard } from "../proposed/plan-card";
+import { ProposedPlanCard } from "../proposed-plan";
 import { ThreadFindTimelineContext } from "../thread/find/provider";
 import { HtmlRenderFrame } from "../html-render/frame";
 import { McpAppFrame } from "../mcp/app/frame";
 import { readResponseSubagents, useAssistantMessageText } from "../../../state/entities";
-import { MessageCopyButton } from "../message/copy-button";
+import { MessageCopyButton } from "../message-copy";
 import { AssistantCitationSource } from "../assistant/citation/source";
-import { resolveAssistantMessageCopyState } from "../messages-timeline.logic";
+import { resolveAssistantMessageCopyState } from "./index.logic";
 import { cn } from "~/lib/utils";
 import { formatChatTimestampTooltip, formatDayAwareTimestamp } from "../../../timestamp-format";
 import { readEnvironmentThreadsWithFamily, readThreadTurnItems } from "../../../state/entities";
-import { useV2ItemSupport } from "../../../state/v2/item-support";
+import { useV2ItemSupport } from "../../../state/item-support";
 import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./row/context";
 import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./row/parts";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

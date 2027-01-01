@@ -1,25 +1,25 @@
-import { createListedThreadGroupsCache } from "@t3tools/client/state/thread-groups";
+import { createListedThreadGroupsCache } from "@t3tools/client/state/thread/groups";
 import {
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadGroupHeadingPermissions,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import { useGT, useMessages } from "gt-react-native";
 
-import { useContentTopInset } from "../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../components/ui/bar-inset";
 import { usePaneRole } from "../../components/ui/pane/index";
 import { ScreenContent } from "../../components/ui/screen/content";
-import { RecentSearchList } from "./recent/search-list";
-import { useActiveNewTask } from "../../state/active/new-task";
+import { RecentSearchList } from "./recent-searches";
+import { useActiveNewTask } from "../../state/new/active-task";
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
 import type { ThreadMoveDestination } from "../threads/order/index";
 import type { LegendListRef, LegendListState } from "@legendapp/list/react-native";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { THREAD_LIST_ROW_LAYOUT } from "../threads/list/animations";
 import { type EnvironmentProject, type EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
-import { threadSearchMatchKey } from "@t3tools/client/state/thread-search";
-import type { ThreadSelectionState } from "@t3tools/client/state/thread-selection";
+import { pickableProjectGroups } from "@t3tools/client/state/project/grouping";
+import { threadSearchMatchKey } from "@t3tools/client/state/thread/search";
+import type { ThreadSelectionState } from "@t3tools/client/state/thread/selection";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { SidebarProjectGroupingMode } from "@t3tools/contracts/settings";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
@@ -54,9 +54,9 @@ import {
   deriveCenteredContentHorizontalPadding,
 } from "../../lib/layout/index";
 import { EmptyState } from "../../components/ui/empty-state";
-import { FloatingActionButton } from "../../components/ui/floating/action-button";
+import { FloatingActionButton } from "../../components/ui/action-button";
 import type { WorkspaceEnvironment, WorkspaceState } from "../../state/workspace/model";
-import { useSavedEnvironmentLabels } from "../../state/remote-environment/use-registry";
+import { useSavedEnvironmentLabels } from "../../state/remote/use-registry";
 import { scopedProjectKey, scopedThreadKey } from "../../lib/scoped-entities";
 import {
   NativePrimaryColumnContext,
@@ -66,25 +66,25 @@ import { useNativeColumnLayoutMetrics, useNativeLayoutMetrics } from "../../nati
 import { useWorkspaceListEmptyTopInset } from "../layout/workspace/list/insets";
 import { useNativeWorkspaceColumnsSupported } from "../../native/workspace/columns";
 import { requestThreadMessageJump } from "../threads/message/jump";
-import { useThreadListSearchMatches } from "../threads/thread-list/search/use-matches";
+import { useThreadListSearchMatches } from "../threads/list/search-matches";
 import {
   useThreadListProjectFolders,
   useThreadList,
   useThreadListSnoozePresets,
-} from "../threads/thread/use-list";
-import { useSidebarRowThreadKey } from "../threads/sidebar-row/thread/use-key";
-import { useThreadListNow } from "../threads/thread-list/use-now";
-import { useSearchScrollRestoration } from "../layout/workspace/search-scroll/use-restoration";
-import { ThreadJumpHintBadge } from "../keyboard/thread/jump/hint-badge";
+} from "../threads/use-list";
+import { useSidebarRowThreadKey } from "../threads/row/use-key";
+import { useThreadListNow } from "../threads/list/use-now";
+import { useSearchScrollRestoration } from "../layout/workspace/scroll-restoration";
+import { ThreadJumpHintBadge } from "../keyboard/thread/jump-badge";
 import { useThreadJumpShortcuts } from "../keyboard/thread/shortcuts";
 import { usePendingThreadOrder } from "../../state/thread/order";
 import { relayEnvironmentDiscovery } from "../../state/relay";
 import { threadListEnvironmentsAtom } from "../../state/presentation";
 import { threadRowPermissionsAtom } from "../../state/thread/row-permissions/atom";
 import { DEFAULT_THREAD_ROW_PERMISSIONS } from "../../state/thread/row-permissions/index";
-import type { PendingNewTask } from "../../state/pending-new/use-tasks";
+import type { PendingNewTask } from "../../state/pending/use-tasks";
 import { useQueuedThreadKeys } from "../../state/thread/use-outbox";
-import { showMoreOlderSettled } from "../../state/older/settled-shelf";
+import { showMoreOlderSettled } from "../../state/settled-shelf";
 import { useThreadRowLayout, useThreadSwipes } from "../threads/row/layout";
 import {
   renderThreadListProjectFolderRow,
@@ -97,16 +97,16 @@ import {
   ThreadListWorkingShelfHeader,
 } from "../threads/list/items";
 import { useThreadRowProviderInstanceResolver } from "../threads/provider/instance";
-import { useOpenThreadPullRequests } from "../threads/open-thread/pull/use-requests";
+import { useOpenThreadPullRequests } from "../threads/open-thread/use-requests";
 import type { ThreadPrPresentation } from "../../state/thread/pr/presentation";
 import {
   insertThreadListShelfSpacer,
   ThreadListShelfSpacer,
   useThreadListShelfAnchor,
   type ThreadListShelfSpacerItem,
-} from "../threads/list/shelf-anchor";
+} from "../threads/list/shelf/anchor";
 import { useThreadListScrollAnchor } from "../threads/list/scroll-anchor";
-import { useThreadListShelfPreferences } from "../threads/thread-list/shelf/use-preferences";
+import { useThreadListShelfPreferences } from "../threads/list/shelf/preferences";
 import type { HomeListFilterMenuEnvironment } from "./list/filter-menu";
 import {
   buildHomeProjectScopes,
@@ -115,20 +115,17 @@ import {
   findHomeProjectScope,
   type HomeProjectSortOrder,
 } from "./thread/list/index";
-import { createSwipeRowActivation } from "./swipe/row-activation";
+import { createSwipeRowActivation } from "./swipe-activation";
 import { SwipeableScrollGateProvider, useSwipeableScrollGate } from "./thread/swipe-actions";
 import { FabTopContext, useFabScroll } from "./fab-scroll/context";
 import { useAndroidFloatingTabs } from "../settings/appearance/preferences-provider";
 import { holdLaunchSplashForHomeRows, settleLaunchSplashHomeRows } from "./launch-splash";
-import {
-  useWorkspaceTabControls,
-  useWorkspaceTabsSelector,
-} from "../layout/workspace/tabs/context";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../layout/workspace/tab/context";
 import { deriveHomeEmptyState } from "./empty-state";
-import { useOfflineHomeEmptyState } from "./offline-home/empty/use-state";
+import { useOfflineHomeEmptyState } from "./offline-state";
 import { chatsBotEnvironmentIds, useWithoutBotChats } from "../bots/data";
 import { sidebarListItemsAreEqual, type SidebarListItem } from "./sidebar/list-items";
-import { useChatsSidebarList } from "./sidebar/chats-sidebar/use-list";
+import { useChatsSidebarList } from "./sidebar/chats/use-list";
 import type { OpenThread } from "./host-pressure/pill";
 import { ListRowDragContext, useListRowDrag } from "./list/row-drag";
 import { ThreadUndoNotice } from "./thread/undo-notice";

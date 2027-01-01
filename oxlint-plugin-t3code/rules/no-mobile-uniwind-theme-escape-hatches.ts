@@ -109,18 +109,14 @@ export default defineRule({
             });
           }
 
-          if (!isTypeOnly && importsModule(source.value, "/useThemeColor")) {
+          if (!isTypeOnly && importsModule(source.value, "/theme-color")) {
             context.report({
               node: specifier,
               message: "useThemeColor was replaced by semantic Uniwind classes.",
             });
           }
 
-          if (
-            !isTypeOnly &&
-            !allowUniwindTheme &&
-            importsModule(source.value, "/useUniwindTheme")
-          ) {
+          if (!isTypeOnly && !allowUniwindTheme && importsModule(source.value, "/uniwind-theme")) {
             context.report({
               node: specifier,
               message:

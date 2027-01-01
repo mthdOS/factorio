@@ -4,7 +4,7 @@ import {
 } from "@t3tools/client/navigation-entries";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ChartNoAxesColumnIcon, ChevronDownIcon } from "lucide-react";
-import { useHiddenNavigationEntries } from "../../../hooks/hidden-navigation/use-entries";
+import { useHiddenNavigationEntries } from "../../../hooks/hidden-navigation";
 import { useIssuesShown } from "../../../issues-setting/issues-shown";
 import { usePullRequestsShown } from "../../../product/flags";
 import { IssueGlyph } from "../../issue/presentation";
@@ -12,7 +12,7 @@ import { PullRequestGlyph } from "../../pull-request/icons";
 import { Button } from "../../ui/button";
 import { Menu, MenuCheckboxItem, MenuPopup, MenuTrigger } from "../../ui/menu";
 import { SettingResetButton, SettingsRow } from "../layout";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 
 const NAVIGATION_ENTRY_ICONS = {
   pullRequests: PullRequestGlyph.pullRequest,

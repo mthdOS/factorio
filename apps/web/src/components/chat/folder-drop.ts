@@ -5,7 +5,7 @@ import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import type { ProviderRuntimeModeLimit } from "@t3tools/contracts/server";
 
 import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktop-local";
-import { isLoopbackHostname } from "~/environments/primary/target";
+import { isLoopbackHostname } from "~/environments/target";
 
 export type FolderDropTarget = "local" | "remote" | { readonly wslBackendId: string };
 

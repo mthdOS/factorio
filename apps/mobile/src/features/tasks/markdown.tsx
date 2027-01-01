@@ -8,18 +8,18 @@ import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/fi
 import {
   normalizeNativeMarkdownUrl,
   resolveMarkdownLinkPresentation,
-} from "../../lib/markdown/links";
+} from "../../lib/markdown/link/index";
 import {
   markdownFileEmbedLabel,
   resolveMarkdownMediaPreview,
 } from "../../lib/markdown/media/index";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdown/media/source";
-import { tryOpenExternalUrl } from "../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../lib/external-url";
 import {
   SelectableMarkdownText,
   type MarkdownImageRenderer,
-} from "../../native/selectable/markdown-text";
-import { useMarkdownImageSource } from "../../native/markdown-image/use-source";
+} from "../../native/selectable-markdown";
+import { useMarkdownImageSource } from "../../native/image/markdown-source";
 import { useOpenArtifactLink } from "../artifacts/open-artifact";
 import { useMarkdownPreviewStyles } from "../files/markdown-preview";
 import { fileRoutePathSegments, resolveWorkspaceFilePath } from "../files/path";

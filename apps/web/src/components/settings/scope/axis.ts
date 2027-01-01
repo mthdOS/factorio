@@ -1,6 +1,6 @@
 import { fileDisplayName } from "@t3tools/shared/path";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
-import type { EnvironmentPresentation } from "../../../state/environments";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
+import type { EnvironmentPresentation } from "../../../state/environment/index";
 import type { ResolvedSettingsScope, SettingsScopeSearch } from "./index";
 
 type ScopeCheckout = SidebarProjectSnapshot["memberProjects"][number];

@@ -36,7 +36,7 @@ import {
 import {
   KEYBINDINGS_DEFAULTS_DIGEST,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -91,7 +91,7 @@ import type { RpcSession } from "../../rpc/session.ts";
 import { mSource, msg, type Msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 import { bumpMcpGatewayRevision, mcpGatewayRevision } from "../mcp/gateway-revision.ts";
-import { upcomputerTrackDownloadText } from "../upcomputer/track-download.ts";
+import { upcomputerTrackDownloadText } from "../track-download.ts";
 
 import * as EnvironmentServers from "../environment/servers.ts";
 import {
