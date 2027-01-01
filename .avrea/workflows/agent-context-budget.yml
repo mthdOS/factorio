@@ -22,11 +22,10 @@ jobs:
       BUDGET: apps/server/src/provider/agentContextBudget.json
       ALLOW_INCREASE: ${{ contains(github.event.pull_request.labels.*.name, 'agent-context-increase') }}
     steps:
+      # The runner starts with a copy of the repository, which makes the whole history cheap.
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: apps/server/src/provider/agentContextBudget.json
-          sparse-checkout-cone-mode: false
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Compare with main
         # HEAD is the PR merge commit; its first parent is the main it was built on. A freshly

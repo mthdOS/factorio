@@ -37,10 +37,12 @@ jobs:
       tasks_server: ${{ steps.select.outputs.tasks_server }}
       packages: ${{ steps.select.outputs.packages }}
     steps:
-      # Depth 2 brings the base commit that the change is compared with.
+      # The change is compared with its base commit, so it needs more than one commit. The
+      # runner starts with a copy of the repository, which makes the whole history cheap;
+      # that copy cannot serve a depth other than 0 or 1.
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - id: detect
         uses: ./.github/actions/ci-changes
