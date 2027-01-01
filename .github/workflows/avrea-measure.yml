@@ -22,49 +22,65 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
         with:
           chromium: "true"
           install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
-      - run: >-
-          time vp run --filter t3 test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
-          --reporter=default --reporter=json --outputFile.json=${{ runner.temp }}/report.json
+      - run: time vp run test:cached -- --shard ${{ matrix.shard }}/16 apps/server
       - if: always()
         run: |
-          jq -r '.testResults[] | "W \((.endTime - .startTime) / 1000) \(.name | sub(".*/apps/server/"; ""))"' "$RUNNER_TEMP/report.json" | sort -k2 -n -r | head -12
-      - if: always()
-        uses: avrea-com/upload-artifact@v1
-        with:
-          name: server-test-report-${{ matrix.shard }}
-          path: ${{ runner.temp }}/report.json
+          for f in node_modules/.vite/task-cache/*/last-summary.json; do
+            jq -c '.tasks[0]' "$f"
+            jq -r '.tasks[] | select(.command | test("vp test run")) | "W " + ((.result | [.. | .duration_ms? // empty] | add // 0) | tostring) + " " + (.command | sub(".*vp test run "; ""))' "$f"
+          done
 
-  cached:
-    runs-on: avrea-ubuntu-24.04-2-vcpu
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.avrea/actions/setup
-        with:
-          chromium: "true"
-          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
-      - run: time vp run test:cached -- --shard 3/10 --verify-hits 1 apps/server
-      - if: always()
-        run: time vp run test:cached -- --shard 3/10 --verify-hits 1 apps/server
-      - if: always()
-        run: du -sh node_modules/.vite/task-cache
-
-  mobile:
-    runs-on: avrea-ubuntu-24.04-8-vcpu
+  server_small:
+    runs-on: avrea-ubuntu-24.04-1-vcpu
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
-      - run: time vp run --no-cache --filter @t3tools/mobile test
-      - run: du -sh node_modules/.vitest-cache node_modules/.vite apps/mobile/node_modules/.vite* || true
-      - run: time vp run --no-cache --filter @t3tools/mobile test
-      - run: time vp run --no-cache --filter @t3tools/web test --project unit
-      - run: du -sh node_modules/.vitest-cache node_modules/.vite || true
-      - run: time vp run --no-cache --filter @t3tools/web test --project unit
+        with:
+          chromium: "true"
+          install-args: --filter=t3... --filter=@t3tools/monorepo --filter=@t3tools/scripts --filter=!@t3tools/web
+      - run: time vp run test:cached -- --shard 3/16 apps/server
+      - if: always()
+        run: |
+          for f in node_modules/.vite/task-cache/*/last-summary.json; do
+            jq -c '.tasks[0]' "$f"
+            jq -r '.tasks[] | select(.command | test("vp test run")) | "W " + ((.result | [.. | .duration_ms? // empty] | add // 0) | tostring) + " " + (.command | sub(".*vp test run "; ""))' "$f"
+          done
+
+  rust:
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup show; cargo --version; cargo fmt --version
+      - run: |
+          for crate in resource-monitor kde-snap-shot hyprland-snap-shot; do
+            cargo fmt --manifest-path "native/$crate/Cargo.toml" -- --check
+            time cargo test --locked --manifest-path "native/$crate/Cargo.toml"
+          done
+      - run: du -sh native/*/target
+
+  slow:
+    runs-on: avrea-ubuntu-24.04-4-vcpu
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.avrea/actions/setup
+      - working-directory: packages/tasks-server
+        run: time vp test run --sequence.concurrent src/agents/TaskAgentService.v2.integration.test.ts
+      - if: always()
+        working-directory: packages/tasks-server
+        run: time vp test run
+      - if: always()
+        working-directory: apps/mobile
+        run: time vp test run --project unit --project react --shard 1/2
+      - if: always()
+        working-directory: apps/mobile
+        run: time vp test run --project unit --project react --shard 2/2
