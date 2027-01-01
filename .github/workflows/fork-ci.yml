@@ -40,6 +40,7 @@ jobs:
       server: ${{ steps.detect.outputs.test_server }}
       web: ${{ steps.detect.outputs.test_web }}
       client: ${{ steps.select.outputs.client }}
+      desktop: ${{ steps.select.outputs.desktop }}
       mobile: ${{ steps.select.outputs.mobile }}
       tasks_server: ${{ steps.select.outputs.tasks_server }}
       packages: ${{ steps.select.outputs.packages }}
@@ -49,7 +50,7 @@ jobs:
       - id: detect
         uses: ./.github/actions/ci-changes
 
-      # The client, mobile and tasks-server tests are slow enough to have their own jobs.
+      # The client, desktop, mobile and tasks-server tests are slow enough to have their own jobs.
       # `packages` holds the filters for every other package that needs testing.
       - name: Select packages
         id: select
@@ -57,7 +58,7 @@ jobs:
           TEST: ${{ steps.detect.outputs.test }}
           TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
         run: |
-          own=(@t3tools/client @t3tools/mobile @t3tools/tasks-server)
+          own=(@t3tools/client @t3tools/desktop @t3tools/mobile @t3tools/tasks-server)
           filters=()
           if [[ $TEST != true ]]; then
             selected=()
@@ -75,6 +76,7 @@ jobs:
           runs() { [[ " ${selected[*]} " == *" $1 "* ]] && echo true || echo false; }
           {
             echo "client=$(runs @t3tools/client)"
+            echo "desktop=$(runs @t3tools/desktop)"
             echo "mobile=$(runs @t3tools/mobile)"
             echo "tasks_server=$(runs @t3tools/tasks-server)"
             echo "packages=${filters[*]}"
@@ -144,22 +146,34 @@ jobs:
     name: Test Packages
     needs: changes
     if: needs.changes.outputs.packages != ''
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v7
-      # The desktop tests compile the browser secret helper.
-      - name: Install libraries for the browser secret helper
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
       - uses: ./.github/actions/setup-tests
-        with:
-          electron: "true"
       # --parallel because these tests read workspace packages from source, so they need
       # no order between packages.
       - name: Test
         env:
           FILTERS: ${{ needs.changes.outputs.packages }}
         run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
+
+  desktop:
+    name: Test Desktop
+    needs: changes
+    if: needs.changes.outputs.desktop == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      # The tests compile the browser secret helper.
+      - name: Install libraries for the browser secret helper
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libsecret-1-dev pkg-config
+      - uses: ./.github/actions/setup-tests
+        with:
+          electron: "true"
+      - name: Test
+        run: vp run --filter @t3tools/desktop test
 
   # src/reactCompilerCoverage.test.ts compiles every source file one after another, which
   # takes longer than all the other mobile tests together. Three processes share its cases:
@@ -344,6 +358,7 @@ jobs:
         other_checks,
         build,
         packages,
+        desktop,
         mobile,
         client,
         tasks_server,
