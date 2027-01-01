@@ -13,12 +13,13 @@ while (($# >= 2)); do
   names[$!]=$name
 done
 
-failed=()
+failed=() summary=()
 while ((${#names[@]} > 0)); do
   status=0
   wait -n -p pid "${!names[@]}" || status=$?
   name=${names[$pid]}
   unset "names[$pid]"
+  summary+=("$(printf '%4ss  exit %-3s  %s' "$SECONDS" "$status" "$name")")
   if ((status == 0)); then
     echo "::group::$name: passed after ${SECONDS}s"
     cat "$logs/$name"
@@ -30,6 +31,7 @@ while ((${#names[@]} > 0)); do
   fi
 done
 
+printf '%s\n' "" "Finished after:" "${summary[@]}"
 if ((${#failed[@]} > 0)); then
   printf '::error::Failed: %s\n' "${failed[@]}"
   exit 1

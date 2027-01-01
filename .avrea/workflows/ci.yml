@@ -36,6 +36,7 @@ jobs:
       mobile: ${{ steps.select.outputs.mobile }}
       tasks_server: ${{ steps.select.outputs.tasks_server }}
       packages: ${{ steps.select.outputs.packages }}
+      web_size: ${{ steps.select.outputs.web_size }}
     steps:
       - uses: actions/checkout@v7
 
@@ -49,6 +50,7 @@ jobs:
         env:
           TEST: ${{ steps.detect.outputs.test }}
           TEST_PACKAGES: ${{ steps.detect.outputs.test_packages }}
+          TEST_SERVER: ${{ steps.detect.outputs.test_server }}
         run: |
           own=(@t3tools/client @t3tools/mobile @t3tools/tasks-server)
           filters=()
@@ -71,6 +73,13 @@ jobs:
             echo "mobile=$(runs @t3tools/mobile)"
             echo "tasks_server=$(runs @t3tools/tasks-server)"
             echo "packages=${filters[*]}"
+            # The web tests get larger runners when neither the mobile nor the server tests
+            # need their part of the 64 vCPUs.
+            if [[ $(runs @t3tools/mobile) == true || $TEST_SERVER == true ]]; then
+              echo "web_size=4-vcpu"
+            else
+              echo "web_size=8-vcpu-16gb"
+            fi
           } | tee -a "$GITHUB_OUTPUT"
 
   # Checks that read the whole repository. They run for every change.
@@ -143,11 +152,10 @@ jobs:
           FILTERS: ${{ needs.changes.outputs.packages }}
         run: vp run --parallel --concurrency-limit 4 --fail-if-no-match $FILTERS test
 
-  # Vitest transforms modules on one thread per process, and the React Native modules need
-  # slow Babel passes, so several processes share the tests.
-  #
-  # src/reactCompilerCoverage.test.ts compiles every source file one after another. Three
-  # processes share its cases: the last pattern matches every case that the others do not.
+  # src/reactCompilerCoverage.test.ts compiles every source file one after another, which
+  # takes longer than all the other mobile tests together. Three processes share its cases:
+  # the last pattern matches every case that the others do not. The other tests are listed by
+  # name because Vitest ignores --exclude for a config with projects.
   mobile:
     name: Test Mobile
     needs: changes
@@ -158,7 +166,6 @@ jobs:
       run:
         working-directory: apps/mobile
     env:
-      TESTS: vp test run --project unit --project react --exclude src/reactCompilerCoverage.test.ts
       COVERAGE: vp test run --project unit src/reactCompilerCoverage.test.ts
     steps:
       - uses: actions/checkout@v7
@@ -167,11 +174,10 @@ jobs:
           install-args: --filter=@t3tools/mobile... --filter=@t3tools/monorepo --filter=@t3tools/scripts
       - name: Test
         run: |
+          files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/reactCompilerCoverage\.test\.ts$')
+          export files
           "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" \
-            "Mobile 1" "$TESTS --shard 1/4" \
-            "Mobile 2" "$TESTS --shard 2/4" \
-            "Mobile 3" "$TESTS --shard 3/4" \
-            "Mobile 4" "$TESTS --shard 4/4" \
+            "Mobile" 'vp test run --project unit --project react $files' \
             "React Compiler, threads and settings" "$COVERAGE -t 'compiles src/features/(threads|settings)/'" \
             "React Compiler, other features" "$COVERAGE -t 'compiles src/features/(?!(threads|settings)/)'" \
             "React Compiler, everything else" "$COVERAGE -t '^(?!.*compiles src/features/)'"
@@ -222,7 +228,7 @@ jobs:
     name: Test Web ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.web == 'true'
-    runs-on: avrea-ubuntu-24.04-4-vcpu
+    runs-on: avrea-ubuntu-24.04-${{ needs.changes.outputs.web_size }}
     timeout-minutes: 4
     strategy:
       fail-fast: false
@@ -240,11 +246,7 @@ jobs:
           # 2 MiB memfd mappings until major GC, without filling /tmp below Vitest's 4 GiB
           # default. This threshold makes Vitest collect garbage after each file.
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
-        working-directory: apps/web
-        run: |
-          "$GITHUB_WORKSPACE/.avrea/scripts/run-parallel.sh" \
-            "Unit" "vp test run --project unit --shard ${{ matrix.shard }}/4" \
-            "Browser" "vp test run --project browser --shard ${{ matrix.shard }}/4"
+        run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/4
 
   # To cover another crate, add its directory to `crates`. This job waits for `checks`
   # because the jobs before it already fill the run's 10 places.
