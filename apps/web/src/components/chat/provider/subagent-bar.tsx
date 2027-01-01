@@ -1,13 +1,13 @@
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@t3tools/client/state/thread-execution";
+} from "@t3tools/client/state/thread/execution";
 import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestration/v2";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { tickTextContent } from "~/lib/tick/text-content";
+import { tickTextContent } from "~/lib/tick-text";
 import type { ProviderInstanceEntry } from "../../../provider/instances";
 import { Button } from "../../ui/button";
 import { ProviderInstanceIcon } from "./instance-icon";
@@ -15,7 +15,7 @@ import {
   ReadOnlyComposerBar,
   ReadOnlyComposerLead,
   ReadOnlyComposerStatus,
-} from "../read/only/composer-bar";
+} from "../read-only/composer-bar";
 
 export function ProviderSubagentBar(props: {
   readonly provider: ProviderInstanceEntry | null;

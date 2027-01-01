@@ -22,7 +22,7 @@ import {
   uploadedComposerContext,
   serializeComposerMessageForServer,
 } from "./index";
-import { pullRequestComposerContext } from "@t3tools/client/pull-request-agent-tasks";
+import { pullRequestComposerContext } from "@t3tools/client/pull-request/agent-tasks";
 
 const terminal = {
   version: 1 as const,

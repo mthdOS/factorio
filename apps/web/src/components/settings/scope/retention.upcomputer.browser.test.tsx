@@ -50,7 +50,7 @@ vi.mock(import("./context"), async (original) => {
     }) as never,
   };
 });
-vi.mock(import("../../../state/environments"), async (original) => ({
+vi.mock(import("../../../state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironments: (() => ({ environments: [] })) as never,
 }));

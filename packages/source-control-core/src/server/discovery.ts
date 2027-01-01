@@ -19,8 +19,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import type * as SourceControlProvider from "./source-control/provider.ts";
-import type * as SourceControlHost from "./source-control/host.ts";
+import type * as SourceControlProvider from "./provider.ts";
+import type * as SourceControlHost from "./host.ts";
 
 export interface SourceControlAuthProbeInput {
   readonly stdout: string;

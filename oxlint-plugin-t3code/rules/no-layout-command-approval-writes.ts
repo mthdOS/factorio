@@ -1,16 +1,21 @@
 import { defineRule } from "@oxlint/plugins";
 
-const WRITES_MODULE = /(?:^|\/)LayoutCommandApprovalWrites(?:\.ts)?$/u;
+const WRITES_MODULE = /(?:^|\/)layout-approvals\/writes(?:\.ts)?$/u;
 
 const message =
   "Only the client RPC a person's session calls records an approval of a project's worktree layout command (ws.ts). Nothing an agent can reach may import LayoutCommandApprovalWrites: read approvals through LayoutCommandApprovals instead.";
 
-const importsWrites = (source: unknown) =>
+const importsWrites = (filename: string, source: unknown) =>
   typeof source === "object" &&
   source !== null &&
   "value" in source &&
   typeof source.value === "string" &&
-  WRITES_MODULE.test(source.value);
+  // A file in the same folder imports it as `./writes.ts`.
+  WRITES_MODULE.test(
+    source.value.startsWith(".")
+      ? new URL(source.value, `file://${filename}`).pathname
+      : source.value,
+  );
 
 export default defineRule({
   meta: {
@@ -23,16 +28,16 @@ export default defineRule({
   create(context) {
     return {
       ImportDeclaration(node) {
-        if (importsWrites(node.source)) context.report({ node, message });
+        if (importsWrites(context.filename, node.source)) context.report({ node, message });
       },
       ExportNamedDeclaration(node) {
-        if (importsWrites(node.source)) context.report({ node, message });
+        if (importsWrites(context.filename, node.source)) context.report({ node, message });
       },
       ExportAllDeclaration(node) {
-        if (importsWrites(node.source)) context.report({ node, message });
+        if (importsWrites(context.filename, node.source)) context.report({ node, message });
       },
       ImportExpression(node) {
-        if (importsWrites(node.source)) context.report({ node, message });
+        if (importsWrites(context.filename, node.source)) context.report({ node, message });
       },
     };
   },

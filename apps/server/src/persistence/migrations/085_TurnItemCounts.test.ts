@@ -3,7 +3,7 @@ import * as NodeSqliteClient from "@t3tools/shared/node/sqlite-client";
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { runMigrations } from "../migrations.ts";
+import { runMigrations } from "./index.ts";
 
 const layer = it.layer(NodeSqliteClient.layer({ filename: ":memory:" }));
 

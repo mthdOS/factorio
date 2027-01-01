@@ -3,7 +3,7 @@ import { SearchIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type * as React from "react";
 import { cn } from "~/lib/utils";
-import { useNativeTitlebarHeight } from "~/lib/window/controls-overlay";
+import { useNativeTitlebarHeight } from "~/lib/window-controls";
 import {
   Autocomplete,
   AutocompleteCollection,

@@ -4,7 +4,7 @@ import {
   artifactShell,
 } from "@t3tools/tasks-contracts/artifact/document";
 import { ArtifactId, type ArtifactVersion } from "@t3tools/tasks-contracts/v1";
-import { ArtifactFrame } from "@t3tools/tasks-web/artifactFrame";
+import { ArtifactFrame } from "@t3tools/tasks-web/artifacts/ui/frame";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { commands } from "vite-plus/test/browser";
 

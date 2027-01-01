@@ -1,7 +1,7 @@
 import type { RepositoryIdentity } from "@t3tools/contracts/environment";
 import { canonicalizeGitCafePullRequestUrl } from "@t3tools/source-control-definitions/registry";
 
-import { sourceControlClients, type ChangeRequestTerminology } from "../source/control-clients.ts";
+import { sourceControlClients, type ChangeRequestTerminology } from "../source-clients.ts";
 import { mSource, msg } from "gt-i18n";
 import type { M } from "gt-i18n";
 

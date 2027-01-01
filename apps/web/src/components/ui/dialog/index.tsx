@@ -12,7 +12,7 @@ import {
   useState,
 } from "react";
 import { cn } from "~/lib/utils";
-import { useNativeTitlebarHeight } from "~/lib/window/controls-overlay";
+import { useNativeTitlebarHeight } from "~/lib/window-controls";
 import { Button, type ButtonSize, type ButtonVariant } from "~/components/ui/button";
 import {
   DIALOG_BACKDROP_CLASS,

@@ -13,14 +13,14 @@ import {
   type ServerProvider,
 } from "@t3tools/contracts/server";
 import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@t3tools/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybinding";
 import {
   DEFAULT_SOCKET_ACK_WINDOW,
   joinSocketFrameParts,
   SOCKET_ACK_WINDOW_QUERY_PARAM,
   SOCKET_BYTE_WINDOWED_STREAMS,
   SOCKET_FRAME_PARTS_QUERY_PARAM,
-} from "@t3tools/shared/socket/frame-parts";
+} from "@t3tools/shared/frame-parts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

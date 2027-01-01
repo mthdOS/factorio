@@ -43,7 +43,7 @@ import {
 } from "../../../side-panel/split-panel/chat/index";
 import { BOT_CHAT_FADE_SHARE, BotChatBottomFade } from "../edge-fade";
 import { BotChatPanelContext, BotChatScreenContext } from "./context";
-import { ContentUnderBarsContext } from "../content-under/bars/index";
+import { ContentUnderBarsContext } from "../under-bars/index";
 import { goBackInBotChatPanel } from "../back/index";
 import {
   botChatKey,

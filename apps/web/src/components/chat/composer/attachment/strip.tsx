@@ -5,7 +5,7 @@ import type {
   SnapShotSource,
 } from "@t3tools/contracts/chat-attachment";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { useFormattingLocale } from "~/i18n/provider";
 import { T, useGT, useMessages, plural, part } from "gt-react";
@@ -36,7 +36,7 @@ import {
   attachmentUploadFailureText,
   type AttachmentUploadState,
 } from "../../../../lib/attachment-upload/state";
-import { useAttachmentUploadProgress } from "../../../../hooks/attachment-upload/use-progress";
+import { useAttachmentUploadProgress } from "../../../../hooks/upload-progress";
 import { isHeicImageFile } from "../../../../lib/image/compression";
 import {
   type PendingSnapShotAnimation,
@@ -47,8 +47,8 @@ import {
 import { cn } from "~/lib/utils";
 import { getRestingComposerImagePreviewCounts } from "../../../composer/footer-layout";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
-import { AttachmentFilePreview } from "../../../files/attachment/file-preview";
-import { InlineAudioPreview } from "../../../files/inline/audio-preview";
+import { AttachmentFilePreview } from "../../../files/attachment-preview";
+import { InlineAudioPreview } from "../../../files/audio-preview/inline";
 import { AttachmentImage } from "../../../media/attachment-image";
 import { Button } from "../../../ui/button";
 import { Dialog, DialogPopup, DialogTitle } from "../../../ui/dialog/index";
@@ -57,7 +57,7 @@ import { ComposerImageThumbnail } from "../image/thumbnail";
 import { isQueuedFileAttachment } from "../../queued/message-edit";
 import { fileFitsUploadLimit } from "./files";
 import { composerFloatingLayerProps } from "../event-scope";
-import type { PreparingComposerImage } from "../../preparing/composer-images";
+import type { PreparingComposerImage } from "../image/preparing";
 import {
   attachVideoThumbnail,
   buildAttachmentVideoAsset,
@@ -65,14 +65,14 @@ import {
   type ExpandedImagePreview,
 } from "../../expanded-image/preview";
 import type { EditedImage } from "../../image/annotation-overlay";
-import { PierreEntryIcon } from "../../pierre/entry-icon";
+import { PierreEntryIcon } from "../../entry-icon";
 import {
   SNAP_SHOT_ATTACHMENT_FRAME_CLASS,
   SnapShotAttachmentDetails,
-} from "../../snapshot/attachment-details";
-import { prepareVideoFirstFrame } from "../../../../lib/video/first-frame";
+} from "../../attachment/snapshot-details";
+import { prepareVideoFirstFrame } from "../../../../lib/video-frame";
 import { SharedTooltipTrigger } from "../../../ui/shared-tooltip";
-import { useAssetUrlState } from "../../../../assets/urls";
+import { useAssetUrlState } from "../../../../assets/url/index";
 
 function ComposerAttachmentUploadProgress({
   id,

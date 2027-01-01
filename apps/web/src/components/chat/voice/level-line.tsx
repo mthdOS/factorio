@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { useMediaQuery } from "~/hooks/media/use-query";
+import { useMediaQuery } from "~/hooks/media-query";
 import { cn } from "~/lib/utils";
 
 const BAR_WIDTH = 2;

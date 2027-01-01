@@ -1,10 +1,10 @@
-import * as ThreadUndo from "@t3tools/client/state/thread-undo";
+import * as ThreadUndo from "@t3tools/client/state/thread/undo";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../../test/render";
-import { showThreadUndoNotice, undoLatestThreadAction } from "../../hooks/show-thread/undo-notice";
+import { showThreadUndoNotice, undoLatestThreadAction } from "../../hooks/thread/undo/notice";
 import { registerAppShellCommands } from "../app/sidebar-layout";
 
 // A thread archived from the header opens a new thread and focuses its composer. mod+z

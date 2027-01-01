@@ -10,7 +10,7 @@ import { useCallback, useMemo } from "react";
 import {
   setLocalStorageItem,
   useLocalStorage,
-} from "../../../../../apps/web/src/hooks/local/use-storage.ts";
+} from "../../../../../apps/web/src/hooks/local-storage.ts";
 import { DAY_COUNT_OPTIONS, localeWeekStart, todayKey } from "@t3tools/tasks-client/planner/dates";
 import { MIN_LIST_WIDTH } from "../logic/width.ts";
 

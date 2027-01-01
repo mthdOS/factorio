@@ -1,18 +1,18 @@
 import {
   allowedPullRequestMergeMethods,
   type PullRequestActionSubject,
-} from "@t3tools/client/pull-request-actions";
+} from "@t3tools/client/pull-request/actions";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import type { PullRequestAction, PullRequestMergeMethod } from "@t3tools/contracts/pull-request";
 import type { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { mSource, msg, select } from "gt-react-native";
 
 import type { AppSymbolName } from "../../components/ui/app/symbol";
 import type { MessageResolver } from "../../i18n/messages";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { changeRequestTermKind } from "../../lib/request-term";
 import { PullRequestGlyph } from "./glyphs";
 
 export const MERGE_METHODS = {

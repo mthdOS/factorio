@@ -20,7 +20,7 @@ import { applyLanguage, m, onLocaleChange } from "../i18n/messages.ts";
 import * as DesktopAppSettings from "../settings/app-settings.ts";
 import * as DesktopClientSettings from "../settings/client-settings.ts";
 import * as DesktopUpdates from "../updates/index.ts";
-import { showUpcomputerTrackDownloadDialog } from "../updates/upcomputer-track/download-dialog.ts";
+import { showUpcomputerTrackDownloadDialog } from "../updates/download-dialog.ts";
 import { pickCustomFrontend } from "./frontend/picker.ts";
 import * as DesktopWindow from "./index.ts";
 

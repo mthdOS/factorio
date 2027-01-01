@@ -7,11 +7,11 @@ import {
 import {
   PULL_REQUEST_ACTIVITY_STALE_TIME_MS,
   pullRequestInMergeQueue,
-} from "@t3tools/client/state/pull-requests";
-import { normalizeThreadPullRequestKey } from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/state/pull-request";
+import { normalizeThreadPullRequestKey } from "@t3tools/client/thread/pull-requests";
 import { useAtomValue } from "@effect/atom-react";
 import { usePullRequestStack } from "~/state/pull-request/use-stack";
-import { pullRequestReferenceHostTarget } from "@t3tools/client/change-request-links";
+import { pullRequestReferenceHostTarget } from "@t3tools/client/request-links";
 import { scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
 import {
   executeAtomQuery,
@@ -63,10 +63,10 @@ import type { MessageResolver } from "~/i18n/messages";
 
 import { type DraftId, useComposerDraftStore } from "~/composer/draft-store";
 import { type PullRequestDetailTab, useRightPanelStore } from "~/right-panel/store";
-import { useEnvironmentSettings } from "~/hooks/use-settings";
+import { useEnvironmentSettings } from "~/hooks/settings";
 import { areReviewGuidesShown } from "~/product/flags";
-import { useNewThreadHandler } from "~/hooks/handle-new/use-thread";
-import { useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { useNewThreadHandler } from "~/hooks/thread/handle-new";
+import { useCopyToClipboard } from "~/hooks/clipboard";
 import { isCommandPaletteOpen } from "~/command-palette/bus";
 import { resolveShortcutCommand, type ShortcutMatchContext } from "~/keybindings/index";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
@@ -74,20 +74,20 @@ import {
   prepareDraftCheckout,
   usePullRequestDefaultMergeMethodResolver,
   writeHandoffToComposer,
-} from "../pull-request/use-actions";
+} from "../use-actions";
 import { offHeadPullRequestCheckoutToast } from "../checkout-toast";
 import { usePreparePullRequestThreadAction } from "~/state/source-control/actions";
 import { cn } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/owner-window";
 import { readLocalApi } from "~/local/api";
-import type { ReviewCommentContext } from "~/review/comment-context";
+import type { ReviewCommentContext } from "~/review-comments";
 import { useProjects, useServerConfigs } from "~/state/entities";
-import { useEnvironments } from "~/state/environments";
+import { useEnvironments } from "~/state/environment/index";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "~/state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
-import { useLiveRefresh } from "~/hooks/live/use-refresh";
-import { pullRequestEnvironment, usePullRequestTurnRefresh } from "~/state/pull-requests";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { useLiveRefresh } from "~/hooks/live/refresh";
+import { pullRequestEnvironment, usePullRequestTurnRefresh } from "~/state/pull-request/index";
+import { appAtomRegistry } from "~/atom-registry";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { PullRequestStackMenu } from "../stack/menu";
 import { pullRequestCompletionScope } from "../markdown/textarea";
@@ -95,7 +95,7 @@ import { PullRequestChangeBreakdownStat } from "../change/breakdown/stat";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import { PullRequestThreadLinks } from "../thread/links";
 import { vcsEnvironment } from "~/state/vcs";
 import { RelativeTime } from "~/components/relative-time";
@@ -114,15 +114,11 @@ import {
 } from "./layout";
 import { PullRequestDetailGhost, PullRequestTimelineGhost } from "../ghosts";
 import { PullRequestCopyableCode } from "../copyable-code";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { useLocalStorage } from "~/hooks/local/use-storage";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { useLocalStorage } from "~/hooks/local-storage";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
-import {
-  internPullRequestReference,
-  pullRequestRefKey,
-  usePullRequestDetail,
-} from "../pull-request/use-detail";
-import { PullRequestActionsMenu } from "../actions-menu";
+import { internPullRequestReference, pullRequestRefKey, usePullRequestDetail } from "../use-detail";
+import { PullRequestActionsMenu } from "../action/menu";
 import {
   PullRequestApproveWorkflowsButton,
   PullRequestCheckoutMenu,
@@ -131,10 +127,10 @@ import {
   PullRequestResolveConflictsButton,
 } from "./actions";
 import { PullRequestBaseBranch } from "../base-branch";
-import { PullRequestMergeQueueNote } from "../merge/queue-note";
+import { PullRequestMergeQueueNote } from "../queue-note";
 import { PullRequestDetailCrumbs } from "./crumbs";
 import { PullRequestTitleEditor } from "../title-editor";
-import { PullRequestActivityUnavailableState } from "../activity/unavailable-state";
+import { PullRequestActivityUnavailableState } from "../activity-unavailable";
 import { SourceControlAppAccessNotice } from "../../source-control/app-access/notice";
 import { DiffPanelLoadingState } from "../../diff/panel/shell";
 import { PullRequestsUnavailableState } from "../unavailable-state";
@@ -188,7 +184,7 @@ import {
 import {
   allowedPullRequestMergeMethods,
   canPerformPullRequestAction,
-} from "@t3tools/client/pull-request-actions";
+} from "@t3tools/client/pull-request/actions";
 import { resolvePickableEnvironments } from "../project/assignment.logic";
 import { PullRequestChecksPopover } from "../checks-popover";
 import {
@@ -203,9 +199,9 @@ import {
   summarizePullRequestChecks,
 } from "../presentation";
 import { resolveFilterOptions } from "../list/options";
-import { PullRequestGuideTab } from "../guide-tab";
-import { guideRunKey, useGuideRunStore } from "../guide/run-store";
-import { useReviewGuideWriter } from "../guide/review-guide/use-writer";
+import { PullRequestGuideTab } from "../guide/tab";
+import { guideRunKey, useGuideRunStore } from "../guide/run/store";
+import { useReviewGuideWriter } from "../guide/use-writer";
 
 import { changeRequestTermKind, type ChangeRequestTermKind } from "../change/request-term";
 

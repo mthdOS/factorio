@@ -29,7 +29,7 @@ vi.mock("@react-navigation/native", async () => {
 });
 
 import { fileReturnToThread, useOpenThreadInspector, useReturnToThread } from "./navigation";
-import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../open-linked/use-thread";
+import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../linked/use-open";
 
 const requireNavigation = NodeModule.createRequire(
   NodeModule.createRequire(import.meta.url).resolve("@react-navigation/native/package.json"),

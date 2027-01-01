@@ -10,7 +10,7 @@ import {
   otherClientsScope,
   otherClientsTargets,
   permissionsSummary,
-} from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/matrix";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { useGT, useMessages } from "gt-react-native";
@@ -36,7 +36,7 @@ import { pushSettingsPage } from "../navigation/index";
 import {
   ENVIRONMENT_MACHINE_SYMBOLS,
   EnvironmentMachineSymbol,
-} from "../../../components/environment/machine-symbol";
+} from "../../../components/machine-symbol";
 import { PermissionTable } from "./permission-table";
 import { AccessSettingsSection } from "./settings";
 import {
@@ -45,7 +45,7 @@ import {
   refreshAccess,
   reviewAccessRequest,
   useAccessClients,
-} from "./clients";
+} from "./client/index";
 
 /**
  * Settings → Sharing & access: who can reach the environments the Settings filter shows. `scope`

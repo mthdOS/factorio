@@ -21,8 +21,8 @@ import * as ProviderInstallationGate from "../provider/installation/gate.ts";
 import * as ProviderInstanceRegistry from "../provider/instance-registry/index.ts";
 import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
-import * as ThreadTitleLinks from "./thread/title-links.ts";
-import * as TextGenerators from "./text/generators.ts";
+import * as ThreadTitleLinks from "./title-links.ts";
+import * as TextGenerators from "./generators.ts";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
 
 export type {

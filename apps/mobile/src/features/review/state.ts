@@ -2,12 +2,12 @@ import { mSource } from "gt-react-native";
 import { useAtomValue } from "@effect/atom-react";
 
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { createReviewDiffCache } from "@t3tools/client/review-diff-reuse";
+import { createReviewDiffCache } from "@t3tools/client/review/diff-reuse";
 import * as Atom from "effect/reactivity/Atom";
 
 import { scopedThreadKey } from "../../lib/scoped-entities";
-import { appAtomRegistry } from "../../state/atom-registry";
-import { clearReviewCommentTarget } from "./comment/selection";
+import { appAtomRegistry } from "../../state/atom/registry";
+import { clearReviewCommentTarget } from "./comment/selection/index";
 import type { MessageResolver } from "../../i18n/messages";
 import { buildReviewParsedDiff, type ReviewParsedDiff } from "./model";
 

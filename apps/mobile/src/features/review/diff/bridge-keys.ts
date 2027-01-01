@@ -1,4 +1,4 @@
-import type { HighlightScheme } from "../../../lib/highlights";
+import type { HighlightScheme } from "../../../lib/highlight/grammars";
 
 function hashReviewDiffKey(diff: string | null | undefined): string {
   if (!diff) {

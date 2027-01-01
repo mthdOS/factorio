@@ -28,7 +28,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as Settings from "../../settings/index.ts";
 import * as ProviderAutoUpdate from "../auto-update.ts";
 import * as ProviderInstallationGate from "../installation/gate.ts";
@@ -36,7 +36,7 @@ import * as ProviderRegistry from "../registry.ts";
 import * as ModelManifest from "../model-manifest.ts";
 import { machineHasWork, workLease } from "./command-coordinator.ts";
 import * as ProviderMaintenanceRunner from "./runner.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import {
   createProviderVersionAdvisory,
   enrichProviderSnapshotWithVersionAdvisory,

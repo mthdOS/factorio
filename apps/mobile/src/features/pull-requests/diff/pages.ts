@@ -1,6 +1,6 @@
-import { orderDiffFilesForReview } from "@t3tools/client/diff-file-order";
-import type { ChangeRequestTerminology } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { orderDiffFilesForReview } from "@t3tools/client/diff/file-order";
+import type { ChangeRequestTerminology } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import type { PullRequestDiffResult } from "@t3tools/contracts/pull-request";
 import { mSource, msg, select } from "gt-react-native";
 

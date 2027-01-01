@@ -12,7 +12,7 @@ import {
   revertCodexThreadFromKnownTurns,
 } from "../../../provider/codex/thread-revert.ts";
 import { historyResponseItems } from "@t3tools/provider-core/server/handoff-budget";
-import { makeProviderTextDeltaCoalescer } from "../provider-text/delta-coalescer.ts";
+import { makeProviderTextDeltaCoalescer } from "../delta-coalescer.ts";
 import {
   canSuggestPrompt,
   offerablePromptSuggestion,
@@ -29,7 +29,7 @@ import {
   accumulateCodexTurnTokenUsage,
   completeCodexTurnTokenUsage,
   type CodexTurnTokenUsageState,
-} from "../../../provider/codex/turn/token-usage.ts";
+} from "../../../provider/codex/token-usage.ts";
 import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
 import type { CodexEffectiveRuntime } from "../../../provider/codex/managed/runtime.ts";
 import { classifyCodexManagedError } from "../../../provider/codex/managed/errors.ts";
@@ -115,10 +115,7 @@ import {
   dynamicToolTitle,
 } from "@t3tools/shared/tool/activity";
 import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@t3tools/shared/model";
-import {
-  appendGeneratedImageEmbeds,
-  generatedMediaEmbed,
-} from "@t3tools/shared/generated/image-markdown";
+import { appendGeneratedImageEmbeds, generatedMediaEmbed } from "@t3tools/shared/image/markdown";
 import { parseSemver } from "@t3tools/shared/semver";
 import { quoteGitPatchPath } from "@t3tools/shared/git/patch-path";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
@@ -160,7 +157,7 @@ import {
 } from "../../../attachment/store.ts";
 import * as PortScanner from "../../../preview/port-scanner.ts";
 import * as WindowsProcessEnvironment from "../../../process/windows/environment.ts";
-import { getCodexServiceTierOptionValue } from "../../../codex/model-options.ts";
+import { getCodexServiceTierOptionValue } from "../../../codex-options.ts";
 import { ServerConfig } from "../../../config.ts";
 import * as ServerSettings from "../../../settings/index.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
@@ -182,7 +179,7 @@ import {
   CODEX_T3_MCP_SERVER,
   buildCodexAdditionalContext,
 } from "../../../provider/codex/developer-instructions.ts";
-import type { ToolCallHint } from "../../../provider/tool/call-hints.ts";
+import type { ToolCallHint } from "../../../provider/call-hints.ts";
 import {
   describeMcpElicitation,
   persistableCodexMcpTool,
@@ -197,8 +194,8 @@ import {
 import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
-} from "../../../provider/event/ndjson-logger.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+} from "../../../provider/ndjson-logger.ts";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { resolveCodexLaunchArgs } from "../../../provider/codex/launch-args.ts";
 import {
   mergeProviderInstanceEnvironment,
@@ -213,12 +210,12 @@ import {
   MCP_APP_OUTPUT_KEY,
   MCP_APP_RESOURCE_SCHEME,
 } from "@t3tools/shared/mcp/app";
-import { snapshotMcpApp } from "../../../mcp-apps/snapshot.ts";
+import { snapshotMcpApp } from "../../../mcp/apps/snapshot.ts";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+} from "@t3tools/provider-core/server/adapter/driver";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
 import {
   makeNativeProviderFailure,
@@ -239,7 +236,7 @@ import {
   subagentThreadTitle,
 } from "@t3tools/provider-core/server/subagent-projection";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { buildWorkspaceInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 
 import {
@@ -2014,7 +2011,7 @@ const CODEX_LATE_BACKGROUND_COMPACTION_CONFIG = {
 // request_secret can wait an hour; keep Codex's MCP timeout above that.
 const CODEX_T3_MCP_TOOL_TIMEOUT_SEC = 65 * 60;
 // Holds T3 tools Codex must call directly, never from Code Mode. Calls arrive as
-// `t3-code-direct.<tool>`; t3McpToolPresentation.ts must keep resolving that form.
+// `t3-code-direct.<tool>`; t3-mcp/tool-presentation.ts must keep resolving that form.
 const CODEX_T3_DIRECT_MCP_SERVER = "t3-code-direct";
 // The names this adapter registers T3's MCP server under, and so the ones Codex gives for it.
 const CODEX_T3_MCP_SERVERS: ReadonlySet<string> = new Set([

@@ -9,7 +9,7 @@ import { FolderCodeIcon, ListTreeIcon } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import { createElement, lazy, Suspense, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
-import { projectFaviconCache } from "../../assets/project/favicon-cache";
+import { projectFaviconCache } from "../../assets/favicon-cache";
 import { projectFaviconUrlAtom, refreshProjectFaviconUrl } from "../../state/assets";
 import { deriveProjectIdentity } from "../../project/identity";
 import { projectIconColorClassName } from "../../project/icon/colors";
@@ -19,7 +19,7 @@ import { cn } from "~/lib/utils";
 
 // All lucide icons load as one chunk, only once a project uses a lucide override.
 const LucideProjectIcon = lazy(() =>
-  import("../../lib/lucide-icon/by-name").then(({ lucideIconByName }) => ({
+  import("../../lib/lucide-icons").then(({ lucideIconByName }) => ({
     default: function LucideProjectIcon(props: { name: string; className: string }) {
       return createElement(lucideIconByName(props.name) ?? FolderCodeIcon, {
         className: props.className,

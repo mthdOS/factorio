@@ -1,5 +1,5 @@
 import { RegistryProvider } from "@effect/atom-react";
-import { formatComposerModelMention } from "@t3tools/client/composer-model-mentions";
+import { formatComposerModelMention } from "@t3tools/client/composer/model-mentions";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { useRef, useState } from "react";
 import { expect, it } from "vite-plus/test";

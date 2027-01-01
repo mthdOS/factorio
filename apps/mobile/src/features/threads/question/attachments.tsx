@@ -8,7 +8,7 @@ import { useNativePaste } from "../../../lib/native/use-paste";
 import {
   convertPastedImagesToAttachments,
   type ComposerMediaSource,
-} from "../../../lib/composer/images";
+} from "../../../lib/composer/image/index";
 import { loadResizeImageAttachments } from "../../../state/preferences";
 import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@t3tools/contracts/chat-attachment";
 import type { UserInputQuestion } from "@t3tools/contracts/provider/runtime";
@@ -25,22 +25,19 @@ import {
   FilePreviewModal,
   type FilePreviewSource,
 } from "../../../components/ui/file-preview/modal";
-import {
-  VideoPreviewModal,
-  type VideoPreviewSource,
-} from "../../../components/ui/video/preview-modal";
+import { VideoPreviewModal, type VideoPreviewSource } from "../../../components/ui/video-modal";
 import { useServerConfigs } from "../../../state/entities";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import {
   appendComposerDraftAttachments,
   composerDraftsAtom,
   removeComposerDraftAttachment,
 } from "../../../state/composer/use-drafts";
-import { questionAttachmentDraftKey } from "../../../state/question/attachments";
+import { questionAttachmentDraftKey } from "../../../state/question-attachments/index";
 import {
   pickQuestionAttachments,
   startQuestionImagePreparation,
-} from "../../../state/question/attachment-preparation";
+} from "../../../state/question-attachments/preparation";
 
 export function QuestionAttachments(props: {
   requestId: string;

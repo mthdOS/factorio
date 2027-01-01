@@ -2,7 +2,7 @@ import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Schema from "effect/Schema";
 import { oauthCallbackUrl } from "../../oauth/callback.ts";
-import { providerAuthReturnUrl } from "../../provider/auth/return-url.ts";
+import { providerAuthReturnUrl } from "../../provider/return-url.ts";
 import {
   UPCOMPUTER_DEVELOPMENT_PROTOCOL_SCHEME,
   UPCOMPUTER_PROTOCOL_SCHEME,

@@ -1,14 +1,14 @@
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
-import { selectProjectGroupingSettings } from "@t3tools/client/state/project-grouping";
+import { selectProjectGroupingSettings } from "@t3tools/client/state/project/grouping";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { it, vi } from "vite-plus/test";
 
 import { SidebarProvider } from "../components/ui/sidebar/index";
-import { __setClientSettingsForTests } from "../hooks/use-settings";
-import { buildSidebarProjectSnapshots } from "../sidebar/project-grouping";
-import { SidebarProjectsSection } from "../sidebar-projects/section";
-import { ALL_PROJECTS_ROW_KEY } from "../sidebar-projects/index.logic";
+import { __setClientSettingsForTests } from "../hooks/settings";
+import { buildSidebarProjectSnapshots } from "../sidebar/projects/grouping";
+import { SidebarProjectsSection } from "../sidebar/projects/section/index";
+import { ALL_PROJECTS_ROW_KEY } from "../sidebar/projects/index.logic";
 import { useUiStateStore } from "../ui/state-store";
 import { captureUiStateSheet, type UiState } from "./sheet";
 
@@ -28,10 +28,10 @@ vi.mock("../state/entities", async (importOriginal) => ({
   useDelegatedUnderParent: () => new Set(),
 }));
 // Permissions and the server write, not UI: every project here can be pinned.
-vi.mock("../hooks/project-group/use-update", () => ({
+vi.mock("../hooks/project/group-update", () => ({
   useProjectPin: () => ({ canPinProjectGroup: () => true, setProjectGroupPinned: () => undefined }),
 }));
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   usePrimaryEnvironmentId: () => "environment-ui-states",
 }));

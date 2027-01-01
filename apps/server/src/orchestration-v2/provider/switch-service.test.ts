@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as ProviderAdapterRegistry from "./adapter-registry.ts";
 import { acpSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import * as ProviderSwitch from "./switch-service.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 
 const driver = ProviderDriverKind.make("codex");

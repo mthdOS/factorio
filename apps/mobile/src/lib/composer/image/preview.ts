@@ -4,7 +4,7 @@ import * as Hash from "effect/Hash";
 import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
 
-import type { DraftComposerImageAttachment } from "../images";
+import type { DraftComposerImageAttachment } from "./index";
 
 const PREVIEW_CACHE_DIRECTORY = "t3-composer-previews";
 

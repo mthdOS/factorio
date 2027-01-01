@@ -1,7 +1,7 @@
 import { mediaKindFromPath } from "@t3tools/shared/media-preview";
-import { mediaUrlReference } from "@t3tools/client/media-reference";
+import { mediaUrlReference } from "@t3tools/client/media/reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "../expanded-image/preview";
-import { resolveExternalWebLinkHost } from "../external-link/context-menu";
+import { resolveExternalWebLinkHost } from "../link/context-menu";
 import { resolveProtocolRelativeMediaUrl } from "../../media/content";
 
 export const markdownImageItems = new WeakMap<Element, ExpandedImageItem>();

@@ -1,4 +1,4 @@
-import { providerVersionState } from "@t3tools/client/provider-update";
+import { providerVersionState } from "@t3tools/client/provider/update";
 import { thrownErrorMessage } from "@t3tools/client/errors";
 import {
   ENVIRONMENT_VARIABLE_NAME_PLACEHOLDER,
@@ -13,7 +13,7 @@ import {
   reconcileEnvironmentDraft,
   seedEnvironmentDraft,
   withEnvironmentRowSecret,
-} from "@t3tools/client/provider-environment-variables";
+} from "@t3tools/client/provider/environment-variables";
 import {
   isProviderSwitchFixed,
   managedInstanceLocks,
@@ -26,15 +26,15 @@ import {
   withProviderEnabled,
   withGenericProviderEnvironment,
   withProviderEnvironment,
-} from "@t3tools/client/provider-instance-settings";
-import { deriveProviderSettingsFields } from "@t3tools/client/provider-settings-form";
+} from "@t3tools/client/provider/instance/settings";
+import { deriveProviderSettingsFields } from "@t3tools/client/provider/settings-form";
 import {
   getProviderInstanceSummary,
   getProviderStatusKey,
   type ProviderStatusKey,
   getProviderVersionLabel,
   providerAuthLabel,
-} from "@t3tools/client/provider-status";
+} from "@t3tools/client/provider/status";
 import { Spinner } from "~/components/ui/spinner";
 
 import {
@@ -66,12 +66,12 @@ import type { SecretReference } from "@t3tools/contracts/secret/reference";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { resolveProviderInstanceEnabled } from "@t3tools/contracts/settings";
 
-import { readInstanceCustomModels, withCustomModels } from "@t3tools/client/custom-model-editor";
-import { providerModelsForDisplay } from "@t3tools/client/provider-models";
+import { readInstanceCustomModels, withCustomModels } from "@t3tools/client/model/editor";
+import { providerModelsForDisplay } from "@t3tools/client/provider/models";
 import type { CustomModelDefinition } from "@t3tools/shared/model";
 import { cn } from "../../../lib/utils";
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import { normalizeProviderAccentColor } from "../../../provider/instances";
 import { Badge } from "../../ui/badge";
 import { Button } from "../../ui/button";
@@ -89,13 +89,13 @@ import type {
 import { ProviderSettingsForm } from "./form";
 import { ProviderModelsSection } from "./models-section";
 import { ProviderInstanceIcon } from "../../chat/provider/instance-icon";
-import { ProviderAccentColorPicker } from "./accent/color-picker";
-import { RedactedSensitiveText } from "../redacted/sensitive-text";
-import { PROVIDER_PRESENTATION } from "../../usage/providers";
+import { ProviderAccentColorPicker } from "./accent-picker";
+import { RedactedSensitiveText } from "../redacted-text";
+import { PROVIDER_PRESENTATION } from "../../usage/provider/index";
 import { UsageAccessReads } from "../../usage/access/reads";
 import { SettingResetButton, SettingsRow, SettingsSection } from "../layout";
-import { AcpSessionManagementSection } from "../acp/session/management-section";
-import { FoldedSettingsSection } from "../folded/settings-section";
+import { AcpSessionManagementSection } from "../acp/session-management";
+import { FoldedSettingsSection } from "../folded-section";
 import {
   type CustomModelSave,
   customModelsKey,

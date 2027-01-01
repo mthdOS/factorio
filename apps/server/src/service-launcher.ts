@@ -9,14 +9,9 @@ import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeUtil from "node:util";
 import { acquireServiceSelectionLock } from "./cloud/service/selection-lock.ts";
-import { RESTORE_OOMD_WATCH_SCRIPT } from "./cloud/user/manager-oom.ts";
+import { RESTORE_OOMD_WATCH_SCRIPT } from "./cloud/manager-oom.ts";
 import { windowsSystem32Path } from "@t3tools/shared/windows-system";
-import {
-  isNoCopyOnWrite,
-  markNoCopyOnWrite,
-  onBtrfs,
-  setNoCopyOnWrite,
-} from "./no-copy/on-write.ts";
+import { isNoCopyOnWrite, markNoCopyOnWrite, onBtrfs, setNoCopyOnWrite } from "./no-cow.ts";
 
 import type {
   PendingServiceUpdate,
@@ -49,10 +44,7 @@ import {
   SERVICE_UNIT_ENV,
   systemdUnitDirectoryOf,
 } from "./cloud/service/protocol.ts";
-import {
-  legacyOwnerStartedBeforeRecord,
-  legacyOwnerStartTimeCommand,
-} from "./legacy/server-owner.ts";
+import { legacyOwnerStartedBeforeRecord, legacyOwnerStartTimeCommand } from "./legacy-owner.ts";
 
 const HANDOFF_DELAY_MS = 2_000;
 // The client stops listening after 30s. Leave time to persist the selection and send acceptance.

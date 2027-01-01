@@ -4,12 +4,12 @@ import { cdp } from "vite-plus/test/browser";
 
 import { render } from "../../../../../test/render";
 import "~/index.css";
-import { __resetClientSettingsPersistenceForTests } from "~/hooks/use-settings";
-import { decodeImagePreview } from "../../decode/image-preview";
+import { __resetClientSettingsPersistenceForTests } from "~/hooks/settings";
+import { decodeImagePreview } from "../../image/preview";
 import PreviewImageContent from "./content";
 import { PreviewError } from "../failure/index";
 
-vi.mock("../../decode/image-preview", () => ({ decodeImagePreview: vi.fn() }));
+vi.mock("../../image/preview", () => ({ decodeImagePreview: vi.fn() }));
 
 function png(width: number, height: number) {
   const canvas = document.createElement("canvas");

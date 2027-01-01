@@ -7,20 +7,20 @@ import * as Atom from "effect/reactivity/Atom";
 import { useGT, useMessages } from "gt-react";
 
 import { isDesktopLocalConnectionTarget } from "../../../connection/desktop-local";
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
+} from "@t3tools/client/state/project/grouping";
 import { useProjects } from "../../../state/entities";
-import { usePrimaryEnvironmentId } from "../../../state/environments";
+import { usePrimaryEnvironmentId } from "../../../state/environment/index";
 import { environmentPresentations } from "../../../state/presentation";
-import { projectIconFallbacksByKeyAtom } from "../../../state/projects";
+import { projectIconFallbacksByKeyAtom } from "../../../state/project/index";
 import {
   sortLogicalProjectsByRanks,
   useProjectSortRanks,
-} from "../../../hooks/sidebar-project/use-groups";
-import { buildSidebarProjectSnapshots } from "../../../sidebar/project-grouping";
+} from "../../../hooks/project/sidebar-groups";
+import { buildSidebarProjectSnapshots } from "../../../sidebar/projects/grouping";
 import { legacyProjectCwdPreferenceKey, useUiStateStore } from "../../../ui/state-store";
 import { orderItemsByPreferredIds } from "../../sidebar/index.logic";
 

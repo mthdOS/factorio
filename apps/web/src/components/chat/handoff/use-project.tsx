@@ -4,10 +4,10 @@ import type { ThreadHandoffProjectChoice } from "@t3tools/contracts/rpc";
 import { useGT } from "gt-react";
 import { useState } from "react";
 
-import { useAddProjectTargets } from "~/hooks/add-project/use-targets";
-import { useLogicalProjectEnvironments } from "~/hooks/logical-project/use-environments";
+import { useAddProjectTargets } from "~/hooks/project/add-targets";
+import { useLogicalProjectEnvironments } from "~/hooks/project/logical-environments";
 import { useProject, useProjects, useThreadWorkspace } from "~/state/entities";
-import { openAddProjectToMachine } from "../../add-project/to/machine-dialog";
+import { openAddProjectToMachine } from "../../project/machine-dialog";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 
 export function useHandoffProject(

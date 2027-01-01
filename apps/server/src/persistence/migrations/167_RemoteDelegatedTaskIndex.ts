@@ -4,7 +4,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   OPEN_REMOTE_DELEGATED_TASK,
   REMOTE_DELEGATED_TASK_CONDITION,
-} from "../../orchestration-v2/remote/delegated-task.ts";
+} from "../../orchestration-v2/delegated-task/remote.ts";
 
 /**
  * The active shell index reads remote delegated tasks' threads from this index alone, and startup

@@ -1,4 +1,4 @@
-import { ArtifactMarkdownLink } from "@t3tools/tasks-web/artifactLink";
+import { ArtifactMarkdownLink } from "@t3tools/tasks-web/artifacts/ui/link/chip";
 import type { ArtifactLink } from "@t3tools/tasks-contracts/v1";
 import { Node } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";

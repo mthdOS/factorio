@@ -98,8 +98,8 @@ import {
   withLegacyUltracodeEffort,
 } from "@t3tools/shared/model";
 import { foldSearchText } from "@t3tools/shared/path";
-import { userFacingDispatchErrorMessage } from "../../orchestration-v2/user/facing-errors.ts";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { userFacingDispatchErrorMessage } from "../../orchestration-v2/user-errors.ts";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import { runRanAfter } from "@t3tools/shared/orchestration/v2/thread-error";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import { resolveModelFavoriteSlug } from "@t3tools/shared/server-settings";
@@ -109,7 +109,7 @@ import { fileChangeOperation } from "@t3tools/shared/tool/activity";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
-} from "../../source-control/thread/pull-requests.ts";
+} from "../../source-control/thread-requests.ts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -135,10 +135,7 @@ import {
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
 } from "@t3tools/provider-core/server/subagent-projection";
-import {
-  DispatchModeLimit,
-  type DispatchModeRefusal,
-} from "../../orchestration-v2/dispatch/mode-limit.ts";
+import { DispatchModeLimit, type DispatchModeRefusal } from "../../orchestration-v2/mode-limit.ts";
 import type {
   ProjectionRecordField,
   ProjectionRecordFilter,
@@ -150,8 +147,8 @@ import {
   runOutcome,
 } from "../../orchestration-v2/restart/background-note.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import { placeholderThreadTitle } from "../../orchestration-v2/placeholder/thread-title.ts";
-import { firstLineTitle } from "../first/line-title.ts";
+import { placeholderThreadTitle } from "../../orchestration-v2/placeholder-title.ts";
+import { firstLineTitle } from "../line-title.ts";
 import * as ThreadLaunchService from "../../orchestration-v2/thread/launch-service.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import { isSnoozed } from "../../orchestration-v2/thread/settlement-service.ts";
@@ -179,7 +176,7 @@ import {
   runtimeModeRank,
   taskPrompt,
   withoutAgentModePicks,
-} from "../delegated/task-modes.ts";
+} from "../task-modes.ts";
 import {
   assertSendableThread,
   DEFAULT_WAIT_TIMEOUT_MS,

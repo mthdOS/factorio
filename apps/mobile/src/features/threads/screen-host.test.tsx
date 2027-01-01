@@ -19,7 +19,7 @@ vi.mock("../../components/ui/screen/content", () => ({
 vi.mock("../bots/chat/screen-body", () => ({
   BotChatScreenBody: ({ children }: { children: ReactNode }) => children,
 }));
-vi.mock("../layout/workspace/split-chat/top-bar", () => ({
+vi.mock("../layout/workspace/split-bar", () => ({
   SplitChatTopBar: ({ bar, children }: { bar: ReactNode; children: ReactNode }) => (
     <>
       {bar}

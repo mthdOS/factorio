@@ -12,10 +12,10 @@ import {
   type ComputerOffline,
 } from "./index";
 import { deriveHomeEmptyState } from "../empty-state";
-import { useOfflineHomeEmptyState } from "../offline-home/empty/use-state";
+import { useOfflineHomeEmptyState } from "../offline-state";
 
 const retried: string[] = [];
-vi.mock("../../connection/retry/use-environment", () => ({
+vi.mock("../../connection/use-retry", () => ({
   useRetryEnvironment: () => (environmentId: string) => {
     retried.push(environmentId);
   },

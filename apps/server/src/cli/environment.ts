@@ -26,12 +26,12 @@ import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "../environment/index.ts";
 import { resolveServerEnvironmentLabel } from "../environment/label.ts";
-import * as PeerLinks from "../peer/links.ts";
+import * as PeerLinks from "../peer/link/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import { expandHomePath } from "../os-jank.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import {
   authLocationFlags,
   baseDirFlag,

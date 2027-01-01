@@ -2,7 +2,7 @@ import * as NodeAssert from "node:assert/strict";
 import * as NodeFS from "node:fs";
 import { test } from "vite-plus/test";
 
-const tasksSource = NodeFS.readFileSync(new URL("../tasks/view.tsx", import.meta.url), "utf8");
+const tasksSource = NodeFS.readFileSync(new URL("../task/view.tsx", import.meta.url), "utf8");
 
 test("task project labels use the primary foreground tone", () => {
   NodeAssert.match(

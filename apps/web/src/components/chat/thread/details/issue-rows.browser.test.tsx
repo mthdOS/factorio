@@ -5,7 +5,7 @@ import { expect, it } from "vite-plus/test";
 import "~/index.css";
 
 import { render } from "../../../../../test/render";
-import { __setClientSettingsForTests, getClientSettings } from "~/hooks/use-settings";
+import { __setClientSettingsForTests, getClientSettings } from "~/hooks/settings";
 import { ThreadDetailsIssueRows } from "./issue-rows";
 
 it("lays a right-to-left linked issue title out right to left", async () => {

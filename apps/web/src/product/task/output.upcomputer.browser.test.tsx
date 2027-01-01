@@ -45,7 +45,7 @@ vi.mock(import("~/state/assets"), async (original) => {
     },
   };
 });
-vi.mock(import("~/assets/long-lived/asset-urls"), () => ({
+vi.mock(import("~/assets/url/long-lived"), () => ({
   useLongLivedAssetUrl: () => ({
     _tag: "Success",
     url: "about:blank",
@@ -97,7 +97,7 @@ vi.mock(import("~/state/filesystem"), async (original) => ({
   useFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false, error: null }),
 }));
 // A link with a folder opens as written once the host says the file is there.
-vi.mock(import("~/state/atom-query/use-runner"), async (original) => {
+vi.mock(import("~/state/atom/query-runner"), async (original) => {
   const actual = await original();
   const { AsyncResult } = await import("effect/reactivity");
   const { filesystemEnvironment } = await import("~/state/filesystem");

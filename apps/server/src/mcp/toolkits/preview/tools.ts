@@ -28,7 +28,7 @@ import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
 import * as McpInvocationContext from "../../invocation-context.ts";
-import * as PreviewAutomationBroker from "../../preview/automation-broker.ts";
+import * as PreviewAutomationBroker from "../../preview-broker.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
 

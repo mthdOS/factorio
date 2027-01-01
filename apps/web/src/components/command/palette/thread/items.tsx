@@ -5,7 +5,7 @@ import {
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/search";
 import {
   foldSearchQuery,
   isMessageWordMatch,
@@ -27,13 +27,13 @@ import {
   type ProviderInstanceEntry,
 } from "../../../../provider/instances";
 import { readThreadShell, usePaletteThreadShells } from "../../../../state/entities";
-import { useEnvironments } from "../../../../state/environments";
+import { useEnvironments } from "../../../../state/environment/index";
 import { environmentPresentations } from "../../../../state/presentation";
 import { primaryEnvironmentIdAtom } from "../../../../state/primary-environment";
 import { useThreadSearch } from "../../../../state/queries";
 import { primaryServerProvidersAtom } from "../../../../state/server/index";
-import { threadEnvironment } from "../../../../state/threads";
-import { useStableCallback } from "../../../../hooks/stable/use-callback";
+import { threadEnvironment } from "../../../../state/thread/index";
+import { useStableCallback } from "../../../../hooks/stable-callback";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { buildThreadRouteParams } from "../../../../thread/routes";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";

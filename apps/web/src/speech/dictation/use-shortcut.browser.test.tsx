@@ -1,15 +1,15 @@
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { createRef, useRef, useState, type RefObject } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { act, render } from "../../../test/render";
 import { ComposerStashMenu } from "../../components/chat/composer/stash/menu";
 import { OwnerWindowContext } from "../../lib/owner-window";
-import { useDictationSubmissionShortcut } from "../dictation-submission/use-shortcut";
+import { useDictationSubmissionShortcut } from "./submission-shortcut";
 import { useDictationShortcut } from "./use-shortcut";
 
 const settings = vi.hoisted(() => ({ mode: "hold" as "hold" | "auto" | "toggle" }));
-vi.mock("../../hooks/use-settings", () => ({ useClientSettings: () => settings.mode }));
+vi.mock("../../hooks/settings", () => ({ useClientSettings: () => settings.mode }));
 
 type ShortcutInput = Parameters<typeof useDictationShortcut>[0];
 

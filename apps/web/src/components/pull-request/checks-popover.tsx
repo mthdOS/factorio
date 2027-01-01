@@ -12,7 +12,7 @@ import { useState } from "react";
 import { useOpenLink } from "~/browser/open/use-link";
 
 import { cn } from "~/lib/utils";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";

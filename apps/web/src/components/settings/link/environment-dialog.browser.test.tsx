@@ -1,4 +1,4 @@
-import { ANOTHER_ADDRESS } from "@t3tools/client/link-request";
+import { ANOTHER_ADDRESS } from "@t3tools/client/link/request";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
 import { render } from "../../../../test/render";
-import { AppAtomRegistryProvider } from "../../../rpc/atom-registry";
+import { AppAtomRegistryProvider } from "../../../atom-registry";
 
 const mocks = vi.hoisted(() => ({
   link: vi.fn(async (_request: unknown): Promise<unknown> => undefined),
@@ -42,7 +42,7 @@ vi.mock(import("~/state/peer/links"), async (original) => {
     useLinkBackOffers: (() => ({ source: null, offerFor: () => ({ kind: "none" }) })) as never,
   };
 });
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironment: ((environmentId: string | null) =>
     environmentId === "nucbox" ? { environmentId, label: "nucbox" } : null) as never,
@@ -53,10 +53,7 @@ vi.mock(import("~/state/session"), async (original) => ({
   useEnvironmentScope: (() => false) as never,
 }));
 
-import {
-  LinkEnvironmentDialog,
-  type LinkEnvironmentPrefill,
-} from "../linked/environments-settings";
+import { LinkEnvironmentDialog, type LinkEnvironmentPrefill } from "../linked-environments";
 
 const sourceId = EnvironmentId.make("mac");
 const vmId = EnvironmentId.make("vm");

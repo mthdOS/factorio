@@ -6,7 +6,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { act, render } from "../../../test/render";
 import { formatAssistantCitationForComposer } from "../../composer/logic";
 import { DraftId, useComposerDraftStore } from "../../composer/draft-store";
-import { __setClientSettingsForTests, getClientSettings } from "../../hooks/use-settings";
+import { __setClientSettingsForTests, getClientSettings } from "../../hooks/settings";
 import { SidebarDraftBlock, useSidebarDrafts } from "./draft-block";
 import { DEFAULT_SIDEBAR_ROW_LAYOUT } from "./row-layout";
 

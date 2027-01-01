@@ -20,7 +20,7 @@ import * as Schedule from "effect/Schedule";
 import type * as Schema from "effect/Schema";
 
 import { ProjectToolkit } from "../../mcp/toolkits/project/tools.ts";
-import * as PeerLinks from "../../peer/links.ts";
+import * as PeerLinks from "../../peer/link/index.ts";
 import * as PeerMcpClient from "../../peer/mcp-client.ts";
 import {
   type AgentResult,
@@ -29,7 +29,7 @@ import {
   launchOnContinue,
   WorkflowAgentError,
   type WorkflowAgents,
-} from "../agents.ts";
+} from "./service.ts";
 
 // A run acts for whoever owns this environment, not for an agent with modes of its own, so the
 // only ceiling on what it starts there is the access the link was paired with.

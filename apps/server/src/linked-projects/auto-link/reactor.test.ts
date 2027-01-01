@@ -15,7 +15,7 @@ import * as Stream from "effect/Stream";
 
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import { AutoLinkReactorLive } from "./reactor.ts";
 
 const at = DateTime.makeUnsafe("2026-01-01T00:00:00.000Z");

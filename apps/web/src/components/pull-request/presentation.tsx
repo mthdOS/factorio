@@ -10,7 +10,7 @@ import type {
   PullRequestReviewDecision,
   PullRequestState,
 } from "@t3tools/contracts/pull-request";
-import { formatDiffCount } from "@t3tools/client/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff/count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

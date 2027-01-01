@@ -34,7 +34,7 @@ vi.mock("../../../components/ui/list/choice-row", () => ({
 }));
 vi.mock("./sheet-components", () => ({ SheetActionButton: () => null }));
 vi.mock("../../../state/entities", () => ({}));
-vi.mock("../../../state/threads", () => ({}));
+vi.mock("../../../state/thread/index", () => ({}));
 vi.mock("../../../state/thread/use-selection", () => ({
   useThreadSelection: () => ({
     selectedThread: { environmentId: "environment-1", worktreePath: checkout.worktreePath },
@@ -57,7 +57,7 @@ vi.mock("../../../state/selected-thread/git/use-actions", () => ({
   useSelectedThreadGitActions: () => ({ canChangeThreadBranch: true }),
 }));
 vi.mock("../../../state/query/index", () => ({ useEnvironmentQuery: () => ({ data: null }) }));
-vi.mock("../../../state/vcs", () => ({ vcsEnvironment: { branch: () => null } }));
+vi.mock("../../../state/vcs/index", () => ({ vcsEnvironment: { branch: () => null } }));
 
 import { GitBranchesSheet } from "./branches-sheet";
 

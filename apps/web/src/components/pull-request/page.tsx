@@ -1,4 +1,4 @@
-import { heldPullRequestListEntriesAtom } from "@t3tools/client/state/pull-requests";
+import { heldPullRequestListEntriesAtom } from "@t3tools/client/state/pull-request";
 import {
   type EnvironmentPullRequestEntry,
   type MergedPullRequestList,
@@ -6,25 +6,25 @@ import {
   rememberPullRequestHosts,
   resetPullRequestHosts,
   type PullRequestHostRead,
-} from "@t3tools/client/pull-request-list-merge";
+} from "@t3tools/client/pull-request/list/merge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import {
   pullRequestAuthenticationSettingsProvider,
   sourceControlClients,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 import {
   applyPullRequestFilterChange,
   pullRequestMenuFilters,
-} from "@t3tools/client/pull-request-query";
-import { parsePullRequestReference } from "@t3tools/client/pull-request-link-input";
+} from "@t3tools/client/pull-request/query";
+import { parsePullRequestReference } from "@t3tools/client/pull-request/link-input";
 import { parsePullRequestAnchor } from "@t3tools/shared/pull-request/anchor";
 import { Spinner } from "~/components/ui/spinner";
 import type { PullRequestSpeedActionResult } from "~/components/pull-request/speed-actions";
-import { usePullRequestCloseBatch } from "~/components/pull-request/pull-request/use-actions";
+import { usePullRequestCloseBatch } from "~/components/pull-request/use-actions";
 import { SidebarPointerSensor } from "~/components/sidebar/index.pointer";
 import { resolveSidebarSweepKeys } from "~/components/sidebar/index.logic";
-import { sortProjectsByGroupOrder } from "@t3tools/client/state/project-grouping";
+import { sortProjectsByGroupOrder } from "@t3tools/client/state/project/grouping";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type {
   PullRequestAction,
@@ -71,7 +71,7 @@ import {
   type PullRequestListPreferencePatch,
   writePullRequestListPreferences,
 } from "./list/preferences";
-import { SavedViewsMenu } from "../saved/views-menu";
+import { SavedViewsMenu } from "../saved-views";
 import { PULL_REQUEST_SAVED_VIEWS, pullRequestSavedViewPatch } from "./saved-views";
 import { environmentMachineIcon } from "../environment/machine-icon";
 import { PullRequestDetailPanel } from "./detail/panel";
@@ -82,18 +82,18 @@ import {
   pullRequestProjectKey,
   type PullRequestFilterOption,
 } from "./list/filters";
-import { PullRequestCompactFilterMenu } from "./compact/filter-menu";
+import { PullRequestCompactFilterMenu } from "./filter-menu";
 import { INVOLVEMENT_TABS, resolveFilterOptions, SORT_OPTIONS, STATE_TABS } from "./list/options";
 import { PullRequestsColumn } from "./column";
 import { PullRequestListGroups } from "./list/groups";
-import { pullRequestPanelReference } from "./pull-request/use-detail";
-import { usePullRequestIntentPrefetch } from "./pull-request/intent/use-prefetch";
+import { pullRequestPanelReference } from "./use-detail";
+import { usePullRequestIntentPrefetch } from "./intent-prefetch";
 import {
   usePullRequestDisplayGroups,
   usePullRequestQueryFilters,
   usePullRequestScope,
   type PullRequestsSearch,
-} from "./pull-request/list/use-view";
+} from "./list/use-view";
 import { pullRequestGroups, pullRequestListEntryId } from "./list/groups.logic";
 import { PullRequestListEmptyState } from "./list/empty-state";
 import { PullRequestListGhost } from "./ghosts";
@@ -104,15 +104,15 @@ import { isCommandPaletteOpen } from "~/command-palette/bus";
 import { isElectron } from "~/env";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/keybindings/index";
 import { registerCommands } from "~/shortcuts/dispatcher";
-import { isRightPanelShortcutBlockedByContextMenu } from "~/shortcuts/right/panel-shortcuts";
+import { isRightPanelShortcutBlockedByContextMenu } from "~/shortcuts/panel-shortcuts";
 import { isTerminalFocused } from "~/lib/terminal/focus";
-import { PanelLayoutControls, RightPanelMaximizeControl } from "../chat/panel/layout-controls";
+import { PanelLayoutControls, RightPanelMaximizeControl } from "../chat/panel-controls";
 import { Button } from "../ui/button";
 import { SidebarInset, useMobileSidebarSheetMounted } from "../ui/sidebar/index";
-import { useLiveRefresh } from "~/hooks/live/use-refresh";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { useActiveCopyReferenceReader } from "~/hooks/active-copy/reference/use-target";
-import { copyActiveReference } from "~/lib/copy/thread-reference";
+import { useLiveRefresh } from "~/hooks/live/refresh";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { useActiveCopyReferenceReader } from "~/hooks/copy-target";
+import { copyActiveReference } from "~/lib/thread/copy-reference";
 import { usePanelAnimationSettings, usePanelPresence } from "~/panel-animations";
 import {
   PULL_REQUESTS_PANEL_REF,
@@ -123,7 +123,7 @@ import {
   type PullRequestSurface,
   type RightPanelSurface,
 } from "~/right-panel/store";
-import { useSidebarProjectGroups } from "~/hooks/sidebar-project/use-groups";
+import { useSidebarProjectGroups } from "~/hooks/project/sidebar-groups";
 import {
   pullRequestEnvironment,
   withObservedMergeability,
@@ -133,13 +133,13 @@ import {
   usePullRequestTurnRefreshes,
   useSharedPullRequestSummary,
   type EnvironmentQueryTarget,
-} from "~/state/pull-requests";
+} from "~/state/pull-request/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { cn } from "~/lib/utils";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
-import { usePrimaryEnvironmentId } from "~/state/environments";
-import { pullRequestLinkPanelTarget } from "~/lib/open/pull/request-link";
-import { getSourceControlPresentationForKind } from "~/source/control-presentation";
+import { usePrimaryEnvironmentId } from "~/state/environment/index";
+import { pullRequestLinkPanelTarget } from "~/lib/open/pr-link";
+import { getSourceControlPresentationForKind } from "~/source-presentation";
 
 import { TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR } from "../chat/composer/focus-redirect";
 

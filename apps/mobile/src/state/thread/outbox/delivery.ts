@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { trimMessageText } from "@t3tools/shared/model";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import * as Dialog from "../../../components/ui/dialog";
 import { type EnvironmentProject, type EnvironmentThreadShell } from "@t3tools/client/state/shell";
@@ -10,7 +10,7 @@ import {
   awaitAtomResult,
   reportAtomCommandResult,
 } from "@t3tools/client/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client/state/threads";
+import { threadFamilyRead, type ThreadFamilyRead } from "@t3tools/client/state/thread";
 import { deriveThreadTitleSeed } from "@t3tools/client/operations";
 import { managedRuntimeModeDenial } from "@t3tools/client/contract-labels";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
@@ -32,9 +32,9 @@ import * as Atom from "effect/reactivity/Atom";
 import { type M, getMessages, msg, select } from "gt-react-native";
 
 import { createDebugLogger } from "../../../lib/debug-log";
-import type { DraftComposerAttachment } from "../../../lib/composer/images";
+import type { DraftComposerAttachment } from "../../../lib/composer/image/index";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { buildProjectThreadStartTurnInput } from "../../../lib/project/thread/start-turn";
+import { buildProjectThreadStartTurnInput } from "../../../lib/project/start-turn";
 import {
   serializeComposerMessageForServer,
   uploadedComposerContext,
@@ -47,18 +47,18 @@ import {
 import {
   retainAcknowledgedThreadMessage,
   forgetAcknowledgedThreadMessage,
-} from "../../acknowledged/thread-messages";
-import { appAtomRegistry } from "../../atom-registry";
-import { restoredNewTaskDraftKey } from "../../new/task/draft-key";
+} from "../acknowledged-messages";
+import { appAtomRegistry } from "../../atom/registry";
+import { restoredNewTaskDraftKey } from "../../new/task-key";
 import {
   clearPendingThreadCreationOutcome,
   pendingThreadCreationOutcomesAtom,
   recordPendingThreadCreationOutcome,
 } from "../../pending/thread-creation";
 import { orchestrationEnvironment } from "../../orchestration";
-import { environmentProjects } from "../../projects";
+import { environmentProjects } from "../../project/index";
 import { environmentServerConfigsAtom, serverEnvironment } from "../../server";
-import { uploadComposerAttachmentShared } from "../../composer/attachment-uploads";
+import { uploadComposerAttachmentShared } from "../../composer/attachment/uploads";
 import { gitEnvironment } from "../../git";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "../../session";
 import {
@@ -81,7 +81,7 @@ import {
   type ThreadOutboxCommandStage,
   type ThreadOutboxFailureAction,
 } from "./model";
-import { environmentThreadShells, threadEnvironment, threadFamilies } from "../../threads";
+import { environmentThreadShells, threadEnvironment, threadFamilies } from "../index";
 import {
   appendComposerDraftAttachments,
   composerDraftsAtom,
@@ -101,7 +101,7 @@ import {
   retryingQueuedMessageIdsAtom,
   threadOutboxShellStatusesAtom,
 } from "../use-outbox";
-import { clearThreadComposerError, setThreadComposerError } from "../composer-error";
+import { clearThreadComposerError, setThreadComposerError } from "../composer/error";
 import { workspaceConnections } from "../../workspace/index";
 
 const threadOutboxDebug = createDebugLogger("thread-outbox");

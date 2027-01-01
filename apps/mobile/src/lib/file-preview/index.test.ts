@@ -3,18 +3,18 @@ import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { inlineFilePreviewKind, isPdfFile } from "./index";
-import { ThreadInlineFilePreview } from "../../features/threads/inline/file-preview";
+import { ThreadInlineFilePreview } from "../../features/threads/inline-preview";
 import {
   ThreadMediaRetainContext,
   ThreadMediaVisibleContext,
 } from "../../features/threads/markdown/video";
-import { AudioFilePreview } from "../../features/files/audio/file-preview";
+import { AudioFilePreview } from "../../features/files/audio-preview";
 import { MediaVideoPlayer } from "../../components/media/video-player";
 import { EnvironmentId, MessageId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { acquireAudioSession, activateAudioSession, releaseAudioSession } from "../audio-session";
 import { ThreadFeed } from "../../features/threads/feed/index";
 import type { ThreadFeedEntry } from "@t3tools/client/work-log/thread-feed";
-import type { MarkdownImageRenderer } from "../../native/selectable/markdown-text";
+import type { MarkdownImageRenderer } from "../../native/selectable-markdown";
 import type {
   FilePreviewItem,
   FilePreviewSource,
@@ -64,7 +64,7 @@ vi.mock("../../features/read-aloud/button", () => ({
   ReadAloudButton: () => null,
   useReadAloudHighlight: () => null,
 }));
-vi.mock("../../features/read-aloud/read-aloud/use-settings", () => ({
+vi.mock("../../features/read-aloud/use-settings", () => ({
   useReadAloudSettings: () => ({ provider: "off" }),
 }));
 vi.mock("../../features/read-aloud/playback", () => ({
@@ -120,7 +120,7 @@ vi.mock("react-native", () => ({
       props.children,
     ),
 }));
-vi.mock("../../components/pierre/entry-icon", () => ({ PierreEntryIcon: () => null }));
+vi.mock("../../components/entry-icon", () => ({ PierreEntryIcon: () => null }));
 vi.mock("../../components/ui/app/text", () => ({
   AppText: ({ children }: { children?: ReactNode }) => createElement("span", null, children),
 }));
@@ -160,7 +160,7 @@ vi.mock("../video/audio-session", () => ({
   useMediaAudioSessionHold() {},
   useFullscreenVideoOpen: () => false,
 }));
-vi.mock("../../state/assets", () => ({
+vi.mock("../../state/assets/index", () => ({
   useNewSession() {},
   useRefreshAssetUrl: () => audio.refresh,
   useRefreshAssetUrlSuccess: () => async () => {
@@ -186,7 +186,7 @@ vi.mock("@t3tools/client/state/runtime", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@t3tools/client/state/runtime")>()),
   executeAtomQuery: (...args: unknown[]) => audio.query(...args),
 }));
-vi.mock("../../state/projects", () => ({
+vi.mock("../../state/project/index", () => ({
   projectEnvironment: {
     searchEntries: (input: unknown) => input,
     fileMetadata: (input: unknown) => input,
@@ -201,9 +201,9 @@ vi.mock("../../state/session", () => ({
   readEnvironmentScope: () => true,
   usePreparedConnection: () => ({ _tag: "Some", value: { httpBaseUrl: "https://example.com" } }),
 }));
-vi.mock("../../state/atom-registry", () => ({ appAtomRegistry: {} }));
-vi.mock("../../state/threads", () => ({ environmentThreadShells: {}, threadEnvironment: {} }));
-vi.mock("../../features/threads/thread-chip/use-icons", () => ({
+vi.mock("../../state/atom/registry", () => ({ appAtomRegistry: {} }));
+vi.mock("../../state/thread/index", () => ({ environmentThreadShells: {}, threadEnvironment: {} }));
+vi.mock("../../features/threads/chip-icons", () => ({
   useThreadChipIcons: () => new Map(),
 }));
 vi.mock("../../state/entities", () => ({
@@ -226,10 +226,10 @@ vi.mock("../../state/presentation", () => ({
   useEnvironmentPresentation: () => ({ isReady: true, presentation: null }),
   useEnvironmentConnection: () => ({ isReady: true, connection: null }),
 }));
-vi.mock("../../state/atom-query/use-runner", () => ({ useAtomQueryRunner: () => vi.fn() }));
+vi.mock("../../state/atom/query-runner", () => ({ useAtomQueryRunner: () => vi.fn() }));
 vi.mock("../../state/atom/use-command", () => ({}));
-vi.mock("../../state/v2/item-support", () => ({}));
-vi.mock("../../native/selectable/markdown-text", () => ({
+vi.mock("../../state/item-support", () => ({}));
+vi.mock("../../native/selectable-markdown", () => ({
   SelectableMarkdownText: (props: {
     markdown: string;
     onLinkPress(href: string): void;
@@ -315,13 +315,13 @@ vi.mock("../../components/ui/file-preview/modal", () => ({
       : null,
 }));
 vi.mock("../../components/ui/toast", () => ({ Toast: () => null }));
-vi.mock("../../components/ui/video/preview-modal", () => ({ VideoPreviewModal: () => null }));
+vi.mock("../../components/ui/video-modal", () => ({ VideoPreviewModal: () => null }));
 vi.mock("../../components/composer/context/sheet", () => ({}));
-vi.mock("../../native/open-pull/use-request", () => ({ useOpenPullRequest: () => vi.fn() }));
-vi.mock("../../native/markdown-image/use-source", () => ({
+vi.mock("../../native/open-pr", () => ({ useOpenPullRequest: () => vi.fn() }));
+vi.mock("../../native/image/markdown-source", () => ({
   useMarkdownImageSource: () => vi.fn(),
 }));
-vi.mock("../../native/enriched-link/use-variants", () => ({
+vi.mock("../../native/enriched/link-variants", () => ({
   enrichedThreadLinkCustomization: () => undefined,
   enrichedContextLinkCustomization: () => undefined,
   withChipIcon: (value: unknown) => value,
@@ -347,34 +347,34 @@ vi.mock("../../features/settings/appearance/preferences-provider", () => ({
     monoFontFamily: "ui-monospace",
   }),
 }));
-vi.mock("../uniwind/use-theme", () => ({
+vi.mock("../uniwind-theme", () => ({
   useUniwindTheme: () => new Proxy({}, { get: () => "#000000" }),
 }));
 vi.mock("../composer/context/clipboard", () => ({}));
-vi.mock("../copy/text/with-haptic", () => ({}));
-vi.mock("../open/external-url", () => ({}));
+vi.mock("../copy/text-haptic", () => ({}));
+vi.mock("../external-url", () => ({}));
 vi.mock("../attachment/download", () => ({}));
 vi.mock("../uuid", () => ({}));
 vi.mock("../../features/threads/context-divider", () => ({}));
 vi.mock("../../features/threads/handoff/row", () => ({ ThreadModelSwitchNote: () => null }));
 vi.mock("../../features/threads/guest/share/bar", () => ({ useThreadGuestShare: () => null }));
-vi.mock("../../features/threads/secret/request-card", () => ({}));
-vi.mock("../../features/threads/link/request-card", () => ({ LinkRequestCard: () => null }));
+vi.mock("../../features/threads/secret-request", () => ({}));
+vi.mock("../../features/threads/link-request", () => ({ LinkRequestCard: () => null }));
 vi.mock("../../features/threads/worktree-setup/card", () => ({}));
-vi.mock("../../features/threads/copy/text-button", () => ({ CopyTextButton: () => null }));
+vi.mock("../../features/threads/copy-button", () => ({ CopyTextButton: () => null }));
 vi.mock("../../features/threads/work/log/index", () => ({ THREAD_DISCLOSURE_TRANSITION_MS: 100 }));
 vi.mock("../../features/threads/subagent/group", () => ({ ThreadSubagentGroup: () => null }));
-vi.mock("../../features/threads/collapsible-user/message-body", () => ({
+vi.mock("../../features/threads/message/collapsible-body", () => ({
   CollapsibleUserMessageBody: (props: { children: ReactNode }) => props.children,
 }));
-vi.mock("../../features/threads/html-render/web-view", () => ({}));
+vi.mock("../../features/threads/html-render", () => ({}));
 vi.mock("../../features/threads/mcp/app/web-view", () => ({}));
 vi.mock("../../features/layout/adaptive-workspace/layout", () => ({
   useWorkspacePaneState: () => ({ fileInspector: { supported: false } }),
 }));
 vi.mock("../../features/threads/workflow/opening", () => ({ useWorkflowOpening: () => null }));
 vi.mock("../../features/threads/file-chip/use-share", () => ({ useFileChipShare: () => vi.fn() }));
-vi.mock("../../features/threads/zoomable/image-pressable", async () => {
+vi.mock("../../features/threads/zoomable-image", async () => {
   const { Pressable } = await import("react-native");
   return { ZoomableImagePressable: Pressable };
 });

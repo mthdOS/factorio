@@ -32,8 +32,8 @@ import {
 import type { ThreadManagementSendInput } from "../../../../../apps/server/src/orchestration-v2/thread/management-service.ts";
 import * as ServerSettings from "../../../../../apps/server/src/settings/index.ts";
 import { handOffAgents, handOffPatch } from "../../../../tasks-web/src/planner/logic/hand-off.ts";
-import { RemoteTaskAgentRuns } from "../remote-task/agent-runs.ts";
-import { AllChatsInstructionsLive } from "../../persistence/all/chats-instructions.ts";
+import { RemoteTaskAgentRuns } from "../remote-runs.ts";
+import { AllChatsInstructionsLive } from "../../persistence/chats-instructions.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../../persistence/migrations/index.ts";
 import {
   TaskRepository,
@@ -42,7 +42,7 @@ import {
 import {
   TaskPromptSettingsStore,
   TaskPromptSettingsStoreLive,
-} from "../../persistence/task/prompt/settings-store.ts";
+} from "../../persistence/task/prompt-settings.ts";
 import {
   noMatchingAgentReason,
   startsForTask,

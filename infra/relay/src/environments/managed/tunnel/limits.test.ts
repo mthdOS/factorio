@@ -7,7 +7,7 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { relayManagedEndpointAllocations } from "../../../persistence/schema.ts";
+import { relayManagedEndpointAllocations } from "../../../schema.ts";
 import * as ManagedTunnelLimits from "./limits.ts";
 
 const BACKFILL_MIGRATION = "20261028062605_backfill_withdrawn_tunnel_allocations";

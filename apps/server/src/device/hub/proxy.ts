@@ -19,7 +19,7 @@ import * as NodeSocket from "@effect/platform-node/NodeSocket";
 import { authenticateMediaRequest, failEnvironmentInternal } from "../../auth/http.ts";
 import * as SessionStore from "../../auth/session-store.ts";
 import * as DeviceService from "../service.ts";
-import { repeatStillFrame } from "../mjpeg/still-frame.ts";
+import { repeatStillFrame } from "../still-frame.ts";
 
 const ALLOWED_PATHS: ReadonlyArray<RegExp> = [
   /^\/api\/devices$/,

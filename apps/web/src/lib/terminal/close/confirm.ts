@@ -1,6 +1,6 @@
 import { getMessages, msg, plural, part } from "gt-react";
 
-import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/use-settings";
+import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/settings";
 
 import { requestConfirmDialog } from "~/confirm-dialog";
 

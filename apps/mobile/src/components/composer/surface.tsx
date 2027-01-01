@@ -15,18 +15,18 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAdaptiveWorkspaceLayout } from "../../features/layout/adaptive-workspace/layout";
 import { BotChatPanelContext } from "../../features/bots/chat/panel/context";
-import { BOT_CHAT_GAP } from "../../features/bots/chat/floating/control-layout";
-import { useSidebarWorkspaceTabs } from "../../features/layout/workspace/system-workspace/tab/use-bar";
+import { BOT_CHAT_GAP } from "../../features/bots/chat/control-layout";
+import { useSidebarWorkspaceTabs } from "../../features/layout/workspace/tab/bar";
 import { useAndroidFloatingTabs } from "../../features/settings/appearance/preferences-provider";
-import { compactEditorInsets } from "../../features/threads/compact/editor-insets";
+import { compactEditorInsets } from "../../features/threads/editor-insets";
 import {
   useDeviceType,
   useDuoBottomBarInset,
   useNativeLayoutMetrics,
 } from "../../native/layout/metrics";
-import type { ScaledTextRole } from "../../features/settings/appearance/scaled-text/use-role";
+import type { ScaledTextRole } from "../../features/settings/appearance/text-role";
 import { MOBILE_TYPOGRAPHY } from "../../lib/typography";
-import { useUniwindTheme } from "../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../lib/uniwind-theme";
 import { GlassSurface } from "../ui/glass/surface";
 
 const COLLAPSED_EDITOR_DEFAULT_INSET = 6;

@@ -1,6 +1,6 @@
 import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
 import type { EnvironmentShellStatus } from "@t3tools/client/state/shell";
-import type { EnvironmentThreadStatus } from "@t3tools/client/state/threads";
+import type { EnvironmentThreadStatus } from "@t3tools/client/state/thread";
 import * as Option from "effect/Option";
 
 export function threadRouteIsHydrating(input: {

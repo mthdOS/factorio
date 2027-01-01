@@ -6,7 +6,7 @@ import {
   toolRowNote,
   toolsLoading,
   type ToolsEnvironment,
-} from "@t3tools/client/tools-matrix";
+} from "@t3tools/client/tools/matrix";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";
@@ -14,19 +14,19 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { McpServerIcon } from "../../../components/mcp/server-icon";
+import { McpServerIcon } from "../../../components/mcp-icon";
 import { AppActivityIndicator } from "../../../components/ui/app/activity-indicator";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { ListActionRow } from "../../../components/ui/list/action-row";
 import { ScreenScrollView as ScrollView } from "../../../components/ui/screen/scroll-view";
-import { McpSignInSheet, type McpSignInTarget } from "../../threads/mcp/sign/in-sheet";
+import { McpSignInSheet, type McpSignInTarget } from "../../threads/mcp/sign-in";
 import { EnvironmentMatrix } from "../components/environment/matrix";
 import { useSettingsEnvironmentMenu } from "../components/environment/filter-header";
 import { SettingsScreen } from "../components/screen";
-import { type McpServerForm, McpServerSheet } from "../mcp/server-sheet";
+import { type McpServerForm, McpServerSheet } from "../mcp-sheet";
 import { pushSettingsPage } from "../navigation/index";
 import { useTools, useToolsEnvironment } from "./index";
-import { UnreadToolsSection } from "../unread/tools-section";
+import { UnreadToolsSection } from "../unread-tools";
 
 /**
  * Settings → Tools: every MCP server once, with its state on each environment. A server's page

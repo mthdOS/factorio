@@ -14,10 +14,10 @@ import * as Command from "effect/cli/Command";
 import * as CliError from "effect/cli/CliError";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
-import { setPullRequestAgentToolsRegistered } from "@t3tools/provider-core/server/pull-request/agent-tools";
+import { setPullRequestAgentToolsRegistered } from "@t3tools/provider-core/server/pr-tools";
 import { applyUpcomputerEnvAliases } from "@t3tools/shared/upcomputer/env";
 import packageJson from "../package.json" with { type: "json" };
-import type { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acp/mcp-bridge.ts";
+import type { acpMcpBridgeCommand, acpMcpCallCommand } from "./cli/acp-bridge.ts";
 import type { appCommand } from "./cli/app.ts";
 import type { authCommand } from "./cli/auth/index.ts";
 import type { browserCommand } from "./cli/browser.ts";
@@ -46,7 +46,7 @@ import type { updateCommand } from "./cli/update/index.ts";
 import type { usageCommand } from "./cli/usage.ts";
 import type { workflowCommand } from "./cli/workflow.ts";
 import { isServerRunning } from "./cli/stop.ts";
-import { hasCloudPublicConfig } from "./cloud/has-cloud/public-config.ts";
+import { hasCloudPublicConfig } from "./cloud/has-config.ts";
 import {
   extendConnectionAttemptTimeout,
   keepOutboundFetchOnHttp1,
@@ -187,13 +187,13 @@ function makeSubcommandEntries(
       name: "acp-mcp-bridge",
       description: "Bridge Up.computer's MCP endpoint to stdio for ACP agents.",
       unlisted: true,
-      load: () => import("./cli/acp/mcp-bridge.ts").then((m) => m.acpMcpBridgeCommand),
+      load: () => import("./cli/acp-bridge.ts").then((m) => m.acpMcpBridgeCommand),
     },
     {
       name: "acp-mcp-call",
       description: "Call one Up.computer MCP tool from an ACP agent terminal.",
       unlisted: true,
-      load: () => import("./cli/acp/mcp-bridge.ts").then((m) => m.acpMcpCallCommand),
+      load: () => import("./cli/acp-bridge.ts").then((m) => m.acpMcpCallCommand),
     },
     {
       name: "start",

@@ -15,7 +15,7 @@ import {
   TooltipPopup,
   TooltipTrigger,
 } from "../../../../../apps/web/src/components/ui/tooltip.tsx";
-import { useLocalStorage } from "../../../../../apps/web/src/hooks/local/use-storage.ts";
+import { useLocalStorage } from "../../../../../apps/web/src/hooks/local-storage.ts";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
 import {
   SIDEBAR_ACTION_BUTTON,
@@ -27,9 +27,9 @@ import {
   SIDEBAR_ICON_GAP,
   SIDEBAR_ROW_HEIGHT,
   SIDEBAR_ROW_TEXT,
-} from "../../../../../apps/web/src/sidebar-metrics/index.ts";
+} from "../../../../../apps/web/src/sidebar/metrics/index.ts";
 import { SidebarCompactTooltip } from "../../../../../apps/web/src/adaptive-sidebar/index.tsx";
-import { useAddReadyBots } from "../add/ready-bots.ts";
+import { useAddReadyBots } from "./add.ts";
 import { BotAvatar } from "../data.tsx";
 import { READY_BOTS, READY_BOTS_TICKED, type ReadyBot } from "./index.ts";
 

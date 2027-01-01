@@ -10,7 +10,7 @@ import type {
   PreviewAnnotationRect,
 } from "@t3tools/contracts/ipc";
 import * as HostProcess from "@t3tools/shared/host/process";
-import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
+import { parseKeybindingShortcut } from "@t3tools/shared/keybinding";
 import * as Cause from "effect/Cause";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Deferred from "effect/Deferred";
@@ -33,7 +33,7 @@ import * as DesktopRendererHistory from "../telemetry/renderer-history.ts";
 import * as BrowserSession from "./browser/session.ts";
 import * as DesktopBrowserHost from "./browser/host.ts";
 import * as PreviewManager from "./manager.ts";
-import * as PreviewPasskeys from "./passkeys.ts";
+import * as PreviewPasskeys from "./passkey/index.ts";
 import { ELEMENT_PICKED_CHANNEL, START_PICK_CHANNEL } from "./guest/protocol.ts";
 
 describe("previewWindowOpenAction", () => {

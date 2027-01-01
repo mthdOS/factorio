@@ -3,8 +3,8 @@ import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provi
 import { type ProviderInstallState, ProviderSetupError } from "@t3tools/contracts/provider/setup";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { assert, describe, it } from "@effect/vitest";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/opencode/runtime";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/runtime";
 import * as EffectAcpErrors from "effect-acp/errors";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import * as Cause from "effect/Cause";

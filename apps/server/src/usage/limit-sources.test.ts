@@ -18,7 +18,7 @@ import {
   SecretProviderKind,
   type ServerSettings as ServerSettingsValue,
 } from "@t3tools/contracts/settings";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import { collectLimitAccounts } from "@t3tools/shared/usage/limits";
 import * as DateTime from "effect/DateTime";
@@ -35,7 +35,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as BackgroundPolicy from "../background/policy.ts";
-import * as HostPowerMonitor from "../background/host/power-monitor.ts";
+import * as HostPowerMonitor from "../background/power-monitor.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as UsageLimitSources from "./limit-sources.ts";
 

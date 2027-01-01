@@ -6,7 +6,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as CliError from "effect/cli/CliError";
 
 import { queryWindowsTcpListeners } from "../process/windows/tcp-listeners.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 
 const KERNEL_RELEASE_PATH = "/proc/sys/kernel/osrelease";
 const WINDOWS_NETSTAT_PATH = String.raw`C:\Windows\System32\netstat.exe`;

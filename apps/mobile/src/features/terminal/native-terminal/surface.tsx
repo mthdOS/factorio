@@ -25,7 +25,7 @@ import {
   type NativeTerminalSurfaceHandle,
 } from "./module";
 import { buildGhosttyThemeConfig, getMobileTerminalTheme, type TerminalTheme } from "../theme";
-import { useTerminalSurfaceBuffer } from "../terminal-surface/use-buffer";
+import { useTerminalSurfaceBuffer } from "../surface-buffer";
 import { createTerminalOutputWriter } from "../output-writer";
 
 interface TerminalInputEvent {

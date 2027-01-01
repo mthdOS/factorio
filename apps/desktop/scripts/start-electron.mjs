@@ -1,7 +1,7 @@
 import * as NodeChildProcess from "node:child_process";
 import * as NodePath from "node:path";
 
-import { desktopDir, resolveElectronLaunchCommand } from "./electron-launcher.mjs";
+import { desktopDir, resolveElectronLaunchCommand } from "./electron/launcher.mjs";
 
 NodeChildProcess.execFileSync(
   process.execPath,

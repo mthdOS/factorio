@@ -12,13 +12,13 @@ import type {
 } from "@t3tools/contracts/thread/pull-request";
 import { canonicalizeGitCafePullRequestUrl } from "@t3tools/source-control-definitions/registry";
 import { makeDrainableWorker } from "@t3tools/shared/worker";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import {
   threadPullRequestKeyOf,
   normalizeThreadPullRequestKey,
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "../../source-control/thread/pull-requests.ts";
+} from "../../source-control/thread-requests.ts";
 import {
   isChangeRequestCloseCommand,
   sourceControlDefinitions,

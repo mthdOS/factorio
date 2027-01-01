@@ -1,6 +1,6 @@
 import { BROWSER_FOR_AGENTS, type BrowserForAgents } from "@t3tools/computer-use-contracts/rpc";
 
-import { readSettingsSections } from "../settings/computer-use/settings-file.ts";
+import { readSettingsSections } from "../settings-file.ts";
 
 /**
  * Today's behavior, until the Windows checks pass. Switching the default to

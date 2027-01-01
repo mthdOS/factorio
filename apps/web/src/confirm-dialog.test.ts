@@ -1,7 +1,7 @@
 import { mSource } from "gt-react";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
-import { resolveConfirmDialogCopy } from "./components/confirm/dialog-host";
+import { resolveConfirmDialogCopy } from "./components/confirm-dialog";
 import {
   confirmDialogsFor,
   requestConfirmDialog,

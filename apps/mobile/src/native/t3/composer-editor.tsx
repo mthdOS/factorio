@@ -3,7 +3,7 @@ import { useImperativeHandle, useRef } from "react";
 import { TextInput, type TextInputInstance } from "react-native";
 
 import { useAppearancePreferences } from "../../features/settings/appearance/preferences-provider";
-import { useScaledTextRole } from "../../features/settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../features/settings/appearance/text-role";
 import { useNativePaste } from "../../lib/native/use-paste";
 import type { ComposerEditorProps } from "./composer-editor.types";
 

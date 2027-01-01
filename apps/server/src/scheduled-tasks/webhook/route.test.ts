@@ -34,9 +34,9 @@ import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import * as Workflows from "../../workflows/workflows.ts";
-import { makeScheduledTaskServiceLayer } from "../../../testkit/scheduled/task-harness.ts";
-import * as RelayDeliveryProof from "../relay/delivery-proof.ts";
+import * as Workflows from "../../workflows/service.ts";
+import { makeScheduledTaskServiceLayer } from "../../../testkit/task-harness.ts";
+import * as RelayDeliveryProof from "../delivery-proof.ts";
 import {
   ScheduledTaskService,
   type WebhookTriggerRequest,

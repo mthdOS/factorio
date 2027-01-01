@@ -9,7 +9,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 
 import * as HomeWidgets from "./home-widgets.ts";
-import * as Sqlite from "./persistence/sqlite.ts";
+import * as Sqlite from "./persistence/sqlite/index.ts";
 
 const layer = HomeWidgets.layer.pipe(
   Layer.provideMerge(Layer.merge(Sqlite.layerMemory, NodeCrypto.layerSecureRandom)),

@@ -1,5 +1,5 @@
-import type { EnvironmentIssueEntry } from "@t3tools/client/issue-list";
-import { issueDisplayKey } from "@t3tools/client/issue-presentation";
+import type { EnvironmentIssueEntry } from "@t3tools/client/issue/list";
+import { issueDisplayKey } from "@t3tools/client/issue/presentation";
 import { useGT, plural, part } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, View } from "react-native";

@@ -8,14 +8,14 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@t3tools/client/issue-selection";
-import { isSelected, toggleSelection } from "@t3tools/client/pull-request-selection";
+} from "@t3tools/client/issue/selection";
+import { isSelected, toggleSelection } from "@t3tools/client/pull-request/selection";
 import type { IssueAssigneeCandidate } from "@t3tools/contracts/issue";
 import { useMessages, msg, useGT } from "gt-react-native";
 import { useEffectEvent, useEffect, useState } from "react";
 
 import * as Dialog from "../../components/ui/dialog";
-import { issueEnvironment, refreshIssueLists } from "../../state/issues";
+import { issueEnvironment, refreshIssueLists } from "../../state/issue/index";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { useDebouncedValue } from "../../state/queries";
 import { useAtomCommand } from "../../state/atom/use-command";

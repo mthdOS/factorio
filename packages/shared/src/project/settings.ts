@@ -22,7 +22,7 @@ import {
   type ProjectFileBackedSettingKey,
   type ResolvedServerSettings,
   type T3ProjectFile,
-} from "@t3tools/contracts/t3/project-file";
+} from "@t3tools/contracts/project/file";
 import { readCustomModelEntries } from "../model.ts";
 import { isWindowsAbsolutePath, normalizeProjectPathForComparison } from "../path.ts";
 import { fallbackTextGenerationModelSelection } from "../server-settings.ts";

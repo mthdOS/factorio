@@ -1,5 +1,5 @@
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { mergeWithDefaultKeybindings } from "@t3tools/shared/keybindings";
+import { mergeWithDefaultKeybindings } from "@t3tools/shared/keybinding";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 // The jsdom test environment cannot load this repo's test setup (it imports
@@ -125,7 +125,7 @@ vi.mock("@effect/atom-react", async (importOriginal) => ({
     return null;
   },
 }));
-vi.mock("../../hooks/use-settings", () => ({
+vi.mock("../../hooks/settings", () => ({
   useClientSettings: (select: (settings: Record<string, unknown>) => unknown) =>
     select({ fontFamilyCode: "", fontSizeCode: 12, fontFamilyTerminal: "", fontSizeTerminal: 12 }),
 }));
@@ -136,7 +136,7 @@ vi.mock("../../state/session", async (importOriginal) => ({
 }));
 vi.mock("../../editor/preferences", () => ({ useOpenInPreferredEditor: () => async () => null }));
 // Upstream's terminal links open through the environment's port forward.
-vi.mock("../../browser/open-in/system/use-browser", () => ({
+vi.mock("../../browser/open/use-system", () => ({
   useOpenInSystemBrowser: () => async () => undefined,
 }));
 

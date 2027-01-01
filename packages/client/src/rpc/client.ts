@@ -16,7 +16,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   clientRpcRequiredScopes,
   type ClientGuardedRpcTag,
-} from "@t3tools/contracts/client/rpc-permissions";
+} from "@t3tools/contracts/rpc/permissions";
 import { ORCHESTRATION_V2_WS_METHODS } from "@t3tools/contracts/orchestration/v2";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Cause from "effect/Cause";

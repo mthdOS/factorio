@@ -46,7 +46,7 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "../../state/runtime.ts";
-import { normalizeProviderAccentColor } from "../../state/provider/instance-display.ts";
+import { normalizeProviderAccentColor } from "../../state/instance-display.ts";
 
 export function isProviderSettingsEnvironmentAvailable(input: {
   readonly connectionPhase: EnvironmentConnectionPhase;

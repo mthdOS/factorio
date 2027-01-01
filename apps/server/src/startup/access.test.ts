@@ -23,7 +23,7 @@ import * as ServerConfig from "../config.ts";
 import * as DirectEndpoints from "../environment/direct/endpoints.ts";
 import * as ServerEnvironment from "../environment/index.ts";
 import { resolveBaseDir } from "../os-jank.ts";
-import * as Sqlite from "../persistence/sqlite.ts";
+import * as Sqlite from "../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import * as ServerSettings from "../settings/index.ts";
 import {

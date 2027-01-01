@@ -2,7 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { ProjectId } from "@t3tools/contracts/base-schemas";
 
 import { stripT3PromptInstructions } from "./orchestration-instructions.ts";
-import { setPullRequestAgentToolsRegistered } from "./pull-request/agent-tools.ts";
+import { setPullRequestAgentToolsRegistered } from "./pr-tools.ts";
 import { buildRuntimeInstructions } from "./runtime-instructions.ts";
 import {
   setProjectUserInstructions,

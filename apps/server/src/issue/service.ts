@@ -44,7 +44,7 @@ import {
 } from "@t3tools/contracts/issue";
 import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -57,14 +57,14 @@ import {
 import { asIssueTrackerAccount } from "@t3tools/source-control-core/server/issue-tracker/host";
 import { parseUrl } from "@t3tools/shared/url";
 
-import * as IssueTrackerBindings from "../persistence/issue/tracker-bindings.ts";
+import * as IssueTrackerBindings from "../persistence/tracker-bindings.ts";
 import {
   type ListSlice,
   mergeListSlices,
   parseResumePoint,
-} from "../source-control/merged/list-page.ts";
+} from "../source-control/merged-list.ts";
 import * as ProjectService from "../project/service.ts";
-import * as RepositoryIdentityResolver from "../project/repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "../project/repository-identity.ts";
 import { sourceControlDefinitions } from "../source-control/definitions.ts";
 import * as IssueTrackerRegistry from "./tracker/registry.ts";
 

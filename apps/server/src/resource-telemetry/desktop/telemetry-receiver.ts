@@ -15,7 +15,7 @@ import {
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
 } from "@t3tools/contracts/resource-telemetry";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background/activity-settings";
+import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/background-activity";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { applyShellEnvironment } from "@t3tools/shared/shell";
 import * as Cause from "effect/Cause";
@@ -34,11 +34,11 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Ndjson from "effect/encoding/Ndjson";
 
-import { eventVersion as messageVersion } from "../native/telemetry-client.ts";
+import { eventVersion as messageVersion } from "../native-client.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as ErrorTelemetry from "../../telemetry/error-telemetry.ts";
-import { subscribeBeforeSnapshotWithoutMutex } from "../../utils/subscribe/before-snapshot.ts";
+import { subscribeBeforeSnapshotWithoutMutex } from "../../snapshot-subscribe.ts";
 
 const INITIAL_SAMPLE_DEADLINE_MS = 90_000;
 const MIN_SNAPSHOT_STALE_AFTER_MS = 90_000;

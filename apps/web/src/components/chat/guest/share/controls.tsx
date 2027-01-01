@@ -11,11 +11,11 @@ import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
 import { useState } from "react";
 import * as Atom from "effect/reactivity/Atom";
 
-import { useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
-import { useDeadlinePassed } from "~/hooks/use-deadline";
+import { useCopyToClipboard } from "~/hooks/clipboard";
+import { useDeadlinePassed } from "~/hooks/deadline";
 import { serverEnvironment } from "~/state/server/index";
 import { useEnvironmentScope } from "~/state/session";
-import { environmentThreadDetails, threadEnvironment } from "~/state/threads";
+import { environmentThreadDetails, threadEnvironment } from "~/state/thread/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { cn } from "~/lib/utils";
 import { useOrchestrationCommand } from "~/state/orchestration/use-command";
@@ -31,7 +31,7 @@ import {
   DialogTitle,
 } from "../../../ui/dialog/index";
 import { Input } from "../../../ui/input/index";
-import { useAssetUrls } from "~/assets/urls";
+import { useAssetUrls } from "~/assets/url/index";
 import { type ChatFileAttachment, isImageAttachment } from "../../../../types";
 import { buildExpandedImagePreview, type ExpandedImagePreview } from "../../expanded-image/preview";
 import { GuestMessageAttachments } from "../message/attachments";

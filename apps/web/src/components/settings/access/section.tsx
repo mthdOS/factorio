@@ -3,7 +3,7 @@ import {
   type AccessEnvironment,
   permissionRows,
   permissionsSummary,
-} from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/matrix";
 import {
   ACCESS_SETTINGS,
   type AccessSettingId,
@@ -15,15 +15,15 @@ import {
   isAccessSettingSaving,
   tunnelOffQuestion,
   tunnelProblems,
-} from "@t3tools/client/access-settings";
+} from "@t3tools/client/access/settings";
 import {
   environmentWriteFailure,
   matrixState,
   matrixStateLabel,
-} from "@t3tools/client/environment-matrix";
+} from "@t3tools/client/environment/matrix";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { managedRelaySessionAtom } from "@t3tools/client/relay";
-import { scopedSwitch } from "@t3tools/client/scoped-switch";
+import { scopedSwitch } from "@t3tools/client/scoped/switch";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -33,12 +33,12 @@ import { cloudLinkStateAtom } from "../../../cloud/link/state";
 import { refreshManagedTunnelUsage } from "../../../cloud/managed/relay/state";
 import { hasCloudPublicConfig } from "../../../cloud/public-config";
 import { requestConfirmDialog } from "../../../confirm-dialog";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { environmentPresentations } from "../../../state/presentation";
 import { relayEnvironmentDiscovery } from "../../../state/relay";
 import { serverEnvironment } from "../../../state/server/index";
 import { environmentSession } from "../../../state/session";
-import { useT3ConnectAuthPrompt } from "../../clerk/t3-connect/auth/use-prompt";
+import { useT3ConnectAuthPrompt } from "../../clerk/t3-connect/auth-prompt";
 import { textDirection } from "../../../text/direction";
 import { Button } from "../../ui/button";
 import {
@@ -54,10 +54,10 @@ import { Switch } from "../../ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../../ui/table";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { accessEnvironmentsAtom } from "./environments";
-import { useDelayedStatus } from "../../../hooks/delayed/use-status";
-import { useLiveRefresh } from "../../../hooks/live/use-refresh";
+import { useDelayedStatus } from "../../../hooks/delayed-status";
+import { useLiveRefresh } from "../../../hooks/live/refresh";
 import { SettingsRow, SettingsSection } from "../layout";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 
 export const ACCESS_SETTINGS_SECTION_ID = "access-settings";
 

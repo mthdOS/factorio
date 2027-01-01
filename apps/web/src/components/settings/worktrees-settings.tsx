@@ -2,13 +2,13 @@ import { DEFAULT_UNIFIED_SETTINGS } from "@t3tools/contracts/settings";
 import { useGT } from "gt-react";
 
 import { AdvancedSettings } from "./advanced-settings";
-import { BranchNamingSettings } from "./branch/naming-settings";
+import { BranchNamingSettings } from "./branch-naming";
 import { WorktreeSubmodulesRow } from "./project/defaults-settings";
 import { ScopedSwitch } from "./scoped/switch";
 import { useSettingsScope } from "./scope/context";
 import { SettingResetButton, SettingsPageContainer, SettingsRow, SettingsSection } from "./layout";
-import { useSearchableSetting } from "./search";
-import { WorktreeCleanupSection, WorktreesDirectoryRow } from "./storage-settings";
+import { useSearchableSetting } from "./search/index";
+import { WorktreeCleanupSection, WorktreesDirectoryRow } from "./storage/settings";
 import { useScopedSettings, useUpdateScopedSettings } from "./scoped/use-settings";
 
 function StartFromRemoteRow() {

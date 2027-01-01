@@ -11,8 +11,8 @@ import remarkGfm from "remark-gfm";
 import remarkCjkFriendly from "remark-cjk-friendly";
 import remarkCjkFriendlyGfmStrikethrough from "remark-cjk-friendly-gfm-strikethrough";
 import { remarkGithubAlerts } from "./github-alerts.ts";
-import { remarkNormalizeListItemIndentation } from "./list-indentation.ts";
-import { remarkKeepOrderedListNumbers } from "./ordered/list-numbers.ts";
+import { remarkNormalizeListItemIndentation } from "./list/indentation.ts";
+import { remarkKeepOrderedListNumbers } from "./list/numbers.ts";
 import {
   remarkEnableLeadingWhitespace,
   remarkKeepLeadingWhitespace,
@@ -20,9 +20,9 @@ import {
 import { remarkCodexDirectives } from "../codex/markdown-directives.ts";
 import { ascendingRangeLookup, type MarkdownRange } from "./ranges.ts";
 import { absoluteFilePathMatches } from "./links.ts";
-import { remarkEndAutolinksAtScriptPunctuation } from "./script/punctuation-autolinks.ts";
+import { remarkEndAutolinksAtScriptPunctuation } from "./punctuation-autolinks.ts";
 import { isWindowsAbsolutePath, isWindowsDrivePath } from "../path.ts";
-import { scanRawHtmlAnchors } from "./raw/html-anchors.ts";
+import { scanRawHtmlAnchors } from "./html-anchors.ts";
 import {
   CHAT_MARKDOWN_SANITIZE_SCHEMA,
   chatMarkdownImageSource,

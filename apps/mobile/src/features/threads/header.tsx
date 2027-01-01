@@ -7,7 +7,7 @@ import {
   threadTitleSnoozes,
   threadTitleActions,
   threadTitleDeadline,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
@@ -23,9 +23,9 @@ import {
   useEnvironmentScopeDenied,
 } from "../../state/session";
 import { useNowAfter } from "../../lib/clock";
-import { useThreadListActions } from "../home/thread-list/use-actions";
+import { useThreadListActions } from "../home/thread/list/use-actions";
 import { CustomSnoozeSheet } from "./custom-snooze/sheet";
-import { useThreadListNow } from "./thread-list/use-now";
+import { useThreadListNow } from "./list/use-now";
 import { useAtomCommand } from "../../state/atom/use-command";
 
 import { AppBar } from "../../components/ui/app/bar/index";
@@ -63,7 +63,7 @@ export function ThreadHeader(props: {
   readonly onOpenFilesInspector: () => void;
   /** A chat's bar has one button, the desktop's side panel, in place of files, git and terminal. */
   readonly onOpenSidePanel?: () => void;
-  /** Up.computer: a bot chat's pill and the panel's views menu (side-panel/ChatThreadHeader). */
+  /** Up.computer: a bot chat's pill and the panel's views menu (features/side-panel/chat-header). */
   readonly bot?: AppBarTitlePill;
   readonly panelMenu?: AppBarMenu;
 }) {

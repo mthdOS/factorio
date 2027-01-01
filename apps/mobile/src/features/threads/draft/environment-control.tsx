@@ -2,7 +2,7 @@ import { T, useGT, Var } from "gt-react-native";
 import { Pressable } from "react-native";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import type { EnvironmentConnectionPhase } from "@t3tools/client/connection";
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
 

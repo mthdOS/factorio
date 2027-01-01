@@ -46,7 +46,7 @@ import {
 import { managedRelaySessionAtom } from "../relay/index.ts";
 import type { SwitchTarget } from "../scoped/switch.ts";
 import { type AtomCommand, type AtomCommandResult, runAtomCommand } from "../state/runtime.ts";
-import { cloudChangeReplacesLink, isManagedTunnelActive } from "../t3/connect-state.ts";
+import { cloudChangeReplacesLink, isManagedTunnelActive } from "../connect-state.ts";
 
 export type AccessSettingId =
   | "approval"

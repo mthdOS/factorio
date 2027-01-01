@@ -24,14 +24,14 @@ const links = vi.hoisted(() => ({
   openIssueLink: vi.fn(() => true),
 }));
 vi.mock("~/browser/open/use-link", () => ({ useOpenLink: () => links.openLink }));
-vi.mock("~/lib/open/pull/request-link", () => ({
+vi.mock("~/lib/open/pr-link", () => ({
   useOpenChangeRequestLink: () => links.openChangeRequestLink,
 }));
 vi.mock("~/lib/open/issue-link", () => ({ useOpenIssueLink: () => links.openIssueLink }));
 vi.mock(import("~/state/server/index"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybinding");
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+shift+]", command: "thread.next" },
     { key: "mod+f", command: "preview.find", when: "previewFocus" },

@@ -10,8 +10,8 @@ import * as Schema from "effect/Schema";
 import * as Atom from "effect/reactivity/Atom";
 
 import { previewBridge } from "~/components/preview/bridge";
-import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/use-settings";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/settings";
+import { appAtomRegistry } from "~/atom-registry";
 
 import { createRecordingCompositor } from "./compositor";
 

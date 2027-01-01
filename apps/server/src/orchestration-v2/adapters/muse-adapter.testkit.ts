@@ -13,7 +13,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import {
   museInitializeParams,
   museServeArgs,
@@ -23,7 +23,7 @@ import {
 } from "@t3tools/provider-muse/testing";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/provider/replay/harness.ts";
 import { materializeReplayTranscriptWorkspace } from "@t3tools/provider-testing/replay/transcript";
 import { makeMuseAdapter } from "@t3tools/provider-muse/server";

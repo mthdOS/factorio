@@ -7,7 +7,7 @@ import {
   type PreviewStreamInput,
   type PreviewStreamPointer,
   type PreviewStreamViewport,
-} from "@t3tools/client/preview/server-browser-stream";
+} from "@t3tools/client/preview/browser-stream";
 
 import type { PreviewStreamConfiguration, PreviewStreamMessage } from "./document";
 

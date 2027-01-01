@@ -1,4 +1,4 @@
-import { threadSearchMatchKey } from "@t3tools/client/state/thread-search";
+import { threadSearchMatchKey } from "@t3tools/client/state/thread/search";
 import {
   areAllVisibleThreadsSelected,
   beginThreadSelectionDelete,
@@ -11,11 +11,11 @@ import {
   threadSelectionKey,
   toggleSelectAllThreads,
   toggleThreadSelection,
-} from "@t3tools/client/state/thread-selection";
+} from "@t3tools/client/state/thread/selection";
 import { presentThreadShell } from "@t3tools/client/state/models";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { planPinnedReorder } from "@t3tools/client/state/thread-sort";
+import { planPinnedReorder } from "@t3tools/client/state/thread/sort";
 import {
   createPendingThreadOrder,
   createThreadMovePlanner,
@@ -39,7 +39,7 @@ import type { MenuAction } from "@react-native-menu/menu";
 import { mSource } from "gt-react-native";
 import { describe, expect, it, vi } from "vite-plus/test";
 import type { MessageResolver } from "../../../i18n/messages";
-import type { PendingNewTask } from "../../../state/pending-new/use-tasks";
+import type { PendingNewTask } from "../../../state/pending/use-tasks";
 import { makeRawThreadShell, makeThreadShellFixture } from "../../../test-fixtures";
 import { threadJumpTarget } from "../../keyboard/thread/shortcuts";
 import {
@@ -52,7 +52,7 @@ import {
   resolveThreadListWokeAt,
   threadListRowsAreEqual,
   threadHasUnseenCompletion,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 
 const environmentId = EnvironmentId.make("environment-1");
 const decodeThreadShell = Schema.decodeUnknownSync(OrchestrationV2ThreadShell);

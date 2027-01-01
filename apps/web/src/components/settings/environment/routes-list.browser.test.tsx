@@ -20,7 +20,7 @@ vi.mock(import("~/state/atom/use-command"), async (importOriginal) => ({
 }));
 
 import { render } from "../../../../test/render";
-import type { EnvironmentPresentation } from "~/state/environments";
+import type { EnvironmentPresentation } from "~/state/environment/index";
 import { EnvironmentRoutesList } from "./routes-list";
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");

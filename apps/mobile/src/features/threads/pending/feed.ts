@@ -7,7 +7,7 @@ import {
   type ThreadFeedEntry,
 } from "@t3tools/client/work-log/thread-feed";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { threadHasCaughtUpTo } from "@t3tools/client/state/threads";
+import { threadHasCaughtUpTo } from "@t3tools/client/state/thread";
 import { resolveUserMessageGrouping } from "@t3tools/client/user-message";
 import { mSource, msg } from "gt-react-native";
 

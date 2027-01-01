@@ -4,7 +4,7 @@ import { createRef, type ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { act, fakeTimers, render } from "../../../../test/render";
 
-vi.mock("~/hooks/use-settings", () => ({
+vi.mock("~/hooks/settings", () => ({
   useEnvironmentIdentificationMode: () => "none",
   useClientSettings: () => false,
 }));

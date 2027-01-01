@@ -4,7 +4,7 @@ import { useMessages, msg } from "gt-react";
 import {
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -14,7 +14,7 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/search";
 import {
   trimAsciiWhitespace,
   type EnvironmentId,
@@ -42,12 +42,12 @@ import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useEffect, useState } from "react";
 
 import type { MessageResolver } from "../i18n/messages";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { useFilesystemReadAccess } from "./filesystem";
-import { orchestrationEnvironment } from "./orchestration";
-import { olderSettledThreads, threadFamilies } from "./threads";
+import { orchestrationEnvironment } from "./orchestration/index";
+import { olderSettledThreads, threadFamilies } from "./thread/index";
 import { isPaginatedBranchesNextPagePending } from "./paginated-branches";
-import { projectContentSearch, projectEnvironment } from "./projects";
+import { projectContentSearch, projectEnvironment } from "./project/index";
 import { useEnvironmentQuery } from "./query";
 import { vcsEnvironment } from "./vcs";
 

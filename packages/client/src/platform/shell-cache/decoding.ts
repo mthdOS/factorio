@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
-import { makeJsonRowReader } from "../json/row-reader.ts";
+import { makeJsonRowReader } from "../row-reader.ts";
 import { StoredOrchestrationShellSnapshot } from "../orchestration-cache.ts";
 
 const decodeEnvelope = Schema.decodeUnknownEffect(

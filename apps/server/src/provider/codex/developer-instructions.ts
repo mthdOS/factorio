@@ -11,7 +11,7 @@ import {
   T3_CODE_DEVICE_TOOL_INSTRUCTIONS,
   t3CodeOrchestrationSections,
 } from "@t3tools/provider-core/server/orchestration-instructions";
-import type { ToolCallHint } from "../tool/call-hints.ts";
+import type { ToolCallHint } from "../call-hints.ts";
 
 /** The name Codex gets the T3 MCP server under in its `mcp_servers` config. */
 export const CODEX_T3_MCP_SERVER = "t3-code";

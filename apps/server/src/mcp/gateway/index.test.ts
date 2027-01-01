@@ -32,9 +32,9 @@ import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as EventSink from "../../orchestration-v2/event/sink.ts";
 import * as EventStore from "../../orchestration-v2/event/store.ts";
-import * as McpSignInNotices from "../sign/in-notices.ts";
+import * as McpSignInNotices from "../sign-in.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as McpClientOAuth from "../client/oauth.ts";
 import * as McpGateway from "./index.ts";
@@ -43,7 +43,7 @@ import type { McpThreadInvocationScope } from "../invocation-context.ts";
 import * as McpSessionRegistry from "../session-registry.ts";
 import { connectStdio, makeStdioRoute } from "../stdio/mcp.ts";
 import { spawnNative } from "../../process/launched-child.ts";
-import { agentTools } from "../resolve/agent-tools.ts";
+import { agentTools } from "../agent/tools.ts";
 
 // Live clock throughout: the sign-in's expiry and the handler's refresh check must agree.
 

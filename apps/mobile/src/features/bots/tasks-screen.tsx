@@ -13,7 +13,7 @@ import { useSelectWorkspaceDetail } from "../layout/workspace/select-workspace/u
 import { PullRequestSheetContent } from "../pull-requests/sheet-content";
 import { taskRunCounts } from "../tasks/presentation";
 import { readTasksClient, useTasksAccess } from "../tasks/rpc";
-import { ThreadRunCountNumbers } from "../tasks/thread/run-counts";
+import { ThreadRunCountNumbers } from "../tasks/run/counts";
 
 /** The desktop's tasks menu of a chat shows as many. */
 const THREAD_TASKS_LIMIT = 50;

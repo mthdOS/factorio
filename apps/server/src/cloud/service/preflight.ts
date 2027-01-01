@@ -14,8 +14,8 @@ import {
   BUILD_MIGRATION_HEAD,
   checkMigrationHistory,
   LATEST_DEADLINE_BREAKING_MIGRATION_ID,
-} from "../../persistence/migrations.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+} from "../../persistence/migrations/index.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { bootServiceUnitPath } from "../boot-service.ts";
 import {
   pinnedRuntimeCommand,

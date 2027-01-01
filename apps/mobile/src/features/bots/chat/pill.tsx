@@ -1,7 +1,7 @@
 import { Platform, Pressable, View } from "react-native";
 
 import type { AppBarTitlePill } from "../../../components/ui/app/bar/index.types";
-import { TitlePillLabel } from "../../../components/ui/title/pill-label";
+import { TitlePillLabel } from "../../../components/ui/pill-label";
 import { BOT_CHAT_CONTROL_HEIGHT } from "./chrome/index";
 import { ChromeCapsule } from "./chrome/capsule";
 

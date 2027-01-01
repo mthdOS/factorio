@@ -2,7 +2,7 @@ import { createContext, use, useSyncExternalStore } from "react";
 
 import { BotChatPanelContext } from "../../../bots/chat/panel/context";
 import type { DraggedItem } from "../../../bots/chat/dragged-item";
-import type { BotChatComposerPlace } from "../../../bots/chat/bot-chat/tab/use-drag";
+import type { BotChatComposerPlace } from "../../../bots/chat/tab/use-drag";
 
 /** Around a chat shown without a side panel of its own: a preview beside another chat or maximized. */
 export const ChatPreviewContext = createContext(false);

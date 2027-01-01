@@ -9,10 +9,7 @@ import { getMessages, msg } from "gt-react";
 import { isWebUrl } from "@t3tools/shared/url";
 import { requestConfirmDialog } from "../confirm-dialog";
 import { dismissContextMenu, showContextMenuFallback } from "../context-menu/fallback";
-import {
-  readBrowserClientSettings,
-  writeBrowserClientSettings,
-} from "../client/persistence-storage";
+import { readBrowserClientSettings, writeBrowserClientSettings } from "../client-storage";
 
 let cachedApi: LocalApi | undefined;
 

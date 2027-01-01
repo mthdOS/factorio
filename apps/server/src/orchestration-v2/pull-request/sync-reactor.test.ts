@@ -38,7 +38,7 @@ import * as Queue from "effect/Queue";
 import * as Ref from "effect/Ref";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as PullRequestService from "../../pull-request/service.ts";
 import * as ServerActivation from "../../activation.ts";
 import * as EventSink from "../event/sink.ts";

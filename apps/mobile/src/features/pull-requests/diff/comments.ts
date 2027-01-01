@@ -6,9 +6,9 @@ import type {
 import { mSource, msg, plural, part } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import type { NativeReviewDiffRow } from "../../diffs/native-review/diff/surface";
-import type { NativeReviewDiffData } from "../../review/native-review/diff-adapter";
-import type { PendingReviewComment } from "@t3tools/client/pull-request-review-drafts";
+import type { NativeReviewDiffRow } from "../../diffs/surface";
+import type { NativeReviewDiffData } from "../../review/native-review/adapter";
+import type { PendingReviewComment } from "@t3tools/client/pull-request/review-drafts";
 
 export function reviewPosition(row: NativeReviewDiffRow): PullRequestReviewPosition | null {
   if (row.kind !== "line") return null;

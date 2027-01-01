@@ -6,7 +6,7 @@ import {
   usageAccessAgents,
   type UsageAccessPrompt,
   usageAccessReadsLabel,
-} from "@t3tools/client/state/usage-access";
+} from "@t3tools/client/state/usage/access";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
@@ -18,7 +18,7 @@ import { EmptyState } from "../../components/ui/empty-state";
 import { ListRowLayout } from "../../components/ui/list/row/layout";
 import { ThemedSwitch } from "../../components/ui/themed-switch";
 
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { environmentPresentations } from "../../state/presentation";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/atom/use-command";

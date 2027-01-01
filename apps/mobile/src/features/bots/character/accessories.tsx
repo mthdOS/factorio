@@ -1,4 +1,4 @@
-// The desktop's bot accessories (apps/web/src/components/bot-character-configurable/accessories.tsx)
+// The desktop's bot accessories (apps/web/src/components/bot-character/accessories.tsx)
 // for react-native-svg, without the details the desktop hides at small sizes.
 import { Circle, Ellipse, G, Path, Rect } from "react-native-svg";
 

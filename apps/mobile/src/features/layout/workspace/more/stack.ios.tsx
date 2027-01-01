@@ -4,8 +4,8 @@ import { Platform } from "react-native";
 import { WorkspaceSlotOptionsContext } from "../../../../native/v5/workspace-context";
 import { InMoreStackContext } from "./screen";
 import { moreStackCards, MORE_TAB } from "./tab";
-import { WorkspaceTabsContext, useWorkspaceTabs } from "../tabs/context";
-import { pinnedWorkspaceTabsAtom } from "../tabs/state";
+import { WorkspaceTabsContext, useWorkspaceTabs } from "../tab/context";
+import { pinnedWorkspaceTabsAtom } from "../tab/state";
 
 type SlotWorkspace = NonNullable<ReturnType<typeof useWorkspaceTabs>>;
 type Card = { readonly key: string; readonly name: string };

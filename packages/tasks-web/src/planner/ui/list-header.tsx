@@ -26,7 +26,7 @@ import type { PlannerTask } from "@t3tools/tasks-client/planner/pending-ops";
 import type { PlannerKind } from "../data/preferences.ts";
 import { BulkActions } from "./bulk-actions.tsx";
 import { IconAction } from "./icon-action.tsx";
-import { TASKS_HEADER_CONTAINER_CLASS } from "./header/switch-label.tsx";
+import { TASKS_HEADER_CONTAINER_CLASS } from "./switch-label.tsx";
 import { KindSwitch } from "./kind-switch.tsx";
 import { usePlanner } from "./context.ts";
 

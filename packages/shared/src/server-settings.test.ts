@@ -14,7 +14,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "./background/activity-settings.ts";
+} from "./background-activity.ts";
 import { createModelSelection } from "./model.ts";
 import { resolveProjectScripts } from "./project/scripts/index.ts";
 import {

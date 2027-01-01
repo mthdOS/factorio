@@ -4,7 +4,7 @@ import { Platform } from "react-native";
 import { usePaneRole } from "../../../components/ui/pane/index";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import { NativePrimaryColumnContext } from "../../../native/v5/workspace-context";
-import { pageSelectedRowColor, sidebarSelectedRowColor } from "./selected/row-color";
+import { pageSelectedRowColor, sidebarSelectedRowColor } from "./selected-color";
 
 const selectedColorCache = new Map<string, string>();
 const pageSelectedColorCache = new Map<string, string | undefined>();

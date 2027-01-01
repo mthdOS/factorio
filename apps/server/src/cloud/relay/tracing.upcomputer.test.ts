@@ -12,7 +12,7 @@ import * as ServerConfig from "../../config.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 import { CLOUD_LINKED_USER_ID } from "../config.ts";
 import { relayLayer } from "./tracing.ts";
-import { traceRelayRequest } from "../trace/relay-request.ts";
+import { traceRelayRequest } from "./request-trace.ts";
 
 // Upstream traces requests that every start makes, so a sync can bring these uploads back.
 it.effect("the server uploads relay traces only while it is linked to UpComputer Connect", () => {

@@ -1,10 +1,10 @@
-import { deriveProjectGroupLabel } from "@t3tools/client/state/project-grouping";
+import { deriveProjectGroupLabel } from "@t3tools/client/state/project/grouping";
 import type { ProjectIconOverride } from "@t3tools/contracts/project";
 
 import type {
   SidebarProjectGroupMember,
   SidebarProjectSnapshot,
-} from "../../../sidebar/project-grouping";
+} from "../../../sidebar/projects/grouping";
 import type { Project } from "../../../types";
 
 const SCRATCH_PROJECT_ICON = {

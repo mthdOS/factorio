@@ -3,7 +3,7 @@ import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/app/text";
 import { SymbolView } from "../../components/ui/app/symbol";
 import { Menu } from "../../components/ui/menu/index";
-import type { ActivityFilter } from "@t3tools/client/pull-request-activity-filter";
+import type { ActivityFilter } from "@t3tools/client/pull-request/activity-filter";
 
 export function PullRequestActivityFilters({
   value,

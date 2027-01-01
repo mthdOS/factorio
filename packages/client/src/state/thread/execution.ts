@@ -32,7 +32,7 @@ import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
   isPullRequestWatchTask,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 import {
   DEFAULT_VARIANT_CHOICE_ID,
   getModelSelectionStringOptionValue,

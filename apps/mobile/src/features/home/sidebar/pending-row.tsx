@@ -1,5 +1,5 @@
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
-import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
+import type { SidebarRowLayout } from "@t3tools/client/thread/row/layout";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { T, useGT } from "gt-react-native";
 import { memo, type ComponentProps } from "react";
@@ -12,12 +12,12 @@ import { Menu } from "../../../components/ui/menu/index";
 import { RowPressable } from "../../../components/ui/row-pressable";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import { cn } from "../../../lib/cn";
-import type { PendingQueuedTask } from "../../../state/pending/new/tasks-model";
+import type { PendingQueuedTask } from "../../../state/pending/tasks-model";
 import { useThreadRowMetrics, type ThreadRowItemContent } from "../../threads/list/items";
 import { selectedThreadRowColors } from "../../threads/list/row-appearance";
-import { useSwipeRowDormant } from "../swipe/row-activation";
+import { useSwipeRowDormant } from "../swipe-activation";
 import { ThreadSwipeable } from "../thread/swipe-actions";
-import { NoProjectIcon } from "./no/project-icon";
+import { NoProjectIcon } from "./projectless/icon";
 import { SidebarRowLines } from "./row/lines";
 import { useSelectedRowColor, useSidebarSurface } from "./surface";
 

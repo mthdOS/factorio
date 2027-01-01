@@ -95,10 +95,7 @@ import {
 import * as PreviewIpc from "./methods/preview.ts";
 import * as AppActivationIpc from "./methods/app-activation.ts";
 import * as WebLinksIpc from "./methods/web-links.ts";
-import {
-  completeLegacyLocalStorage,
-  takeLegacyLocalStorage,
-} from "./methods/legacy/local-storage.ts";
+import { completeLegacyLocalStorage, takeLegacyLocalStorage } from "./methods/legacy-storage.ts";
 import { getWslState, setWslBackendEnabled, setWslDistro, setWslOnly } from "./methods/wsl.ts";
 import {
   getCliCommandState,

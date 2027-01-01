@@ -1,4 +1,4 @@
-import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { offersLinkedEnvironments } from "@t3tools/client/link/request";
 import { sessionDeniesScope } from "@t3tools/client/state/session";
 import {
   AuthOrchestrationOperateScope,

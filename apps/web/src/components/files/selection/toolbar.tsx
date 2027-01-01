@@ -19,7 +19,7 @@ import {
   resolveSelectionToolbarPosition,
 } from "~/lib/selection-actions";
 
-import { dismissChatOverlaysIn } from "../../chat/dismiss-chat/overlays-in";
+import { dismissChatOverlaysIn } from "../../chat/dismiss-overlays";
 import { Button } from "../../ui/button";
 import { usePortalContainer } from "../../ui/portal-container";
 

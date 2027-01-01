@@ -1,10 +1,10 @@
 import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { isScratchProject } from "@t3tools/client/state/projects";
-import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread-search";
-import { canMarkThreadUnread } from "@t3tools/client/state/thread-selection";
-import { resolveThreadProjectIconStack } from "@t3tools/client/thread-project-icons";
-import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
-import { threadChipCopyTarget } from "@t3tools/client/thread-reference";
+import { isScratchProject } from "@t3tools/client/state/project";
+import type { EnvironmentThreadSearchMatch } from "@t3tools/client/state/thread/search";
+import { canMarkThreadUnread } from "@t3tools/client/state/thread/selection";
+import { resolveThreadProjectIconStack } from "@t3tools/client/thread/project-icons";
+import type { SidebarRowLayout } from "@t3tools/client/thread/row/layout";
+import { threadChipCopyTarget } from "@t3tools/client/thread/reference";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ProjectId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
@@ -25,7 +25,7 @@ import { Menu } from "../../../../../components/ui/menu/index";
 import { RowPressable } from "../../../../../components/ui/row-pressable";
 import { useControlTheme } from "../../../../../components/ui/control/use-theme";
 import { cn } from "../../../../../lib/cn";
-import { copyTextWithHaptic } from "../../../../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../../../../lib/copy/text-haptic";
 import { copyThreadReference } from "../../../../../lib/copy/thread-reference";
 import { scopedProjectKey } from "../../../../../lib/scoped-entities";
 import { useEnvironmentScope } from "../../../../../state/session";
@@ -34,11 +34,11 @@ import {
   resolveThreadPrBadgeAction,
   type ThreadPrPresentation,
 } from "../../../../../state/thread/pr/presentation";
-import { threadEnvironment } from "../../../../../state/threads";
+import { threadEnvironment } from "../../../../../state/thread/index";
 import { useAtomCommand } from "../../../../../state/atom/use-command";
 import { useThreadPr } from "../../../../../state/thread/use-pr";
 import { openSettings } from "../../../../settings/navigation/index";
-import { ThreadRunCountNumbers, useThreadRunCounts } from "../../../../tasks/thread/run-counts";
+import { ThreadRunCountNumbers, useThreadRunCounts } from "../../../../tasks/run/counts";
 import { CustomSnoozeSheet } from "../../../../threads/custom-snooze/sheet";
 import {
   addThreadToNewGroup,
@@ -61,16 +61,16 @@ import {
   resolveThreadListProviderStack,
   resolveThreadListSnoozeMenuSelection,
   resolveThreadListSnoozePresets,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import {
   canTurnThreadIntoProject,
   turnThreadIntoProject,
-} from "../../../../threads/turn-thread/into-project";
-import { useCanShareWithGuest } from "../../../../threads/can-share/with/use-guest";
-import { useSwipeRowDormant } from "../../../swipe/row-activation";
+} from "../../../../threads/project/conversion";
+import { useCanShareWithGuest } from "../../../../threads/guest/use-sharing";
+import { useSwipeRowDormant } from "../../../swipe-activation";
 import { ThreadSwipeable } from "../../../thread/swipe-actions";
 import { threadCanArchive } from "../../../thread/archive";
-import { NoProjectIcon } from "../../no/project-icon";
+import { NoProjectIcon } from "../../projectless/icon";
 import { SidebarRowLines } from "../../row/lines";
 import { sidebarRowLayoutHasItem } from "../../row/layout";
 import { useSelectedRowColor, useSidebarSurface } from "../../surface";

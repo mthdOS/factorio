@@ -33,10 +33,10 @@ import {
 } from "../../composer/context/references.ts";
 import { parseAssistantCitationHref } from "../../assistant-citations.ts";
 import type { OrchestrationV2ConversationMessage } from "@t3tools/contracts/orchestration/v2";
-import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "../../proposed/plan-text.ts";
+import { proposedPlanTitle, stripDisplayedPlanMarkdown } from "../../plan-text.ts";
 import type { Nodes } from "mdast";
 import { defaultHandlers } from "mdast-util-to-hast";
-import { recoveredListItemBlocks } from "../../markdown/list-indentation.ts";
+import { recoveredListItemBlocks } from "../../markdown/list/indentation.ts";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -61,7 +61,7 @@ function assistantTextProcessor(lineBreaks = false, renderInsights = false) {
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(CHAT_MARKDOWN_REHYPE_PLUGINS);
 }
-// Tight <li> unwraps child paragraphs; over-indented <li> skips breakLines in wordsHast.ts.
+// Tight <li> unwraps child paragraphs; over-indented <li> skips breakLines in markdown/words/hast.ts.
 const listItemHtml = new WeakSet<object>();
 const recoveredListItems = new WeakSet<object>();
 const recoveredMdastHtml = new WeakSet<object>();
@@ -344,7 +344,7 @@ function markdownThreadFindText(
           node.tagName === "li" ||
           node.tagName === "th" ||
           node.tagName === "td";
-    // Footnote and recovered over-indented <li> nodes skip direct-child breakLines in wordsHast.ts.
+    // Footnote and recovered over-indented <li> nodes skip direct-child breakLines in markdown/words/hast.ts.
     const isLi =
       userMessage &&
       node.tagName === "li" &&

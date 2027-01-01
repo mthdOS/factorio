@@ -23,7 +23,7 @@ import {
 import { bootstrapRemoteBearerSession } from "@t3tools/client/authorization";
 import { fetchRemoteEnvironmentDescriptor } from "@t3tools/client/environment";
 import { managedRelayAccountChanges, managedRelaySessionAtom } from "@t3tools/client/relay";
-import { clearIssueCommentDraftsEnvironment } from "@t3tools/client/state/issues";
+import { clearIssueCommentDraftsEnvironment } from "@t3tools/client/state/issue";
 import { AuthStandardClientScopes } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
@@ -46,24 +46,24 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 
 import { APP_VERSION } from "../branding";
 import { getClientLabs, getClientTelemetryTier } from "../cloud/public-config";
-import { readDesktopPrimaryBearerToken } from "../environments/primary/desktop-auth";
-import * as PrimaryEnvironmentHttpLayer from "../environments/primary/http/layer";
+import { readDesktopPrimaryBearerToken } from "../environments/desktop-auth";
+import * as PrimaryEnvironmentHttpLayer from "../environments/http/layer";
 import {
   readPrimaryEnvironmentTarget,
   type PrimaryEnvironmentTarget,
-} from "../environments/primary/target";
+} from "../environments/target";
 import { clearComposerDraftsEnvironment } from "../composer/draft-store";
 import { isHostedStaticApp } from "../hosted-pairing";
 import { isLocalEnvironmentDisabled } from "../local/environment";
 import { randomUUID } from "../lib/utils";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import {
   desktopLocalConnectionId,
   readDesktopBootstrapsResult,
   type DesktopBootstrapsRead,
 } from "./desktop-local";
 import * as ConnectionStorage from "./storage";
-import { browserThreadTriageOutboxStore } from "./thread-triage/outbox-store";
+import { browserThreadTriageOutboxStore } from "./triage-outbox";
 import { clientPresentationMetadata } from "./client-metadata";
 import { translatableDetail } from "@t3tools/client/errors";
 

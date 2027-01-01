@@ -7,15 +7,15 @@ import {
   isFileReviewSectionId,
   isUserAuthoredReviewComment,
   resolveReviewCommentSectionTitle,
-} from "@t3tools/shared/review/comment-format";
-import { SelectableMarkdownText } from "../../../native/selectable/markdown-text";
+} from "@t3tools/shared/comment-format";
+import { SelectableMarkdownText } from "../../../native/selectable-markdown";
 import { useMarkdownPreviewStyles } from "../../files/markdown-preview";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
-import { useAppearanceCodeSurface } from "../../settings/appearance/appearance-code/use-surface";
-import { resolveNativeReviewDiffView } from "../../diffs/native-review/diff/surface";
+import { useAppearanceCodeSurface } from "../../settings/appearance/code-surface";
+import { resolveNativeReviewDiffView } from "../../diffs/surface";
 import {
   buildNativeReviewDiffData,
   buildNativeReviewSnippetRows,
@@ -23,10 +23,10 @@ import {
   createNativeReviewDiffTheme,
   NATIVE_REVIEW_DIFF_CONTENT_WIDTH,
   reviewCommentDiffText,
-} from "../native-review/diff-adapter";
+} from "../native-review/adapter";
 import { buildReviewParsedDiff } from "../model";
-import { reviewCommentSectionText, type ReviewInlineComment } from "./selection";
-import { useMarkdownCodeHighlight } from "../../threads/markdown/code/highlight-state";
+import { reviewCommentSectionText, type ReviewInlineComment } from "./selection/index";
+import { useMarkdownCodeHighlight } from "../../threads/markdown/highlight-state";
 
 export interface ReviewCommentColors {
   readonly background: ColorValue;

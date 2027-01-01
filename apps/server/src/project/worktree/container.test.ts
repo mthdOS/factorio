@@ -5,7 +5,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { makeIsWorktreeContainer } from "./container.ts";
 
 const git = Effect.fn("worktreeContainerTest.git")(function* (

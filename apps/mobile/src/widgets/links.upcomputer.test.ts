@@ -2,10 +2,7 @@ import { isValidElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { shouldHandleAppLink } from "../lib/app/linking";
-import {
-  UPCOMPUTER_APP_LINK_PREFIXES,
-  UPCOMPUTER_APP_SCHEMES,
-} from "../lib/upcomputer/app-schemes";
+import { UPCOMPUTER_APP_LINK_PREFIXES, UPCOMPUTER_APP_SCHEMES } from "../lib/app/schemes";
 import type { AgentActivityProps } from "./agent-activity/index";
 
 vi.mock("expo-widgets", () => ({

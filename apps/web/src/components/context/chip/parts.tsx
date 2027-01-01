@@ -11,7 +11,7 @@ import { PullRequestContextDetails } from "../../pull-request/context-details";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "./index";
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../../ui/popover";
 import { PullRequestLinkPreview } from "../../pull-request/link/preview";
-import { usePullRequestPreviewTarget } from "~/lib/open/pull/request-link";
+import { usePullRequestPreviewTarget } from "~/lib/open/pr-link";
 import { preloadPullRequestDetailPanel } from "../../chat/right-panel/surface/preload";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 

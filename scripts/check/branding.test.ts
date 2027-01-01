@@ -518,9 +518,7 @@ describe("apply-branding rules", () => {
       'const label = msg({ context: "verb, installs the t3 command" })`Install`;',
       'const kept = "Use npx t3@latest, codex mcp add t3, or update an installed t3 command.";',
     ].join("\n");
-    expect(
-      rebrandText(source, "apps/web/src/components/settings/cli-command/settings-row.tsx"),
-    ).toBe(
+    expect(rebrandText(source, "apps/web/src/components/settings/cli-command.tsx")).toBe(
       [
         'const titles = [msg("Could not install up"), msg("Could not remove up"), msg("Could not add up to PATH")];',
         'const errors = [msg("The up command is unavailable."), msg("Failed to load the up command state.")];',
@@ -581,7 +579,7 @@ describe("apply-branding rules", () => {
     expect(
       rebrandText(
         'const hint = "set it in userdata/settings.json in its Up.computer home (~/.t3 by default).";',
-        "apps/server/src/workflows/workflows.ts",
+        "apps/server/src/workflows/service.ts",
       ),
     ).toBe(
       'const hint = "set it in userdata/settings.json in its Up.computer home (~/.upcomputer by default).";',

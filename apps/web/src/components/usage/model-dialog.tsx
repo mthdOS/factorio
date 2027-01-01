@@ -5,7 +5,7 @@ import { isModelCostUnknown, type ModelTotals } from "@t3tools/shared/usage/merg
 import {
   mergeAnsweredUsage,
   type EnvironmentUsageStatus,
-} from "@t3tools/client/state/usage-selection";
+} from "@t3tools/client/state/usage/selection";
 import { ProviderInstanceIcon } from "../chat/provider/instance-icon";
 import { Button } from "../ui/button";
 import {
@@ -17,7 +17,7 @@ import {
   DialogPopup,
   DialogTitle,
 } from "../ui/dialog/index";
-import { UsageProviderChart, type UsageChartMetric } from "./provider-chart";
+import { UsageProviderChart, type UsageChartMetric } from "./provider/chart";
 import { UsageShareBar } from "./share-bar";
 import {
   cacheHitRate,
@@ -26,7 +26,7 @@ import {
   speedCostSegments,
   tokenTypeSegments,
 } from "./breakdown";
-import { PROVIDER_PRESENTATION } from "./providers";
+import { PROVIDER_PRESENTATION } from "./provider/index";
 
 export interface UsageChartWindow {
   readonly days: readonly string[];

@@ -11,7 +11,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 import * as RelayConfiguration from "../config.ts";
-import * as ClerkHttpClient from "./clerk/http-client.ts";
+import * as ClerkHttpClient from "./clerk-client.ts";
 
 export class IdentityProviderError extends Schema.TaggedError<IdentityProviderError>()(
   "IdentityProviderError",

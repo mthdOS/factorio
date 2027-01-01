@@ -4,7 +4,7 @@ import { getMessages } from "gt-react";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
 import { resolveCloudPublicConfig } from "../public-config";
-import { ensureRelayClientAvailable } from "../relay-client/install/index";
+import { ensureRelayClientAvailable } from "../relay-install/index";
 
 export const cloudLinkCommands = createCloudLinkCommands(
   connectionAtomRuntime,

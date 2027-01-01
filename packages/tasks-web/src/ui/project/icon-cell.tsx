@@ -10,7 +10,7 @@ import {
 import {
   AllProjectsIcon,
   ProjectRowIcon,
-} from "../../../../../apps/web/src/sidebar-projects/icons.tsx";
+} from "../../../../../apps/web/src/sidebar/projects/icons.tsx";
 
 /**
  * Header of the project icon column of the Tasks, Agents and Automations

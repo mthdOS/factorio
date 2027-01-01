@@ -9,8 +9,8 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,

@@ -2,7 +2,7 @@ import * as Dialog from "../../components/ui/dialog";
 import { buildNewThreadLink, type LinkedPrompt } from "@t3tools/shared/prompt-links";
 import { getMessages, msg, type M } from "gt-react-native";
 
-import { tryCopyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { tryCopyTextWithHaptic } from "../../lib/copy/text-haptic";
 import {
   getComposerDraftSnapshot,
   replaceComposerDraftAttachments,

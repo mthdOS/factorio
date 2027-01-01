@@ -21,7 +21,7 @@ import {
 import type * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import type * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import type { McpProviderSessionConfig } from "@t3tools/provider-core/server/mcp/session";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as Cache from "effect/Cache";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

@@ -9,12 +9,12 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
-import { ProviderHost } from "@t3tools/provider-core/server/provider/host";
+import { ProviderHost } from "@t3tools/provider-core/server/host";
 import { it } from "@effect/vitest";
 import { describe, expect, vi } from "vite-plus/test";
 import { MuseSettings } from "../../settings.ts";
 import * as MuseSdk from "../sdk.ts";
-import * as MuseUsageHome from "../muse/usage-home.ts";
+import * as MuseUsageHome from "./home.ts";
 import { museUsageFormat, museUsageReader } from "./index.ts";
 
 vi.mock("../sdk.ts", { spy: true });

@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CommandId, MessageId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { RUN_STOPPED_BY_USER_REASON } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
@@ -15,21 +15,21 @@ import * as Path from "effect/Path";
 import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ServerConfig from "../../config.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ProjectService from "../../project/service.ts";
-import * as ProjectSetupScriptRunner from "../../project/setup/script-runner.ts";
+import * as ProjectSetupScriptRunner from "../../project/setup-script.ts";
 import * as WorktreeSetupTracker from "../../project/worktree/setup-tracker.ts";
 import type * as ServerSettings from "../../settings/index.ts";
 import * as TextGeneration from "../../text-generation/index.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
-import * as TaskFolders from "../../workspace/task/folders.ts";
+import * as TaskFolders from "../../workspace/task-folders/index.ts";
 import {
   approveLayoutCommands,
   layerTaskFoldersWithGit,
   type TaskFoldersTestState,
-} from "../../workspace/task/folders.testkit.ts";
+} from "../../workspace/task-folders/index.testkit.ts";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as EffectOutbox from "../effect/outbox.ts";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";

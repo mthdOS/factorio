@@ -9,7 +9,7 @@ import {
   type ServerConfigStreamEvent as ServerConfigStreamEventType,
 } from "@t3tools/contracts/server";
 import { DEFAULT_SERVER_SETTINGS, encodeSparseServerSettings } from "@t3tools/contracts/settings";
-import { splitSocketFrame } from "@t3tools/shared/socket/frame-parts";
+import { splitSocketFrame } from "@t3tools/shared/frame-parts";
 import { expect } from "@effect/vitest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";

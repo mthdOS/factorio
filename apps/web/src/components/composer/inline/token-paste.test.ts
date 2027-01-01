@@ -1,4 +1,4 @@
-import { threadChipCopyTarget } from "@t3tools/client/thread-reference";
+import { threadChipCopyTarget } from "@t3tools/client/thread/reference";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ComposerContextClipboardFragment } from "@t3tools/contracts/composer-context/clipboard";
 import {

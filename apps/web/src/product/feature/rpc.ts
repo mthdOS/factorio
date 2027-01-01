@@ -17,7 +17,7 @@ import type * as RpcClient from "effect/rpc/RpcClient";
 import type * as RpcGroup from "effect/rpc/RpcGroup";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 
 /** A feature's view of an environment session client: only its own group's methods. */
 export type ExperimentalFeatureRpcClient<Group extends RpcGroup.Any> = RpcClient.RpcClient<

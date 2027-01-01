@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 import { mSource, msg } from "gt-react";
 
 import { APP_VERSION } from "./branding";
-import { getLocalStorageItem, setLocalStorageItem } from "./hooks/local/use-storage";
+import { getLocalStorageItem, setLocalStorageItem } from "./hooks/local-storage";
 import type { MessageResolver } from "./i18n/messages";
 
 export interface VersionMismatch {

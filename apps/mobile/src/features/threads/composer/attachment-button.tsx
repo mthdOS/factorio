@@ -3,11 +3,11 @@ import { msg, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
 import { Pressable } from "react-native";
 
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { BotChatAttachmentIcon } from "../../bots/chat/attachment-icon";
 import { Menu } from "../../../components/ui/menu/index";
-import type { ComposerMediaSource } from "../../../lib/composer/images";
+import type { ComposerMediaSource } from "../../../lib/composer/image/index";
 import { useComposerCamera } from "./camera";
 
 const MEDIA_MENU_ACTIONS: MenuAction[] = [

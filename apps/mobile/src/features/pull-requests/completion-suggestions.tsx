@@ -5,7 +5,7 @@ import { AppText as Text } from "../../components/ui/app/text";
 import { GlassSurface } from "../../components/ui/glass/surface";
 import { PullRequestAvatar } from "./presentation";
 import type { PullRequestCompletion } from "@t3tools/shared/pull-request/composer-trigger";
-import type { usePullRequestCompletions } from "./pull-request/use-completions";
+import type { usePullRequestCompletions } from "./hooks/completions";
 
 const COPY = {
   mention: {

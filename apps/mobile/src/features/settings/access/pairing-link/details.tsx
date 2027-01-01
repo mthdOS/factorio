@@ -4,14 +4,14 @@ import {
   type AccessEnvironment,
   grantedPermissionsLabel,
   openLinkLeft,
-} from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/matrix";
 import { toServerClock } from "@t3tools/client/clock";
-import { createdPairingLinksAtom } from "@t3tools/client/created-pairing-links";
+import { createdPairingLinksAtom } from "@t3tools/client/pairing-links";
 import {
   type AccessPairingLink,
   selectPairingShareOption,
-} from "@t3tools/client/environment-access";
-import { qrCodePath } from "@t3tools/client/qr-code-path";
+} from "@t3tools/client/environment/access";
+import { qrCodePath } from "@t3tools/client/qr-path";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
@@ -24,22 +24,22 @@ import { useState } from "react";
 import { Platform, Pressable, Share, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
-import { EnvironmentMachineSymbol } from "../../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../../components/machine-symbol";
 import { SymbolView } from "../../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";
 import * as Dialog from "../../../../components/ui/dialog";
 import { ListActionRow } from "../../../../components/ui/list/action-row";
-import { copyTextWithHaptic } from "../../../../lib/copy/text/with-haptic";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { copyTextWithHaptic } from "../../../../lib/copy/text-haptic";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { authEnvironment } from "../../../../state/auth";
 import { readEnvironmentScope } from "../../../../state/session";
-import { useVisibleSecondClock } from "../../../threads/visible-second/use-clock";
+import { useVisibleSecondClock } from "../../../threads/visible-clock";
 import { MatrixListRow } from "../../components/environment/matrix";
 import { SettingsSection } from "../../components/section";
 import { SettingsSelectRow } from "../../components/select-row";
-import { useForgetEndedPairingLinks } from "../clients";
+import { useForgetEndedPairingLinks } from "../client/index";
 import { PermissionTable } from "../permission-table";
-import { useEnvironmentAccess, usePairingShareOptions } from "../environment/use-access";
+import { useEnvironmentAccess, usePairingShareOptions } from "../use-environment";
 
 /**
  * A pairing link nobody has used yet. On the device that made it, it comes with the QR code and the

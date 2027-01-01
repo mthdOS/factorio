@@ -21,7 +21,7 @@ import type {
 } from "@t3tools/contracts/orchestration/v2";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

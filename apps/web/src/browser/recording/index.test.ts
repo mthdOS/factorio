@@ -72,11 +72,11 @@ vi.mock("./compositor", () => ({
   createRecordingCompositor: async (stream: MediaStream) => ({ stream, dispose: () => {} }),
 }));
 
-vi.mock("~/rpc/atom-registry", () => ({
+vi.mock("~/atom-registry", () => ({
   appAtomRegistry: { set: registrySet },
 }));
 
-vi.mock("~/hooks/use-settings", () => ({
+vi.mock("~/hooks/settings", () => ({
   ensureClientSettingsHydrated: vi.fn(async () => undefined),
   getClientSettings: () => clientSettings,
 }));

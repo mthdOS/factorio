@@ -10,7 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../../../../../apps/web/src/components/ui/select.tsx";
-import { ProjectRowIcon } from "../../../../../../apps/web/src/sidebar-projects/icons.tsx";
+import { ProjectRowIcon } from "../../../../../../apps/web/src/sidebar/projects/icons.tsx";
 import { pickerProjectFor, pickerProjects } from "../../../ui/task/projects.ts";
 
 /** A project the planner can put a task in. The Inbox replaces wande's "Unassigned". */

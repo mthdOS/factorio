@@ -17,7 +17,7 @@ import type { ConnectionTarget } from "@t3tools/client/connection";
 
 import { tunnelsEnvironmentLoopback } from "../browser/target-resolver";
 import { translatableError, markedTextEnglish, type MarkedText } from "@t3tools/client/errors";
-import { environmentAtomList } from "./environment/atom-list";
+import { environmentAtomList } from "./environment/atoms";
 import { environmentSession } from "./session";
 
 const EMPTY_FORWARDS: ReadonlyArray<DesktopPortForward> = [];

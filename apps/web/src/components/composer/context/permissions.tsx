@@ -11,18 +11,18 @@ import {
   RuntimeModeLimitsTargetContext,
   runtimeModeLimitsTarget,
   useProviderRuntimeModeLimits,
-} from "../../../state/runtime/mode-limits";
+} from "../../../state/mode-limits";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { HiddenThreadContext } from "../../chat/background/thread";
-import { ComposerControl } from "../../chat/composer/control";
+import { ComposerControl } from "../../chat/composer/controls/base";
 import { ComposerPermissionsSection } from "../../chat/composer/footer-controls";
 import { useComposerMenuProps } from "../../chat/composer/event-scope";
-import { useComposerMenuState } from "../../chat/composer-menu/use-state";
+import { useComposerMenuState } from "../../chat/composer/menu/use-state";
 import {
   resolveCompatibleRuntimeMode,
   resolveRuntimeModeOptions,
   runtimeModeConfig,
-} from "../../chat/runtime/mode-config";
+} from "../../chat/runtime-mode";
 import { ComposerContextLabel } from "./label";
 import { Menu, MenuPopup, MenuTrigger } from "../../ui/menu";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

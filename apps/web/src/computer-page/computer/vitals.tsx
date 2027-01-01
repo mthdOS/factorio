@@ -1,4 +1,4 @@
-import { summarizeHostStorage } from "@t3tools/client/host-storage";
+import { summarizeHostStorage } from "@t3tools/client/host/storage";
 import type { HostPowerSnapshot } from "@t3tools/contracts/background";
 import type { HostPressure, HostResourcesSnapshot } from "@t3tools/contracts/resource-telemetry";
 import { T, plural, part, useGT } from "gt-react";
@@ -31,7 +31,7 @@ import {
   type HistoryPoint,
 } from "../index.logic";
 import type { ComputerActivity } from "../activity";
-import { usePowerText } from "../power/use-text";
+import { usePowerText } from "../power-text";
 
 const WINDOW_MS = 15 * 60_000;
 

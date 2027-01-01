@@ -55,7 +55,7 @@ vi.mock(import("~/state/atom/use-command"), () => ({
   }) as never,
 }));
 
-vi.mock(import("~/assets/long-lived/asset-urls"), () => ({
+vi.mock(import("~/assets/url/long-lived"), () => ({
   useLongLivedAssetUrl: () => ({
     _tag: "Success",
     url: `data:text/html,${encodeURIComponent(asset.html)}`,

@@ -1,14 +1,14 @@
 import {
   projectHasReadyProvider,
   resolveNewThreadProject,
-} from "@t3tools/client/state/new-thread-project";
+} from "@t3tools/client/state/thread/new-project";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { connectedEnvironmentIdsAtom } from "../presentation";
 import { readMobileProjectGroupingSettings } from "../project/grouping";
-import { environmentProjects } from "../projects";
+import { environmentProjects } from "../project/index";
 import { environmentServerConfigsAtom } from "../server";
 import { readEnvironmentScope } from "../session";
 

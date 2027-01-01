@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
 import { upgradeLegacyContextMessage } from "./legacy.ts";
-import {
-  formatReviewCommentContext,
-  isUserAuthoredReviewComment,
-} from "../../review/comment-format.ts";
+import { formatReviewCommentContext, isUserAuthoredReviewComment } from "../../comment-format.ts";
 
 describe("upgradeLegacyContextMessage", () => {
   it("binds U+FFFC placeholders to trailing terminal entries in order", () => {

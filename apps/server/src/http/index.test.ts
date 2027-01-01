@@ -45,13 +45,13 @@ import {
 } from "@t3tools/shared/desktop/readiness-proof";
 import { FILE_PREVIEW_SCROLL_SCRIPT } from "@t3tools/shared/html-render";
 
-import { openMediaFile } from "../assets/media-file.ts";
+import { openMediaFile } from "../assets/media/file.ts";
 import * as EnvironmentAuth from "../auth/environment-auth/index.ts";
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
 import * as ServerEnvironment from "../environment/index.ts";
-import * as BrowserTraceCollector from "../observability/browser/trace-collector.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as BrowserTraceCollector from "../observability/browser-traces.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 
 import { assetResponseHeaders, assetFileResponse, downloadContentDisposition } from "./index.ts";

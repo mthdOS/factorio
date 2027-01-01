@@ -1,9 +1,9 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { issueEventSentence } from "@t3tools/client/issue-presentation";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { createIssueCommentPager } from "@t3tools/client/state/issues";
-import { visibleLinkedThreads } from "@t3tools/client/state/threads";
+import { issueEventSentence } from "@t3tools/client/issue/presentation";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { createIssueCommentPager } from "@t3tools/client/state/issue";
+import { visibleLinkedThreads } from "@t3tools/client/state/thread";
 import { workflowRunsAboutIssue } from "@t3tools/client/workflows";
 import type {
   IssueComment,
@@ -19,7 +19,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages, plural, part } from "gt-react-native";
 import { useContext, useState } from "react";
 import { Platform, Pressable, Share, View } from "react-native";
-import { tryOpenExternalUrl } from "../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../lib/external-url";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 
 import { RelativeTime } from "../../components/relative-time";
@@ -33,7 +33,7 @@ import { EmptyState } from "../../components/ui/empty-state";
 import { Menu } from "../../components/ui/menu/index";
 import { RefreshControl } from "../../components/ui/refresh-control";
 import { ScreenContent } from "../../components/ui/screen/content";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
 import { useComposerBottomInset } from "../../components/composer/surface";
 import { ANDROID_READING_MAX_WIDTH, CHAT_CONTENT_MAX_WIDTH } from "../../lib/layout/index";
 import { closedAgo, formatCompactRelativeTime, openedAgo } from "@t3tools/client/relative-time";
@@ -44,13 +44,13 @@ import { useNativeWorkspaceColumnsSupported } from "../../native/workspace/colum
 import { useDeviceType, useNativeColumnLayoutMetrics } from "../../native/layout/metrics";
 import { NativeScrollView } from "../../native/scroll/view-marker";
 import { useEnvironmentServerConfig } from "../../state/entities";
-import { issueEnvironment, refreshIssueLists } from "../../state/issues";
+import { issueEnvironment, refreshIssueLists } from "../../state/issue/index";
 import { useEnvironmentQuery } from "../../state/query/index";
-import { environmentThreadShells } from "../../state/threads";
+import { environmentThreadShells } from "../../state/thread/index";
 import { useAtomCommand } from "../../state/atom/use-command";
-import { usePullToRefresh } from "../../state/pull-to/use-refresh";
+import { usePullToRefresh } from "../../state/use-refresh";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace/layout";
-import { WorkflowRunsAbout } from "../workflows/runs-about";
+import { WorkflowRunsAbout } from "../workflows/run/about";
 import { useAndroidWorkspaceBack } from "../layout/workspace/android-workspace/use-navigation";
 import { PullRequestDescription } from "../pull-requests/description/index";
 import { PullRequestMarkdown, PullRequestMarkdownRepository } from "../pull-requests/markdown";
@@ -58,7 +58,7 @@ import { PullRequestAvatar } from "../pull-requests/presentation";
 import { ReactionPills } from "../pull-requests/reactions";
 import { PullRequestSectionHeading } from "../pull-requests/section-heading";
 import { pullRequestStatus } from "../pull-requests/status/index";
-import { usePullRequestConnected } from "../pull-requests/pull-request/use-connected";
+import { usePullRequestConnected } from "../pull-requests/hooks/connected";
 import { IssueCommentComposer } from "./comment-composer";
 import { issueIdentity, issueParamsKey, issueTarget, type IssueParams } from "./params";
 import { IssueLabelPill, issueCommandError, issueStatus, useIssueAccess } from "./presentation";

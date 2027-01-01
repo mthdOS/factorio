@@ -9,7 +9,7 @@ import { scopedThreadKey } from "../../lib/scoped-entities";
 import { useWorkspaceState } from "../../state/workspace/index";
 import { readTasksAccess, readTasksClient, subscribeTasksAccess } from "../tasks/rpc";
 import { botChatKeys, botSectionOf, type BotSection } from "./state";
-import { savedBotLists } from "./saved/bot-lists";
+import { savedBotLists } from "./saved-lists";
 
 /** Each computer's bot list, shared by the Bots section and the composer's `@` menu. */
 export const botLists = createBotLists({ client: readTasksClient, onLoad: savedBotLists.save });

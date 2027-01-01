@@ -17,26 +17,26 @@ import {
 import { View, type ImageSourcePropType, type NativeSyntheticEvent } from "react-native";
 import { Tabs, type TabSelectedEvent, type TabSelectionRejectedEvent } from "react-native-screens";
 
-import { WorkspaceTabsContext, useWorkspaceTabs } from "./tabs/context";
-import type { NavigationTab } from "./navigation/tab-order";
+import { WorkspaceTabsContext, useWorkspaceTabs } from "./tab/context";
+import type { NavigationTab } from "./navigation/order";
 import {
   NATIVE_WORKSPACE_TAB_SLOTS,
   pinnedWorkspaceTabsAtom,
   workspaceTabForNativeSlot,
   workspaceUsesColumns,
-} from "./tabs/state";
+} from "./tab/state";
 import {
   NativeWorkspaceTabActivityContext,
   WorkspaceColumnMetricsContext,
   WorkspaceSlotOptionsContext,
 } from "../../../native/v5/workspace-context";
 import type { NativeLayoutMetrics } from "../../../lib/reserved-regions";
-import { useCompactWorkspaceTabs, useSystemWorkspaceTabBar } from "./system-workspace/tab/use-bar";
+import { useCompactWorkspaceTabs, useSystemWorkspaceTabBar } from "./tab/bar";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import { useDeviceType } from "../../../native/layout/metrics";
 import { WorkspaceTabDock } from "./tab/dock";
 import { MORE_TAB, nativeSlotIcon, settingsSlotTab, tabOfNativeSlot } from "./more/tab";
-import { useBottomBarItems } from "./bottom-bar/use-items";
+import { useBottomBarItems } from "./bottom-items";
 import { useAdaptiveWorkspaceLayout, useWorkspacePaneState } from "../adaptive-workspace/layout";
 import { useSelectWorkspaceTab } from "./select-workspace/use-tab";
 

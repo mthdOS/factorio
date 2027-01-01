@@ -58,12 +58,12 @@ import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as ServerConfig from "../../../src/config.ts";
 import * as ServerEnvironment from "../../../src/environment/index.ts";
 import * as ServerSettings from "../../../src/settings/index.ts";
-import * as SqlitePersistence from "../../../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../src/persistence/sqlite/index.ts";
 import * as OrchestrationCommandReceipts from "../../../src/persistence/orchestration/command-receipts.ts";
 import * as OrchestrationEventStore from "../../../src/persistence/orchestration/event-store.ts";
 import * as CommandReceiptStore from "../../../src/orchestration-v2/command/receipt-store.ts";
 import * as EventSink from "../../../src/orchestration-v2/event/sink.ts";
-import * as LegacyV1ThreadImporter from "../../../src/orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../../../src/orchestration-v2/legacy/thread-importer.ts";
 import * as ProjectionStore from "../../../src/orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../../../src/orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadManagementService from "../../../src/orchestration-v2/thread/management-service.ts";
@@ -80,8 +80,8 @@ import {
   openMeasuredWsClient,
   type HttpTransferMeasurement,
   type MeasuredWsClient,
-} from "../../network/transfer-measurement.integration.ts";
-import { makeSqlStatementCounter } from "../../sql/statement-counter.integration.ts";
+} from "../../network-transfer.integration.ts";
+import { makeSqlStatementCounter } from "../../statement-counter.integration.ts";
 import {
   formatTransferBudgetReport,
   formatTransferBudgetResult,
@@ -89,7 +89,7 @@ import {
   transferBudgetViolations,
   type TransferBudgetRun,
 } from "../report.integration.ts";
-import { TRANSFER_HISTORY_TURN_COUNT } from "../../fixtures/transferBudget.ts";
+import { TRANSFER_HISTORY_TURN_COUNT } from "../../fixtures/transfer-budget.ts";
 import {
   FLEET_PROJECT_IDENTITY,
   fleetProjectCreated,
@@ -108,8 +108,8 @@ import {
   turnEvents,
 } from "./fixture.integration.ts";
 
-// The opt-ins current web and mobile clients send, as client's boundedThreadSnapshotHttp.ts,
-// threadHistoryHttp.ts, shellSnapshotHttp.ts, threads.ts and shell.ts send them. Each is `Required`,
+// The opt-ins current web and mobile clients send, as client's state/thread/bounded-snapshot.ts,
+// thread/history/http.ts, state/shell/snapshot-http.ts, threads.ts and shell.ts send them. Each is `Required`,
 // so an opt-in added to a contract fails typecheck here until this test sends it. An omitted field
 // differs per request (a cursor, or what the client holds), so each scenario sends its own.
 const CLIENT_BOUNDED_OPT_INS = {

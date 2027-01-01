@@ -12,7 +12,7 @@ import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   extractKeybindingOverrides,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";

@@ -1,9 +1,9 @@
 import { use, useState, type ReactNode } from "react";
 import { View } from "react-native";
 
-import { useBarInset } from "../../../../../components/ui/bar/use-inset";
+import { useBarInset } from "../../../../../components/ui/bar-inset";
 import { BotChatTopFade } from "../../../../bots/chat/edge-fade";
-import { ContentUnderBarsContext } from "../../../../bots/chat/content-under/bars/index";
+import { ContentUnderBarsContext } from "../../../../bots/chat/under-bars/index";
 import { useAdaptiveWorkspaceLayout } from "../../../adaptive-workspace/context";
 import { FloatingTopBarInsetContext, useFloatingTopBarInset } from "../../flat/screen-chrome";
 

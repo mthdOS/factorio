@@ -24,9 +24,9 @@ import * as Stream from "effect/Stream";
 import * as ElectronApp from "../electron/app/index.ts";
 import * as ElectronPowerMonitor from "../electron/power-monitor.ts";
 import * as ElectronShell from "../electron/shell.ts";
-import * as DesktopLowPowerMode from "./low/power-mode.ts";
+import * as DesktopLowPowerMode from "./power-mode.ts";
 import * as DesktopRendererHistory from "./renderer-history.ts";
-import * as DesktopShellEnvironment from "../shell/environment.ts";
+import * as DesktopShellEnvironment from "../shell-environment.ts";
 
 const LIVE_SAMPLE_INTERVAL = Duration.seconds(1);
 const BATTERY_SAMPLE_INTERVAL = Duration.seconds(5);

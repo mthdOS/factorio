@@ -20,10 +20,10 @@ import * as DesktopEnvironment from "../app/environment.ts";
 import * as ElectronApp from "../electron/app/index.ts";
 import * as ElectronPowerMonitor from "../electron/power-monitor.ts";
 import * as ElectronShell from "../electron/shell.ts";
-import * as DesktopLowPowerMode from "./low/power-mode.ts";
+import * as DesktopLowPowerMode from "./power-mode.ts";
 import * as DesktopTelemetryPublisher from "./publisher.ts";
 import * as DesktopRendererHistory from "./renderer-history.ts";
-import * as DesktopShellEnvironment from "../shell/environment.ts";
+import * as DesktopShellEnvironment from "../shell-environment.ts";
 
 const layerHistory = Layer.succeed(DesktopRendererHistory.DesktopRendererHistory, {
   register: () => Effect.void,

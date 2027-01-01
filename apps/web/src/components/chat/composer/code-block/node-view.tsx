@@ -7,7 +7,7 @@ import {
 
 import { languageOfInfoString, withInfoStringLanguage } from "~/composer/code/languages";
 
-import { useRenderedAppearance } from "../../../../hooks/use-theme";
+import { useRenderedAppearance } from "../../../../hooks/theme";
 import { MarkdownCodeBlockFrame } from "../../markdown/code-block";
 import { ComposerCodeBlockLanguagePicker } from "./language-picker";
 

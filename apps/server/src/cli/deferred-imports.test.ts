@@ -19,7 +19,7 @@ const deferred = new Set([
   NodeUrl.pathToFileURL("src/orchestration-v2/runtime/layer.ts").href,
   NodeUrl.pathToFileURL("src/project/service.ts").href,
   NodeUrl.pathToFileURL("src/workspace/folders.ts").href,
-  NodeUrl.pathToFileURL("src/claude/history-worker.ts").href,
+  NodeUrl.pathToFileURL("src/claude/history/worker.ts").href,
 ]);
 
 let binCliLoaded = false;

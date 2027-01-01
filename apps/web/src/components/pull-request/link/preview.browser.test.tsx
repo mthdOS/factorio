@@ -37,7 +37,7 @@ vi.mock(import("~/state/query"), async (original) => ({
     refresh: () => undefined,
   })) as never,
 }));
-vi.mock(import("~/state/pull-requests"), async (original) => {
+vi.mock(import("~/state/pull-request/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,

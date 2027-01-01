@@ -5,7 +5,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Statement from "effect/sql/Statement";
 
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import { listLinkedIssueThreads } from "./linked-threads.ts";
 
 const encodePayload = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));

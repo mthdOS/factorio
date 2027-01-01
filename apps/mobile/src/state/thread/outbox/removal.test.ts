@@ -21,7 +21,7 @@ const harness = vi.hoisted(() => ({
 
 vi.mock("./index", async () => {
   const { createThreadOutboxManager } = await import("./manager");
-  const { appAtomRegistry } = await import("../../atom-registry");
+  const { appAtomRegistry } = await import("../../atom/registry");
   harness.manager = createThreadOutboxManager({
     registry: appAtomRegistry,
     storage: {
@@ -44,7 +44,7 @@ vi.mock("../../composer/use-drafts", async (importOriginal) => {
   };
 });
 
-import { appAtomRegistry } from "../../atom-registry";
+import { appAtomRegistry } from "../../atom/registry";
 import { clearThreadOutboxEnvironment } from "./removal";
 import type { QueuedThreadMessage } from "./model";
 import { composerDraftsAtom } from "../../composer/use-drafts";

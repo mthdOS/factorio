@@ -11,10 +11,10 @@ import {
   SidebarProvider,
 } from "../components/ui/sidebar/index";
 import { ProductSidebarNavigation } from "../product/slots";
-import { SIDEBAR_MENU_SCOPE } from "../sidebar-metrics/index";
-import { SidebarProjectRow } from "../sidebar-projects/row";
-import { SidebarSectionHeader } from "../sidebar-projects/sidebar/section-header";
-import { AllProjectsIcon, NoProjectIcon, ProjectRowIcon } from "../sidebar-projects/icons";
+import { SIDEBAR_MENU_SCOPE } from "../sidebar/metrics/index";
+import { SidebarProjectRow } from "../sidebar/projects/row";
+import { SidebarSectionHeader } from "../sidebar/projects/section/header";
+import { AllProjectsIcon, NoProjectIcon, ProjectRowIcon } from "../sidebar/projects/icons";
 import {
   FAVICON_PROJECT,
   LINKED_PROJECT_IDS,

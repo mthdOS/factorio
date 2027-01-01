@@ -11,8 +11,8 @@ import { flushSync } from "react-dom";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { requestConfirmDialog } from "../../../confirm-dialog";
 import { isElectron } from "../../../env";
-import { useLocalStorage } from "../../../hooks/local/use-storage";
-import { useMediaQuery } from "../../../hooks/media/use-query";
+import { useLocalStorage } from "../../../hooks/local-storage";
+import { useMediaQuery } from "../../../hooks/media-query";
 import { cn } from "../../../lib/utils";
 import { ensureLocalApi } from "../../../local/api";
 import { useDesktopUpdateState } from "../../../state/desktop/update";
@@ -32,8 +32,8 @@ import {
   manualUpdateGuidance,
   resolveDesktopUpdateButtonAction,
   shouldShowArm64IntelBuildWarning,
-} from "../../desktop-update.logic";
-import { showDesktopUpdateDownloadedToast } from "../../desktop-update.toast";
+} from "../../desktop/update.logic";
+import { showDesktopUpdateDownloadedToast } from "../../desktop/update.toast";
 import {
   providerUpdateCheckFailedAtom,
   useCheckProviderUpdates,
@@ -54,7 +54,7 @@ import {
   type DesktopUpdateStatusIconState,
   shouldContinueDesktopUpdateCheckAnimation,
   shouldShowDesktopUpdateCheckIcon,
-} from "../desktop-update/status-icon";
+} from "./desktop-icon";
 import { SidebarUpdateReleaseNotes } from "./release-notes";
 import { SidebarUpdateCapsule } from "./capsule";
 import { UpdateEverythingDialog } from "./everything/dialog";
@@ -65,7 +65,7 @@ import {
   useUpdateEverythingRun,
 } from "./everything/run";
 import { type ReportLocalUpdateError, useUpdateEverything } from "./use-everything";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 
 type SidebarUpdatePopoverChangeDetails = Parameters<
   NonNullable<ComponentProps<typeof Popover>["onOpenChange"]>

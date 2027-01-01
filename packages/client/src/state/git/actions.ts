@@ -3,10 +3,7 @@ import type {
   GitStackedAction,
   VcsStatusResult,
 } from "@t3tools/contracts/git";
-import {
-  type ChangeRequestTerminology,
-  sourceControlClients,
-} from "../../source/control-clients.ts";
+import { type ChangeRequestTerminology, sourceControlClients } from "../../source-clients.ts";
 import { mSource, msg, select, part } from "gt-i18n";
 import type { M } from "gt-i18n";
 

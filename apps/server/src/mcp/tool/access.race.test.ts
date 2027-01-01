@@ -12,8 +12,8 @@ import * as McpServer from "effect/ai/McpServer";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
-import { DispatchModeLimit } from "../../orchestration-v2/dispatch/mode-limit.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
+import { DispatchModeLimit } from "../../orchestration-v2/mode-limit.ts";
 import * as CommandReceiptStore from "../../orchestration-v2/command/receipt-store.ts";
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
@@ -24,7 +24,7 @@ import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness
 import * as McpHttpServer from "../http-server.ts";
 import * as McpInvocationContext from "../invocation-context.ts";
 import * as McpToolAccess from "./access.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CodexProviderCapabilities } from "../../orchestration-v2/adapters/codex/support.ts";
 
 const instanceId = ProviderInstanceId.make("codex");

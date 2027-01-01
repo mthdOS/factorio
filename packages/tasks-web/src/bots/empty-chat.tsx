@@ -5,9 +5,9 @@ import {
   EmptyTitle,
 } from "../../../../apps/web/src/components/ui/empty.tsx";
 import type { ExperimentalWebEmptyChatProps } from "../../../../apps/web/src/product/feature/index.ts";
-import { useStartReadyBot } from "./add/ready-bots.ts";
+import { useStartReadyBot } from "./ready-bots/add.ts";
 import { BotAvatar, useBots } from "./data.tsx";
-import { readRememberedBotChats } from "./remembered/bot-chats.ts";
+import { readRememberedBotChats } from "./remembered-chats.ts";
 
 /** A bot's chat before its first message: its face and name. An added ready bot starts here. */
 export function BotEmptyChat({ environmentId, threadId, fallback }: ExperimentalWebEmptyChatProps) {

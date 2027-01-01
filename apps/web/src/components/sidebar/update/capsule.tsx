@@ -4,9 +4,9 @@ import { type ReactNode, useSyncExternalStore } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
-import { environmentIdsKey } from "~/state/environment/atom-list";
+import { environmentIdsKey } from "~/state/environment/atoms";
 import { environmentUpdateStatesAtom } from "~/state/server/index";
-import { ServerUpdateErrorText, useServerUpdate } from "../../server/update-action";
+import { ServerUpdateErrorText, useServerUpdate } from "../../update-action";
 import { Button } from "../../ui/button";
 import { Popover, PopoverPopup, PopoverTrigger } from "../../ui/popover";
 import {

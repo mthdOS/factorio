@@ -2,8 +2,8 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { runChat } from "@t3tools/tasks-client/runs/remote-run";
 import { useNavigate } from "@tanstack/react-router";
 
-import { useWorkflowThreadOpen } from "../../../../../../apps/web/src/components/workflows/workflow-thread/use-open.ts";
-import { openLinkedThreadRead } from "../../../../../../apps/web/src/lib/side/chat-pane.ts";
+import { useWorkflowThreadOpen } from "../../../../../../apps/web/src/components/workflows/thread/use-open.ts";
+import { openLinkedThreadRead } from "../../../../../../apps/web/src/lib/side-chat.ts";
 import type { ScopedTaskAgentRun } from "../../../state/index.ts";
 import { TaskThreadLink, type TaskThreadLinkProps } from "../thread/link.tsx";
 

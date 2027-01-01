@@ -11,7 +11,7 @@ import { mSource, msg, useMessages } from "gt-react";
 import type { ReactNode } from "react";
 
 import { cn } from "~/lib/utils";
-import type { EnvironmentPresentation } from "~/state/environments";
+import type { EnvironmentPresentation } from "~/state/environment/index";
 import { usePreparedConnection } from "~/state/session";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktop-local";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";

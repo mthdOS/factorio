@@ -608,7 +608,7 @@ const seedBaseDir = Effect.fn("serverMetrics.seedBaseDir")(function* (
   const dropped = yield* run(
     yield* HostProcess.ExecutablePath,
     [
-      path.join(import.meta.dirname, "../../../apps/server/scripts/migrate/dev-db.ts"),
+      path.join(import.meta.dirname, "../../../apps/server/scripts/migrate-db.ts"),
       "--drop-resumable",
       database,
     ],
@@ -747,7 +747,7 @@ const prepareSeed = Effect.fn("serverMetrics.prepareSeed")(function* (
   const seeded = yield* run(
     node,
     [
-      "apps/server/scripts/migrate/dev-db.ts",
+      "apps/server/scripts/migrate-db.ts",
       "--base-dir",
       dir,
       "--projects",

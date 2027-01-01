@@ -3,13 +3,13 @@ import {
   getProviderStatusKey,
   getProviderSummary,
   getProviderVersionLabel,
-} from "@t3tools/client/provider-status";
-import { isProviderUpdateActive } from "@t3tools/client/provider-update";
+} from "@t3tools/client/provider/status";
+import { isProviderUpdateActive } from "@t3tools/client/provider/update";
 import {
   hasOneClickUpdateProviderCandidate,
   isProviderUpdateCandidate,
-} from "@t3tools/client/provider-update-all";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
+} from "@t3tools/client/provider/update/all";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/instance-display";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { HostPowerSnapshot } from "@t3tools/contracts/background";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
@@ -36,16 +36,16 @@ import { ProviderInstanceIcon } from "../../components/chat/provider/instance-ic
 import { EnvironmentTransportLabel } from "../../components/settings/environment/row";
 import { Button, InlineButton } from "../../components/ui/button";
 import { SharedTooltipTrigger } from "../../components/ui/shared-tooltip";
-import { useNowMinute } from "../../hooks/now/use-minute";
-import { useClientSettings } from "../../hooks/use-settings";
+import { useNowMinute } from "../../hooks/now/minute";
+import { useClientSettings } from "../../hooks/settings";
 import { cn } from "../../lib/utils";
-import type { SidebarComputer } from "../../sidebar-computers/sidebar/use-computers";
+import type { SidebarComputer } from "../../sidebar/computers/use-computers";
 import { useDeviceState } from "../../state/device";
 import { serverEnvironment } from "../../state/server/index";
 import { useEnvironmentScope } from "../../state/session";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { ComputerCard } from "./card";
-import { usePowerText } from "../power/use-text";
+import { usePowerText } from "../power-text";
 
 /** The agents installed there and what is left of their plans. Settings holds the controls. */
 export function ProvidersCard(props: {

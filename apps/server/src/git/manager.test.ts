@@ -72,16 +72,16 @@ import {
 import type {
   SourceControlProvider,
   SourceControlRefSelector,
-} from "@t3tools/source-control-core/server/source-control/provider";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+} from "@t3tools/source-control-core/server/provider";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
 import * as ServerConfig from "../config.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as PullRequestService from "../pull-request/service.ts";
 import { pullRequestServiceTestLayer } from "../../testkit/pull-request/fixtures.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
-import * as ProjectSetupScriptRunner from "../project/setup/script-runner.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
+import * as ProjectSetupScriptRunner from "../project/setup-script.ts";
 import * as ProviderRegistry from "../provider/registry.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as GitManager from "./manager.ts";

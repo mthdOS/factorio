@@ -22,7 +22,7 @@ import {
   ComboboxTrigger,
 } from "../../../ui/combobox";
 import { composerFloatingLayerProps } from "../event-scope";
-import { PierreEntryIcon } from "../../pierre/entry-icon";
+import { PierreEntryIcon } from "../../entry-icon";
 
 function LanguageIcon(props: { language: string; theme: "light" | "dark" }) {
   const fileName = props.language ? syntheticFileNameForLanguageId(props.language) : "file.txt";

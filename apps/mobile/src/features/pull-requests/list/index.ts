@@ -2,12 +2,12 @@ import {
   pullRequestListKey,
   sortByUpdatedAtDesc,
   type PullRequestListControls,
-} from "@t3tools/client/pull-request-list";
+} from "@t3tools/client/pull-request/list";
 import {
   boundPullRequestFilters,
   combinePullRequestFilters,
   parsePullRequestQuery,
-} from "@t3tools/client/pull-request-query";
+} from "@t3tools/client/pull-request/query";
 import { ProjectId, type EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
   PullRequestDiffStat,
@@ -36,7 +36,7 @@ export {
   toggledPullRequestLabels,
   withoutScratchProjectScope,
   type PullRequestListControls,
-} from "@t3tools/client/pull-request-list";
+} from "@t3tools/client/pull-request/list";
 
 export type EnvironmentPullRequestListEntry = PullRequestListEntry & {
   readonly environmentId: EnvironmentId;

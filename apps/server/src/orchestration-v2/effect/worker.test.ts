@@ -27,8 +27,8 @@ import * as Ref from "effect/Ref";
 import * as SqlError from "effect/sql/SqlError";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as McpAppModelContext from "../../mcp-apps/model-context.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as McpAppModelContext from "../../mcp/apps/model-context.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as CheckpointRollbackService from "../checkpoint/rollback-service.ts";

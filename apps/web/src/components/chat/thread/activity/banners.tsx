@@ -13,9 +13,9 @@ import {
   presentProviderGoal,
   providerGoalControls,
   type RunStopPresentation,
-} from "@t3tools/client/state/thread-execution";
-import { childThreadInputsTitle } from "@t3tools/client/state/threads";
-import { commandDisplayText } from "@t3tools/client/work-log/command-label";
+} from "@t3tools/client/state/thread/execution";
+import { childThreadInputsTitle } from "@t3tools/client/state/thread";
+import { commandDisplayText } from "@t3tools/client/work-log/command/label";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, T, Var } from "gt-react";
 import {
@@ -30,13 +30,13 @@ import {
 } from "lucide-react";
 import { Fragment } from "react";
 import type { MessageResolver } from "~/i18n/messages";
-import { tickLiveDuration } from "~/lib/tick/text-content";
+import { tickLiveDuration } from "~/lib/tick-text";
 import { isMacPlatform } from "~/lib/utils";
 import {
   BackgroundWorkDetailsPanel,
   BackgroundWorkDetailsTrigger,
 } from "../../background/work-details";
-import { UserExclamationIcon } from "../../../user/exclamation-icon";
+import { UserExclamationIcon } from "../../../exclamation-icon";
 import { Button, InlineButton } from "../../../ui/button";
 import { Popover, PopoverPopup, PopoverTrigger } from "../../../ui/popover";
 import type { ComposerBannerStackItem } from "../../composer/banner/stack";

@@ -5,7 +5,7 @@ import { T, useMessages } from "gt-react";
 
 import { APP_VERSION } from "../branding";
 import { Button } from "../components/ui/button";
-import { openUpdateTrackDownload } from "./open-update/track-download";
+import { openUpdateTrackDownload } from "./open-download";
 
 /**
  * Update track row text while this app runs a build of another track. Up.computer has no in-app

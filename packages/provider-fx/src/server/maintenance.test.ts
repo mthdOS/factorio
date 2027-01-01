@@ -13,7 +13,7 @@ import * as HostProcess from "@t3tools/shared/host/process";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import { enrichProviderSnapshotWithVersionAdvisory } from "@t3tools/provider-core/server/maintenance/resolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 

@@ -18,11 +18,8 @@ import * as McpSchema from "effect/ai/McpSchema";
 import type * as Tool from "effect/ai/Tool";
 import type * as Toolkit from "effect/ai/Toolkit";
 
-import {
-  DispatchModeLimit,
-  type DispatchModeRefusal,
-} from "../../orchestration-v2/dispatch/mode-limit.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import { DispatchModeLimit, type DispatchModeRefusal } from "../../orchestration-v2/mode-limit.ts";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import * as PeerForwarding from "../../peer/forwarding.ts";
 import * as ToolFailures from "./failures.ts";
 import {
@@ -32,7 +29,7 @@ import {
   callerLinkOrigin,
 } from "../link-origin.ts";
 import * as McpInvocationContext from "../invocation-context.ts";
-import { resolveInteractionMode, resolveRuntimeMode } from "../delegated/task-modes.ts";
+import { resolveInteractionMode, resolveRuntimeMode } from "../task-modes.ts";
 import {
   assertBroadestAccess,
   assertFullAccess,

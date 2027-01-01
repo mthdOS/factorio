@@ -19,7 +19,7 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 import * as ElectronApp from "../../electron/app/index.ts";
 import * as ElectronDialog from "../../electron/dialog.ts";
 import { m } from "../../i18n/messages.ts";
-import { resolveSpellCheckerLanguages } from "../../window/spell/checker-languages.ts";
+import { resolveSpellCheckerLanguages } from "../../window/spell-languages.ts";
 
 const PREVIEW_PARTITION_PREFIX = "persist:t3code-preview-";
 /** Ephemeral partitions omit persist: but retain a product prefix so the webview gate recognizes them. */

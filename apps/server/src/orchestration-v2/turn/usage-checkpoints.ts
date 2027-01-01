@@ -1,4 +1,4 @@
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Equal from "effect/Equal";
 
 type TurnUpdate = Extract<ProviderAdapter.ProviderAdapterEvent, { type: "provider_turn.updated" }>;

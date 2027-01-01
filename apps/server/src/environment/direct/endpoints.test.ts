@@ -24,7 +24,7 @@ import * as ManagedEndpointRuntime from "../../cloud/managed/endpoint-runtime.ts
 import * as ServerConfig from "../../config.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as DirectEndpoints from "./endpoints.ts";
-import * as PrivateNetworkListener from "../private/network-listener.ts";
+import * as PrivateNetworkListener from "../network-listener.ts";
 import * as ServerEnvironment from "../index.ts";
 import { resolveBoundEndpoints } from "./endpoints.ts";
 

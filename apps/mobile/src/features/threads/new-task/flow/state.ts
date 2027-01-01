@@ -5,8 +5,8 @@ import * as Atom from "effect/reactivity/Atom";
 
 import type { WorkspaceSelections } from "../../../../persistence/preferences";
 import { scopedProjectKey } from "../../../../lib/scoped-entities";
-import { appAtomRegistry } from "../../../../state/atom-registry";
-import { isNewTaskDraftKey } from "../../../../state/new/task/draft-key";
+import { appAtomRegistry } from "../../../../state/atom/registry";
+import { isNewTaskDraftKey } from "../../../../state/new/task-key";
 import { workspaceSelectionsIn } from "../../../layout/workspace/tab/navigation";
 import {
   draftRouteIdentity,

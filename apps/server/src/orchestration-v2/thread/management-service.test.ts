@@ -21,7 +21,7 @@ import type {
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { AgentScope } from "@t3tools/shared/agent/scope";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -34,17 +34,14 @@ import * as Tracer from "effect/Tracer";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import {
-  ThreadWorktreeRestore,
-  WorktreeRecreateError,
-} from "../../workspace/restore/missing-worktree.ts";
+import { ThreadWorktreeRestore, WorktreeRecreateError } from "../../workspace/missing-worktree.ts";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as CommandOutputHub from "../command/output-hub.ts";
 import * as CommandReceiptStore from "../command/receipt-store.ts";
 import * as EventSink from "../event/sink.ts";
-import * as LegacyV1ThreadImporter from "../legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../legacy/thread-importer.ts";
 import * as Orchestrator from "../orchestrator.ts";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
 import {
@@ -62,7 +59,7 @@ import {
   turnItemUpdatedEvent,
 } from "../../../testkit/persistence/fixtures.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
-import * as ProviderRuntimeRecovery from "../provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecovery from "../provider/runtime-recovery.ts";
 import * as ThreadManagementService from "./management-service.ts";
 
 const driver = ProviderDriverKind.make("codex");

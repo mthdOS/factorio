@@ -33,7 +33,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as BackgroundPolicy from "../../../background/policy.ts";
-import * as HostPowerMonitor from "../../../background/host/power-monitor.ts";
+import * as HostPowerMonitor from "../../../background/power-monitor.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as ServerSettings from "../../../settings/index.ts";
 import * as AntigravityInstallation from "../../antigravity/installation.ts";
@@ -42,12 +42,12 @@ import {
   resolveAntigravityInstanceDirectories,
 } from "../../antigravity/auth/support.ts";
 import { resolveProviderStatusCachePath, writeProviderStatusCache } from "../../status-cache.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import * as ModelCatalog from "@t3tools/provider-core/server/model-catalog";
 import * as ModelManifest from "../../model-manifest.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { knownProviderFailureMessage } from "@t3tools/provider-core/server/failure";
 import { resolveProviderCompatibility } from "../../compatibility.ts";
 import { AntigravityDriver } from "./driver.ts";

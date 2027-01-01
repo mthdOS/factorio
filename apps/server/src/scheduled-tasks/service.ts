@@ -65,15 +65,15 @@ import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as ThreadLaunchService from "../orchestration-v2/thread/launch-service.ts";
-import * as ManagedProjectFolders from "../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../project/managed-folders.ts";
 import * as Metrics from "../observability/metrics.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ThreadManagementService from "../orchestration-v2/thread/management-service.ts";
 import {
   OrchestratorDispatchError,
   OrchestratorThreadMovedError,
 } from "../orchestration-v2/orchestrator.ts";
-import { userFacingDispatchErrorMessage } from "../orchestration-v2/user/facing-errors.ts";
+import { userFacingDispatchErrorMessage } from "../orchestration-v2/user-errors.ts";
 import * as SecretRequests from "../secrets/requests.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import * as DueHint from "../scheduling/due-hint.ts";
@@ -81,14 +81,14 @@ import * as Scheduler from "../scheduling/scheduler.ts";
 import * as AnalyticsService from "../telemetry/analytics-service.ts";
 import { isProductFeatureShown } from "../product/index.ts";
 import * as BackgroundNotices from "../background/notices.ts";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import {
   latestExecutedRun,
   latestRootProviderFailure,
   usageLimitContinuationChain,
   usageLimitRecoveryResetAt,
 } from "@t3tools/shared/orchestration/v2/thread-error";
-import { MAX_OVERDUE_ARM_MS } from "../orchestration-v2/usage-limit/recovery/index.ts";
+import { MAX_OVERDUE_ARM_MS } from "../orchestration-v2/limit-recovery/index.ts";
 import {
   currentFixedTimeSlot,
   isMissedFixedTimeRun,

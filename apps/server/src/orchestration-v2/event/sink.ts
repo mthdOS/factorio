@@ -38,7 +38,7 @@ import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlError from "effect/sql/SqlError";
 
-import { replayAndBufferProjectedLiveEvents } from "../live/stream-budget.ts";
+import { replayAndBufferProjectedLiveEvents } from "../stream-budget.ts";
 import type { UnsequencedProjectEvent } from "../../persistence/orchestration/event-store.ts";
 import { projectStoredEventForWire } from "../wire-projection.ts";
 import { makeRunOutcomeRecorder, type RunOutcome } from "../run/metrics.ts";
@@ -48,7 +48,7 @@ import * as EffectOutbox from "../effect/outbox.ts";
 import * as EventStore from "./store.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import * as ProjectStore from "../project/store.ts";
-import * as TurnItemPositionStore from "../turn/item/position-store.ts";
+import * as TurnItemPositionStore from "../turn/item-positions.ts";
 
 export class EventSinkWriteError extends Schema.TaggedError<EventSinkWriteError>()(
   "EventSinkWriteError",

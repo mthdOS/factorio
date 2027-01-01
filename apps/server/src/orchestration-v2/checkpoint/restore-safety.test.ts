@@ -29,7 +29,7 @@ import * as Path from "effect/Path";
 import * as CheckpointStore from "../../checkpointing/checkpoint/store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as GitWorkflowService from "../../git/workflow-service.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import * as VcsDriverRegistry from "../../vcs/driver/registry.ts";
@@ -42,7 +42,7 @@ import * as EventSink from "../event/sink.ts";
 import * as ProjectStore from "../project/store.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
-import { layerNoTaskFolders } from "../../../testkit/provider/turn/start-fixtures.ts";
+import { layerNoTaskFolders } from "../../../testkit/provider/turn-fixtures.ts";
 import * as ThreadCommandExecutor from "../thread/command-executor.ts";
 import {
   makeProviderSession,

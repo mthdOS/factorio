@@ -52,8 +52,8 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
-import { projectFaviconCache } from "../assets/project/favicon-cache";
-import { browserThreadTriageOutboxStore } from "./thread-triage/outbox-store";
+import { projectFaviconCache } from "../assets/favicon-cache";
+import { browserThreadTriageOutboxStore } from "./triage-outbox";
 
 const DATABASE_NAME = "t3code:connection-runtime";
 const DATABASE_VERSION = 5;

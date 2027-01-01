@@ -117,9 +117,9 @@ jobs:
             "Generated HTML preview assets" "vp run html-render:generate --check" \
             "Branding" "node scripts/check/branding.ts" \
             "Patched dependencies resolve" "vp run patches:check" \
-            "Release smoke" "node scripts/release-smoke.ts" \
-            "Preview artifact validation" "python3 -B .github/scripts/stage-preview-bundle.test.py" \
-            "Nightly release checks" "node --test .github/scripts/check-nightly-release.test.cjs" \
+            "Release smoke" "node scripts/smoke/release.ts" \
+            "Preview artifact validation" "python3 -B .github/scripts/preview-bundle.test.py" \
+            "Nightly release checks" "node --test .github/scripts/nightly-release.test.cjs" \
             "No committed PR assets" '
               files=$(git ls-files .github/pr-assets)
               test -z "$files" || {
@@ -148,7 +148,7 @@ jobs:
       - name: Check the build
         run: |
           .github/scripts/run-parallel.sh \
-            "Preload bundle" "node apps/desktop/scripts/verify/preload-bundle.mjs" \
+            "Preload bundle" "node apps/desktop/scripts/verify-preload.mjs" \
             "Startup chunk budget" "node apps/web/scripts/verify/eager-chunks.ts" \
             "Built web client boots" "node apps/web/scripts/verify/built-boot.ts"
 
@@ -189,7 +189,7 @@ jobs:
       - name: Test
         run: vp run --filter @t3tools/desktop test
 
-  # src/react/compiler-coverage.test.ts compiles every source file one after another, which
+  # src/compiler-coverage.test.ts compiles every source file one after another, which
   # takes longer than all the other mobile tests together. Three processes share its cases:
   # the last pattern matches every case that the others do not. The other tests are listed by
   # name because Vitest ignores --exclude for a config with projects.
@@ -209,7 +209,7 @@ jobs:
         shell: bash
         working-directory: apps/mobile
     env:
-      COVERAGE: vp test run --project unit src/react/compiler-coverage.test.ts
+      COVERAGE: vp test run --project unit src/compiler-coverage.test.ts
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-tests
@@ -218,7 +218,7 @@ jobs:
       - name: Test
         if: matrix.part != 'compiler'
         run: |
-          files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/react/compiler-coverage\.test\.ts$')
+          files=$(git ls-files '*.test.ts' '*.test.tsx' '*.test.mjs' | grep -v '^src/compiler-coverage\.test\.ts$')
           vp test run --project unit --project react --shard ${{ matrix.part }}/2 $files
       - name: Test the React Compiler
         if: matrix.part == 'compiler'
@@ -319,7 +319,7 @@ jobs:
 
   # apps/server sets `fileParallelism: false`: its test files must not share a machine with
   # one another. Each shard runs its files one at a time, which keeps about one CPU busy.
-  # apps/server/src/test-utils/shardWeights.json holds the durations that balance the shards.
+  # apps/server/src/test-utils/shard/weights.json holds the durations that balance the shards.
   #
   # Each file is a cached task. A pull request replays a file's earlier result when nothing
   # that the file read has changed, and runs one replayed file again to check the cache.

@@ -6,7 +6,7 @@ import { useContext } from "react";
 
 import { useLinkedEnvironmentNameReader } from "../../../state/peer/links";
 import { environmentPresentations } from "../../../state/presentation";
-import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../open-linked/use-thread";
+import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../linked/use-open";
 
 /**
  * Opens a thread that a link or chip in `viaEnvironmentId` points at: in place when this app is

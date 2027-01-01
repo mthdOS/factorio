@@ -13,10 +13,10 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as PeerLinks from "../../peer/links.ts";
+import * as PeerLinks from "../../peer/link/index.ts";
 import * as PeerMcpClient from "../../peer/mcp-client.ts";
 import * as PeerNameLookup from "../../peer/name-lookup/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as WorkflowAgentLinks from "./links.ts";
 

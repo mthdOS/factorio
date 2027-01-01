@@ -7,13 +7,13 @@ import {
   type WorktreeSetupSnapshot,
 } from "@t3tools/contracts/worktree/setup";
 import { useState } from "react";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import { useThreadStructureValue } from "../../../state/entities";
 import { useEnvironmentQuery } from "../../../state/query";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { vcsEnvironment } from "../../../state/vcs";
-import { useTerminalUiStateStore } from "../../../terminal/ui/state-store";
+import { useTerminalUiStateStore } from "../../../terminal/ui-state";
 import type { Thread } from "../../../types";
 import { focusTerminal } from "../../../lib/terminal/focus";
 import { selectRetryableWorkspacePreparationRunIds } from "../thread/selections";

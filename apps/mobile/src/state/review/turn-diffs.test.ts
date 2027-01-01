@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 
 import { buildReviewParsedDiff, reviewTurnDiffsBySectionId } from "../../features/review/model";
-import { reviewTurnDiffText } from "@t3tools/client/state/thread-repositories";
+import { reviewTurnDiffText } from "@t3tools/client/state/thread/repositories";
 import { lastReviewTurnDiffsAtom, recordReviewTurnDiffAnswer } from "./turn-diffs";
 
 const environmentId = EnvironmentId.make("env-1");

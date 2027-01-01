@@ -1,4 +1,4 @@
-// Read by scripts/mobile-behavior through the Hermes inspector; product modules load lazily so import order is unchanged.
+// Read by scripts/mobile/behavior through the Hermes inspector; product modules load lazily so import order is unchanged.
 
 interface Fiber {
   readonly tag: number;
@@ -67,7 +67,7 @@ interface PerfWindow {
 let perf: PerfWindow | null = null;
 const perfInput = (kind: string) => perf?.inputs.push({ kind, at: performance.now() });
 
-// The app's input points (see perf-probe-hooks.ts); they record only inside a window.
+// The app's input points (see features/development/perf-probe.ts); they record only inside a window.
 Object.assign(globalThis, {
   __t3PerfProbe: {
     touchStart: () => perfInput("touch-start"),
@@ -103,7 +103,7 @@ function walk<C>(fiber: Fiber | null, context: C, enter: (fiber: Fiber, context:
 }
 
 const readAtom = <T>(atom: Atom): T => {
-  const { appAtomRegistry } = require("../../../state/atom-registry") as {
+  const { appAtomRegistry } = require("../../../state/atom/registry") as {
     appAtomRegistry: { get: (atom: Atom) => unknown };
   };
   return appAtomRegistry.get(atom) as T;
@@ -153,7 +153,7 @@ function scanTree() {
         expanded?: boolean;
       }>;
       if (data.some((entry) => entry?.type?.startsWith("list-"))) {
-        const { resolveThreadListStatus } = require("@t3tools/client/state/thread-list") as {
+        const { resolveThreadListStatus } = require("@t3tools/client/state/thread/list") as {
           resolveThreadListStatus: (thread: unknown) => string;
         };
         homeList = data.map((entry) => ({
@@ -227,7 +227,7 @@ function snapshot() {
   const { composerDraftsAtom } = require("../../../state/composer/use-drafts") as {
     composerDraftsAtom: Atom;
   };
-  const { threadComposerErrorsAtom } = require("../../../state/thread/composer-error") as {
+  const { threadComposerErrorsAtom } = require("../../../state/thread/composer/error") as {
     threadComposerErrorsAtom: Atom;
   };
   const drafts = readAtom<Record<string, { text?: string }>>(composerDraftsAtom);
@@ -236,10 +236,10 @@ function snapshot() {
     KeyboardController: { isVisible: () => boolean };
   };
   const feed = visibleFeed(scan.feeds);
-  const { environmentThreadShells } = require("../../../state/threads") as {
+  const { environmentThreadShells } = require("../../../state/thread/index") as {
     environmentThreadShells: { threadShellsAtom: Atom };
   };
-  const { resolveThreadListStatus } = require("@t3tools/client/state/thread-list") as {
+  const { resolveThreadListStatus } = require("@t3tools/client/state/thread/list") as {
     resolveThreadListStatus: (thread: unknown) => string;
   };
   const shells = readAtom<ReadonlyArray<{ id: string; environmentId: string }>>(
@@ -337,7 +337,7 @@ Object.assign(globalThis, {
           options: object,
         ) => Promise<unknown>;
       };
-      const { appAtomRegistry } = require("../../../state/atom-registry") as {
+      const { appAtomRegistry } = require("../../../state/atom/registry") as {
         appAtomRegistry: unknown;
       };
       const { environmentCatalog } = require("../../../connection/catalog/index") as {
@@ -409,7 +409,7 @@ Object.assign(globalThis, {
     },
     /** What the app holds: atom registry nodes by label, and mounted fibers by component. */
     retention() {
-      const { appAtomRegistry } = require("../../../state/atom-registry") as {
+      const { appAtomRegistry } = require("../../../state/atom/registry") as {
         appAtomRegistry: { getNodes: () => ReadonlyMap<unknown, unknown> };
       };
       const atoms = new Map<string, number>();

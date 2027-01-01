@@ -10,7 +10,7 @@ import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
 import * as Quiescence from "@t3tools/shared/quiescence";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -31,7 +31,7 @@ import * as SourceControlProviderRegistry from "../source-control/provider-regis
 import * as VcsDriverRegistry from "../vcs/driver/registry.ts";
 import * as VcsProcess from "../vcs/process.ts";
 import * as TextGeneration from "./index.ts";
-import * as TextGenerators from "./text/generators.ts";
+import * as TextGenerators from "./generators.ts";
 
 const makeStaticSnapshot = (snapshot: ServerProvider): ManagedServerProvider => ({
   resolveMaintenance: () =>

@@ -4,28 +4,28 @@ import {
   threadGroupPinnable,
   threadGroupPullRequestCount,
   threadGroups,
-} from "@t3tools/client/state/thread-groups";
+} from "@t3tools/client/state/thread/groups";
 import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/settled";
 import {
   hasUnseenCompletion,
   resolveThreadListRowStatus,
   type ThreadListStatus,
-} from "@t3tools/client/state/thread-status";
+} from "@t3tools/client/state/thread/status";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import * as Schema from "effect/Schema";
 import { useLayoutEffect, useState } from "react";
-import { useLocalStorage } from "../../../hooks/local/use-storage";
-import { useDeadlinePassed } from "../../../hooks/use-deadline";
+import { useLocalStorage } from "../../../hooks/local-storage";
+import { useDeadlinePassed } from "../../../hooks/deadline";
 import { observeResize } from "~/lib/observe/resize";
 import { useUiStateStore } from "../../../ui/state-store";
 import { pickSnoozePreset, resolveSnoozePresets, type SnoozePreset } from "../index.snooze";
-import { requestCustomSnooze } from "../../custom-snooze/dialog/store";
+import { requestCustomSnooze } from "../../custom-snooze/store";
 import type { ScopedProjectRef } from "@t3tools/contracts/environment";
 import type { ThreadGroup } from "@t3tools/contracts/orchestration/v2";
 import type { ProjectIconColor } from "@t3tools/contracts/project";

@@ -17,7 +17,7 @@ import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState } from "react";
 import { CopyIcon } from "lucide-react";
 
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 import { isWebUrl } from "@t3tools/shared/url";
 import { ensureLocalApi } from "../../../local/api";
 import { useEnvironmentQuery } from "../../../state/query";
@@ -27,11 +27,11 @@ import { Button } from "../../ui/button";
 import { Input } from "../../ui/input/index";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
 import { SettingsRow } from "../layout";
-import { RedactedSensitiveText } from "../redacted/sensitive-text";
+import { RedactedSensitiveText } from "../redacted-text";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
-import { readProviderAuthCallbackMode } from "./sign/in-routing";
+import { readProviderAuthCallbackMode } from "./auth/routing";
 
-const ProviderAuthTerminal = lazy(() => import("./auth-terminal"));
+const ProviderAuthTerminal = lazy(() => import("./auth/terminal"));
 
 export function ProviderAuthenticationSection({
   environmentId,

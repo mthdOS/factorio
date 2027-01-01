@@ -22,7 +22,7 @@ import { ChevronDownIcon, MoreVertical, PlusIcon } from "lucide-react";
 
 import { cn, randomUUID } from "../../../lib/utils";
 import { deviceEnvironment } from "../../../state/device";
-import { environmentAtomList, environmentIdsKey } from "../../../state/environment/atom-list";
+import { environmentAtomList, environmentIdsKey } from "../../../state/environment/atoms";
 import { serverEnvironment } from "../../../state/server/index";
 import { readEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
@@ -39,26 +39,26 @@ import {
   updateDeviceHosts,
   groupDeviceHosts,
   type DeviceHostGroup,
-} from "./hosts-settings.logic";
-import { EasDeviceHostEditor } from "../eas-device/host-editor";
+} from "./host/settings.logic";
+import { EasDeviceHostEditor } from "../eas-device/editor";
 import {
   easDeviceHostRemoved,
   easSessionLimits,
   newEasDeviceHost,
   updateEasDeviceHosts,
-} from "../eas-device/hosts-settings.logic";
+} from "../eas-device/settings.logic";
 import { useSettingsScope } from "../scope/context";
 import { SettingsSection } from "../layout";
 import { settingsScopeEnvironmentLabel } from "../scope/axis";
-import { SimlockDeviceHostEditor } from "../simlock-device/host-editor";
+import { SimlockDeviceHostEditor } from "../simlock-device/editor";
 import {
   newSimlockDeviceHost,
   planSimlockDeviceHostSave,
   simlockLeaseLimits,
   updateSimlockDeviceHosts,
   type SimlockTokenEntry,
-} from "../simlock-device/hosts-settings.logic";
-import { useHostConnectionChecks } from "../host-connection/use-checks";
+} from "../simlock-device/settings.logic";
+import { useHostConnectionChecks } from "../host-checks";
 
 const deviceHostStatesAtom = environmentAtomList("web-device-host-states", (environmentId) =>
   deviceEnvironment.state({ environmentId, input: {} }),

@@ -1,16 +1,16 @@
-import { selectedNavigationTab, visibleNavigationTabs } from "../navigation/tab-order";
+import { selectedNavigationTab, visibleNavigationTabs } from "../navigation/order";
 import { uiTapReporter, workspaceTabTrack } from "../../../observability/ui-analytics/index";
 import { requireNativeView } from "expo";
 import { View, useWindowDimensions, type NativeSyntheticEvent, type ViewProps } from "react-native";
 import { useControlTheme } from "../../../../components/ui/control/use-theme";
 import { nativeSidebarColumnWidth } from "../../../../lib/layout/index";
 import { useNavigationTabOrder, useHiddenNavigationTabs } from "../navigation/tabs";
-import { useWorkspaceTabs } from "../tabs/context";
+import { useWorkspaceTabs } from "./context";
 import { useSelectWorkspaceTab } from "../select-workspace/use-tab";
-import { useFloatingWorkspaceTabs } from "../system-workspace/tab/use-bar";
+import { useFloatingWorkspaceTabs } from "./bar";
 import { useAdaptiveWorkspaceLayout } from "../../adaptive-workspace/context";
 import { MORE_TAB } from "../more/tab";
-import { useBottomBarItems } from "../bottom-bar/use-items";
+import { useBottomBarItems } from "../bottom-items";
 
 const NativeSidebarTabBar = requireNativeView<
   ViewProps & {

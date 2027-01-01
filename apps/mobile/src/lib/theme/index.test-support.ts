@@ -21,7 +21,7 @@ export function readDefaultMobileThemeVariables(
 
 export function readGeneratedMobileThemeVariables(themeName: string): MobileThemeVariables {
   const stylesheet = NodeFS.readFileSync(
-    new URL("../../../generated-uniwind-themes.css", import.meta.url),
+    new URL("../../../uniwind/themes.generated.css", import.meta.url),
     "utf8",
   );
   const variant = new RegExp(`@variant ${themeName} \\{([\\s\\S]*?)\\n    \\}`, "u").exec(

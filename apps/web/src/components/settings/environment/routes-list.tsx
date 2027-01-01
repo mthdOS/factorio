@@ -40,7 +40,7 @@ import { requestConfirmDialog } from "~/confirm-dialog";
 import { environmentCatalog } from "~/connection/catalog";
 import { pairRouteDirectly } from "~/connection/onboarding";
 import { cn } from "~/lib/utils";
-import type { EnvironmentPresentation } from "~/state/environments";
+import type { EnvironmentPresentation } from "~/state/environment/index";
 import { usePreparedConnection } from "~/state/session";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { Button } from "../../ui/button";

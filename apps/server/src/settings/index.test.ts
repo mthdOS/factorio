@@ -15,7 +15,7 @@ import {
   DEFAULT_CUSTOM_INSTRUCTIONS,
 } from "@t3tools/contracts/settings";
 import type { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import { mcpServerStartsEagerly } from "@t3tools/shared/agent/tools";
 import { createModelSelection } from "@t3tools/shared/model";
 import { assert, it } from "@effect/vitest";
@@ -34,7 +34,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import { sourceControlHostSecretName } from "../source-control/host/secrets.ts";
 import * as ServerConfig from "../config.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import { writeFileStringAtomically } from "@t3tools/shared/atomic-write";
 import { redactConfiguredUrl } from "@t3tools/shared/http/observability";
 import * as ServerSettingsModule from "./index.ts";

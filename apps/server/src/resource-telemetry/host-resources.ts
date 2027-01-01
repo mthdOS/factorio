@@ -35,8 +35,8 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as Config from "../config.ts";
 import { macAgentUsage } from "./model.ts";
-import * as NativeTelemetryClient from "./native/telemetry-client.ts";
-import { readWindowsFixedDrivesNative, type WindowsFixedDrive } from "./windows/fixed-drives.ts";
+import * as NativeTelemetryClient from "./native-client.ts";
+import { readWindowsFixedDrivesNative, type WindowsFixedDrive } from "./fixed-drives/windows.ts";
 
 export class HostResources extends Context.Service<
   HostResources,
@@ -1354,7 +1354,7 @@ const make = Effect.fn("makeHostResources")(function* () {
         previousCpu.usage !== null && cpu.usage !== null && elapsedMicros > 0
           ? capacity - (cpu.usage - previousCpu.usage) / elapsedMicros
           : null;
-      // Agents can run in sibling cgroups (agentScope.ts), so a busy host still counts.
+      // Agents can run in sibling cgroups (process/agent-scope.ts), so a busy host still counts.
       const hostIdle = hostUtilization === null ? null : cpu.count * (1 - hostUtilization);
       const idle =
         cgroupIdle === null || hostIdle === null

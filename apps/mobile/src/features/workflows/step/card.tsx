@@ -29,9 +29,9 @@ import { AppText as Text } from "../../../components/ui/app/text";
 import { Button } from "../../../components/ui/button";
 import * as Dialog from "../../../components/ui/dialog";
 import { cn } from "../../../lib/cn";
-import { useEnvironments } from "../../../state/environments";
+import { useEnvironments } from "../../../state/environment/index";
 import { useLinkedEnvironments } from "../../../state/peer/links";
-import { useOpenLinkedThreadRead } from "../../threads/open-linked/use-thread";
+import { useOpenLinkedThreadRead } from "../../threads/linked/use-open";
 
 export function reportFailure(title: string, result: AtomCommandResult<unknown, unknown>) {
   if (result._tag !== "Failure" || isAtomCommandInterrupted(result)) return;

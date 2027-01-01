@@ -24,8 +24,8 @@ import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as ProviderInstallation from "./index.ts";
 import * as ProviderInstanceRegistry from "../instance-registry/index.ts";
 import * as ProviderRegistry from "../registry.ts";
-import * as ProviderRegistryMock from "../test-utils/registry-mock.ts";
-import * as VendorCliInstallation from "../vendor/cli-installation.ts";
+import * as ProviderRegistryMock from "../testing/mock-registry.ts";
+import * as VendorCliInstallation from "./vendor-cli.ts";
 
 const instanceId = ProviderInstanceId.make("antigravity");
 const driver = ProviderDriverKind.make("antigravity");

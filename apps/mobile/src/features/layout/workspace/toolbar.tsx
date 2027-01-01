@@ -1,6 +1,6 @@
 import { msg, useGT, useMessages } from "gt-react-native";
-import { useActiveNewTask } from "../../../state/active/new-task";
-import { Toolbar } from "../../../components/ui/toolbar";
+import { useActiveNewTask } from "../../../state/new/active-task";
+import { Toolbar } from "../../../components/ui/toolbar/index";
 import { useFocusEffect, useIsFocused, useNavigationState } from "@react-navigation/native";
 import { use, useCallback, useEffect, useRef } from "react";
 import { isDuoDevice } from "../../../lib/device-type";
@@ -19,16 +19,16 @@ import {
   NativePrimaryColumnContext,
   NativeWorkspaceTabActivityContext,
 } from "../../../native/v5/workspace-context";
-import { useHardwareKeyboardCommand } from "../../keyboard/hardware-keyboard/commands";
+import { useHardwareKeyboardCommand } from "../../keyboard/hardware-commands/index";
 import { useAdaptiveWorkspaceLayout, useWorkspacePaneState } from "../adaptive-workspace/layout";
-import { useWorkspaceTabs } from "./tabs/context";
-import { shouldRestoreNativeSearch } from "./tabs/state";
-import { useFloatingWorkspaceTabs, useSidebarWorkspaceTabs } from "./system-workspace/tab/use-bar";
+import { useWorkspaceTabs } from "./tab/context";
+import { shouldRestoreNativeSearch } from "./tab/state";
+import { useFloatingWorkspaceTabs, useSidebarWorkspaceTabs } from "./tab/bar";
 import { WorkspaceTabToolbarButtons } from "./section-toolbar";
-import { useWorkspaceCompose } from "./workspace/use-compose";
-import { useRememberThreadSearch } from "../../home/thread-search/use-history";
+import { useWorkspaceCompose } from "./use-compose";
+import { useRememberThreadSearch } from "../../home/thread/search-history";
 import { isMorePageTab } from "./more/tab";
-import { useOpenPullRequestReference } from "../../pull-requests/open-pull/request/use-reference";
+import { useOpenPullRequestReference } from "../../pull-requests/open-reference";
 
 const SEARCH_LABELS = {
   threads: msg("Search threads"),

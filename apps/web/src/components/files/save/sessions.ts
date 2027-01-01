@@ -17,8 +17,8 @@ import { useEffect } from "react";
 
 import { toastManager } from "~/components/ui/toast/index";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { projectEnvironment } from "~/state/projects";
+import { appAtomRegistry } from "~/atom-registry";
+import { projectEnvironment } from "~/state/project/index";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "~/state/session";
 
 import { FileSaveCoordinator } from "./coordinator";

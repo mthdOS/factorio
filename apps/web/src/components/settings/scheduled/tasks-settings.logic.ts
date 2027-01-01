@@ -22,8 +22,8 @@ import {
   webhookFilterDraftsChanged,
   type WebhookDedupeDraft,
   type WebhookFilterDraft,
-} from "@t3tools/client/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task-time-zone";
+} from "@t3tools/client/scheduled-task/webhook";
+import { scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task/time-zone";
 import { weekdayShortLabel as sharedWeekdayShortLabel } from "@t3tools/client/weekday-label";
 import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { type M, mSource, getLocale, msg, type Msg } from "gt-react";

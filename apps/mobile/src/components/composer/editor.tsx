@@ -23,7 +23,7 @@ import {
   withAssistantCitationComment,
 } from "@t3tools/shared/assistant-citations";
 import { collectArtifactLinks } from "@t3tools/tasks-contracts/v1";
-import { AssistantCitationSheet } from "../assistant/citation-sheet";
+import { AssistantCitationSheet } from "../citation-sheet";
 import { ComposerEditor as NativeComposerEditor } from "../../native/t3/composer-editor";
 import type {
   ComposerEditorHandle,
@@ -46,10 +46,10 @@ import {
 } from "../../state/composer/use-drafts";
 import { importComposerContextClipboard } from "../../lib/composer/context/clipboard";
 import { startComposerDraftOperation } from "../../state/composer/draft-operations";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { queuedEditAttachmentIds } from "../../state/queued/run-edit";
-import { enrichedModelDetails, enrichedModelReference } from "../../lib/enriched/link-presentation";
-import { useModelMentions } from "../../state/model-mentions";
+import { enrichedModelDetails, enrichedModelReference } from "../../lib/enriched/link";
+import { useModelMentions } from "../../state/model/mentions";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { useOpenArtifact } from "../../features/artifacts/open-artifact";
 import { useOpenThreadLink } from "../../features/threads/open-thread/use-link";

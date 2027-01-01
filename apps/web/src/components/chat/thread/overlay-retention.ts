@@ -3,7 +3,7 @@ import { parseScopedThreadKey, scopedThreadKey } from "@t3tools/client/environme
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { isThreadPoppedOut } from "../../../thread/popout/store";
 
 /**

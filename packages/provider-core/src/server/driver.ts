@@ -21,8 +21,8 @@ import type * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import type * as Stream from "effect/Stream";
 
-import type * as ProviderAdapter from "./provider/adapter.ts";
-import type { ProviderAuthController } from "./auth.ts";
+import type * as ProviderAdapter from "./adapter/index.ts";
+import type { ProviderAuthController } from "./auth/index.ts";
 import type { ProviderDriverError } from "./errors.ts";
 import type { ManagedServerProvider } from "./snapshot/index.ts";
 import type { ProviderTextGeneration } from "./text-generation/index.ts";

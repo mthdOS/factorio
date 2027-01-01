@@ -3,11 +3,11 @@ import {
   pinThreadRepository,
   unpinThreadRepository,
   type PinnedThreadRepository,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 
 const NO_PINS: ReadonlyArray<PinnedThreadRepository> = Object.freeze([]);
 

@@ -6,7 +6,7 @@ import { captureUiStateSheet } from "./sheet";
 /*
  * The sidebar footer: Settings, Bots, Pull requests, Usage and the notifications
  * button, the notices above them, in the full sidebar and the compact column.
- * SidebarChromeFooter.upcomputer.browser.test.tsx checks the utility row in each state.
+ * sidebar/chrome/footer.upcomputer.browser.test.tsx checks the utility row in each state.
  */
 
 // Data sources, not UI: the desktop update feed, the server configs that carry background
@@ -39,14 +39,14 @@ vi.mock("../env", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   isElectron: true,
 }));
-vi.mock("../state/environments", async (importOriginal) => {
+vi.mock("../state/environment/index", async (importOriginal) => {
   const { footerSource } = await import("./sidebar/footer.source");
   return {
     ...(await importOriginal<Record<string, unknown>>()),
     usePullRequestsSupported: () => footerSource.pullRequestsSupported,
   };
 });
-vi.mock("../hooks/shown/use-pathname", async () => {
+vi.mock("../hooks/shown-pathname", async () => {
   const { footerSource } = await import("./sidebar/footer.source");
   return { useShownPathname: () => footerSource.pathname };
 });

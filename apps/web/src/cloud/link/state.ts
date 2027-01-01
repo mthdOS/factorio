@@ -10,9 +10,9 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { linkKeyStaleNoticedAtom } from "../../connect-sign-in/link-key/stale-notice";
-import { usePrimaryEnvironmentId } from "../../state/environments";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { linkKeyStaleNoticedAtom } from "../../sign-in/connect/stale-notice";
+import { usePrimaryEnvironmentId } from "../../state/environment/index";
+import { appAtomRegistry } from "../../atom-registry";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { hasCloudPublicConfig } from "../public-config";
 

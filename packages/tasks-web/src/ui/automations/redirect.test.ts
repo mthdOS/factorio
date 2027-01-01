@@ -2,7 +2,7 @@ import * as NodeAssert from "node:assert/strict";
 import * as Schema from "effect/Schema";
 import { test } from "vite-plus/test";
 
-import { getLocalStorageItem } from "../../../../../apps/web/src/hooks/local/use-storage.ts";
+import { getLocalStorageItem } from "../../../../../apps/web/src/hooks/local-storage.ts";
 import { PLANNER_ENVIRONMENT_KEY, TABLE_SECTION_KEY } from "../../planner/data/preferences.ts";
 import { windowStoreFor } from "../../planner/windows/store.ts";
 import { redirectFromAutomations } from "./redirect.ts";

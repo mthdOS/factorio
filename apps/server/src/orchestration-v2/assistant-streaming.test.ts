@@ -1,6 +1,6 @@
 import { MessageId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as DateTime from "effect/DateTime";
 import { assert, it } from "vite-plus/test";
 import { makeAssistantStreamingFilter } from "./assistant-streaming.ts";

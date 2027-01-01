@@ -39,8 +39,8 @@ import {
   launchOnContinue,
   WorkflowAgentError,
   WorkflowAgents,
-} from "../agents.ts";
-import { noteReference } from "../run-references.ts";
+} from "./service.ts";
+import { noteReference } from "../run/references.ts";
 import { type IssueAddress, linkedPullRequestReferences, WorkflowForge } from "../forge/index.ts";
 import { withoutRoutineSpans } from "@t3tools/shared/observability";
 

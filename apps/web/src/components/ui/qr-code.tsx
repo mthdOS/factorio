@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { qrCodePath, type QrCodeLevel } from "@t3tools/client/qr-code-path";
+import { qrCodePath, type QrCodeLevel } from "@t3tools/client/qr-path";
 
 type QRCodeSvgProps = {
   value: string;

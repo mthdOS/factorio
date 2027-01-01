@@ -4,16 +4,16 @@ import { useEffect } from "react";
 import { BackHandler, Keyboard } from "react-native";
 import { AppBar } from "../../../../components/ui/app/bar/index";
 import { appBarMenuItemsFromActions } from "../../../../components/ui/menu/action-items";
-import { useHardwareKeyboardCommand } from "../../../keyboard/hardware-keyboard/commands";
+import { useHardwareKeyboardCommand } from "../../../keyboard/hardware-commands/index";
 import { WorkspaceConnectionTitle } from "../../../home/workspace-connection/title";
-import type { SharedSlotTab } from "../navigation/tab-order";
-import { SharedSlotTitle } from "../shared/slot-title";
-import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../tabs/context";
+import type { SharedSlotTab } from "../navigation/order";
+import { SharedSlotTitle } from "../slot-title";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../tab/context";
 import type { PullRequestFilterMenu } from "../../../pull-requests/list/filters";
 import { openSettings } from "../../../settings/navigation/index";
 import { MORE_TAB, openedFromMore } from "../more/tab";
 import { useSelectWorkspaceTab } from "../select-workspace/use-tab";
-import { useOpenPullRequestReference } from "../../../pull-requests/open-pull/request/use-reference";
+import { useOpenPullRequestReference } from "../../../pull-requests/open-reference";
 
 /** Pull request and issue search share the thread list's Android header. */
 export function ListSearchToolbar(props: {

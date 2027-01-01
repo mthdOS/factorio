@@ -6,7 +6,7 @@ import {
   linkBatchSummary,
   linkListState,
   runLinkBatch,
-} from "@t3tools/client/link-batch";
+} from "@t3tools/client/link/batch";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
@@ -14,7 +14,7 @@ import * as Result from "effect/Result";
 import { T, useGT, useMessages, plural, part, n } from "gt-react";
 import { useId, useRef, useState } from "react";
 
-import { useEnvironments } from "~/state/environments";
+import { useEnvironments } from "~/state/environment/index";
 import { mintPairingCodeOn } from "~/state/peer/pairing-code";
 import { peerLinkEnvironment, useLinkableMachines, useLinkBackOffers } from "~/state/peer/links";
 import { useEnvironmentQuery } from "~/state/query";

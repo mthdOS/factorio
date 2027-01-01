@@ -40,7 +40,7 @@ import {
   MAX_THEME_FILE_BYTES,
   readPublishedThemes,
   readThemeFileGuarded,
-} from "../environment-theme.ts";
+} from "../environment/theme.ts";
 import { expandHomePath, resolveBaseDir } from "../os-jank.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "../runtime/state.ts";
 import { baseDirFlag } from "./config.ts";

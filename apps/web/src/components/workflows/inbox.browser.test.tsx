@@ -11,10 +11,10 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page as browserPage, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
-import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybinding";
 
 import { render } from "../../../test/render";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { primaryServerKeybindingsAtom } from "../../state/server/index";
 import { WorkflowInbox } from "./inbox";
 
@@ -142,7 +142,7 @@ vi.mock("../pull-request/detail/panel", () => ({
     </div>
   ),
 }));
-vi.mock("./thread-pane", () => ({
+vi.mock("./thread/pane", () => ({
   default: () => null,
   WorkflowThreadTabLabel: () => "Agent",
   useOpenThreadPage: () => vi.fn(),
@@ -151,7 +151,7 @@ vi.mock(import("../../state/peer/links"), async (original) => ({
   ...(await original()),
   useLinkedEnvironments: (() => new Map()) as never,
 }));
-vi.mock(import("../../state/environments"), async (original) => ({
+vi.mock(import("../../state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironmentLabel: ((id: EnvironmentId | null) =>
     id === environmentId ? "Laptop" : null) as never,
@@ -180,7 +180,7 @@ vi.mock(import("./run/feed"), async (original) => ({
     </div>
   )) as never,
 }));
-vi.mock("../chat/markdown", () => ({
+vi.mock("../chat/markdown/index", () => ({
   default: ({ text }: { readonly text: string }) => <div>{text}</div>,
 }));
 

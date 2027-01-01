@@ -5,7 +5,7 @@
   "exports": {
     "./client": "./src/client.ts",
     "./settings": "./src/settings.ts",
-    "./server": "./src/server.ts",
+    "./server": "./src/server/index.ts",
     "./server/driver": "./src/server/driver.ts",
     "./server/usage": "./src/server/usage.ts"
   },

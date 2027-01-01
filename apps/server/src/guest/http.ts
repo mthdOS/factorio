@@ -34,7 +34,7 @@ import * as HttpIncomingMessage from "effect/http/HttpIncomingMessage";
 
 import { htmlRenderFileName } from "@t3tools/shared/html-render";
 
-import { eventStreamResponse } from "../event/stream-response.ts";
+import { eventStreamResponse } from "../event-stream.ts";
 import { assetFileResponse, downloadContentDisposition } from "../http/index.ts";
 import type { GuestUpload } from "./attachments.ts";
 import { GuestShareAccessError, GuestShareService } from "./share-service.ts";

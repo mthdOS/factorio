@@ -1,5 +1,5 @@
-import { backgroundActivityOverrideSettings } from "@t3tools/client/provider-advanced";
-import { isProviderUpdateActive } from "@t3tools/client/provider-update";
+import { backgroundActivityOverrideSettings } from "@t3tools/client/provider/advanced";
+import { isProviderUpdateActive } from "@t3tools/client/provider/update";
 import { SettingsGroup } from "../group";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import type { AcpRegistryUrlAuthAction } from "@t3tools/contracts/acp-registry";
@@ -46,7 +46,7 @@ import {
   settleProviderInstanceSave,
   withCodexSetupMode,
   withProviderEnabled,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import {
   isAtomCommandInterrupted,
   settlePromise,
@@ -55,7 +55,7 @@ import {
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@t3tools/shared/background/activity-settings";
+} from "@t3tools/shared/background-activity";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";
@@ -63,7 +63,7 @@ import { Link } from "@tanstack/react-router";
 import {
   FreeAgentInstallRow,
   offersFreeAgentInstall,
-} from "../../../onboarding-surface/free/agent-install";
+} from "../../../onboarding/surface/free-agent";
 import { productSurface } from "../../../product/flags";
 import { BotIcon, PlusIcon } from "lucide-react";
 import { useContext, useRef, useState, type ReactNode } from "react";
@@ -82,8 +82,8 @@ import {
   useUpdateEnvironmentSettings,
   useUpdateEnvironmentModelPreferences,
   useToggleEnvironmentModelFavorite,
-} from "../../../hooks/use-settings";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+} from "../../../hooks/settings";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import { ensureLocalApi } from "../../../local/api";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { cn } from "../../../lib/utils";
@@ -91,7 +91,7 @@ import {
   useEnvironments,
   usePrimaryEnvironmentId,
   type EnvironmentPresentation,
-} from "../../../state/environments";
+} from "../../../state/environment/index";
 import {
   EMPTY_SERVER_PROVIDERS,
   latestProviderCheckedAt,
@@ -103,12 +103,12 @@ import {
 import { useEnvironmentSessionState } from "../../../state/session";
 import { useProjects } from "../../../state/entities";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { useRelativeTimeState } from "../../../hooks/relative-time/use-state";
+import { useRelativeTimeState } from "../../../hooks/relative-time";
 import {
   ConnectionStatusDot,
   connectionPhaseDotClassName,
   connectionPhasePingClassName,
-} from "../../connection/status-dot";
+} from "../../connection-dot";
 import { ProviderUpdatesAction } from "../../provider/updates-action";
 import { Button } from "../../ui/button";
 import {
@@ -126,17 +126,17 @@ import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { AddProviderInstanceDialog } from "../add/provider-instance/dialog";
 import { useManagedPolicy } from "~/state/managed-policy";
 import { ExpandableText } from "../expandable-text";
-import { IntervalSecondsField } from "../interval/seconds-field";
+import { IntervalSecondsField } from "../seconds-field";
 import { ProviderInstanceCard } from "./instance-card";
 import { useSecretSources } from "../secret/source-input";
-import { TextGeneratorsSettings } from "../text/generators-settings";
+import { TextGeneratorsSettings } from "../text-generators";
 import { UsageProviderSettings } from "../usage/provider-settings";
 import { ProviderSetupSection, readAntigravityAuthMethod } from "./setup-section";
 import { ProviderAuthenticationSection } from "./authentication-section";
-import { CodexSetupSection, CodexManagedRuntimeFields } from "../codex/setup-section";
-import { getProviderStatusKey } from "@t3tools/client/provider-status";
+import { CodexSetupSection, CodexManagedRuntimeFields } from "../codex-setup";
+import { getProviderStatusKey } from "@t3tools/client/provider/status";
 import { providerClients } from "./driver-meta";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import { CompactIdleThreadsRow } from "../panels";
 import { durationToSeconds, PROVIDER_HEALTH_INTERVAL_STEP_SECONDS } from "../panels.logic";
 import {

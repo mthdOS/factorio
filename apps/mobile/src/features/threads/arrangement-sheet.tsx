@@ -1,19 +1,19 @@
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { SheetHeader } from "../../components/ui/sheet/header";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { effectiveSnoozed } from "@t3tools/client/state/thread-settled";
+import { effectiveSnoozed } from "@t3tools/client/state/thread/settled";
 import {
   getThreadListOrderedSection,
   THREAD_LIST_SETTLED_INITIAL_COUNT,
   THREAD_LIST_SETTLED_PAGE_COUNT,
   threadListInboxReturns,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@t3tools/client/state/thread-inbox";
+} from "@t3tools/client/state/thread/inbox";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react-native";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Modal, Pressable, useWindowDimensions, View } from "react-native";
@@ -32,27 +32,27 @@ import {
   steadyNavigationThreadShellsAtom,
   steadyShellsHoldingAtom,
   useLiveThreadRows,
-} from "../../state/threads";
-import { sortSettledThreads } from "@t3tools/client/state/thread-sort";
+} from "../../state/thread/index";
+import { sortSettledThreads } from "@t3tools/client/state/thread/sort";
 import {
   showMoreOlderSettled,
   useOlderSettledShelf,
   useOlderSettledShelfGrowth,
-} from "../../state/older/settled-shelf";
+} from "../../state/settled-shelf";
 import {
   pendingThreadOrderAtom,
   threadDropBusyAtom,
   threadArrangementOpenAtom,
 } from "../../state/thread/order";
 import { queuedThreadKeysAtom } from "../../state/thread/use-outbox";
-import { useThreadListActions } from "../home/thread-list/use-actions";
+import { useThreadListActions } from "../home/thread/list/use-actions";
 import {
   createThreadMovePlanner,
   threadDragAction,
   type ThreadMoveDestination,
 } from "./order/index";
-import { useThreadListNow } from "./thread-list/use-now";
-import { useThreadListShelfPreferences } from "./thread-list/shelf/use-preferences";
+import { useThreadListNow } from "./list/use-now";
+import { useThreadListShelfPreferences } from "./list/shelf/preferences";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
 
 const keyOf = (thread: EnvironmentThreadShell) => scopedThreadKey(thread.environmentId, thread.id);

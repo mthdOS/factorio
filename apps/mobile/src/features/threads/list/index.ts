@@ -2,14 +2,14 @@ import {
   THREAD_LIST_SETTLED_PAGE_COUNT,
   type ThreadListRowItem as SharedThreadListRowItem,
   type ThreadListVariant,
-} from "@t3tools/client/state/thread-list";
-import { resolveSnoozePresets, type SnoozePreset } from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/list";
+import { resolveSnoozePresets, type SnoozePreset } from "@t3tools/client/state/thread/settled";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { mSource, msg, part as gtPart, plural } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import type { PendingNewTask } from "../../../state/pending-new/use-tasks";
+import type { PendingNewTask } from "../../../state/pending/use-tasks";
 
 export type ThreadListRowItem = SharedThreadListRowItem<PendingNewTask>;
 

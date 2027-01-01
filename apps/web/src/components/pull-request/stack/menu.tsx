@@ -10,7 +10,7 @@ import { useMessages, msg, T, useGT, Var, plural, part, select } from "gt-react"
 import { useState } from "react";
 
 import { useAtomCommand } from "~/state/atom/use-command";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { Button } from "../../ui/button";
 import { Menu, MenuPopup, MenuTrigger, MenuItem, MenuGroup, MenuSeparator } from "../../ui/menu";
 import {
@@ -23,10 +23,10 @@ import {
   DialogFooter,
 } from "../../ui/dialog/index";
 import { toastManager } from "../../ui/toast/index";
-import type { ChangeRequestTerminology } from "~/source/control-presentation";
-import { PullRequestStackLayers } from "./layers";
+import type { ChangeRequestTerminology } from "~/source-presentation";
+import { PullRequestStackLayers } from "./layer/index";
 import { PullRequestStackHeader } from "./header";
-import { PullRequestStackLayerContent } from "./layer-content";
+import { PullRequestStackLayerContent } from "./layer/content";
 import { PullRequestGlyph } from "../icons";
 import { mergeHeadPin, readableFailure } from "../detail/index.logic";
 

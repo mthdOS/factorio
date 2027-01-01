@@ -11,7 +11,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import { withoutParentSpan } from "../../activation.ts";
-import { estimateSerializedBytes } from "../live/stream-budget.ts";
+import { estimateSerializedBytes } from "../stream-budget.ts";
 
 const MAX_EVENTS = 64;
 const MAX_BYTES = 1024 * 1024;

@@ -1,7 +1,7 @@
 import { imageMimeType } from "@t3tools/shared/image";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { FilePreviewItem } from "../../../components/ui/file-preview/modal.types";
-import { isFileBackedComposerAttachment, type DraftComposerAttachment } from "../images";
+import { isFileBackedComposerAttachment, type DraftComposerAttachment } from "./index";
 import { remoteAttachmentImageSource } from "../../file-preview/gallery";
 
 export function composerImageGallery(

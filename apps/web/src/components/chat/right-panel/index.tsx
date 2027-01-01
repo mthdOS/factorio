@@ -1,6 +1,6 @@
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { previewRuntimeTabId } from "../../../browser/preview/runtime/tab-id";
-import { usePreviewPanelInlineSize } from "../../../hooks/preview-panel/inline/use-size";
+import { usePreviewPanelInlineSize } from "../../../hooks/preview-size";
 import { useThreadPreviewState } from "../../../preview/state-store";
 import { RightPanelSheet } from "../../right-panel/sheet";
 import { RightPanelTabs, type RightPanelTabsProps } from "../../right-panel/tabs";

@@ -19,8 +19,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as McpAppModelContext from "../../../mcp-apps/model-context.ts";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as McpAppModelContext from "../../../mcp/apps/model-context.ts";
 import * as EventSink from "../../event/sink.ts";
 import { isLaunchCompletion, withMessageReferences } from "../../notification-mailbox.ts";
 import * as ProjectionStore from "../../projection/store.ts";

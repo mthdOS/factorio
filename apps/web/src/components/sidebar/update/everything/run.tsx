@@ -20,7 +20,7 @@ import { type M, mSource, msg } from "gt-react";
 
 import { APP_VERSION } from "~/branding";
 import { environmentCatalog } from "~/connection/catalog";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { desktopUpdateStateAtom } from "~/state/desktop/update";
 import { serverEnvironment } from "~/state/server/index";
 import { resolveVersionMismatch } from "~/version-skew";
@@ -28,7 +28,7 @@ import {
   ServerUpdateErrorText,
   type ServerUpdateOutcome,
   type ServerUpdateTarget,
-} from "../../../server/update-action";
+} from "../../../update-action";
 import { stackedThreadToast, toastManager } from "../../../ui/toast/index";
 import {
   closeFinishedUpdateRun,

@@ -1,6 +1,6 @@
 import * as Console from "effect/Console";
 import { type ManagedPolicyDocument, ManagedPolicyRemote } from "@t3tools/contracts/managed-policy";
-import { readManagedPolicyFile, signRemotePolicy } from "@t3tools/shared/managed/policy-file";
+import { readManagedPolicyFile, signRemotePolicy } from "@t3tools/shared/policy-file";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as FileSystem from "effect/FileSystem";

@@ -15,7 +15,7 @@ import {
 import { WorkspacePageContainer } from "../workspace/page/container";
 import { WorkspacePageHeader } from "../workspace/page/header";
 import { workspaceAreaProps } from "../../lib/workspace-focus";
-import { PullRequestCompactFilterMenu } from "./compact/filter-menu";
+import { PullRequestCompactFilterMenu } from "./filter-menu";
 import type { PullRequestFilterOption } from "./list/filters";
 import { isPullRequestSearchShortcut } from "./list/index.logic";
 import { INVOLVEMENT_TABS, resolveFilterOptions, STATE_TABS } from "./list/options";

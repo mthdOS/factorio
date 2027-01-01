@@ -12,7 +12,7 @@ import type { TerminalAttachInput } from "@t3tools/contracts/terminal";
 import { useMemo } from "react";
 
 import { useEnvironmentQuery } from "../query/index";
-import { terminalEnvironment } from "../terminal";
+import { terminalEnvironment } from "./index";
 import { useEnvironmentScope } from "../session";
 
 type LegacyTerminalSessionState = TerminalSessionState & { readonly buffer: string };

@@ -24,7 +24,7 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { RuntimeMode, ProviderInteractionMode } from "@t3tools/contracts/provider/policy";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -36,7 +36,7 @@ import * as Schema from "effect/Schema";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as TestProviderHost from "../test/provider-host.ts";
+import * as TestProviderHost from "../provider-host.ts";
 
 export class AdapterHarnessWaitError extends Schema.TaggedError<AdapterHarnessWaitError>()(
   "AdapterHarnessWaitError",

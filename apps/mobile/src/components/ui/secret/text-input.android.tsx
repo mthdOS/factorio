@@ -4,7 +4,7 @@ import { processColor, View, type NativeSyntheticEvent, type ViewProps } from "r
 
 import { cn } from "../../../lib/cn";
 import { flattenThemeColor } from "../../../lib/theme/index";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { SecretRevealButton } from "./reveal-button";
 import type { SecretTextInputProps } from "./text-input.types";
 

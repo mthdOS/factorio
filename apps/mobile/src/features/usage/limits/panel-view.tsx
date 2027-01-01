@@ -5,7 +5,7 @@ import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { RefreshControl } from "../../../components/ui/refresh-control";
-import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentBottomInset, useContentTopInset } from "../../../components/ui/bar-inset";
 import { NativeScrollView } from "../../../native/scroll/view-marker";
 import { BotChatTabActionsContext, useInBotChatPanel } from "../../bots/chat/panel/context";
 import { UsageLimitsSection } from "./pooled";

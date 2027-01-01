@@ -4,10 +4,10 @@ import type { PullRequestDetail, PullRequestRef } from "@t3tools/contracts/pull-
 import { useMessages, msg, T, useGT, select } from "gt-react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 
 import { textDirection } from "~/text/direction";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input/index";
@@ -16,7 +16,7 @@ import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { PullRequestDetailTitleRow } from "./detail/layout";
 import { PullRequestEditButton } from "./edit-button";
 import { readableFailure } from "./detail/index.logic";
-import { canEditPullRequestChangeRequest } from "@t3tools/client/pull-request-editing";
+import { canEditPullRequestChangeRequest } from "@t3tools/client/pull-request/editing";
 
 import { changeRequestTermKind } from "./change/request-term";
 

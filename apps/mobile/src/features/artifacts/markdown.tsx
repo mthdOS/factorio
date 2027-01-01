@@ -6,7 +6,7 @@ import { FilePreviewModal, type FilePreviewSource } from "../../components/ui/fi
 import {
   SelectableMarkdownText,
   type NativeMarkdownTextStyle,
-} from "../../native/selectable/markdown-text";
+} from "../../native/selectable-markdown";
 import {
   ThreadMarkdownImageUnavailable,
   ThreadMarkdownImageView,

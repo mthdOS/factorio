@@ -1,5 +1,5 @@
 import { createCanvasFrameSink } from "@t3tools/client/device/frame";
-import type { DuoControlState } from "@t3tools/client/device/duo-control";
+import type { DuoControlState } from "@t3tools/client/device/duo/control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,

@@ -2,7 +2,7 @@ import { Pressable, View } from "react-native";
 import { useResolveClassNames } from "uniwind";
 
 import type { AppBarTitlePill } from "../app/bar/index.types";
-import { TitlePillLabel } from "../title/pill-label";
+import { TitlePillLabel } from "../pill-label";
 
 /** Material's top app bar with a leading 40dp avatar beside the title, the whole pair one target. */
 export function HeaderTitlePill(props: AppBarTitlePill) {

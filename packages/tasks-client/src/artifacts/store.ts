@@ -16,7 +16,7 @@ import * as Schema from "effect/Schema";
 
 import type { TasksWebRpcClient } from "../rpc/index.ts";
 import { isUnknownMethodError } from "../rpc/unknown-method.ts";
-import { isDisconnectError } from "../state/task/page-loader.ts";
+import { isDisconnectError } from "../state/task/page/loader.ts";
 import { createKeyedLoads } from "./keyed-loads.ts";
 
 export interface ArtifactList {

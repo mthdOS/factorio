@@ -2,7 +2,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ThreadContextRecord } from "@t3tools/contracts/composer-context";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../../../i18n/messages";
-import { collectInlineContextIds } from "@t3tools/client/composer-editor/inline-context-references";
+import { collectInlineContextIds } from "@t3tools/client/composer/editor/context-references";
 import type { ComposerThreadDraftState } from "../../../composer/draft-store";
 
 /** Compare user content, including edited image bytes, without treating upload metadata as an edit. */

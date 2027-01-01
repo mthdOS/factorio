@@ -28,7 +28,7 @@ import {
   readManagedPolicy,
   readManagedPolicyFile,
   resolveRemotePolicy,
-} from "@t3tools/shared/managed/policy-file";
+} from "@t3tools/shared/policy-file";
 
 import { telemetryChannel } from "../../config.ts";
 import * as ManagedLimits from "./limits.ts";

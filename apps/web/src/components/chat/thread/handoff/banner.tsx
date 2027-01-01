@@ -14,8 +14,8 @@ import { useState } from "react";
 
 import { environmentCatalog } from "~/connection/catalog";
 import type { MessageResolver } from "~/i18n/messages";
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { useConnectedEnvironmentIds } from "~/state/environments";
+import { appAtomRegistry } from "~/atom-registry";
+import { useConnectedEnvironmentIds } from "~/state/environment/index";
 import {
   canMoveThreadsAtom,
   dismissedThreadHandoffsAtom,
@@ -23,7 +23,7 @@ import {
   threadHandoffEnvironment,
 } from "~/state/thread/handoff";
 import { useAtomCommand } from "~/state/atom/use-command";
-import { linkedThreadRouteParams } from "../../../../linked/thread-surface";
+import { linkedThreadRouteParams } from "../../../../thread/linked-surface";
 import { buildThreadRouteParams } from "../../../../thread/routes";
 import { Button } from "../../../ui/button";
 import { stackedThreadToast, toastManager } from "../../../ui/toast/index";

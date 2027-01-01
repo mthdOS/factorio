@@ -32,8 +32,8 @@ import * as Schema from "effect/Schema";
 import {
   useConnectedEnvironmentIds,
   usePrimaryEnvironmentId,
-} from "../../../../apps/web/src/state/environments.ts";
-import { useLocalStorage } from "../../../../apps/web/src/hooks/local/use-storage.ts";
+} from "../../../../apps/web/src/state/environment/index.ts";
+import { useLocalStorage } from "../../../../apps/web/src/hooks/local-storage.ts";
 import {
   Collapsible,
   CollapsiblePanel,
@@ -46,13 +46,13 @@ import {
 import {
   SidebarRowContextMenu,
   SidebarRowContextMenuTrigger,
-} from "../../../../apps/web/src/sidebar-thread-row/sidebar/row/context-menu.ts";
+} from "../../../../apps/web/src/sidebar/thread-row/context-menu.ts";
 import {
   SidebarMenu,
   SidebarMenuItem,
 } from "../../../../apps/web/src/components/ui/sidebar/index.tsx";
-import { SidebarEmptyRow } from "../../../../apps/web/src/sidebar-projects/sidebar/empty-row.tsx";
-import { useSidebarProjectScope } from "../../../../apps/web/src/sidebar-projects/scope.ts";
+import { SidebarEmptyRow } from "../../../../apps/web/src/sidebar/projects/empty-row.tsx";
+import { useSidebarProjectScope } from "../../../../apps/web/src/sidebar/projects/scope.ts";
 import {
   Tooltip,
   TooltipPopup,
@@ -61,7 +61,7 @@ import {
 import {
   SidebarSectionHeader,
   SidebarSectionHeaderAction,
-} from "../../../../apps/web/src/sidebar-projects/sidebar/section-header.tsx";
+} from "../../../../apps/web/src/sidebar/projects/section/header.tsx";
 import { useBotMessagePreviews } from "../../../../apps/web/src/product/bot/row-layout.ts";
 import {
   SIDEBAR_BOT_FACE_SLOT,
@@ -70,7 +70,7 @@ import {
   SIDEBAR_MENU_SCOPE,
   SIDEBAR_SECTION_GAP,
   SIDEBAR_SECTION_HEADER_GAP,
-} from "../../../../apps/web/src/sidebar-metrics/index.ts";
+} from "../../../../apps/web/src/sidebar/metrics/index.ts";
 import {
   SIDEBAR_LIST_ROW,
   SIDEBAR_LIST_ROW_ACTIVE,
@@ -80,19 +80,19 @@ import {
   sidebarListRowExtraActionClassName,
   sidebarListRowFadingLabelClassName,
   sidebarListRowTitleClassName,
-} from "../../../../apps/web/src/sidebar-thread-row/sidebar/list-row.tsx";
-import { CompactRelativeTime } from "../../../../apps/web/src/sidebar-thread-row/sidebar/compact/thread-row.tsx";
+} from "../../../../apps/web/src/sidebar/thread-row/list/row.tsx";
+import { CompactRelativeTime } from "../../../../apps/web/src/sidebar/thread-row/compact/index.tsx";
 import { useThreadShell } from "../../../../apps/web/src/state/entities.ts";
 import { cn } from "../../../../apps/web/src/lib/utils.ts";
 import { toastManager } from "../../../../apps/web/src/components/ui/toast/index.tsx";
-import { errorToastDescription } from "../../../../apps/web/src/components/errors/details.tsx";
+import { errorToastDescription } from "../../../../apps/web/src/components/error/details.tsx";
 import { useEnvironmentScope } from "../../../../apps/web/src/state/session.ts";
-import { threadEnvironment } from "../../../../apps/web/src/state/threads.ts";
+import { threadEnvironment } from "../../../../apps/web/src/state/thread/index.ts";
 import { useOrchestrationCommand } from "../../../../apps/web/src/state/orchestration/use-command.ts";
 import { useExperimentalFeatureRpcPermission } from "../../../../apps/web/src/extension-api.ts";
 import { claimSidebarThreads } from "../../../../apps/web/src/product/sidebar/thread-claims.ts";
-import { useTimelineMinimapByDay } from "../../../../apps/web/src/timeline-minimap-days/index.ts";
-import { useCompactComposerChat } from "../../../../apps/web/src/composer-footer/compact-composer.ts";
+import { useTimelineMinimapByDay } from "../../../../apps/web/src/timeline/minimap-days.ts";
+import { useCompactComposerChat } from "../../../../apps/web/src/composer/footer/compact-composer.ts";
 import {
   SidebarCompactTooltip,
   useSidebarCompact,
@@ -102,9 +102,9 @@ import {
   useTasksWebAccess,
   useTasksWebAccessRevision,
 } from "../environment-api.ts";
-import { useSidebarComputerScope } from "../../../../apps/web/src/sidebar-computers/selection.ts";
-import { filterIdsToComputerScope } from "../../../../apps/web/src/sidebar-computers/index.logic.ts";
-import { useComputerName } from "../../../../apps/web/src/sidebar-computers/sidebar/use-computers.ts";
+import { useSidebarComputerScope } from "../../../../apps/web/src/sidebar/computers/selection.ts";
+import { filterIdsToComputerScope } from "../../../../apps/web/src/sidebar/computers/index.logic.ts";
+import { useComputerName } from "../../../../apps/web/src/sidebar/computers/use-computers.ts";
 import {
   TaskThreadRunCounts,
   TaskThreadRunPill,
@@ -138,9 +138,9 @@ import {
   useRememberedBotCount,
   type BotSectionList,
 } from "./data.tsx";
-import { useCanAddReadyBots } from "./add/ready-bots.ts";
+import { useCanAddReadyBots } from "./ready-bots/add.ts";
 import { ReadyBotsCard, useReadyBotsClosed } from "./ready-bots/card.tsx";
-import { BOT_CHATS_STORAGE_KEY, BotChats } from "./remembered/bot-chats.ts";
+import { BOT_CHATS_STORAGE_KEY, BotChats } from "./remembered-chats.ts";
 
 export { BOTS_ORDER_STORAGE_KEY, botOrderKey };
 export { BotAvatar, useBots } from "./data.tsx";

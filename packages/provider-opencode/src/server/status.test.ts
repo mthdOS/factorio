@@ -20,8 +20,8 @@ import { settingsSecretLiteral } from "@t3tools/contracts/settings/secret-value"
 
 import { OpenCodeSettings } from "../settings.ts";
 import type { ProviderCompatibilityLookup } from "@t3tools/provider-core/server/compatibility";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import * as OpenCodeServerOwner from "./opencode/owner.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
 import {
   checkOpenCodeProviderStatus,
   makeOpenCode2CatalogWatch,

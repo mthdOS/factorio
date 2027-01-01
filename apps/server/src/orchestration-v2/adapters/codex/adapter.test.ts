@@ -7,7 +7,7 @@ import { recordCodexSteers } from "./steer-receipts.ts";
 import {
   makeProviderTextDeltaCoalescer,
   type ProviderTextDeltaUpdate,
-} from "../provider-text/delta-coalescer.ts";
+} from "../delta-coalescer.ts";
 import {
   CheckpointId,
   EnvironmentId,
@@ -56,16 +56,16 @@ import * as TestClock from "effect/testing/TestClock";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { PROMPT_SUGGESTION_INSTRUCTION } from "@t3tools/provider-core/server/prompt-suggestion";
 import { MCP_APP_OUTPUT_KEY, readMcpAppReference } from "@t3tools/shared/mcp/app";
 
 import { resolveAttachmentPath, resolveAttachmentPathById } from "../../../attachment/store.ts";
 import * as PortScanner from "../../../preview/port-scanner.ts";
 import { isCodexAudio } from "../../../provider/codex/audio.ts";
-import soundWire from "../../../provider/test-fixtures/codexSoundWire.json" with { type: "json" };
+import soundWire from "../../../provider/codex/fixtures/sound-wire.json" with { type: "json" };
 import * as ModelManifest from "../../../provider/model-manifest.ts";
 import { resolveProviderCompatibility } from "../../../provider/compatibility.ts";
 import * as ProviderReplayHarness from "../../../../testkit/provider/replay/harness.ts";
@@ -2862,7 +2862,7 @@ describe("CodexAdapter compaction, hooks, audio, effort & thread resume", () => 
         );
         assert.equal(terminal.status, outcome === "Stop" ? "interrupted" : outcome);
         if (outcome === "failed" && terminal.status === "failed") {
-          // UpComputer: runFailure.ts's plain sentence around Codex's text.
+          // UpComputer: server/run-failure.ts's plain sentence around Codex's text.
           assert.equal(
             terminal.failure.message,
             "Codex reported an error: remote item stream disconnected. Send the message again.",

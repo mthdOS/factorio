@@ -1,7 +1,7 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
-vi.mock("../../../state/atom-registry", () => ({ appAtomRegistry: {} }));
+vi.mock("../../../state/atom/registry", () => ({ appAtomRegistry: {} }));
 
 import {
   composerAttachmentUploadBlockReason,

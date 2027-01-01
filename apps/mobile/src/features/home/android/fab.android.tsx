@@ -7,7 +7,7 @@ import {
   type NativeSyntheticEvent,
 } from "react-native";
 import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
-import { ScrollComposeButton } from "../../../components/scroll/compose-button.android";
+import { ScrollComposeButton } from "../../../components/compose-button.android";
 import {
   androidHomeFabPosition,
   type AndroidHomeFabLayout as SharedAndroidHomeFabLayout,
@@ -15,8 +15,8 @@ import {
 import { useWorkspaceState } from "../../../state/workspace/index";
 import { FabScrollContext, FabSuppressionContext, FabTopContext } from "../fab-scroll/context";
 import { updateFabScroll } from "../fab-scroll/index";
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
-import { WorkspaceTabsContext, useWorkspaceTabControls } from "../../layout/workspace/tabs/context";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
+import { WorkspaceTabsContext, useWorkspaceTabControls } from "../../layout/workspace/tab/context";
 import {
   FLOATING_TABS,
   floatingTabsBarWidth,
@@ -24,9 +24,9 @@ import {
   floatingTabsMetrics,
 } from "../../layout/workspace/floating/tabs";
 import { useEnabledNavigationTabs } from "../../layout/workspace/navigation/tabs";
-import { navigationBarSlotCount } from "../../layout/workspace/navigation/tab-order";
+import { navigationBarSlotCount } from "../../layout/workspace/navigation/order";
 import { AndroidCreateMenu } from "./create-menu.android";
-import { useSoftKeyboardShowing } from "../../keyboard/soft-keyboard/use-showing";
+import { useSoftKeyboardShowing } from "../../keyboard/use-showing";
 import {
   useAppearancePreferences,
   useAndroidFloatingTabs,

@@ -4,8 +4,8 @@ import { urlAttributes } from "html-url-attributes";
 import type { ReactElement } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 
-import { wordsHast, type WordsHastOptions } from "../../../markdown/words-hast";
-import { rehypeSpeechOffsets } from "../../../speech/rehype/speech-offsets";
+import { wordsHast, type WordsHastOptions } from "../../../markdown/words/hast";
+import { rehypeSpeechOffsets } from "../../../speech/rehype-offsets";
 
 export type MarkdownUrlTransform = (url: string, key: string, node: Element) => string;
 

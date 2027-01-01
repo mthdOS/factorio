@@ -6,11 +6,11 @@ import { scopeThreadRef } from "@t3tools/client/environment";
 import {
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
+} from "@t3tools/client/state/project/grouping";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-title";
 import { ChevronDownIcon } from "lucide-react";
 import {
   memo,
@@ -25,11 +25,11 @@ import { isTrailingDoubleClick } from "../../sidebar/index.logic";
 import { Badge } from "../../ui/badge";
 import { MiddleTruncate } from "../../ui/middle-truncate";
 import { toastManager } from "../../ui/toast/index";
-import { useThreadActionMenu } from "~/hooks/thread-action/use-menu";
+import { useThreadActionMenu } from "~/hooks/thread/actions/menu";
 import { readLocalApi } from "~/local/api";
 import { useProjects } from "../../../state/entities";
-import { useProjectIconFallbacks } from "../../../state/projects";
-import { threadEnvironment } from "../../../state/threads";
+import { useProjectIconFallbacks } from "../../../state/project/index";
+import { threadEnvironment } from "../../../state/thread/index";
 import { canShareWithGuestAtom } from "../guest/share/availability";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
@@ -46,12 +46,12 @@ import {
 import { observeResize } from "~/lib/observe/resize";
 import { cn } from "~/lib/utils";
 import { ProductChatHeaderAccessory } from "~/product/slots";
-import { showsUpComputerComposerContextRow } from "~/composer-context-row/surface";
-import { ThreadHeaderProjects } from "~/composer-context-row/thread/header-projects";
+import { showsUpComputerComposerContextRow } from "~/composer/context-row/surface";
+import { ThreadHeaderProjects } from "~/composer/context-row/header-projects";
 import { textDirection } from "~/text/direction";
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import { GuestShareIndicator } from "../guest/share/controls";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 interface ChatHeaderProps {

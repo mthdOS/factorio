@@ -25,7 +25,7 @@ import {
   runOrchestratorV2ProviderReplayScenario,
   type OrchestratorV2ProviderReplayHarness,
 } from "./harness.ts";
-import { materializeReplayTranscriptRuntimeInstructions } from "../../replay/runtime-instructions.ts";
+import { materializeReplayTranscriptRuntimeInstructions } from "../../runtime-instructions.ts";
 
 // Each driver's fixtures run from its own <Provider>ReplayFixtures.integration.test.ts,
 // so a focused run loads one adapter. A fixture for a driver missing here would

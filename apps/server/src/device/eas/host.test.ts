@@ -14,7 +14,7 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as HostProcess from "@t3tools/shared/host/process";
 
 import * as ServerConfig from "../../config.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as DeviceService from "../service.ts";
 import { AGENT_DEVICE_VERSION } from "../toolchain.ts";

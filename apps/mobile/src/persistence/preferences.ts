@@ -1,4 +1,4 @@
-import { ThreadSwipePreferences } from "@t3tools/client/state/thread-list";
+import { ThreadSwipePreferences } from "@t3tools/client/state/thread/list";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { IssueInvolvement, IssueListSort, IssueListState } from "@t3tools/contracts/issue";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
@@ -13,17 +13,17 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { SavedViewIdentity } from "@t3tools/client/saved-views";
-import { readSearchQueryHistory } from "@t3tools/client/search-query-history";
-import { PullRequestListControls, PullRequestSavedView } from "@t3tools/client/pull-request-list";
+import { readSearchQueryHistory } from "@t3tools/client/search-history";
+import { PullRequestListControls, PullRequestSavedView } from "@t3tools/client/pull-request/list";
 import { ReviewPromptHistory } from "@t3tools/client/app-store";
 import {
   HostPressureDismissal,
   type HostPressureDismissals,
-} from "@t3tools/client/host-pressure-dismissals";
+} from "@t3tools/client/host/pressure-dismissals";
 import type { AndroidNavigationStyle } from "../lib/android/navigation-style";
 import type { MobileFontId, MobileMonoFontId } from "../lib/font-families";
 import type { ComposerEnterBehavior } from "../lib/composer/enter-behavior";
-import type { FollowUpBehavior } from "../lib/follow/up-behavior";
+import type { FollowUpBehavior } from "../lib/followup-behavior";
 import type { ReviewDefaultSection } from "../features/review/model";
 import { isMicrophoneKind, type MicrophoneEntry } from "../lib/microphone-priority";
 import { MOBILE_THEME_IDS, type MobileThemeId, type MobileThemeMode } from "../lib/theme/index";

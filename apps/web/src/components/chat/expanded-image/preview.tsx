@@ -12,10 +12,10 @@ import { imageMimeType } from "@t3tools/shared/image";
 import { videoMimeType } from "@t3tools/shared/video";
 import { getMessages, msg } from "gt-react";
 
-import { resolveMediaSource } from "@t3tools/client/media-source";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveMediaSource } from "@t3tools/client/media/source";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import { squashAtomCommandFailure, type AtomCommandResult } from "@t3tools/client/state/runtime";
-import { resolveExternalWebLinkHost } from "../external-link/context-menu";
+import { resolveExternalWebLinkHost } from "../link/context-menu";
 import type { MediaActionSource } from "../../media/actions";
 import { resolveProtocolRelativeMediaUrl } from "../../media/content";
 import { isHeicImageFile } from "../../../lib/image/compression";

@@ -10,8 +10,8 @@ import { serverEnvironment } from "../../../state/server";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { saveMobilePreferences } from "../../../state/preferences";
 import { useAtomValue } from "@effect/atom-react";
-import { clampFileAttachmentUploadBytes } from "@t3tools/client/state/attachments";
-import { pastedTextDisposition, replaceTextSelection } from "@t3tools/client/text-paste";
+import { clampFileAttachmentUploadBytes } from "@t3tools/client/state/attachment";
+import { pastedTextDisposition, replaceTextSelection } from "@t3tools/client/text/paste";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, MessageId } from "@t3tools/contracts/base-schemas";
 import {
@@ -51,7 +51,7 @@ import {
   composerAttachmentUploadBlockReason,
   composerAttachmentsStillUploading,
   composerAttachmentUploadsAtom,
-} from "../../../state/composer/attachment-uploads";
+} from "../../../state/composer/attachment/uploads";
 import Animated, {
   type AnimatedRef,
   FadeIn,
@@ -60,7 +60,7 @@ import Animated, {
   type SharedValue,
   useAnimatedReaction,
 } from "react-native-reanimated";
-import { useUniwindTheme } from "../../../lib/uniwind/use-theme";
+import { useUniwindTheme } from "../../../lib/uniwind-theme";
 import { themeColorWithAlpha } from "../../../lib/theme/index";
 import { armAgentAwarenessLiveActivityForLocalWork } from "../../agent-awareness/remote-registration";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
@@ -77,7 +77,7 @@ import {
   useComposerDraftResetGeneration,
   waitForComposerContextImport,
 } from "../../../state/composer/use-drafts";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import {
   getQueuedRunEdit,
   keptQueuedEditAttachments,
@@ -85,7 +85,7 @@ import {
 } from "../../../state/queued/run-edit";
 import type { ComposerDocumentAttachment } from "../../../lib/composer/context/index";
 import { useProject, useProjects, useVisibleThreadShells } from "../../../state/entities";
-import { useMentionableEnvironments } from "../../../state/environments";
+import { useMentionableEnvironments } from "../../../state/environment/index";
 import { useLinkedEnvironments } from "../../../state/peer/links";
 import { useEnvironmentScopeDenied } from "../../../state/session";
 import { scopeProjectRef } from "@t3tools/client/environment";
@@ -93,17 +93,14 @@ import { scopeProjectRef } from "@t3tools/client/environment";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { ComposerAttachmentButton } from "./attachment-button";
-import { ComposerAddSecretSheet } from "./add/secret-sheet";
-import { useSecurePastedKeys } from "../secure-pasted/use-keys";
+import { ComposerAddSecretSheet } from "./secret-sheet";
+import { useSecurePastedKeys } from "../pasted-keys";
 import { pastedSecretReferenceFiles } from "@t3tools/client/secret-request";
 import {
   ComposerAttachmentStrip,
   ComposerAttachmentThumbnail,
 } from "../../../components/composer/attachment-strip";
-import {
-  VideoPreviewModal,
-  type VideoPreviewSource,
-} from "../../../components/ui/video/preview-modal";
+import { VideoPreviewModal, type VideoPreviewSource } from "../../../components/ui/video-modal";
 import { ComposerEditor, type ComposerEditorHandle } from "../../../components/composer/editor";
 import {
   COMPOSER_BOTTOM_GUTTER,
@@ -121,7 +118,7 @@ import {
   composerStripAttachments,
   type DraftComposerFileAttachment,
   type ComposerMediaSource,
-} from "../../../lib/composer/images";
+} from "../../../lib/composer/image/index";
 import { composerAttachmentUploadKey } from "../../../lib/composer/attachment/upload-queue";
 import {
   buildModelOptions,
@@ -129,7 +126,7 @@ import {
   isModelSelectionUnavailable,
   serverConfigForCwd,
 } from "../../../lib/model-options";
-import { useComposerTextRole } from "../../settings/appearance/scaled-text/use-role";
+import { useComposerTextRole } from "../../settings/appearance/text-role";
 import type { RemoteClientConnectionState } from "../../../lib/connection";
 import { Menu } from "../../../components/ui/menu/index";
 import {
@@ -137,41 +134,41 @@ import {
   FORK_UNAVAILABLE,
   type ActiveTurnComposerAction,
   type ForkLatest,
-} from "@t3tools/client/state/composer-dispatch";
-import type { FollowUpBehavior } from "../../../lib/follow/up-behavior";
+} from "@t3tools/client/state/composer/dispatch";
+import type { FollowUpBehavior } from "../../../lib/followup-behavior";
 import {
   resolveComposerSendPresentation,
   type ComposerSendPresentation,
 } from "./send-presentation";
-import { useSubmitAfterNativeImages } from "../submit-after/native/use-images";
-import { ComposerCommandPopover } from "./command-popover";
+import { useSubmitAfterNativeImages } from "../submit-images";
+import { ComposerCommandPopover } from "./command/popover";
 import { ComposerPopoverAnchor } from "./popover/anchor";
 import { ComposerQueuedEditAttachments } from "./queued-edit";
 import { watchShownPage } from "../fork-navigation";
-import { useComposerCommandMenu } from "../composer-command/use-menu";
+import { useComposerCommandMenu } from "./command/use-menu";
 import { routeBotMention } from "../../bots/mention";
 import { useBotComposerItems } from "../../bots/composer";
 import { useThreadBot } from "../../bots/data";
 import { useRoomyBotComposer } from "../../bots/chat/composer";
 import type { ComposerEnvironmentCandidate } from "@t3tools/client/composer/thread-items";
-import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { offersLinkedEnvironments } from "@t3tools/client/link/request";
 import {
   ComposerDictationButton,
   ComposerDictationError,
   ComposerDictationLevelPill,
-} from "../../voice-input/composer/dictation-control";
+} from "../../voice-input/dictation-control";
 import { InspectorSheetContext } from "../../layout/workspace/inspector/sheet";
 import { rawAudioChoiceAtom } from "../../voice-input/provider";
-import { useVoiceInputController } from "../../voice-input/voice-input/use-controller";
+import { useVoiceInputController } from "../../voice-input/use-controller";
 import { attachVoiceRecording } from "../../voice-input/raw-audio";
 import { hasEnvironmentVoiceCapture } from "../../voice-input/voice/destination";
 import { resolveVoiceComposerPresentation } from "../../voice-input/presentation";
 import type { ExistingThreadSettingsRouteParams } from "../settings/sheet/index";
-import { perfProbe } from "../../development/perf/probe-hooks";
+import { perfProbe } from "../../development/perf-probe";
 import {
   useThreadSettingsSheetPresentation,
   type NavigationWithFinishTransitioning,
-} from "../thread-settings/sheet/use-presentation";
+} from "../settings/sheet/use-presentation";
 
 export const COMPOSER_COLLAPSED_CHROME = 60;
 export const THREAD_COMPOSER_BOTTOM_GUTTER = COMPOSER_BOTTOM_GUTTER;

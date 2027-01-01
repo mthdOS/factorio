@@ -1,7 +1,7 @@
 import { cn } from "../../lib/cn";
 import { useAdaptiveWorkspaceLayout } from "../layout/adaptive-workspace/context";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../lib/request-term";
 import Animated from "react-native-reanimated";
 import { PR_ROW_LAYOUT } from "./animations";
 import { useNavigation } from "@react-navigation/native";
@@ -15,17 +15,17 @@ import { AppText as Text } from "../../components/ui/app/text";
 import { SymbolView, type AppSymbolName } from "../../components/ui/app/symbol";
 import { Button } from "../../components/ui/button";
 import { IconButton } from "../../components/ui/icon/button";
-import { Toolbar } from "../../components/ui/toolbar";
+import { Toolbar } from "../../components/ui/toolbar/index";
 import { Menu } from "../../components/ui/menu/index";
 import type { AppBarMenu, AppBarMenuItem } from "../../components/ui/app/bar/index.types";
 import { createNativeHeaderMenu } from "../../components/ui/native/header-menu.ios";
 
 import { useNativeLayoutMetrics } from "../../native/layout/metrics";
-import { type PullRequestParams } from "./pull-request/use-diff";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
+import { type PullRequestParams } from "./hooks/diff";
+import { usePullRequestPermissions } from "./hooks/permissions";
 import { useAppearancePreferences } from "../settings/appearance/preferences-provider";
-import { usePullRequestReviewDraft } from "./pull-request/review/use-draft";
-import { usePullRequestAgentActions } from "./pull-request/agent/use-actions";
+import { usePullRequestReviewDraft } from "./hooks/review-draft";
+import { usePullRequestAgentActions } from "./hooks/agent-actions";
 
 export function PullRequestCardGroup(props: { readonly children: ReactNode }) {
   return (

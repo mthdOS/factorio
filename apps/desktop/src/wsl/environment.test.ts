@@ -12,7 +12,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { afterAll, expect } from "vite-plus/test";
 import * as NodeChildProcess from "node:child_process";
 
-import { ManagedPolicyFileError } from "@t3tools/shared/managed/policy-file";
+import { ManagedPolicyFileError } from "@t3tools/shared/policy-file";
 import * as DesktopManagedPolicy from "../app/managed-policy.ts";
 import {
   buildWslRuntimeInstallScript,

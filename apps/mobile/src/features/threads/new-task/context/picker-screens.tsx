@@ -25,23 +25,23 @@ import { AppBar } from "../../../../components/ui/app/bar/index";
 import { ScreenContent } from "../../../../components/ui/screen/content";
 import { SymbolView } from "../../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";
-import { EnvironmentMachineSymbol } from "../../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../../components/machine-symbol";
 import { ThemedSwitch } from "../../../../components/ui/themed-switch";
 import { cn } from "../../../../lib/cn";
 import { useEnvironmentScope } from "../../../../state/session";
 import { useAtomCommand } from "../../../../state/atom/use-command";
-import { vcsEnvironment } from "../../../../state/vcs";
-import { useRefreshBranchesOnFocus } from "../../refresh-branches/on/use-focus";
-import { useSearchToolbarInset } from "../../../../components/ui/bar/use-inset";
+import { vcsEnvironment } from "../../../../state/vcs/index";
+import { useRefreshBranchesOnFocus } from "../../branch-refresh";
+import { useSearchToolbarInset } from "../../../../components/ui/bar-inset";
 import type { AppBarSearch } from "../../../../components/ui/app/bar/index";
 import { branchBadgeLabel, useNewTaskFlow } from "../flow/provider";
-import { checkoutNewTaskBranch } from "../../checkout-new/task-branch";
+import { checkoutNewTaskBranch } from "../../task-checkout";
 import { filterNewTaskBranches } from "./presentation";
 import { useDebouncedValue, usePaginatedBranches } from "../../../../state/queries";
-import { setPendingConnectionError } from "../../../../state/remote-environment/use-registry";
+import { setPendingConnectionError } from "../../../../state/remote/use-registry";
 
 import { useEnvironmentPresentation } from "../../../../state/presentation";
-import { useRemoteConnections } from "../../../../state/remote-environment/use-registry";
+import { useRemoteConnections } from "../../../../state/remote/use-registry";
 import { ConnectionStatusDot } from "../../../connection/status-dot";
 import {
   ConnectionDiagnosisDetails,

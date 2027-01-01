@@ -20,10 +20,10 @@ import { ScreenContent } from "../../../components/ui/screen/content";
 import { SheetHeader } from "../../../components/ui/sheet/header";
 import { cn } from "../../../lib/cn";
 import { useProject, useProjects } from "../../../state/entities";
-import { projectEnvironment } from "../../../state/projects";
-import { environmentThreadShells } from "../../../state/threads";
+import { projectEnvironment } from "../../../state/project/index";
+import { environmentThreadShells } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { useCanMoveThreadWorkspace, type useMissingWorkspace } from "../thread/use-workspace";
+import { useCanMoveThreadWorkspace, type useMissingWorkspace } from "../use-workspace";
 
 type WorkspaceTarget = {
   readonly environmentId: EnvironmentId;

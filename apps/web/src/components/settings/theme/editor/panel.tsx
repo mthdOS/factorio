@@ -31,7 +31,7 @@ import {
   type ThemeColorRole,
   type ThemeDefinition,
 } from "../../../../theme/palette";
-import { useViewportSize } from "../../../../hooks/viewport/use-size";
+import { useViewportSize } from "../../../../hooks/viewport-size";
 import { cn } from "../../../../lib/utils";
 import { Button } from "../../../ui/button";
 import { Input } from "../../../ui/input/index";

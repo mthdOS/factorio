@@ -2,7 +2,7 @@ import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestrator-mcp";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 
-import * as Workflows from "../../../workflows/workflows.ts";
+import * as Workflows from "../../../workflows/service.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 import * as McpToolAccess from "../../tool/access.ts";
 import { WORKFLOW_READ_ACTIONS, WorkflowToolkit } from "./tools.ts";

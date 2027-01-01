@@ -102,13 +102,13 @@ vi.mock("../../../../components/ui/native/presentation", () => ({
   },
 }));
 vi.mock("../../../../state/media-actions", () => ({ useMediaActions: () => ({ actions: [] }) }));
-vi.mock("../../../../state/assets", () => ({ useImageAssetUrlState: vi.fn() }));
+vi.mock("../../../../state/assets/index", () => ({ useImageAssetUrlState: vi.fn() }));
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { parse, type JsxAST, type XmlAST } from "react-native-svg";
 
 import { FilePreviewGallery } from "../../../../components/ui/file-preview/gallery";
 import { filePreviewSourceIdentifier } from "../../../../lib/file-preview/gallery";
-import { useImageAssetUrlState } from "../../../../state/assets";
+import { useImageAssetUrlState } from "../../../../state/assets/index";
 import {
   MarkdownImageAvailableWidthContext,
   ThreadMarkdownImage,

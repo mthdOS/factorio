@@ -8,7 +8,7 @@ import {
   pullRequestReactionTooltip,
   retainPendingPullRequestReactions,
   togglePullRequestReaction,
-} from "@t3tools/client/pull-request-reactions";
+} from "@t3tools/client/pull-request/reactions";
 import type {
   PullRequestComment,
   PullRequestReaction,
@@ -23,11 +23,11 @@ import { AppText as Text } from "../../components/ui/app/text";
 import * as Dialog from "../../components/ui/dialog";
 import { Menu } from "../../components/ui/menu/index";
 import { cn } from "../../lib/cn";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { useAtomCommand } from "../../state/atom/use-command";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
+import { usePullRequestPermissions } from "./hooks/permissions";
 
 const PILL = "min-h-8 flex-row items-center gap-1 rounded-full border px-2.5 active:opacity-70";
 

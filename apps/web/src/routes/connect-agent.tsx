@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { ConnectAgentSurface } from "../components/auth/connect/agent-surface";
+import { ConnectAgentSurface } from "../components/auth/connect-agent";
 import { isProductFeatureShown } from "../product/flags";
 
 export const Route = createFileRoute("/connect-agent")({

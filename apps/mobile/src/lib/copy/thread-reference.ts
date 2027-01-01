@@ -1,8 +1,8 @@
-import type { ThreadReferenceCopyTarget } from "@t3tools/client/thread-reference";
+import type { ThreadReferenceCopyTarget } from "@t3tools/client/thread/reference";
 import * as Haptics from "expo-haptics";
 
 import { writeComposerContextClipboard } from "../composer/context/clipboard";
-import { tryCopyTextWithHaptic } from "./text/with-haptic";
+import { tryCopyTextWithHaptic } from "./text-haptic";
 
 /** Resolves false, after logging why, when the clipboard write fails. */
 export async function copyThreadReference(target: ThreadReferenceCopyTarget): Promise<boolean> {

@@ -1,5 +1,5 @@
-# Fails when a pull request raises a value in agentContextBudget.json above main's.
-# provider/agent/context-budget.test.ts keeps that file equal to the measured context, so the context
+# Fails when a pull request raises a value in context-budget.json above main's.
+# context-budget.test.ts keeps that file equal to the measured context, so the context
 # cannot grow by editing the file. To accept growth on purpose, a maintainer adds the
 # agent-context-increase label.
 name: Agent Context Budget
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     env:
-      BUDGET: apps/server/src/provider/agentContextBudget.json
+      BUDGET: apps/server/src/provider/context-budget.json
       ALLOW_INCREASE: ${{ contains(github.event.pull_request.labels.*.name, 'agent-context-increase') }}
     steps:
       - uses: actions/checkout@v7

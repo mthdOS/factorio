@@ -12,7 +12,7 @@ import type { ThreadPullRequestWatch } from "@t3tools/contracts/thread/pull-requ
 import {
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
-} from "../../../source-control/thread/pull-requests.ts";
+} from "../../../source-control/thread-requests.ts";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- Effect's Crypto digest is effectful; a sync hash keeps evaluatePullRequestWatch pure.
 import * as NodeCrypto from "node:crypto";
 import * as DateTime from "effect/DateTime";

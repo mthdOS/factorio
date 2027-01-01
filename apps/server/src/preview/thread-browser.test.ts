@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
 import { ThreadId } from "@t3tools/contracts/base-schemas";
-import { CLIENT_SETTINGS_FILE_NAME } from "@t3tools/shared/client/settings-file";
+import { CLIENT_SETTINGS_FILE_NAME } from "@t3tools/shared/settings-file";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

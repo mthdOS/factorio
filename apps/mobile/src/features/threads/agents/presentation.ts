@@ -3,14 +3,14 @@ import {
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentCardPreview,
-} from "@t3tools/client/state/subagent-display";
+} from "@t3tools/client/state/subagent/display";
 import {
   isActiveSubagentStatus,
   promptTitle,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
 } from "@t3tools/client/state/subagent/runtime";
-import { REASONING_EFFORT_OPTION_IDS } from "@t3tools/client/state/thread-execution";
+import { REASONING_EFFORT_OPTION_IDS } from "@t3tools/client/state/thread/execution";
 import {
   orchestrationV2SubagentDisplayStatus,
   type OrchestrationV2Subagent,

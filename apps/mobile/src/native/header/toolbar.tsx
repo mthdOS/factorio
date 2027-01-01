@@ -18,7 +18,7 @@ import type { ColorValue } from "react-native";
 import type { HeaderBarButtonSearchBarPlacementItem } from "react-native-screens";
 import { NativeWorkspaceTabActivityContext } from "../v5/workspace-context";
 import { NativeStackScreenOptions, useScreenOptionsWriter } from "../stack-header";
-import { upBarIconOfSymbol } from "../../components/up-icons/up/bar-icons";
+import { upBarIconOfSymbol } from "../../components/up-icons/bar-icons";
 
 function labelFromChildren(children: ReactNode): string {
   const parts: string[] = [];

@@ -10,15 +10,15 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useMessages, type M } from "gt-react";
 
-import { BlankWorkspacePage } from "../components/blank/workspace-page";
+import { BlankWorkspacePage } from "../components/blank-workspace";
 import { Empty } from "../components/ui/empty";
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "../components/ui/sidebar/index";
-import { SIDEBAR_AFTER_SEARCH_GAP, SIDEBAR_MENU_SCOPE } from "../sidebar-metrics/index";
+import { SIDEBAR_AFTER_SEARCH_GAP, SIDEBAR_MENU_SCOPE } from "../sidebar/metrics/index";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../components/ui/tooltip";
 import { SidebarCompactTooltip, useSidebarFooterTooltipSide } from "../adaptive-sidebar/index";
 import { cn } from "../lib/utils";
 import { WEB_PRODUCT } from "./entry";
-import { useHiddenRightPanelSurfaces } from "./right-panel/surface-visibility";
+import { useHiddenRightPanelSurfaces } from "./right-panel/visibility";
 import { PLANNER_NAVIGATION, usePlannerShownInSidebar } from "./sidebar/planner/visibility";
 import type {
   ExperimentalWebArchiveSectionProps,

@@ -3,7 +3,7 @@ import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestratio
 import type { ThreadWorkspaceDestination } from "@t3tools/contracts/rpc";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -18,10 +18,10 @@ import {
   threadHasUnfinishedWork,
   UNFINISHED_WORK_RECORD_FILTER,
 } from "../../orchestration-v2/orchestrator.ts";
-import { userFacingDispatchErrorMessage } from "../../orchestration-v2/user/facing-errors.ts";
+import { userFacingDispatchErrorMessage } from "../../orchestration-v2/user-errors.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
-import * as ManagedProjectFolders from "../managed/project-folders.ts";
+import * as ManagedProjectFolders from "../managed-folders.ts";
 import * as ProjectService from "../service.ts";
 
 export class ThreadWorkspaceError extends Schema.TaggedError<ThreadWorkspaceError>()(

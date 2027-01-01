@@ -1,6 +1,6 @@
 /**
  * A thread history cursor that ends the next page just before one visible row, in the format
- * the server's history paging decodes (`threadHistoryPaging.ts`). A client that drops the oldest
+ * the server's history paging decodes (`orchestration-v2/thread/history-paging.ts`). A client that drops the oldest
  * rows of an open thread points its cursor at the first row it kept, so paging back refills
  * exactly what it dropped. The server finds the row by identity; `position` is its fallback.
  */

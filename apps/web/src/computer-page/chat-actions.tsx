@@ -6,7 +6,7 @@ import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 
-import { useForceStopThread } from "../components/chat/force-stop/use-thread";
+import { useForceStopThread } from "../components/chat/force-stop";
 import { Button } from "../components/ui/button";
 import { ensureLocalApi } from "../local/api";
 import { useServerConfigs } from "../state/entities";

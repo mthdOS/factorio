@@ -5,8 +5,8 @@ import {
   effectiveHiddenNavigationTabs,
   enabledNavigationTabs,
   type NavigationTab,
-} from "../navigation/tab-order";
-import { resolveWorkspaceTabOrder, workspaceTabForNativeSlot } from "../tabs/state";
+} from "../navigation/order";
+import { resolveWorkspaceTabOrder, workspaceTabForNativeSlot } from "../tab/state";
 
 // What the iPhone's native tabs show in the fifth slot, from the same inputs they use.
 function fifthSlot(selected: NavigationTab, settingsOpen = false) {

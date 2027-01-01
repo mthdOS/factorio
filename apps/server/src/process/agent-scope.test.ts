@@ -18,7 +18,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerConfig from "../config.ts";
 import { makeCodexAppServerSpawnCommand } from "../orchestration-v2/adapters/codex/adapter.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "./runner.ts";
 import * as ProviderProcesses from "./provider-processes.ts";
 import { make, ownedAgentSlice } from "./agent-scope.ts";
 

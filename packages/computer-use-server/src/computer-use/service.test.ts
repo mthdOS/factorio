@@ -6,10 +6,10 @@ import * as NodePath from "node:path";
 import { onTestFinished, test } from "vite-plus/test";
 
 import type { ServerConfig } from "../../../../apps/server/src/config.ts";
-import { computerUseSettingsPath } from "../settings/computer-use/settings-file.ts";
+import { computerUseSettingsPath } from "../settings-file.ts";
 import { createComputerUseService, doctorStatus } from "./service.ts";
 import { COMPUTER_USE_TOOLS } from "./tool-definitions.ts";
-import { isScreenLockedInIoreg, SCREEN_LOCKED_MESSAGE } from "./mac/screen-lock.ts";
+import { isScreenLockedInIoreg, SCREEN_LOCKED_MESSAGE } from "./screen-lock.ts";
 
 const ALL_BACKEND_TOOLS = [...new Set(COMPUTER_USE_TOOLS.map((tool) => tool.backendName))];
 

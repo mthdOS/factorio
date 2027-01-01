@@ -26,7 +26,7 @@ vi.mock("expo-file-system", () => ({
     size = 42;
   },
 }));
-vi.mock("../../../state/atom-registry", () => ({
+vi.mock("../../../state/atom/registry", () => ({
   appAtomRegistry: {
     get: (atom: unknown) =>
       atom === "environments"
@@ -40,10 +40,10 @@ vi.mock("../../../state/workspace/index", () => ({
 vi.mock("../../../state/session", () => ({
   environmentSession: { preparedConnectionValueAtom: vi.fn() },
 }));
-vi.mock("../../../state/assets", () => ({
+vi.mock("../../../state/assets/index", () => ({
   assetEnvironment: { createUrl: (value: unknown) => value },
 }));
-vi.mock("../../../state/threads", () => ({
+vi.mock("../../../state/thread/index", () => ({
   environmentThreadShells: { threadShellAtom: (value: unknown) => value },
 }));
 vi.mock("../../../state/composer/use-drafts", () => ({
@@ -55,8 +55,8 @@ vi.mock("@t3tools/client/state/runtime", () => ({
   squashAtomCommandFailure: () => new Error("offline"),
 }));
 vi.mock("../../attachment/download", () => ({ downloadAttachmentForPreview: mocks.download }));
-vi.mock("../../local/attachment-preview", () => ({ loadLocalAttachmentPreview: mocks.preview }));
-vi.mock("../images", () => ({
+vi.mock("../../attachment/local-preview", () => ({ loadLocalAttachmentPreview: mocks.preview }));
+vi.mock("../image/index", () => ({
   persistComposerAttachmentFile: mocks.persist,
   removePersistedComposerAttachmentFile: mocks.remove,
 }));

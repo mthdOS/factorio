@@ -9,7 +9,7 @@ import {
 } from "@t3tools/client/work-log/embedded-scripts";
 
 import { useDiffThemeName } from "../../../lib/diff/rendering";
-import { getSyntaxHighlighterPromise } from "../../../lib/syntax-highlighting";
+import { getSyntaxHighlighterPromise } from "../../../lib/syntax/highlighting";
 
 const NO_EMBEDDED_SCRIPTS: ReadonlyArray<EmbeddedScript> = [];
 

@@ -68,7 +68,7 @@ const HTML = `<!doctype html>
     const camera = new THREE.PerspectiveCamera(32, 1920 / 1080, 0.1, 30);
     camera.position.set(0, 0, 5.2);
 
-    // Exact 4-light studio rig from packages/client-runtime/src/device/phoneViewer.ts
+    // Exact 4-light studio rig from packages/client/src/device/phone/viewer.ts
     const ambient = new THREE.AmbientLight(0xffffff, 2.4);
     const key = new THREE.DirectionalLight(0xe4edff, 5);
     key.position.set(-3, 4, 5);

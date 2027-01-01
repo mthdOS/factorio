@@ -3,8 +3,8 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { test } = require("node:test");
 
-const { setMobileVersion } = require("./set-mobile-version.cjs");
-const { RELEASE_PACKAGE_FILES, setReleaseVersion } = require("./set-release-version.cjs");
+const { setMobileVersion } = require("./mobile/set-version.cjs");
+const { RELEASE_PACKAGE_FILES, setReleaseVersion } = require("./release-version.cjs");
 
 const read = (path) => readFileSync(join(__dirname, "..", path), "utf8");
 
@@ -90,7 +90,7 @@ test("the release version bump is pushed by a job that installs nothing, with a 
   assert.doesNotMatch(mint, /^\s+(?:owner|repositories):/m);
   assert.match(mint, /^\s+permission-contents: write$/m);
   assert.ok(!runsProjectCode(finalize), "finalize holds a write token and runs code");
-  assert.match(finalize, /run: node \.github\/scripts\/set-release-version\.cjs /);
+  assert.match(finalize, /run: node \.github\/scripts\/release-version\.cjs /);
 });
 
 const forkPreview = jobs("workflows/mobile-eas-preview-fork.yml");
@@ -276,7 +276,7 @@ test("a version override rewrites only the app version", () => {
 
 test("a release version bump rewrites only the version of each release manifest", () => {
   const listed = /releasePackageFiles = \[\n([^\]]+)\]/.exec(
-    read("../scripts/lib/tagged/source-version.ts"),
+    read("../scripts/lib/source-version.ts"),
   )[1];
   assert.deepEqual(
     RELEASE_PACKAGE_FILES,

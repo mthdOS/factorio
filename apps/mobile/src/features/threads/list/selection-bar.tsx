@@ -3,8 +3,8 @@ import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import {
   resolveThreadListSnoozeMenuSelection,
   resolveThreadListSnoozePresets,
-} from "@t3tools/client/state/thread-list";
-import type { SnoozePreset } from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/list";
+import type { SnoozePreset } from "@t3tools/client/state/thread/settled";
 import {
   areAllVisibleThreadsSelected,
   beginThreadSelectionDelete,
@@ -18,7 +18,7 @@ import {
   toggleThreadSelection,
   type BulkThreadActionsPlan,
   type ThreadSelectionState,
-} from "@t3tools/client/state/thread-selection";
+} from "@t3tools/client/state/thread/selection";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { SnoozePresetSetting } from "@t3tools/contracts/settings";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
@@ -35,7 +35,7 @@ import { Menu } from "../../../components/ui/menu/index";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import { useHardwareBack } from "../../../lib/back-handler";
 import { cn } from "../../../lib/cn";
-import { useStableCallback } from "../../../lib/stable/use-callback";
+import { useStableCallback } from "../../../lib/stable-callback";
 import { MOBILE_SHAPE } from "../../../lib/design-tokens";
 import {
   DEFAULT_THREAD_ROW_PERMISSIONS,
@@ -45,7 +45,7 @@ import { useSuppressAndroidHomeFab } from "../../home/fab-scroll/context";
 import {
   useHardwareKeyboardCommand,
   type HardwareKeyboardCommand,
-} from "../../keyboard/hardware-keyboard/commands";
+} from "../../keyboard/hardware-commands/index";
 import { CustomSnoozeSheet } from "../custom-snooze/sheet";
 
 /** Up.computer has no Settle, so a selection offers Archive instead. */

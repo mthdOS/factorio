@@ -15,7 +15,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as TestConsole from "effect/testing/TestConsole";
 
 import { runCliWith } from "../bin-cli.ts";
-import { descriptorOf, servePeer } from "../peer/links.testkit.ts";
+import { descriptorOf, servePeer } from "../peer/link/index.testkit.ts";
 
 const layerCliRuntime = Layer.mergeAll(
   NodeServices.layer,

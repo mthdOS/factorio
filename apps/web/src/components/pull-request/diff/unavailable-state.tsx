@@ -4,7 +4,7 @@ import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 
 import { useOpenLink } from "~/browser/open/use-link";
-import { getSourceControlPresentationForKind } from "~/source/control-presentation";
+import { getSourceControlPresentationForKind } from "~/source-presentation";
 
 import { Button } from "../../ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../../ui/empty";

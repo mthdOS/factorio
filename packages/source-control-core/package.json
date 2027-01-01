@@ -4,8 +4,8 @@
   "type": "module",
   "exports": {
     "./shared/definition": "./src/shared/definition.ts",
-    "./shared/thread/pull-requests": "./src/shared/thread/pull-requests.ts",
-    "./server/diff/file-revisions": "./src/server/diff/file-revisions.ts",
+    "./shared/thread-requests": "./src/shared/thread-requests.ts",
+    "./server/file-revisions": "./src/server/file-revisions.ts",
     "./server/discovery": "./src/server/discovery.ts",
     "./server/driver": "./src/server/driver.ts",
     "./server/merge-message": "./src/server/merge-message.ts",
@@ -14,9 +14,9 @@
     "./server/issue-tracker": "./src/server/issue-tracker/index.ts",
     "./server/issue-tracker/host": "./src/server/issue-tracker/host.ts",
     "./server/pull-request/provider": "./src/server/pull-request/provider.ts",
-    "./server/source-control/host": "./src/server/source-control/host.ts",
-    "./server/source-control/provider": "./src/server/source-control/provider.ts",
-    "./server/source-control/rate-limit": "./src/server/source-control/rate-limit.ts"
+    "./server/host": "./src/server/host.ts",
+    "./server/provider": "./src/server/provider.ts",
+    "./server/rate-limit": "./src/server/rate-limit.ts"
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."

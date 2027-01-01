@@ -8,7 +8,7 @@ import {
 } from "@t3tools/contracts/environment/http";
 import { PullRequestDiffResult } from "@t3tools/contracts/pull-request";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
-import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-source/control-driver";
+import { fakePullRequestProvider } from "@t3tools/source-control-testing/fake-driver";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

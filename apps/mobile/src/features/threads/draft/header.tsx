@@ -10,8 +10,8 @@ import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { useEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { vcsActionManager, vcsEnvironment } from "../../../state/vcs";
-import { useVcsActionState } from "../../../state/vcs-action/use-state";
+import { vcsActionManager, vcsEnvironment } from "../../../state/vcs/index";
+import { useVcsActionState } from "../../../state/vcs/action-state";
 import { ThreadHeader } from "../header";
 
 export function DraftThreadHeader(props: {

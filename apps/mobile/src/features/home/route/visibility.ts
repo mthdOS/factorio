@@ -11,7 +11,7 @@ import {
 /**
  * Home stays mounted under a pushed Thread, and native-stack never freezes the
  * route directly below the focused one on Fabric, so Home has to stop its own
- * work. The Home screen's static `listeners` (Stack.tsx) drive this store.
+ * work. The Home screen's static `listeners` (src/stack.tsx) drive this store.
  */
 let homeVisible: boolean | null = null;
 const visibilityListeners = new Set<() => void>();

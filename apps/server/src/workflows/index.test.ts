@@ -38,8 +38,8 @@ import {
   within,
   workflow,
   type WorkflowDefinition,
-} from "./workflow.ts";
-import { type AgentResult, WorkflowAgentError, WorkflowAgents } from "./agents.ts";
+} from "./run/context.ts";
+import { type AgentResult, WorkflowAgentError, WorkflowAgents } from "./agent/service.ts";
 import WorkflowsMigration from "../persistence/migrations/110_Workflows.ts";
 import WorkflowSkippedRunsMigration from "../persistence/migrations/113_WorkflowSkippedRuns.ts";
 import * as ServerSettings from "../settings/index.ts";
@@ -61,9 +61,9 @@ import {
   WorkflowForge,
   WorkflowForgeError,
 } from "./forge/index.ts";
-import { issueReference, noteReference } from "./run-references.ts";
+import { issueReference, noteReference } from "./run/references.ts";
 import { agent, ask, settleTurn } from "./agent/index.ts";
-import * as Workflows from "./workflows.ts";
+import * as Workflows from "./service.ts";
 import * as WorkflowStore from "./store.ts";
 import type { WorkflowRun, WorkflowRunStatus } from "./store.ts";
 

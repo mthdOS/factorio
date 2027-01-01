@@ -2,7 +2,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../connection/catalog";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 
 export const primaryEnvironmentIdAtom = Atom.make((get) => {
   for (const [environmentId, entry] of get(environmentCatalog.catalogValueAtom).entries) {

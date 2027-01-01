@@ -15,7 +15,7 @@ import * as Option from "effect/Option";
 import * as Environment from "../../../environment/index.ts";
 import * as HostResources from "../../../resource-telemetry/host-resources.ts";
 import * as ThreadCommandExecutor from "../../../orchestration-v2/thread/command-executor.ts";
-import * as McpSignIn from "../../../mcp-apps/mcp/sign-in.ts";
+import * as McpSignIn from "../../apps/sign-in.ts";
 import * as Project from "../../../project/service.ts";
 import * as SecretRequests from "../../../secrets/requests.ts";
 import * as Settings from "../../../settings/index.ts";

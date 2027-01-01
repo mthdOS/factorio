@@ -4,7 +4,7 @@ import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import { annotateEnvironmentRequest, requireEnvironmentScope } from "../auth/http.ts";
-import { traceLocalHandlerWork } from "../cloud/trace/relay-request.ts";
+import { traceLocalHandlerWork } from "../cloud/relay/request-trace.ts";
 import * as PullRequestService from "./service.ts";
 
 // Large patches benefit from HTTP compression and flow control.

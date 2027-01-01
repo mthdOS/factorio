@@ -3,7 +3,7 @@ import type { DiscoveredLocalServer } from "@t3tools/contracts/preview";
 import { mapAtomCommandResult, type AtomCommandResult } from "@t3tools/client/state/runtime";
 
 import { resolveDiscoveredServerUrl } from "~/browser/target-resolver";
-import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/open-file/in-preview";
+import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/open/file";
 import { recordVisitForThread } from "~/browser/history-store";
 import { startPanelOpen, useRightPanelStore } from "~/right-panel/store";
 import { openPreviewSession } from "./session";

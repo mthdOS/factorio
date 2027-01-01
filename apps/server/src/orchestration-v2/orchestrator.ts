@@ -103,14 +103,14 @@ import {
   usageLimitRecoveryResetAt,
 } from "@t3tools/shared/orchestration/v2/thread-error";
 import { canonicalizeGitCafePullRequestUrl } from "@t3tools/source-control-definitions/registry";
-import { threadPullRequestsOf } from "../source-control/thread/pull-requests.ts";
+import { threadPullRequestsOf } from "../source-control/thread-requests.ts";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
   threadPullRequestKeysEqual,
   legacyThreadPullRequestKey,
-} from "../source-control/thread/pull-requests.ts";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+} from "../source-control/thread-requests.ts";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { threadToolOverridesEqual } from "@t3tools/shared/agent/tools";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
 import { countProjectMonogramGraphemes } from "@t3tools/shared/project/monogram";
@@ -123,14 +123,14 @@ import {
   scheduledRunTaskId,
   turnItemsSinceContextBoundary,
 } from "./context/boundary.ts";
-import { isPlaceholderThreadTitle } from "./placeholder/thread-title.ts";
+import { isPlaceholderThreadTitle } from "./placeholder-title.ts";
 import {
   combinePullRequestWatchWakes,
   extendQueuedApproval,
   type PullRequestWatchWake,
 } from "./pull-request/watch/index.ts";
 import { outputRequestProblem } from "./run/output.ts";
-import { userFacingDispatchErrorMessage } from "./user/facing-errors.ts";
+import { userFacingDispatchErrorMessage } from "./user-errors.ts";
 import * as WorktreeSetupTracker from "../project/worktree/setup-tracker.ts";
 import { ServerActivation, withoutParentSpan } from "../activation.ts";
 import { recordThreadOpen } from "@t3tools/shared/palette-search";
@@ -147,7 +147,7 @@ import {
   hasPendingBackgroundSubagent,
   isPullRequestWatchTask,
   pendingBackgroundTurnItems,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -168,13 +168,13 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import * as ProjectStore from "./project/store.ts";
-import { threadProjectMoveRefusal } from "./thread/project/move-gate.ts";
+import { threadProjectMoveRefusal } from "./thread/move-gate.ts";
 import {
   isOnlyThreadProjectLinksUpdate,
   projectMoveNotification,
   resolveThreadProjectLinks,
 } from "./linked-projects.ts";
-import * as TaskFolderStore from "../workspace/task/folder-store.ts";
+import * as TaskFolderStore from "../workspace/task-folders/store.ts";
 import { remoteQuestionMessagePrefix } from "../peer/remote/question.ts";
 import {
   isCheckpointRestoreIsolated,
@@ -251,7 +251,7 @@ import {
   type RuntimeModeCeiling,
   runtimeModeCeilingRefusal,
   threadsStartingWork,
-} from "./dispatch/mode-limit.ts";
+} from "./mode-limit.ts";
 import {
   applyToProjection,
   emptyProjection,
@@ -273,14 +273,14 @@ import {
   type ShellSnapshotOptions,
 } from "./projection/store.ts";
 import { ProviderAdapterRegistryV2 } from "./provider/adapter-registry.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import * as RunExecutionService from "./run/execution/service.ts";
 import { makeInterruptResultTurnItem } from "./run/interrupt-result.ts";
 import { BackgroundCompactions } from "./background-compaction/service.ts";
 import { ProviderSessionManagerV2 } from "./provider/session/manager.ts";
 import { ProviderSwitchServiceV2 } from "./provider/switch-service.ts";
-import { isAutomaticCompletionRun, queuedRunsInDeliveryOrder } from "./queued/run-order.ts";
+import { isAutomaticCompletionRun, queuedRunsInDeliveryOrder } from "./run/queued-order.ts";
 import { isRuntimePolicyAboveCeilingError, RuntimePolicyV2 } from "./runtime/policy.ts";
 import {
   endOrphanedNativeSubagent,
@@ -300,9 +300,9 @@ import {
 } from "./thread/fork-service.ts";
 import { canShareGroup, newGroupFor } from "./thread/groups.ts";
 import { planThreadDeletion } from "./thread/deletion.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as ServerSettings from "../settings/index.ts";
-import { limitRecoveryCommand } from "./usage-limit/recovery/index.ts";
+import { limitRecoveryCommand } from "./limit-recovery/index.ts";
 
 const isMessageQuestionAnswer = Schema.is(
   Schema.Union([TrimmedNonEmptyString, Schema.NonEmptyArray(TrimmedNonEmptyString)]),

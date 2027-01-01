@@ -37,7 +37,7 @@ import {
 } from "../environment/matrix.ts";
 import { errorDisplayMessage } from "../errors/index.ts";
 import { providerClients } from "../provider/clients.ts";
-import { type ProvidersEnvironment, providerSettingLock } from "../providers-matrix.ts";
+import { type ProvidersEnvironment, providerSettingLock } from "../provider/matrix.ts";
 import {
   isBlankSecretDraft,
   type SecretSettingDraft,

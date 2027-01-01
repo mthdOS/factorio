@@ -3,11 +3,11 @@ import {
   type ChangeRequestTermKind,
 } from "../pull-request/change/request-term";
 import { scopeProjectRef, scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
-import { useSupportsMultiplePullRequests } from "~/hooks/supports-multiple/pull/use-requests";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { readRightPanelSheetLayout } from "~/hooks/right-panel/sheet/use-layout";
+import { useSupportsMultiplePullRequests } from "~/hooks/pull-request/multiple";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { readRightPanelSheetLayout } from "~/hooks/right-panel/sheet-layout";
 
-import { pullRequestDetailToVcsStatus } from "@t3tools/client/state/pull-requests";
+import { pullRequestDetailToVcsStatus } from "@t3tools/client/state/pull-request";
 import {
   findNamedThreadPullRequest,
   foldSearchQuery,
@@ -34,7 +34,7 @@ import {
   useEnvironmentLabel,
   useEnvironmentMachineKind,
   usePrimaryEnvironmentId,
-} from "../../state/environments";
+} from "../../state/environment/index";
 import { EnvironmentMachineIcon } from "../environment/machine-icon";
 import { useProject } from "../../state/entities";
 import {
@@ -43,7 +43,7 @@ import {
   type PullRequestListLine,
   resolveThreadCurrentPullRequestLink,
   type ThreadPullRequestBadge,
-} from "@t3tools/client/thread-pull-requests";
+} from "@t3tools/client/thread/pull-requests";
 import { useRender } from "@base-ui/react/use-render";
 import {
   type ComponentType,
@@ -60,9 +60,9 @@ import {
   preloadThreadPullRequestsPanel,
 } from "../chat/right-panel/surface/preload";
 import { Button } from "../ui/button";
-import { revealThreadTerminal } from "../../lib/reveal/thread-terminal";
+import { revealThreadTerminal } from "../../lib/terminal/reveal";
 import { threadPopoutWindow } from "../../thread/popout/store";
-import { preloadThreadTerminalDrawer } from "../persistent/thread-terminals";
+import { preloadThreadTerminalDrawer } from "../persistent-terminals";
 
 import { useEnvironmentQuery } from "../../state/query";
 import {
@@ -70,12 +70,12 @@ import {
   useLinkedThreadPullRequestSummary,
   useSharedPullRequestSummary,
   useSharedThreadPullRequestBadge,
-} from "../../state/pull-requests";
+} from "../../state/pull-request/index";
 import { useThreadRunningTerminalIds } from "../../state/terminal/sessions";
-import { useBranchPullRequestLinkedElsewhere } from "../../state/threads";
+import { useBranchPullRequestLinkedElsewhere } from "../../state/thread/index";
 import { vcsEnvironment } from "../../state/vcs";
 import { useUiStateStore } from "../../ui/state-store";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import {
   pullRequestMatchesSearchQuery,
   resolveThreadLastVisitedAt,
@@ -97,7 +97,7 @@ import { resolvePullRequestState } from "../pull-request/presentation";
 import { isProductFeatureShown } from "../../product/flags";
 import { ThreadDetailsIssueRows } from "../chat/thread/details/issue-rows";
 import { IssueGlyph, issueStatePresentation } from "../issue/presentation";
-import { useSidebarLinkedIssueState } from "../../state/issues";
+import { useSidebarLinkedIssueState } from "../../state/issue/index";
 
 export interface PrStatusIndicator {
   label: string;

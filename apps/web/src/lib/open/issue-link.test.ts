@@ -16,7 +16,7 @@ vi.mock("../../right-panel/store", () => ({
   PULL_REQUESTS_PANEL_REF: { environmentId: "pulls", threadId: "pulls" },
   useRightPanelStore: { getState: () => ({ openIssue: state.openIssue }) },
 }));
-vi.mock("../../rpc/atom-registry", () => ({
+vi.mock("../../atom-registry", () => ({
   appAtomRegistry: {
     get: () => new Map([[environmentId, { environment: { capabilities: { issues: true } } }]]),
   },

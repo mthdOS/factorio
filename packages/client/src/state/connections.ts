@@ -13,7 +13,7 @@ import {
   PullRequestRoutingPermissions,
   type PullRequestRoutingPermission,
   type StoredPullRequestRoutingPermission,
-} from "../connection/pull-request/routing-permissions.ts";
+} from "../connection/pr-routing.ts";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,

@@ -33,11 +33,11 @@ import { nextAgentArchivedAt, releasedRunId, TaskAgentService } from "../agents/
 import { makeFirstUseRecorder } from "../telemetry/first-use.ts";
 import { armAutomationSchedule, normalizeAutomationTemplate } from "../automations/writes.ts";
 import { BotService } from "../bots/service.ts";
-import { InboxProject } from "../inbox/project.ts";
+import { InboxProject } from "../inbox-project.ts";
 import { InstructionUpdatesService } from "../instruction-updates/service.ts";
 import { TaskRepository } from "../persistence/task/repository/index.ts";
 import { TaskScheduleService } from "../schedule/task/service.ts";
-import { TaskPromptSettingsStore } from "../persistence/task/prompt/settings-store.ts";
+import { TaskPromptSettingsStore } from "../persistence/task/prompt-settings.ts";
 import { setTasksArchived } from "../task-archive.ts";
 
 const isTaskError = Schema.is(TaskError);

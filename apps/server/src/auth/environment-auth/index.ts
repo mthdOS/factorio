@@ -49,13 +49,13 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as ServerConfig from "../../config.ts";
 import * as EnvironmentAuthPolicy from "./policy.ts";
-import * as PairingGrantStore from "../pairing/grant-store.ts";
+import * as PairingGrantStore from "../pairing-grants.ts";
 import * as ServerSecretStore from "../secret-store.ts";
 import * as SessionStore from "../session-store.ts";
-import { REUSABLE_DEV_SESSION_EXPIRES_AT, resolveReusableDevAuth } from "../reusable/dev-auth.ts";
+import { REUSABLE_DEV_SESSION_EXPIRES_AT, resolveReusableDevAuth } from "../dev-auth.ts";
 import { verifyRequestDpopProof } from "../dpop.ts";
 import { DESKTOP_RENDERER_ORIGINS } from "../../http/cors.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ManagedLimits from "../../policy/managed/limits.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 import {

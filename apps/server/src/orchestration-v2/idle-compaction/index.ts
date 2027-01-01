@@ -4,7 +4,7 @@ import {
   type OrchestrationV2ThreadProjection,
 } from "@t3tools/contracts/orchestration/v2";
 import { COMPACTION_SUGGESTION_MIN_TOKENS } from "@t3tools/shared/claude-compaction";
-import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/background-work";
 import * as DateTime from "effect/DateTime";
 
 import { runOutcome } from "../restart/background-note.ts";

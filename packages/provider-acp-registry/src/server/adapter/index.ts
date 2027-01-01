@@ -39,19 +39,19 @@ import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   acpRegistryLiveCatalogKey,
   normalizeAcpRegistryCommands,
   normalizeAcpRegistryLiveConfiguration,
   normalizeAcpRegistryWebUrl,
 } from "../probe.ts";
-import * as AcpRegistrySupport from "../acp-registry/support.ts";
-import * as AcpRegistryRuntimeCoordinator from "../acp-registry/runtime-coordinator.ts";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as AcpRegistrySupport from "../support.ts";
+import * as AcpRegistryRuntimeCoordinator from "../runtime-coordinator.ts";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/native-logging";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import { makeProviderFailure, usageLimitMessage } from "@t3tools/provider-core/server/failure";
@@ -59,7 +59,7 @@ import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import {
   AcpProviderCapabilities,
   makeAcpAdapter,

@@ -11,8 +11,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { selectSidebarComputer } from "~/sidebar-computers/selection";
+import { appAtomRegistry } from "~/atom-registry";
+import { selectSidebarComputer } from "~/sidebar/computers/selection";
 import { reportComputer, saveOfflineComputer, type FakeProcess } from "../../test/fake/computer";
 import {
   answerRpc,

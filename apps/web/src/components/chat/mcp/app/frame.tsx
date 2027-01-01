@@ -8,7 +8,7 @@ import {
   type McpAppDisplayMode,
   type McpAppHost,
   type McpAppHostContext,
-} from "@t3tools/client/mcp-apps";
+} from "@t3tools/client/mcp/apps-host";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
@@ -27,26 +27,26 @@ import { Minimize2Icon } from "lucide-react";
 import { useEffect, useRef, useState, type FocusEvent, type ToggleEvent } from "react";
 import { flushSync } from "react-dom";
 
-import { useLongLivedAssetUrl } from "~/assets/long-lived/asset-urls";
+import { useLongLivedAssetUrl } from "~/assets/url/long-lived";
 import { useOpenLink } from "~/browser/open/use-link";
 import { APP_BASE_NAME, APP_VERSION } from "~/branding";
 import { isConfirmDialogActive, requestConfirmDialog } from "~/confirm-dialog";
-import { useHtmlRenderTheme } from "~/hooks/html-render/use-theme";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useHtmlRenderTheme } from "~/hooks/html-render/theme";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { Button } from "~/components/ui/button";
 import { isElectron } from "~/env";
 
 import { cn, randomUUID } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/owner-window";
-import { resolveThreadOpenRoute } from "~/lib/side/chat-pane";
+import { resolveThreadOpenRoute } from "~/lib/side-chat";
 import { readThreadShell } from "~/state/entities";
 import { useEnvironmentQuery } from "~/state/query";
 import { useTurnItemDetail } from "~/state/queries";
-import { mcpAppEnvironment } from "~/state/mcp-apps";
+import { mcpAppEnvironment } from "~/state/mcp/apps";
 import { useAtomCommand } from "~/state/atom/use-command";
 import { observeResize } from "~/lib/observe/resize";
 import { attachMcpAppDocumentLink } from "./document-link";
-import { useNativeTitlebarHeight } from "~/lib/window/controls-overlay";
+import { useNativeTitlebarHeight } from "~/lib/window-controls";
 import { buildThreadRouteParams } from "~/thread/routes";
 
 const commandFailure = (result: {

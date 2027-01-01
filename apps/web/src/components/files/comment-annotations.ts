@@ -1,7 +1,7 @@
 import type { LineAnnotation, SelectedLineRange } from "@pierre/diffs";
 import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
-import { fileReviewCommentMatches, type ReviewCommentContext } from "~/review/comment-context";
+import { fileReviewCommentMatches, type ReviewCommentContext } from "~/review-comments";
 
 export interface FileCommentAnnotationEntry {
   id: string;

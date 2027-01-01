@@ -17,7 +17,7 @@ import * as Metric from "effect/Metric";
 import * as Option from "effect/Option";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as EventSink from "../event/sink.ts";
 import * as EventStore from "../event/store.ts";
 import * as ProjectionStore from "../projection/store.ts";

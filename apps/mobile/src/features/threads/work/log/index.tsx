@@ -1,6 +1,6 @@
 import { ProviderIcon } from "../../../../components/provider-icon";
 import { Button } from "../../../../components/ui/button";
-import { ProposedPlanCard } from "../../proposed/plan-card";
+import { ProposedPlanCard } from "../../proposed-plan";
 import {
   WorkLogLabel,
   WorkLogBlock,
@@ -9,7 +9,7 @@ import {
   WorkLogPressable,
 } from "./layout";
 import { QuestionAnswerHistory } from "../../question/answer-history";
-import { McpSignInSheet, type McpSignInTarget } from "../../mcp/sign/in-sheet";
+import { McpSignInSheet, type McpSignInTarget } from "../../mcp/sign-in";
 import {
   CommandOutputNotice,
   ThreadCommandOutput,
@@ -64,31 +64,31 @@ import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as DateTime from "effect/DateTime";
 import { scopeThreadRef } from "@t3tools/client/environment";
-import { workspacePreparationRetryRunIds } from "@t3tools/client/state/turn-item-presentation";
+import { workspacePreparationRetryRunIds } from "@t3tools/client/state/item/presentation";
 import { serverEnvironment } from "../../../../state/server";
-import { environmentThreadDetails, threadEnvironment } from "../../../../state/threads";
+import { environmentThreadDetails, threadEnvironment } from "../../../../state/thread/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
-import { useAtomQueryRunner } from "../../../../state/atom-query/use-runner";
+import { useAtomQueryRunner } from "../../../../state/atom/query-runner";
 import { commandNotificationLabel } from "@t3tools/shared/tool/activity";
 import { toolActivityFaviconUrl } from "@t3tools/shared/favicon";
 import { isAgentMcpServerOff } from "@t3tools/shared/agent/tools";
-import { useMarkdownCodeHighlight } from "../../markdown/code/highlight-state";
+import { useMarkdownCodeHighlight } from "../../markdown/highlight-state";
 import {
   highlightCommand,
   type HighlightedLines,
   withTokenStarts,
-} from "../../../../lib/highlights";
+} from "../../../../lib/highlight/grammars";
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@t3tools/client/work-log/command-label";
+} from "@t3tools/client/work-log/command/label";
 
 import { AppText as Text, type AppTextProps } from "../../../../components/ui/app/text";
 import { T3Wordmark } from "../../../../components/t3-wordmark";
-import { BrowserAppIcon } from "../../browser/app-icon";
+import { BrowserAppIcon } from "../../browser-icon";
 import { useAppActive, useReduceMotionEnabled } from "../../../../lib/app/state";
 import { cn } from "../../../../lib/cn";
-import { tryOpenExternalUrl } from "../../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../../lib/external-url";
 import {
   THREAD_WORK_ROW_MIN_HEIGHT,
   type deriveThreadWorkLogSizing,
@@ -121,7 +121,7 @@ import {
   workEntryViewedImageDimensions,
   workEntryViewedImagePath,
 } from "@t3tools/client/work-log/presentation";
-import { notificationChildThreadId } from "@t3tools/client/state/thread-execution";
+import { notificationChildThreadId } from "@t3tools/client/state/thread/execution";
 import type { FilePreviewSource } from "../../../../components/ui/file-preview/modal";
 import { FilePreviewGallery } from "../../../../components/ui/file-preview/gallery";
 import { ThreadMarkdownImage } from "../../markdown/image/index";
@@ -135,17 +135,17 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
-import { useAssetUrl } from "../../../../state/assets";
+import { useAssetUrl } from "../../../../state/assets/index";
 import { PullRequestGlyph } from "../../../pull-requests/glyphs";
-import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../../open-linked/use-thread";
-import { environmentThreadShells } from "../../../../state/threads";
+import { useOpenLinkedThread, useOpenLinkedThreadRead } from "../../linked/use-open";
+import { environmentThreadShells } from "../../../../state/thread/index";
 import { environmentPresentations } from "../../../../state/presentation";
 import { orchestrationEnvironment } from "../../../../state/orchestration";
 import { useEnvironmentQuery } from "../../../../state/query/index";
 import { useLinkedEnvironments } from "../../../../state/peer/links";
 import { startShimmerSteps } from "../shimmer-steps";
-import { useSubagentsShown } from "../../subagents/shown";
-import { useMcpServerIcon } from "../../mcp/server/icons-context";
+import { useSubagentsShown } from "../../subagent/shown";
+import { useMcpServerIcon } from "../../mcp/icons-context";
 
 const SHIMMER_WIDTH = 72;
 const SHIMMER_ICON_AND_GAP_WIDTH = 30;

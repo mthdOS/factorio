@@ -7,7 +7,7 @@ import { useNavigation, type StaticScreenProps } from "@react-navigation/native"
 import { T, useGT, Var } from "gt-react-native";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
-import { formatDiffCount } from "@t3tools/client/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff/count";
 
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { AppText as Text, AppTextInput as TextInput } from "../../../components/ui/app/text";
@@ -21,7 +21,7 @@ import { useThreadSelection } from "../../../state/thread/use-selection";
 import { useSelectedThreadGitActions } from "../../../state/selected-thread/git/use-actions";
 import { useSelectedThreadGitState } from "../../../state/selected-thread/git/use-state";
 import { useSelectedThreadWorktree } from "../../../state/selected-thread/use-worktree";
-import { vcsEnvironment } from "../../../state/vcs";
+import { vcsEnvironment } from "../../../state/vcs/index";
 
 type GitCommitSheetProps = StaticScreenProps<
   {

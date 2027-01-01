@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
-import type { PastedKey } from "../pasted/secret-chips";
+import type { PastedKey } from "../secret/pasted-chips";
 
 type Keys = readonly PastedKey[];
 const empty: Keys = [];

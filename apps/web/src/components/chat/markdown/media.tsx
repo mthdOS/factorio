@@ -1,5 +1,5 @@
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
-import { mediaFileReference, mediaUrlReference } from "@t3tools/client/media-reference";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
+import { mediaFileReference, mediaUrlReference } from "@t3tools/client/media/reference";
 import type {
   AssetImageDimensions,
   AssetResource,
@@ -30,13 +30,13 @@ import {
   useAssetUrlRefresh,
   useAssetUrlState,
   useShownImageAssetUrlState,
-} from "../../../assets/urls";
+} from "../../../assets/url/index";
 import type { MessageResolver } from "../../../i18n/messages";
 import { cn } from "../../../lib/utils";
 import { DRIVE_COLON } from "@t3tools/shared/markdown/clipboard";
 import { rightPanelHostRef, useRightPanelStore } from "../../../right-panel/store";
 import { readProject, readThreadShell } from "../../../state/entities";
-import { cancelDetachedImage } from "../../media/cancel/detached-image";
+import { cancelDetachedImage } from "../../media/detached-image";
 import { MediaActions, type MediaActionSource } from "../../media/actions";
 import { MediaVideoPlayer } from "../../media/video-player";
 import type { ExpandedImagePreview } from "../expanded-image/preview";

@@ -6,7 +6,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { render, stubGlobal } from "../../../../test/render";
-import { AppAtomRegistryProvider } from "../../../rpc/atom-registry";
+import { AppAtomRegistryProvider } from "../../../atom-registry";
 
 const mocks = vi.hoisted(() => ({
   connectSshEnvironment: vi.fn<(input: unknown) => Promise<AtomCommandResult<void, Error>>>(
@@ -36,7 +36,7 @@ vi.mock(import("~/state/query"), async (original) => ({
     refresh: mocks.refresh,
   })) as never,
 }));
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useRelayEnvironmentDiscovery: (() => ({ environments: new Map() })) as never,
 }));
@@ -46,7 +46,7 @@ vi.mock(import("~/state/server/index"), async (original) => ({
 }));
 
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import type { AddEnvironmentPrefill } from "~/state/linked/thread-view";
+import type { AddEnvironmentPrefill } from "~/state/thread/linked-view";
 import { AddEnvironmentDialog } from "./environment-dialog";
 
 function Owner({ prefill = null }: { readonly prefill?: AddEnvironmentPrefill | null }) {

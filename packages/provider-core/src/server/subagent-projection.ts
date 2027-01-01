@@ -24,7 +24,7 @@ import {
   latestProviderTurnForAttempt,
 } from "@t3tools/contracts/orchestration/v2";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import { runRanAfter } from "@t3tools/shared/orchestration/v2/thread-error";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

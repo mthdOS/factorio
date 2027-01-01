@@ -5,7 +5,7 @@ import {
   replaceDescriptorCurrentValue,
   selectableProviderOptionChoices,
   isReasoningSelect,
-} from "@t3tools/client/model-traits";
+} from "@t3tools/client/model/traits";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ProviderOptionDescriptor, ProviderOptionSelection } from "@t3tools/contracts/model";
 import type { ModelSelection } from "@t3tools/contracts/model/selection";
@@ -42,8 +42,8 @@ import {
   ComposerControl,
   ComposerControlIcon,
   type ComposerControlSize,
-} from "../composer/control";
-import { useComposerMenuState } from "../composer-menu/use-state";
+} from "../composer/controls/base";
+import { useComposerMenuState } from "../composer/menu/use-state";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 type ProviderOptions = ReadonlyArray<ProviderOptionSelection>;

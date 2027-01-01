@@ -4,7 +4,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import {
   clampFileAttachmentUploadBytes,
   formatAttachmentSize,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";
@@ -19,14 +19,14 @@ import {
 import { voiceMessageDuration } from "@t3tools/shared/speech";
 import { useAttachmentDocument } from "../../../lib/attachment/document/index";
 import { nativeViewerErrorMessage } from "../../../lib/attachment/download";
-import { isFileBackedComposerAttachment } from "../../../lib/composer/images";
-import { copyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { isFileBackedComposerAttachment } from "../../../lib/composer/image/index";
+import { copyTextWithHaptic } from "../../../lib/copy/text-haptic";
 import {
   removeComposerDraftAttachment,
   useComposerDraft,
 } from "../../../state/composer/use-drafts";
 import { useEnvironmentServerConfig } from "../../../state/entities";
-import { useRefreshAssetUrl } from "../../../state/assets";
+import { useRefreshAssetUrl } from "../../../state/assets/index";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import { isZipFile, ZipArchiveView } from "../zip/archive-view";

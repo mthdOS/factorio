@@ -8,8 +8,8 @@
       "import": "./src/index.ts"
     },
     "./rpc": {
-      "types": "./src/rpc/index.ts",
-      "import": "./src/rpc/index.ts"
+      "types": "./src/rpc.ts",
+      "import": "./src/rpc.ts"
     },
     "./state": {
       "types": "./src/state/index.ts",
@@ -19,27 +19,27 @@
       "types": "./src/feature.tsx",
       "import": "./src/feature.tsx"
     },
-    "./artifacts": {
+    "./artifacts/feature": {
       "types": "./src/artifacts/feature.tsx",
       "import": "./src/artifacts/feature.tsx"
     },
-    "./artifactFrame": {
+    "./artifacts/ui/frame": {
       "types": "./src/artifacts/ui/frame.tsx",
       "import": "./src/artifacts/ui/frame.tsx"
     },
-    "./artifactTabs": {
+    "./artifacts/tabs": {
       "types": "./src/artifacts/tabs.ts",
       "import": "./src/artifacts/tabs.ts"
     },
-    "./artifactLink": {
-      "types": "./src/artifacts/ui/link-chip.tsx",
-      "import": "./src/artifacts/ui/link-chip.tsx"
+    "./artifacts/ui/link/chip": {
+      "types": "./src/artifacts/ui/link/chip.tsx",
+      "import": "./src/artifacts/ui/link/chip.tsx"
     },
     "./bots": {
       "types": "./src/bots/index.tsx",
       "import": "./src/bots/index.tsx"
     },
-    "./openTask": {
+    "./ui/open-task": {
       "types": "./src/ui/open-task/index.ts",
       "import": "./src/ui/open-task/index.ts"
     },

@@ -14,7 +14,7 @@ import { and, eq, gte, isNotNull, isNull, lt, ne, notExists, or, sql } from "dri
 import { QueryBuilder } from "drizzle-orm/pg-core";
 
 import * as RelayDb from "../db/index.ts";
-import { relayLiveActivities, relayMobileDevices } from "../persistence/schema.ts";
+import { relayLiveActivities, relayMobileDevices } from "../schema.ts";
 
 export class DeviceRegistrationPersistenceError extends Schema.TaggedError<DeviceRegistrationPersistenceError>()(
   "DeviceRegistrationPersistenceError",

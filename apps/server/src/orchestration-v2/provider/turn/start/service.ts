@@ -60,7 +60,7 @@ import { projectFolders } from "../../../../workspace/folders.ts";
 import { deliveredTurnContextMarker, turnContextFor } from "../../../turn/context.ts";
 import * as GitWorkflowService from "../../../../git/workflow-service.ts";
 import type * as ProjectService from "../../../../project/service.ts";
-import * as ProjectSetupScriptRunner from "../../../../project/setup/script-runner.ts";
+import * as ProjectSetupScriptRunner from "../../../../project/setup-script.ts";
 import * as ProviderAuthService from "../../../../provider/auth-service.ts";
 import * as ProviderRegistry from "../../../../provider/registry.ts";
 import * as ServerSettings from "../../../../settings/index.ts";
@@ -68,8 +68,8 @@ import {
   makeFindRemovedWorktree,
   makeRestoreMissingWorktree,
   ThreadWorktreeRestore,
-} from "../../../../workspace/restore/missing-worktree.ts";
-import type * as TaskFolders from "../../../../workspace/task/folders.ts";
+} from "../../../../workspace/missing-worktree.ts";
+import type * as TaskFolders from "../../../../workspace/task-folders/index.ts";
 import * as DelegateLaunches from "../../../delegate-launches.ts";
 import * as EventSink from "../../../event/sink.ts";
 import { withMessageReferences } from "../../../notification-mailbox.ts";
@@ -103,11 +103,8 @@ import {
 } from "../../../context/handoff/delivery.ts";
 import { isProviderCommand, outputInstructions } from "../../../run/output.ts";
 import { canSuggestPrompt } from "@t3tools/provider-core/server/prompt-suggestion";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import {
-  isFreeAgentRun,
-  isFreeAgentSetupActive,
-} from "@t3tools/provider-core/server/free/agent-setup";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import { isFreeAgentRun, isFreeAgentSetupActive } from "@t3tools/provider-core/server/free-agent";
 import { currentUserInstructionsBlock } from "@t3tools/provider-core/server/user-instructions";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import { restartSteerPrompt } from "../../../restart/steer-prompt.ts";
@@ -123,7 +120,7 @@ import {
 } from "@t3tools/provider-core/server/failure";
 import * as RunExecutionService from "../../../run/execution/service.ts";
 import * as RuntimePolicy from "../../../runtime/policy.ts";
-import * as TurnItemPositionStore from "../../../turn/item/position-store.ts";
+import * as TurnItemPositionStore from "../../../turn/item-positions.ts";
 import {
   isRestartNoteContinuation,
   pendingRestartCancelledBackgroundWork,
@@ -140,7 +137,7 @@ import {
   pendingRecordedNotifications,
   recordedNotificationsNote,
 } from "../../../recorded-notification/note.ts";
-import { onboardingTurnNote } from "../../../onboarding/turn-note.ts";
+import { onboardingTurnNote } from "../../../onboarding-note.ts";
 
 export class ProviderTurnStartError extends Schema.TaggedError<ProviderTurnStartError>()(
   "ProviderTurnStartError",

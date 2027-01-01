@@ -31,7 +31,7 @@ import { ScreenScrollView } from "../../components/ui/screen/scroll-view";
 import { SegmentedControl } from "../../components/ui/segmented-control/index";
 import { cn } from "../../lib/cn";
 import { FloatingTopBarSpacer } from "../layout/workspace/floating/top-bar/index";
-import { useEnvironments } from "../../state/environments";
+import { useEnvironments } from "../../state/environment/index";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
 import { formatEnvironmentQueryError } from "../../state/query/index";
 import { serverEnvironment } from "../../state/server";

@@ -6,7 +6,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { render, stubGlobal } from "../../../../test/render";
-import { ConfirmDialogHost } from "../../confirm/dialog-host";
+import { ConfirmDialogHost } from "../../confirm-dialog";
 import { Sidebar, SidebarProvider } from "../../ui/sidebar/index";
 import { SidebarChromeFooter } from "../chrome/index";
 import { SidebarUpdatePill } from "./pill";
@@ -44,8 +44,8 @@ vi.mock("../../../env", async (importOriginal) => ({
     return mocks.isElectron;
   },
 }));
-vi.mock("../../../state/environments", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../state/environments")>()),
+vi.mock("../../../state/environment/index", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../../../state/environment/index")>()),
   usePullRequestsSupported: () => true,
   useIssuesSupported: () => true,
 }));

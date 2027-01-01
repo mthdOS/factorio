@@ -1,10 +1,10 @@
 import { ConnectionTransientError } from "@t3tools/client/connection";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import {
   isAssetAttachmentNotFoundFailure,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { msg } from "gt-react-native";
 import { translatableDetail, translatableError } from "@t3tools/client/errors";
@@ -19,8 +19,8 @@ import {
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
-import { appAtomRegistry } from "../../state/atom-registry";
-import { assetEnvironment } from "../../state/assets";
+import { appAtomRegistry } from "../../state/atom/registry";
+import { assetEnvironment } from "../../state/assets/index";
 import { attachmentEnvironment } from "../../state/attachments";
 import { environmentSession, readEnvironmentScope } from "../../state/session";
 import { resolveOwnedComposerAttachmentFileUri } from "../composer/attachment/files";
@@ -30,13 +30,13 @@ import {
   isFileBackedComposerAttachment,
   type DraftComposerAttachment,
   type DraftComposerImageAttachment,
-} from "../composer/images";
+} from "../composer/image/index";
 import { imageMimeType } from "@t3tools/shared/image";
 import { uuidv4 } from "../uuid";
 import {
   attachmentUploadError,
   type AttachmentUploadError,
-} from "@t3tools/client/state/attachment-uploads";
+} from "@t3tools/client/state/attachment/uploads";
 
 export type UploadedMobileAttachment =
   | UploadChatImageAttachment

@@ -14,7 +14,7 @@ import {
   type PreviewStreamSelectMenu,
   type PreviewStreamViewport,
   previewStreamHostSetupMessage,
-} from "@t3tools/client/preview/server-browser-stream";
+} from "@t3tools/client/preview/browser-stream";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PreviewStreamHostSetup, PreviewViewportSetting } from "@t3tools/contracts/preview";
 import {
@@ -40,8 +40,8 @@ import { Input } from "~/components/ui/input/index";
 import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem } from "~/components/ui/menu";
 import { toastManager } from "~/components/ui/toast/index";
 import { thrownErrorMessage } from "@t3tools/client/errors";
-import { writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { writeTextToClipboard } from "~/hooks/clipboard";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { cn } from "~/lib/utils";
 import { refreshPreviewStreamAccess, usePreviewStreamAccess } from "~/state/preview/stream";
 import { observeResize } from "~/lib/observe/resize";

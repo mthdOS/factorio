@@ -34,9 +34,9 @@ import { sourceControlDefinitions } from "../../source-control/definitions.ts";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestsOf,
-} from "../../source-control/thread/pull-requests.ts";
-import { issueReference, noteReference, pullRequestReference } from "../run-references.ts";
-import { isProjectPath } from "../agents.ts";
+} from "../../source-control/thread-requests.ts";
+import { issueReference, noteReference, pullRequestReference } from "../run/references.ts";
+import { isProjectPath } from "../agent/service.ts";
 import type { ReferenceInput } from "../store.ts";
 
 export class WorkflowForgeError extends Schema.TaggedError<WorkflowForgeError>()(

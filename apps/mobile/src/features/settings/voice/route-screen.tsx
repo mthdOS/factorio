@@ -1,4 +1,4 @@
-import { ReadAloudSection } from "../read/aloud-section";
+import { ReadAloudSection } from "../read-aloud";
 import { type M, msg, useGT, useMessages, type Msg } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../../components/ui/screen/scroll-view";
 import { useAtomSet, useAtomValue } from "@effect/atom-react";
@@ -13,7 +13,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type AppSymbolName } from "../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { cn } from "../../../lib/cn";
-import { makePermissionStatusAtom } from "../../../lib/permission/status-atom";
+import { makePermissionStatusAtom } from "../../../lib/permission-status";
 import {
   isMicrophoneDevice,
   type MicrophoneEntry,
@@ -26,7 +26,7 @@ import { ListRowLayout } from "../../../components/ui/list/row/layout";
 import { ListChoiceRow } from "../../../components/ui/list/choice-row";
 import { ListRow } from "../../../components/ui/list/row/index";
 import * as Dialog from "../../../components/ui/dialog";
-import { useEnvironments, type EnvironmentPresentation } from "../../../state/environments";
+import { useEnvironments, type EnvironmentPresentation } from "../../../state/environment/index";
 import {
   chooseVoiceDestination,
   cloudVoiceConnectionAtom,
@@ -39,8 +39,8 @@ import {
   LocalModelChoice,
   ModelMemorySection,
   VoiceStatusRow,
-} from "./model-section";
-import { CloudVoiceChoice, CloudVoiceSheet, CloudVoiceStatus } from "../cloud/voice-section";
+} from "./model/section";
+import { CloudVoiceChoice, CloudVoiceSheet, CloudVoiceStatus } from "./cloud-section";
 import type { VoiceGrant } from "../../voice-input/voice/grant-storage";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ThreadSwipeable } from "../../home/thread/swipe-actions";

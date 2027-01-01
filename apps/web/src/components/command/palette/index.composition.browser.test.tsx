@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@t3tools/shared/keybinding";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
@@ -14,7 +14,7 @@ import { openCommandPalette } from "../../../command-palette/bus";
 import { DraftId } from "../../../composer/draft-store";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { filesystemEnvironment } from "../../../state/filesystem";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { sourceControlEnvironment } from "../../../state/source-control/index";
 
 const createdProject = {
@@ -70,26 +70,26 @@ vi.mock("../../project/favicon", async (original) => ({
   ...(await original<typeof import("../../project/favicon")>()),
   ProjectFavicon: () => null,
 }));
-vi.mock("../../../hooks/use-theme", () => ({
+vi.mock("../../../hooks/theme", () => ({
   useRenderedAppearance: () => "light",
   useTheme: () => ({ theme: "t3-chat", resolvedTheme: "light", appearanceMode: "light" }),
 }));
-vi.mock("../../../hooks/custom/use-themes", () => ({ useCustomThemes: () => [] }));
-vi.mock("../../../hooks/environment/use-theme", () => ({
+vi.mock("../../../hooks/custom-themes", () => ({ useCustomThemes: () => [] }));
+vi.mock("../../../hooks/environment/theme", () => ({
   useEnvironmentThemeDefinitions: () => [],
 }));
-vi.mock("../../../hooks/use-settings", async (original) => ({
-  ...(await original<typeof import("../../../hooks/use-settings")>()),
+vi.mock("../../../hooks/settings", async (original) => ({
+  ...(await original<typeof import("../../../hooks/settings")>()),
   useClientSettings: () => DEFAULT_CLIENT_SETTINGS,
   useUpdateEnvironmentSettings: () => () => undefined,
 }));
-vi.mock("../../../hooks/scratch/use-project", () => ({
+vi.mock("../../../hooks/project/scratch", () => ({
   useScratchProject: () => ({
     scratchEnvironmentId: () => null,
     scratchWorkspaceRootFor: () => null,
   }),
 }));
-vi.mock("../../../hooks/handle-new/use-thread", () => ({
+vi.mock("../../../hooks/thread/handle-new", () => ({
   useHandleNewThread: () => ({
     activeDraftThread: null,
     activeThread: null,
@@ -98,10 +98,10 @@ vi.mock("../../../hooks/handle-new/use-thread", () => ({
   }),
   useNewThreadHandler: () => async () => undefined,
 }));
-vi.mock("../../../hooks/open-panel/pull-request/use-url", () => ({
+vi.mock("../../../hooks/open/pull-request", () => ({
   useOpenPanelPullRequestUrl: () => null,
 }));
-vi.mock("../../../connection/desktop-local/use-bootstraps", () => ({
+vi.mock("../../../connection/local-bootstraps", () => ({
   useDesktopLocalBootstraps: () => [],
 }));
 vi.mock("../../../state/atom/use-command", () => ({
@@ -115,13 +115,13 @@ vi.mock("../../../state/atom/use-command", () => ({
           ? scopes.moveWorkspace
           : async () => ({ _tag: "Success", value: { projectId: "project-cloned" } }),
 }));
-vi.mock("../../../state/atom-query/use-runner", () => ({
+vi.mock("../../../state/atom/query-runner", () => ({
   // Doubles as the add-project folder scan, which finds nothing to track.
   useAtomQueryRunner: (family: unknown) =>
     family === sourceControlEnvironment.repository ? scopes.lookupRepository : scopes.browse,
 }));
-vi.mock("../../../state/environments", async (original) => ({
-  ...(await original<typeof import("../../../state/environments")>()),
+vi.mock("../../../state/environment/index", async (original) => ({
+  ...(await original<typeof import("../../../state/environment/index")>()),
   useEnvironments: () => ({
     environments: [
       {
@@ -208,7 +208,7 @@ vi.mock("../../../state/query", async (original) => ({
     return { data, isLoading: false, isPending: scopes.isBrowsePending };
   },
 }));
-vi.mock("../../settings/available-settings/search/use-items", () => ({
+vi.mock("../../settings/search/use-items", () => ({
   useAvailableSettingsSearchItems: () => [],
 }));
 

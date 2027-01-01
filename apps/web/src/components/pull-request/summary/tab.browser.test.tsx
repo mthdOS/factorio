@@ -23,14 +23,14 @@ vi.mock(import("~/state/session"), async (original) => ({
   readEnvironmentScope: () => true,
   useEnvironmentScope: () => true,
 }));
-vi.mock(import("~/hooks/use-settings"), async (original) => ({
+vi.mock(import("~/hooks/settings"), async (original) => ({
   ...(await original()),
   useClientSettings: ((select?: (settings: ClientSettings) => unknown) => {
     const settings = { ...DEFAULT_CLIENT_SETTINGS, timestampFormat: state.timestampFormat };
     return select ? select(settings) : settings;
   }) as never,
 }));
-vi.mock(import("~/state/pull-requests"), async (original) => {
+vi.mock(import("~/state/pull-request/index"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
   const allowed = Atom.make(true);

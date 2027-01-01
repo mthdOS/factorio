@@ -17,7 +17,7 @@ vi.mock(import("../../../state/orchestration/use-command"), async (importOrigina
       return { _tag: "Success" };
     }) as never,
 }));
-vi.mock(import("~/hooks/thread-action/use-menu"), () => ({
+vi.mock(import("~/hooks/thread/actions/menu"), () => ({
   useThreadActionMenu: () => ({ openMenu, closeMenu: () => {}, readMenu: () => null }),
 }));
 

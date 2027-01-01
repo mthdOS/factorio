@@ -18,7 +18,7 @@ import {
   RelayConnectionTarget,
   SshConnectionTarget,
 } from "../connection/model.ts";
-import { makePullRequestRoutingPermissions } from "../connection/pull-request/routing-permissions.ts";
+import { makePullRequestRoutingPermissions } from "../connection/pr-routing.ts";
 import {
   ConnectionCatalogDocument,
   EMPTY_CONNECTION_CATALOG_DOCUMENT,

@@ -32,7 +32,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as DeviceHost from "./host.ts";
 import { makeDeviceHubOperations } from "./hub/operations.ts";

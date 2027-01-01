@@ -16,7 +16,7 @@ import {
   type CodexArtifactTemplate,
 } from "./artifact-templates/index.ts";
 import { codexFileCitationMarkdown, resolveCodexFileCitationLink } from "./file-citations.ts";
-import { remarkEndAutolinksAtScriptPunctuation } from "../markdown/script/punctuation-autolinks.ts";
+import { remarkEndAutolinksAtScriptPunctuation } from "../markdown/punctuation-autolinks.ts";
 
 const COLON = 58;
 const DASH = 45;

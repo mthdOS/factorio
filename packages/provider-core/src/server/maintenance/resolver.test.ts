@@ -18,7 +18,7 @@ import * as Stream from "effect/Stream";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as ProviderLatestVersions from "../provider/latest-versions.ts";
+import * as ProviderLatestVersions from "../latest-versions.ts";
 import {
   createProviderVersionAdvisory,
   makeTargetedProviderUpdateAction,

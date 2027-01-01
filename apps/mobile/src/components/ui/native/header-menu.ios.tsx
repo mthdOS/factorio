@@ -1,5 +1,5 @@
-import { perfProbe } from "../../../features/development/perf/probe-hooks";
-import { Toolbar } from "../toolbar";
+import { perfProbe } from "../../../features/development/perf-probe";
+import { Toolbar } from "../toolbar/index";
 
 import type { AppBarMenu, AppBarMenuItem } from "../app/bar/index.types";
 

@@ -13,7 +13,7 @@ import type { MenuAction } from "@react-native-menu/menu";
 import { Pressable, StyleSheet } from "react-native";
 import { resolveScaledTextRole } from "../../../../lib/appearance-preferences";
 
-import { useAndroidControlSizing } from "../../android-control/use-sizing";
+import { useAndroidControlSizing } from "../../android/control-sizing";
 import { useAppearancePreferences } from "../../../../features/settings/appearance/preferences-provider";
 import type { MenuPopupProps } from "./index";
 import { isAppSymbolName, SymbolView, type AppSymbolName } from "../../app/symbol.android";

@@ -7,7 +7,7 @@ import {
   type SnapShotModifier,
   type SnapShotShortcut,
 } from "@t3tools/contracts/settings";
-import { parseKeybindingShortcut } from "@t3tools/shared/keybindings";
+import { parseKeybindingShortcut } from "@t3tools/shared/keybinding";
 
 import {
   formatShortcutKeyLabel,

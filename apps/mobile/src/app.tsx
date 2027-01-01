@@ -1,5 +1,5 @@
-import { installPermissionUpdateNotice } from "./features/connection/permission/update-notice";
-import { installComposerAttachmentUploads } from "./state/composer/attachment-uploads";
+import { installPermissionUpdateNotice } from "./features/connection/permission-notice";
+import { installComposerAttachmentUploads } from "./state/composer/attachment/uploads";
 import { installThreadOutboxDelivery } from "./state/thread/outbox/delivery";
 import * as Linking from "expo-linking";
 import * as SplashScreen from "expo-splash-screen";
@@ -23,7 +23,7 @@ import * as Function from "effect/Function";
 import { DEFAULT_HOSTED_APP_URL } from "@t3tools/shared/connect-auth";
 
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { ProjectChipIconRasterizer } from "./native/project-chip/icon-images";
+import { ProjectChipIconRasterizer } from "./native/chip-images";
 import { ThreadArrangementHost } from "./features/threads/arrangement-sheet";
 import * as Dialog from "./components/ui/dialog";
 import { useAuth } from "@clerk/expo";
@@ -32,7 +32,7 @@ import { subscribeMovedThreadDrafts } from "@t3tools/client/state/peer/links";
 import { environmentCatalog } from "./connection/catalog/index";
 import { AccountSheetHost } from "./features/layout/account-presentation";
 import { CloudAuthProvider } from "./features/cloud/auth-provider";
-import { prepareNativeShowcaseCapture } from "./features/showcase/native/showcase-scene";
+import { prepareNativeShowcaseCapture } from "./features/showcase/native-scene";
 import { installAndroidUpdates } from "./features/android-update/check";
 import { installAndroidUpdatePreview } from "./features/android-update/preview";
 import { AndroidUpdateRequiredScreen } from "./features/android-update/required-screen";
@@ -41,7 +41,7 @@ import {
   presentPendingIncomingShare,
   pruneIncomingShareImports,
   startIncomingShareInbox,
-} from "./features/sharing/incoming-share/provider";
+} from "./features/sharing/provider";
 import {
   installAgentNotificationNavigation,
   setAgentNotificationPathname,
@@ -50,16 +50,16 @@ import {
   installAppShortcuts,
   republishAppShortcuts,
   recordAppShortcutNavigationState,
-} from "./features/shortcuts/app-shortcuts/runtime";
+} from "./features/app/shortcuts/runtime";
 import {
   AppearancePreferencesProvider,
   installAppearanceRuntime,
   useAppearancePreferences,
 } from "./features/settings/appearance/preferences-provider";
-import { installAgentThreadRowLayout } from "./features/threads/agent-thread/row-layout";
+import { installAgentThreadRowLayout } from "./features/threads/agents/row-layout";
 import { RootStack, rootPathnameFromState, workspaceLocationFromState } from "./stack";
 import { I18nProvider } from "./i18n/provider";
-import { appAtomRegistry } from "./state/atom-registry";
+import { appAtomRegistry } from "./state/atom/registry";
 import {
   moveComposerDraftContent,
   subscribeComposerDraftModelReconciliation,
@@ -70,7 +70,7 @@ import {
   foregroundReturnsAtom,
   installIdleThreadPages,
   threadEnvironment,
-} from "./state/threads";
+} from "./state/thread/index";
 import { environmentShell, shellCachesReadAtom } from "./state/shell";
 import { OverlayPortalHost } from "./components/ui/overlay-portal";
 import { useControlTheme } from "./components/ui/control/use-theme";
@@ -81,40 +81,37 @@ import {
   shouldHandleAppLink,
   takeCachedAndroidNotificationPath,
 } from "./lib/app/linking";
-import { UPCOMPUTER_APP_LINK_PREFIXES } from "./lib/upcomputer/app-schemes";
+import { UPCOMPUTER_APP_LINK_PREFIXES } from "./lib/app/schemes";
 import { consumeAndroidLaunchIntent } from "./native/android/launch-intent";
 import { hasCloudPublicConfig } from "./features/cloud/public-config";
-import { WelcomeAfterSignOut } from "./features/connection/welcome/route-screen";
-import { takeScheduledTaskNewLink } from "./features/settings/scheduled/task/editor/state";
+import { WelcomeAfterSignOut } from "./features/connection/welcome-screen";
+import { takeScheduledTaskNewLink } from "./features/settings/scheduled-tasks/editor/state";
 import {
   pairingFormLinkAction,
   startDevAutoConnect,
   withoutPairingTarget,
-} from "./features/connection/dev/auto-connect";
+} from "./features/connection/dev-connect";
 import {
   resolvePendingNewTaskPromptLink,
   takeNewTaskPromptLink,
-} from "./features/prompt-links/new-task/prompt-link";
+} from "./features/prompt-links/task-link";
 import {
   resolvePendingThreadPromptLink,
   takeThreadPromptLink,
-} from "./features/prompt-links/thread/prompt-link";
-import {
-  disposeOnFoundationReplace,
-  type FoundationHotModule,
-} from "./lib/foundation/fast-refresh";
+} from "./features/prompt-links/thread-link";
+import { disposeOnFoundationReplace, type FoundationHotModule } from "./lib/fast-refresh";
 import {
   holdLaunchSplashForWelcome,
   launchSplashWelcomeHeld,
   markLaunchSplashHidden,
   useLaunchSplashWelcomeHeld,
 } from "./lib/launch/splash";
-import { useMobileNavigationTheme } from "./lib/mobile-navigation/use-theme";
-import { installUiRuntimeMemoryWarningGc } from "./lib/ui-runtime/memory-warning/use-gc";
+import { useMobileNavigationTheme } from "./lib/navigation-theme";
+import { installUiRuntimeMemoryWarningGc } from "./lib/memory-gc";
 import { SubscriptionUsageCoordinator } from "./widgets/subscription-usage/coordinator";
-import { ConnectDeviceApprovalCoordinator } from "./features/connection/connect-device/approval/coordinator";
-import { installSubscriptionUsageRefresh } from "./widgets/subscription/use-usage";
-import { GlobalVoiceInputControl } from "./features/voice-input/global-voice/input-control";
+import { ConnectDeviceApprovalCoordinator } from "./features/connection/device-approval/coordinator";
+import { installSubscriptionUsageRefresh } from "./widgets/use-usage";
+import { GlobalVoiceInputControl } from "./features/voice-input/global-control";
 import {
   launchSplashHomeRowsPending,
   settleLaunchSplashHomeRows,
@@ -142,11 +139,11 @@ import {
 } from "./lib/root/navigation";
 import { pruneNewTaskFlowStates } from "./features/threads/new-task/flow/state";
 import { pruneNewTaskBranchCheckouts } from "./features/threads/new-task/draft/route-screen";
-import { installAppUpdateChecks } from "./features/updates/app-updates";
-import { installStoreUpdateChecks } from "./features/app-store/store-update/index";
+import { installAppUpdateChecks } from "./features/app/updates";
+import { installStoreUpdateChecks } from "./features/app/store/update/index";
 import { markLaunchSettled } from "./lib/launch/settled";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
-import { perfProbe } from "./features/development/perf/probe-hooks";
+import { perfProbe } from "./features/development/perf-probe";
 
 import "../global.css";
 

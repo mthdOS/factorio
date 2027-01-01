@@ -15,7 +15,7 @@ import {
 } from "@t3tools/shared/usage/limits";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react";
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
 import { AlertTriangleIcon, ExternalLinkIcon, InfoIcon, TicketIcon } from "lucide-react";
 import {
   createContext,
@@ -29,7 +29,7 @@ import {
 } from "react";
 
 import { ensureLocalApi } from "../../../local/api";
-import { useClientSettings, usePrimarySettings } from "../../../hooks/use-settings";
+import { useClientSettings, usePrimarySettings } from "../../../hooks/settings";
 import { cn } from "../../../lib/utils";
 import {
   deriveProviderInstanceEntries,
@@ -39,7 +39,7 @@ import {
 import { formatUpcomingTimestamp } from "../../../timestamp-format";
 import { ProviderInstanceIcon } from "../../chat/provider/instance-icon";
 import { providerClients } from "../../settings/provider/driver-meta";
-import { RedactedSensitiveText } from "../../settings/redacted/sensitive-text";
+import { RedactedSensitiveText } from "../../settings/redacted-text";
 import { Button } from "../../ui/button";
 import { OpenAI } from "../../icons";
 import { Alert, AlertTitle } from "../../ui/alert/index";

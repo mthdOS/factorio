@@ -1,4 +1,4 @@
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import type { MessageId, RunId } from "@t3tools/contracts/base-schemas";
 import { CHAT_LIST_ANCHOR_OFFSET } from "@t3tools/shared/chat-list";
 import { Debouncer } from "@tanstack/react-pacer";
@@ -23,7 +23,7 @@ import {
   getPageScrollEnv,
   type PageScrollKey,
   type TimelineScrollKey,
-} from "../page/scroll-controller";
+} from "../page-scroll";
 import {
   FOLLOWING,
   initialTimelineFollow,
@@ -34,16 +34,16 @@ import {
   type TimelineNavigation,
   type TimelineViewport,
 } from "./viewport";
-import { resolveTimelineIsAtEnd, type MessagesTimelineRow } from "../messages-timeline.logic";
-import { measuredEndOffset, settleListScroll } from "../timeline-position/use-restore";
+import { resolveTimelineIsAtEnd, type MessagesTimelineRow } from "./index.logic";
+import { measuredEndOffset, settleListScroll } from "./position-restore";
 import {
   releaseChatTimelineAnchor,
   shouldReleaseTimelineAnchorForToolActivity,
 } from "../view.logic";
 import type { Dispatch, RefObject } from "react";
 import type { ThreadStructureVisibleTurnItem } from "@t3tools/client/state/shell";
-import type { deriveThreadActivityRun } from "@t3tools/client/state/thread-execution";
-import type { EnvironmentThreadStatus } from "@t3tools/client/state/threads";
+import type { deriveThreadActivityRun } from "@t3tools/client/state/thread/execution";
+import type { EnvironmentThreadStatus } from "@t3tools/client/state/thread";
 import type { TimelineEntry } from "../../../session-logic";
 
 interface TimelineAnchor {

@@ -6,7 +6,7 @@ import { AppActivityIndicator } from "../app/activity-indicator";
 import { AppText } from "../app/text";
 import { SymbolView } from "../app/symbol";
 import { IconButton } from "../icon/button";
-import { Toolbar } from "../toolbar";
+import { Toolbar } from "../toolbar/index";
 import { createNativeHeaderMenu } from "../native/header-menu.ios";
 import { useControlTheme } from "../control/use-theme";
 import type { SheetCloseButtonProps, SheetHeaderProps } from "./header.types";

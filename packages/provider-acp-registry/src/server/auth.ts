@@ -18,10 +18,10 @@ import type * as AcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
 import * as PtyAdapter from "@t3tools/shared/pty-adapter";
-import * as ProviderAuthFlow from "@t3tools/provider-core/server/provider/auth-flow";
-import * as AcpRegistrySupport from "./acp-registry/support.ts";
-import * as AcpRegistryRuntimeCoordinator from "./acp-registry/runtime-coordinator.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as ProviderAuthFlow from "@t3tools/provider-core/server/auth/flow";
+import * as AcpRegistrySupport from "./support.ts";
+import * as AcpRegistryRuntimeCoordinator from "./runtime-coordinator.ts";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
@@ -131,7 +131,7 @@ export const makeAcpRegistryAuth = Effect.fn("makeAcpRegistryAuth")(function* (o
       Effect.gen(function* () {
         const AcpRuntime = yield* load(
           "start",
-          () => import("@t3tools/provider-acp/server/acp/session-runtime"),
+          () => import("@t3tools/provider-acp/server/session/runtime"),
         );
         const context = yield* Layer.build(
           AcpRuntime.layer({

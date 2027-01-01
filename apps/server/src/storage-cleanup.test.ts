@@ -16,7 +16,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
-import * as Sqlite from "./persistence/sqlite.ts";
+import * as Sqlite from "./persistence/sqlite/index.ts";
 import { checkpointRefForScopeOrdinal } from "./orchestration-v2/checkpoint/service.ts";
 import {
   CheckpointScopeId,
@@ -42,17 +42,17 @@ import type { TerminalSummary } from "@t3tools/contracts/terminal";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as ServerConfig from "./config.ts";
 import * as StorageCleanup from "./storage-cleanup.ts";
-import * as CheckpointCaptureIndex from "./vcs/checkpoint/capture-index.ts";
+import * as CheckpointCaptureIndex from "./vcs/capture-index.ts";
 import * as GitVcsDriver from "./vcs/git/driver/index.ts";
-import * as TaskFolders from "./workspace/task/folders.ts";
+import * as TaskFolders from "./workspace/task-folders/index.ts";
 import {
   approveLayoutCommands,
   layerTaskFoldersWithGit,
-} from "./workspace/task/folders.testkit.ts";
+} from "./workspace/task-folders/index.testkit.ts";
 import * as GitManager from "./git/manager.ts";
 import * as GitWorkflowService from "./git/workflow-service.ts";
 import * as Settings from "./settings/index.ts";
-import * as PendingSettleScripts from "./orchestration-v2/pending/settle-scripts.ts";
+import * as PendingSettleScripts from "./orchestration-v2/settle-scripts.ts";
 import * as ThreadCommandExecutor from "./orchestration-v2/thread/command-executor.ts";
 import * as ProjectionStore from "./orchestration-v2/projection/store.ts";
 import * as ProviderSessionManager from "./orchestration-v2/provider/session/manager.ts";

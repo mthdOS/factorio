@@ -1,5 +1,5 @@
 import type { EnvironmentProject, EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import type { SidebarRowLayout } from "@t3tools/client/thread-row-layout";
+import type { SidebarRowLayout } from "@t3tools/client/thread/row/layout";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { useMessages } from "gt-react-native";
 

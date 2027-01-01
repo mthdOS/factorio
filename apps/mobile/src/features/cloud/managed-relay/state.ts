@@ -16,7 +16,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import * as Runtime from "../../../lib/runtime";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { relayEnvironmentDiscovery } from "../../../state/relay";
 
 const managedRelayAtomRuntime = Atom.runtime(Runtime.layer);

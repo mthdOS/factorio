@@ -83,7 +83,7 @@ vi.mock("../../../state/selected-thread/git/use-actions", () => ({
     },
   }),
 }));
-vi.mock("../../../state/vcs", () => ({ vcsEnvironment: { branch: () => null } }));
+vi.mock("../../../state/vcs/index", () => ({ vcsEnvironment: { branch: () => null } }));
 vi.mock("./sheet-components", () => ({
   SheetActionButton: (props: ActionProps) => {
     state.actions.set(props.label, props);

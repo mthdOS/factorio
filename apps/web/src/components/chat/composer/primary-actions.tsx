@@ -17,13 +17,13 @@ import {
   CornerUpRightIcon,
   ListPlusIcon,
 } from "lucide-react";
-import { useEnvironmentIdentificationMode } from "~/hooks/use-settings";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useEnvironmentIdentificationMode } from "~/hooks/settings";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { useFormattingLocale } from "~/i18n/provider";
 import type { MessageResolver } from "~/i18n/messages";
 import { formatContextWindowTokens } from "~/lib/context/window";
 import { cn, isMacPlatform } from "~/lib/utils";
-import { useShortcutModifierState } from "../../../shortcut/modifier-state";
+import { useShortcutModifierState } from "../../../shortcuts/modifier-state";
 import {
   StageBackdropButtonArt,
   useSidebarStageBackdropVariant,
@@ -31,12 +31,12 @@ import {
 import { Button } from "../../ui/button";
 import { Spinner } from "../../ui/spinner";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
-import { composerSendButtonSurfaceClass } from "~/composer-footer/composer/look/styles";
+import { composerSendButtonSurfaceClass } from "~/composer/footer/look/styles";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import {
   alternateComposerDispatchAction,
   resolveComposerDispatchMode,
-} from "@t3tools/client/state/composer-dispatch";
+} from "@t3tools/client/state/composer/dispatch";
 
 interface PendingActionState {
   questionIndex: number;

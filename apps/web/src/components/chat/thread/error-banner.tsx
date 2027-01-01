@@ -6,7 +6,7 @@ import {
 } from "@t3tools/shared/usage/limits";
 import { getMessages, msg, T, useGT } from "gt-react";
 import { memo } from "react";
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 import { Alert, AlertAction, AlertDescription } from "../../ui/alert/index";
 import { Button } from "../../ui/button";
 import { toastManager } from "../../ui/toast/index";

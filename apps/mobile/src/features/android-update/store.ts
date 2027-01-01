@@ -7,8 +7,8 @@ import { downloadAndInstallApk, ensureApkInstallPermission } from "./apk-updater
 import type { AndroidApkRelease } from "./version";
 
 /**
- * What every Android update surface reads. android-update-check.ts fills it from the computers'
- * versions in release builds; the dev preview (android-update-preview.ts) sets it by hand.
+ * What every Android update surface reads. check.ts fills it from the computers'
+ * versions in release builds; the dev preview (preview.ts) sets it by hand.
  */
 export type AndroidUpdatePhase =
   | "idle"

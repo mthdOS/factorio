@@ -8,7 +8,7 @@ import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 
 import { useOwnerWindow } from "~/lib/owner-window";
-import { useEnvironmentMachines } from "~/state/environments";
+import { useEnvironmentMachines } from "~/state/environment/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { threadHandoffDialog, threadHandoffEnvironment } from "~/state/thread/handoff";
 import { useAtomCommand } from "~/state/atom/use-command";

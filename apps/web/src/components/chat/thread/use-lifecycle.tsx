@@ -6,10 +6,10 @@ import {
   thrownErrorMessage,
 } from "@t3tools/client/errors";
 import type { EnvironmentServerConfig } from "@t3tools/client/connection";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import { threadRuntimeCanArchive } from "@t3tools/client/state/models";
-import { hasUnseenCompletion } from "@t3tools/client/state/thread-status";
+import { hasUnseenCompletion } from "@t3tools/client/state/thread/status";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget } from "../../../composer/draft-store";
 import type { ComposerHandleRef } from "../../../composer/handle-context";
@@ -22,9 +22,9 @@ import {
   makeThreadErrorSetter,
   threadActionErrorText,
 } from "../view.logic";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { useDeadlinePassed, useNowAfter } from "../../../hooks/use-deadline";
-import type { usePendingThreadRequests } from "../pending-thread/use-requests";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { useDeadlinePassed, useNowAfter } from "../../../hooks/deadline";
+import type { usePendingThreadRequests } from "../pending/thread-requests";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -33,15 +33,15 @@ import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
-import { effectiveSnoozed, threadWokeAt } from "@t3tools/client/state/thread-settled";
+import { effectiveSnoozed, threadWokeAt } from "@t3tools/client/state/thread/settled";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
   type BackgroundWorkStopRequest,
   isBackgroundWorkStopPending,
-} from "@t3tools/client/state/thread-execution";
-import { useMarkThreadVisited, useThreadActions } from "../../../hooks/thread/use-actions";
-import { settleAndAdvance } from "../../../settle/and-advance";
-import type { ChatShortcutCommands } from "../chat/use-shortcuts";
+} from "@t3tools/client/state/thread/execution";
+import { useMarkThreadVisited, useThreadActions } from "../../../hooks/thread/actions/index";
+import { settleAndAdvance } from "../../../thread/settle-advance";
+import type { ChatShortcutCommands } from "../use-shortcuts";
 import { TYPE_TO_FOCUS_FLOATING_LAYER_SELECTOR } from "../composer/focus-redirect";
 import { resolveThreadLastVisitedAt } from "../../sidebar/index.logic";
 import { canMarkLatestRunUnread } from "../../thread/action-menu.logic";
@@ -57,25 +57,25 @@ import { useUiStateStore } from "../../../ui/state-store";
 import { type ChatMessage, DEFAULT_INTERACTION_MODE } from "../../../types";
 import { AlarmClockIcon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
-import { titleRegenerationToast } from "../../thread/title/regeneration-toast";
+import { titleRegenerationToast } from "../../thread/regeneration-toast";
 import { newMessageId } from "~/lib/utils";
 import { buildThreadRouteParams } from "../../../thread/routes";
-import { getClientSettings } from "../../../hooks/use-settings";
+import { getClientSettings } from "../../../hooks/settings";
 import { eventDocument, useOwnerWindow } from "../../../lib/owner-window";
 import { popOutThread, useReturnToMainWindow } from "../../../thread/popout/actions";
 import { threadPopoutsSupported } from "../../../thread/popout/store";
 import { composerDraftHasUserContent, useComposerDraftStore } from "../../../composer/draft-store";
 import { useEnvironmentScope, useEnvironmentScopeDenied } from "~/state/session";
-import { readLinkedThreadOpen } from "../../../state/linked/thread-view";
-import { threadTitlesRead } from "../../../state/orchestration";
-import { linkedThreadRouteParams } from "../../../linked/thread-surface";
-import { threadEnvironment } from "../../../state/threads";
+import { readLinkedThreadOpen } from "../../../state/thread/linked-view";
+import { threadTitlesRead } from "../../../state/orchestration/index";
+import { linkedThreadRouteParams } from "../../../thread/linked-surface";
+import { threadEnvironment } from "../../../state/thread/index";
 import { vcsEnvironment } from "../../../state/vcs";
 import { useChildThreadInputs, readThreadShell, waitForThreadShell } from "../../../state/entities";
 import { serverEnvironment } from "../../../state/server/index";
 import { environmentShell } from "../../../state/shell";
 import { SettledThreadStatusLine, SnoozedThreadStatusLine, ThreadStatusLine } from "./status-line";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { readEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import {
@@ -88,14 +88,14 @@ import {
   goalNowItem,
   runStopNowItem,
 } from "./activity/banners";
-import { useForceStopThread } from "../force-stop/use-thread";
+import { useForceStopThread } from "../force-stop";
 import { useAtomValue } from "@effect/atom-react";
-import type { RunStopPresentation } from "@t3tools/client/state/thread-execution";
+import type { RunStopPresentation } from "@t3tools/client/state/thread/execution";
 import * as Atom from "effect/reactivity/Atom";
-import { environmentThreadDetails } from "../../../state/threads";
+import { environmentThreadDetails } from "../../../state/thread/index";
 import { type SideThreadOpenIntent, sideThreadKindOf } from "@t3tools/client/side-thread";
-import { openSideThread, resolveThreadOpenRoute } from "../../../lib/side/chat-pane";
-import type { useLocalDispatchState } from "../local-dispatch/use-state";
+import { openSideThread, resolveThreadOpenRoute } from "../../../lib/side-chat";
+import type { useLocalDispatchState } from "../local-dispatch";
 const RELATED_THREAD_SHELL_WAIT_MS = 1_000;
 
 function actionErrorMessage(error: unknown, m: M): string {

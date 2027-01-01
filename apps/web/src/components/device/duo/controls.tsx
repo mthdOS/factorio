@@ -5,7 +5,7 @@ import {
   duoHoldOrientation,
   type DuoCommand,
   type DuoControlState,
-} from "@t3tools/client/device/duo-control";
+} from "@t3tools/client/device/duo/control";
 import type { DeviceScreenSize } from "@t3tools/client/device/stream";
 import { DeviceDuoGlyph } from "./glyph";
 import { Button } from "~/components/ui/button";

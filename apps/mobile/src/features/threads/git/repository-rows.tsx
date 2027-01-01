@@ -1,4 +1,4 @@
-import { formatDiffCount } from "@t3tools/client/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff/count";
 import { useAtomValue } from "@effect/atom-react";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
@@ -12,7 +12,7 @@ import {
   type RepositorySectionSummary,
   type ThreadRepositorySection,
   type ThreadRepositorySections,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 import { AuthFilesystemReadScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -34,7 +34,7 @@ import {
 } from "../../../state/thread/repository-pins";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { useQuietThreadStructure } from "../../../state/thread/use-detail";
-import { vcsEnvironment } from "../../../state/vcs";
+import { vcsEnvironment } from "../../../state/vcs/index";
 
 function repositoryRowDescription(
   summary: RepositorySectionSummary | null,

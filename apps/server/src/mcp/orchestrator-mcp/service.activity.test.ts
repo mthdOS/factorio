@@ -37,11 +37,11 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import { descriptorOf } from "../../peer/links.testkit.ts";
+import { descriptorOf } from "../../peer/link/index.testkit.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
 import type * as McpInvocationContext from "../invocation-context.ts";
 import { idleThreadProjection, liveThreadShell } from "../tool/access.testkit.ts";

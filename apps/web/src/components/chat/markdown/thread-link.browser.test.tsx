@@ -10,7 +10,7 @@ import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../../test/render";
 import { isMacPlatform } from "../../../lib/utils";
-import { linkedThreadSurface } from "../../../linked/thread-surface";
+import { linkedThreadSurface } from "../../../thread/linked-surface";
 import { selectThreadRightPanelState, useRightPanelStore } from "../../../right-panel/store";
 import { MarkdownThreadLink } from "./thread-link";
 
@@ -45,7 +45,7 @@ const state = vi.hoisted(() => ({
   catalogAtom: null as Atom.Writable<TestCatalogState> | null,
   phasesAtom: null as Atom.Writable<ReadonlyMap<EnvironmentId, TestConnectionPhase>> | null,
 }));
-vi.mock(import("../../../state/threads"), async () => {
+vi.mock(import("../../../state/thread/index"), async () => {
   const { Atom: EffectAtom } = await import("effect/reactivity");
   const byEnvironment = new Map<string, Atom.Atom<unknown>>();
   return {
@@ -141,7 +141,7 @@ vi.mock(import("@t3tools/client/state/peer/links"), async (importOriginal) => {
     })) as never,
   };
 });
-vi.mock(import("../../../state/environments"), async (importOriginal) => {
+vi.mock(import("../../../state/environment/index"), async (importOriginal) => {
   const actual = await importOriginal();
   return {
     ...actual,
@@ -157,11 +157,11 @@ vi.mock(import("../../project/favicon"), () => ({
     </span>
   ),
 }));
-vi.mock(import("../../thread/chip/hover-card"), () => ({ ThreadChipHoverCard: () => <span /> }));
+vi.mock(import("../../thread/hover-card/chip"), () => ({ ThreadChipHoverCard: () => <span /> }));
 vi.mock(import("../../context/chip/parts"), () => ({
   UnresolvedChip: ({ label }: { label: string }) => <span>{label}</span>,
 }));
-vi.mock(import("../../../state/orchestration"), () => ({
+vi.mock(import("../../../state/orchestration/index"), () => ({
   orchestrationEnvironment: { threadLinkMetadata: () => state.reply } as never,
 }));
 

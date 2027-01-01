@@ -7,7 +7,7 @@ import * as Quiescence from "@t3tools/shared/quiescence";
 import * as Effect from "effect/Effect";
 import { CodexAppServerRequestError } from "effect-codex-app-server/errors";
 import { vi } from "vite-plus/test";
-import * as McpAppModelContext from "../src/mcp-apps/model-context.ts";
+import * as McpAppModelContext from "../src/mcp/apps/model-context.ts";
 
 const messageText = (projection: OrchestrationV2ThreadProjection, id: string) =>
   projection.messages.find((message) => message.id === id)?.text;

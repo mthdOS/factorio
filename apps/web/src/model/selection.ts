@@ -1,4 +1,4 @@
-import { resolveTextGenerationProvider } from "@t3tools/client/provider-instance-settings";
+import { resolveTextGenerationProvider } from "@t3tools/client/provider/instance/settings";
 import type { ProjectId } from "@t3tools/contracts/base-schemas";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
@@ -23,7 +23,7 @@ import {
   readCustomModelEntries,
   resolveSelectableModel,
 } from "@t3tools/shared/model";
-import { getComposerProviderState } from "../components/chat/composer/provider-state";
+import { getComposerProviderState } from "../components/chat/composer/provider/state";
 import { resolveModelPreferences } from "@t3tools/shared/server-settings";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
@@ -43,10 +43,10 @@ import {
   resolveDefaultProviderModelSelection,
   resolveProjectDefaultProviderModelSelection,
 } from "../provider/instances";
-import { MAX_CUSTOM_MODEL_LENGTH } from "@t3tools/client/custom-model-editor";
-import { sortModelsForProviderInstance } from "@t3tools/client/model-ordering";
-import { isDroppedFreeZenModel } from "../product/opencode/zen-models";
-import { resolveModelShortName } from "@t3tools/client/provider-clients";
+import { MAX_CUSTOM_MODEL_LENGTH } from "@t3tools/client/model/editor";
+import { sortModelsForProviderInstance } from "@t3tools/client/model/ordering";
+import { isDroppedFreeZenModel } from "../product/zen-models";
+import { resolveModelShortName } from "@t3tools/client/provider/clients";
 
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");
 

@@ -2,7 +2,7 @@ import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { createContext, use } from "react";
 import { useAdaptiveWorkspaceLayout } from "../../adaptive-workspace/context";
-import { startOpeningEnvironmentThread } from "../../../../state/threads";
+import { startOpeningEnvironmentThread } from "../../../../state/thread/index";
 import {
   selectWorkspaceDetail,
   type WorkspaceDetail,

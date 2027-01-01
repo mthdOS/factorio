@@ -261,9 +261,9 @@ ENV/**
 **/*.graphql.ts
 apps/server/schema/expo.graphql
 packages/source-control-github/schema/github.graphql
-apps/mobile/generated-uniwind-*
+apps/mobile/uniwind/*.generated.*
 apps/mobile/clerk-theme.json
-apps/server/src/test-utils/shardWeights.json
+apps/server/src/test-utils/shard/weights.json
 infra/relay/migrations/**/snapshot.json
 
 # Provider transcripts recorded from real CLI runs for the orchestration replay

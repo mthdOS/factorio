@@ -26,12 +26,12 @@ vi.mock("react", async (importOriginal) => ({
   useRef: <A,>(current: A) => ({ current }),
   useState: <A,>(initial: A) => [initial, () => {}],
 }));
-vi.mock("../../hooks/copy-to/use-clipboard", () => ({ writeTextToClipboard: state.copyText }));
+vi.mock("../../hooks/clipboard", () => ({ writeTextToClipboard: state.copyText }));
 vi.mock("../../local/api", () => ({
   readLocalApi: () => ({ contextMenu: { show: state.showMenu } }),
 }));
 vi.mock("../../state/assets", () => ({ assetEnvironment: { createUrl: {} } }));
-vi.mock("../../state/atom-query/use-runner", () => ({ useAtomQueryRunner: () => state.mint }));
+vi.mock("../../state/atom/query-runner", () => ({ useAtomQueryRunner: () => state.mint }));
 vi.mock("../../state/session", () => ({
   environmentSession: { sessionStateAtom: (environmentId: string) => environmentId },
   readPreparedConnection: () => ({ httpBaseUrl: "https://host.test" }),
@@ -42,7 +42,7 @@ vi.mock("../../state/query", () => ({
     error: null,
   }),
 }));
-vi.mock("../../rpc/atom-registry", () => ({
+vi.mock("../../atom-registry", () => ({
   appAtomRegistry: {
     get: (environmentId: string) => {
       const session = state.sessions.get(environmentId);

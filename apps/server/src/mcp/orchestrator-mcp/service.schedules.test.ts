@@ -3,8 +3,8 @@ import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as Effect from "effect/Effect";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
-import { descriptorOf } from "../../peer/links.testkit.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
+import { descriptorOf } from "../../peer/link/index.testkit.ts";
 import * as Schedules from "../../scheduled-tasks/service.ts";
 import type { McpInvocationScope } from "../invocation-context.ts";
 import * as Mcp from "./service.ts";

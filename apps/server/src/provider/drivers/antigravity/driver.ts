@@ -47,7 +47,7 @@ import {
   makeLazyProviderTextGeneration,
 } from "@t3tools/provider-core/server/lazy-adapter";
 import { acpSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   antigravityExpandsSkillsConfigHome,
   antigravityModelOptions,
@@ -60,7 +60,7 @@ import {
 } from "../../acp/antigravity/config.ts";
 import { makeAntigravityAuth, type AntigravityAuth } from "../../antigravity/auth/index.ts";
 import * as AntigravityInstallation from "../../antigravity/installation.ts";
-import { isLauncherExecutable } from "../../local/binary-probe.ts";
+import { isLauncherExecutable } from "../../binary-probe.ts";
 import { brokenRuntimeError } from "../../compatibility.ts";
 import * as AntigravityUsage from "./usage/index.ts";
 import {
@@ -76,14 +76,14 @@ import {
   type AntigravityAuthConfig,
 } from "../../antigravity/auth/support.ts";
 import type { AntigravityAcpRuntimeInput } from "../../acp/antigravity/support.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import type { ServerProviderDraft } from "@t3tools/provider-core/server/snapshot/probe";
 import {
   removeAntigravitySessionFiles,
   retireAntigravityRuntimeTempDirs,
 } from "../../acp/antigravity/session-files.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import type { AntigravityAdapterRuntimeInput } from "../../../orchestration-v2/adapters/antigravity-adapter.ts";
 import { ProviderDriverError } from "../../errors.ts";
 import {
@@ -91,7 +91,7 @@ import {
   makeAntigravityProvider,
 } from "../../antigravity/provider.ts";
 import { makeAntigravityUsageProbe } from "../../antigravity/usage-limits.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as ModelCatalog from "@t3tools/provider-core/server/model-catalog";
 import {
   defaultProviderContinuationIdentity,
@@ -1263,9 +1263,7 @@ export const AntigravityDriver: ProviderDriver<
     });
     const textGeneration = yield* makeLazyProviderTextGeneration({
       driver: DRIVER,
-      load: Effect.promise(
-        () => import("../../../text-generation/antigravity/text-generation.ts"),
-      ).pipe(
+      load: Effect.promise(() => import("../../../text-generation/antigravity.ts")).pipe(
         Effect.flatMap(({ makeAntigravityTextGeneration }) =>
           makeAntigravityTextGeneration({
             profileDirectory,

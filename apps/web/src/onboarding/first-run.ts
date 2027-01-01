@@ -1,4 +1,4 @@
-import { ensureClientSettingsHydrated, persistClientSettingsUpdate } from "../hooks/use-settings";
+import { ensureClientSettingsHydrated, persistClientSettingsUpdate } from "../hooks/settings";
 
 export async function completeOnboarding(): Promise<void> {
   await ensureClientSettingsHydrated();

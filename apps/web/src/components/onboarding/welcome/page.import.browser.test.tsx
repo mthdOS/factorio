@@ -75,7 +75,7 @@ vi.mock(import("../../clerk/load-failure"), async (original) => ({
   ...(await original()),
   useClerkLoadFailed: () => false,
 }));
-vi.mock(import("../../clerk/t3-connect/auth/use-prompt"), async (original) => ({
+vi.mock(import("../../clerk/t3-connect/auth-prompt"), async (original) => ({
   ...(await original()),
   useT3ConnectAuthPrompt: (() => ({ openAuthPrompt: () => {} })) as never,
 }));
@@ -95,7 +95,7 @@ vi.mock(import("../../../onboarding/first-run"), async (original) => ({
   ...(await original()),
   completeOnboarding: state.completeOnboarding,
 }));
-vi.mock(import("../../../state/environments"), async (original) => ({
+vi.mock(import("../../../state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironmentIdentities: (() => [{ environmentId: "primary", label: "primary" }]) as never,
   usePrimaryEnvironmentId: (() => "primary") as never,
@@ -124,7 +124,7 @@ vi.mock(import("../../../state/entities"), async (original) => {
     waitForProject: ((ref: unknown) => state.waitForProject(ref)) as never,
   };
 });
-vi.mock(import("../../../state/projects"), async (original) => ({
+vi.mock(import("../../../state/project/index"), async (original) => ({
   ...(await original()),
   projectEnvironment: { create: "createProject" } as never,
 }));
@@ -194,7 +194,7 @@ vi.mock(import("../../../state/atom/use-command"), async (original) => ({
 }));
 
 import { welcomeImportSelectionKey } from "../../../onboarding/welcome/state";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { WelcomePage } from "./page";
 
 const primaryId = EnvironmentId.make("primary");

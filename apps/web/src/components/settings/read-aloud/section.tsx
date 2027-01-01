@@ -1,6 +1,6 @@
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
-import { speechLanguageLabel } from "@t3tools/client/speech-model-search";
+import { speechLanguageLabel } from "@t3tools/client/speech-search";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { plural, part, T, useGT, useLocale, Var } from "gt-react";
 import * as Option from "effect/Option";
@@ -35,11 +35,11 @@ import {
   getClientSettings,
   useClientSettings,
   updateClientSettings,
-} from "../../../hooks/use-settings";
+} from "../../../hooks/settings";
 import { useFormattingLocale } from "~/i18n/provider";
-import { useEnvironments } from "../../../state/environments";
+import { useEnvironments } from "../../../state/environment/index";
 import { useEnvironmentScope, usePreparedConnection } from "../../../state/session";
-import { runEnvironmentSpeech } from "../../../speech/run/environment-speech";
+import { runEnvironmentSpeech } from "../../../speech/run-speech";
 import { readAloudController } from "../../../speech/read-aloud/index";
 import {
   CheckIcon,
@@ -71,11 +71,11 @@ import {
   useSettingsControlLock,
 } from "../layout";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
-import { useCloudRead } from "../cloud/voice-configuration";
-import { CatalogCombobox } from "../catalog-combobox";
-import { ModelCatalogToolbar } from "../model/catalog-toolbar";
+import { useCloudRead } from "../voice/cloud";
+import { CatalogCombobox } from "../catalog/combobox";
+import { ModelCatalogToolbar } from "../catalog/toolbar";
 import { orderSpeechLanguages, useSpeechModelSizeFormatter } from "../speech/model/comparison";
-import { preferredSpeechLanguages } from "../../../speech/preferred/speech-languages";
+import { preferredSpeechLanguages } from "../../../speech/preferred-languages";
 import { ReadAloudKeyDialog } from "./key-dialog";
 import { SpeechProviderIcon } from "../speech/provider-icon";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";

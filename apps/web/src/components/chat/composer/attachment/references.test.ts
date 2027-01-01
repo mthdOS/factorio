@@ -8,7 +8,7 @@ import {
   useComposerDraftStore,
 } from "../../../../composer/draft-store";
 import { imageContextReference } from "../../../../lib/composer/context-records";
-import { ensureInlineContextReferences } from "@t3tools/client/composer-editor/inline-context-references";
+import { ensureInlineContextReferences } from "@t3tools/client/composer/editor/context-references";
 import { insertAttachmentReferencesForDraft } from "./references";
 
 afterEach(() => {

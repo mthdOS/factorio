@@ -12,8 +12,8 @@ vi.mock("../../lib/root/navigation", () => ({
     getCurrentRoute: () => navigation.route,
   },
 }));
-vi.mock("../../state/atom-registry", () => ({ appAtomRegistry: {} }));
-vi.mock("../../state/threads", () => ({ environmentThreadShells: {} }));
+vi.mock("../../state/atom/registry", () => ({ appAtomRegistry: {} }));
+vi.mock("../../state/thread/index", () => ({ environmentThreadShells: {} }));
 
 const thread = (key: string, threadId: string): Route => ({
   key,

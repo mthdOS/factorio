@@ -13,7 +13,7 @@ import {
 import * as Effect from "effect/Effect";
 
 import { runtime } from "../../../lib/runtime";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import {
   getComposerCloudAccountId,
   restoreCloudComposerDrafts,

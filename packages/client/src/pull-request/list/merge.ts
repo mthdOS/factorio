@@ -10,7 +10,7 @@ import {
 } from "@t3tools/contracts/pull-request";
 import type { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 
-import { sourceControlClients } from "../../source/control-clients.ts";
+import { sourceControlClients } from "../../source-clients.ts";
 import { toSortableTimestamp } from "../../state/thread/sort.ts";
 
 export interface EnvironmentPullRequestEntry extends PullRequestListEntry {

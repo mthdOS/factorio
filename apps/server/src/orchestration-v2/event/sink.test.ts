@@ -29,7 +29,7 @@ import type {
   OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Cause from "effect/Cause";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as DateTime from "effect/DateTime";
@@ -53,19 +53,19 @@ import * as TestClock from "effect/testing/TestClock";
 import * as Tracer from "effect/Tracer";
 import { vi } from "vite-plus/test";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as CommandReceiptStore from "../command/receipt-store.ts";
 import * as EffectOutbox from "../effect/outbox.ts";
 import * as EventSink from "./sink.ts";
 import * as EventStore from "./store.ts";
-import { LIVE_STREAM_MAX_ITEMS, LiveStreamBufferError } from "../live/stream-budget.ts";
+import { LIVE_STREAM_MAX_ITEMS, LiveStreamBufferError } from "../stream-budget.ts";
 import { planProjectCommand } from "../project/commands.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import * as ProjectStore from "../project/store.ts";
-import * as ProviderRuntimeRecovery from "../provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecovery from "../provider/runtime-recovery.ts";
 import * as ThreadViewers from "../thread/viewers.ts";
-import * as TurnItemPositionStore from "../turn/item/position-store.ts";
+import * as TurnItemPositionStore from "../turn/item-positions.ts";
 import {
   makeDynamicToolItem,
   makeMessage,

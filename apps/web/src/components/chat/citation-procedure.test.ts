@@ -7,7 +7,7 @@ import {
   loadCitedHistory,
   resolveCitationPhase,
 } from "./citation-procedure";
-import type { MessagesTimelineRow } from "./messages-timeline.logic";
+import type { MessagesTimelineRow } from "./timeline/index.logic";
 
 function scriptedHistory(snapshots: ReadonlyArray<CitedThreadSnapshot | null>) {
   const controller = new AbortController();

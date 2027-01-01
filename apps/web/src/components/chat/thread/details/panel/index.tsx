@@ -4,23 +4,23 @@ import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import type { ProjectScript } from "@t3tools/contracts/project";
 
 import { scopeProjectRef } from "@t3tools/client/environment";
-import { isScratchProject } from "@t3tools/client/state/projects";
+import { isScratchProject } from "@t3tools/client/state/project";
 
 import type { ComposerThreadTarget, DraftId } from "../../../../../composer/draft-store";
-import { useT3ProjectFileState } from "../../../../../hooks/t3-project/file/use-scripts";
+import { useT3ProjectFileState } from "../../../../../hooks/project/file-scripts";
 import { type EnvMode, type EnvironmentOption } from "../../../../branch/toolbar/index.logic";
 import { BranchToolbar } from "../../../../branch/toolbar/index";
-import GitActionsControl from "../../../../git/actions-control";
+import GitActionsControl from "../../../../git-actions";
 import ProjectScriptsControl, {
   type ProjectScriptActionResult,
-} from "../../../../project/scripts-control";
+} from "../../../../project/script/control";
 import { T } from "gt-react";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { ThreadDetailsCard } from "../card/index";
-import { OpenInPicker } from "../../../open-in/picker/index";
+import { OpenInPicker } from "../../../open-picker/index";
 import { ThreadDetailsMachineLoad } from "../machine-load";
 import { ThreadAutomationsPanel } from "../../automations-panel";
-import { ThreadRelationshipsPanel } from "../../relationships-control";
+import { ThreadRelationshipsPanel } from "../../relationship/control";
 import { ThreadRepositorySections } from "../../repository-sections";
 import { ThreadServersPanel } from "../../servers-panel";
 import { ThreadDetailsContext, ThreadDetailsUsage, type ThreadDetailsUsageInput } from "../usage";
@@ -36,13 +36,13 @@ import {
 import { ThreadDetailsBlocks } from "../blocks";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
-import { useClientSettings } from "../../../../../hooks/use-settings";
+import { useClientSettings } from "../../../../../hooks/settings";
 import { useProject } from "../../../../../state/entities";
 import { serverEnvironment } from "../../../../../state/server/index";
 import { filesystemEnvironment } from "../../../../../state/filesystem";
 import { useEnvironmentQuery } from "../../../../../state/query";
 import { ThreadDetailsThreadIssueRows } from "../issue-rows";
-import { ThreadDetailsThreadPrRows } from "../pr/rows";
+import { ThreadDetailsThreadPrRows } from "../pr/list";
 import { shortcutLabelForCommand } from "../../../../../keybindings/index";
 import { cn } from "../../../../../lib/utils";
 import { SlidersHorizontalIcon } from "lucide-react";

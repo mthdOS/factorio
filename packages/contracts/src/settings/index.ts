@@ -5,7 +5,7 @@ import {
   FREE_AGENT_SETUP_INSTRUCTIONS,
   hasPendingOnboarding,
   upgradeCustomInstructions,
-} from "../default/custom-instructions.ts";
+} from "../custom-instructions.ts";
 import {
   AuthOrchestrationOperateScope,
   AuthAccessWriteScope,
@@ -33,7 +33,7 @@ import {
   TrimmedString,
 } from "../base-schemas.ts";
 import { canonicalJsonDigest } from "../canonical-digest.ts";
-import { UsageLimitSourceId } from "../usage/limit/source-id.ts";
+import { UsageLimitSourceId } from "../usage/limit-source.ts";
 import { UsageModelFilter } from "../usage/index.ts";
 import { SecretProviderId, SecretProviderSlug } from "../secret/reference.ts";
 import { containsSecretReference, SettingsSecretValue } from "./secret-value.ts";
@@ -1862,7 +1862,7 @@ export const ServerSettings = Schema.Struct({
     Schema.withDecodingDefault(Effect.succeed(null)),
   ),
 
-  // Schema.Unknown preserves unknown-driver configs across versions; see providerInstance.ts.
+  // Schema.Unknown preserves unknown-driver configs across versions; see provider/instance.ts.
   providerInstances: Schema.Record(ProviderInstanceId, ProviderInstanceConfig).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),

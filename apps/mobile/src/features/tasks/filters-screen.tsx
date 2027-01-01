@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import { tagFilterOptions } from "@t3tools/tasks-client/tags/suggestions";
+import { tagFilterOptions } from "@t3tools/tasks-client/tag-suggestions";
 import { CURRENT_TASK_WORKFLOW_VERSION } from "@t3tools/tasks-contracts/v1";
 import { part, plural, useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
@@ -16,7 +16,7 @@ import { LIST_SECTION_RADIUS } from "../../components/ui/list/section";
 import { RowPressable } from "../../components/ui/row-pressable";
 import { ScreenScrollView } from "../../components/ui/screen/scroll-view";
 import { SegmentedControl } from "../../components/ui/segmented-control/index";
-import { Toolbar } from "../../components/ui/toolbar";
+import { Toolbar } from "../../components/ui/toolbar/index";
 import { UpIcon } from "../../components/up-icons/index";
 import { cn } from "../../lib/cn";
 import { useProjects } from "../../state/entities";
@@ -44,9 +44,9 @@ import {
   useTasksPreferences,
 } from "./preferences";
 import { useTasksAccess } from "./rpc";
-import { useTagLabelOf } from "./tag-label/use-of";
+import { useTagLabelOf } from "./tag/use-label";
 import { useTaskAgents, useTaskList, useTaskListSettings } from "./use-tasks";
-import { useTasksEnvironment } from "./tasks/use-environment";
+import { useTasksEnvironment } from "./use-environment";
 
 /** The parts that unfold here, by the names `openFilterSections` keeps. */
 type FilterSectionId =

@@ -4,7 +4,7 @@ import { threadKey } from "@t3tools/client/state/entities";
 import {
   isThreadWorking as isSidebarThreadWorking,
   sortInboxThreadsByReturn,
-} from "@t3tools/client/state/thread-inbox";
+} from "@t3tools/client/state/thread/inbox";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -12,7 +12,7 @@ import {
   hasUnseenCompletion,
   resolveThreadListStatus,
   shouldRecedeThreadListRow,
-} from "@t3tools/client/state/thread-status";
+} from "@t3tools/client/state/thread/status";
 import {
   shouldCreateNewThreadInCurrentProject,
   resolveScopedNewThreadProjectRef,
@@ -44,8 +44,8 @@ import {
   activeThreadSortKey,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@t3tools/client/state/thread-sort";
-import { adjacentGroupMembers, placePinnedGroups } from "@t3tools/client/state/thread-groups";
+} from "@t3tools/client/state/thread/sort";
+import { adjacentGroupMembers, placePinnedGroups } from "@t3tools/client/state/thread/groups";
 import { EnvironmentId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 

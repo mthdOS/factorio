@@ -39,7 +39,7 @@ import * as HostProcess from "@t3tools/shared/host/process";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@t3tools/shared/database/migration-log";
+} from "@t3tools/shared/migration-log";
 import * as NetService from "@t3tools/shared/net";
 import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/http/readiness";
 import { manageTailscaleServe } from "@t3tools/tailscale";

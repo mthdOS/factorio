@@ -1,4 +1,4 @@
-import { TimelinePendingApprovalRow } from "../pending/approval-row";
+import { TimelinePendingApprovalRow } from "../approval-row";
 import { workEntryIconName } from "@t3tools/client/work-log/entry-icon";
 import { WorkLogDetails, WorkLogRow } from "../../work-log";
 import { msg, T, useGT, useMessages, Var, select, part } from "gt-react";
@@ -14,17 +14,17 @@ import {
   type OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import { scopeThreadRef } from "@t3tools/client/environment";
-import { splitThreadNames } from "@t3tools/client/thread-origin";
+import { splitThreadNames } from "@t3tools/client/thread/origin";
 import { useSyncLayout } from "@legendapp/list/react";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@t3tools/client/state/thread-execution";
-import { TaskRunsNotificationCard } from "../../task/runs/notification-card";
+import { notificationChildThreadId } from "@t3tools/client/state/thread/execution";
+import { TaskRunsNotificationCard } from "../../task/notification-card";
 import {
   hasProductNotificationCard,
   ProductNotificationCard,
 } from "../../../../product/notification-card";
-import { providerFailureActions } from "@t3tools/client/state/turn-item-presentation";
-import { ErrorDetails } from "~/components/errors/details";
+import { providerFailureActions } from "@t3tools/client/state/item/presentation";
+import { ErrorDetails } from "~/components/error/details";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
@@ -32,7 +32,7 @@ import {
   workEntryViewedImageDimensions,
   workEntryViewedImagePath,
 } from "@t3tools/client/work-log/presentation";
-import { t3ToolResultIndicatesFailure } from "@t3tools/client/t3/tool-summary";
+import { t3ToolResultIndicatesFailure } from "@t3tools/client/tools/summary";
 import {
   threadActionReference,
   threadReadTarget,
@@ -46,13 +46,13 @@ import {
   workEntrySignalsSevereFailure,
   workLogEntryIsToolLike,
 } from "../../../../session-logic";
-import ChatMarkdown from "../../markdown";
+import ChatMarkdown from "../../markdown/index";
 import { ChatMarkdownAssetImage } from "../../markdown/media";
 import type { ExpandedImagePreview } from "../../expanded-image/preview";
 import { findRevealRef } from "../../markdown/find-context";
 import { workGroupImageGallery } from "../../markdown/image-gallery";
 import { McpSignInAction } from "../../mcp/sign-in/action";
-import { useMcpServerIcon } from "../../mcp/server/icons-context";
+import { useMcpServerIcon } from "../../mcp/icons-context";
 import { McpSignInCard } from "../../mcp/sign-in/card";
 import * as DateTime from "effect/DateTime";
 import {
@@ -67,8 +67,8 @@ import { Button, InlineButton } from "../../../ui/button";
 import {
   SideThreadsOpenContext,
   useSideThreadTrigger,
-} from "../../../../hooks/side-thread/use-trigger";
-import { useAssetUrls } from "../../../../assets/urls";
+} from "../../../../hooks/thread/side-trigger";
+import { useAssetUrls } from "../../../../assets/url/index";
 import { observeResize } from "../../../../lib/observe/resize";
 import { useThreadTitle } from "../../../../state/thread/titles";
 import { useAtomValue } from "@effect/atom-react";
@@ -76,7 +76,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { environmentPresentations } from "../../../../state/presentation";
 import { useLinkedEnvironments } from "../../../../state/peer/links";
 import { useTurnItemDetail } from "../../../../state/queries";
-import { workEntryDisplayLabel, workEntryReadOutput } from "../../messages-timeline.logic";
+import { workEntryDisplayLabel, workEntryReadOutput } from "../index.logic";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
 import type { MessageResolver } from "~/i18n/messages";
@@ -97,7 +97,7 @@ import {
   failedToolIconClassName,
   toolIconAcceptsTint,
   ToolActivityIconView,
-} from "../tool/activity-icon";
+} from "../activity-icon";
 import {
   workToneIconClassName,
   workEntryRawCommand,

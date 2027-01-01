@@ -1,7 +1,7 @@
 import { use, type ReactNode } from "react";
 import { Platform, View, type LayoutChangeEvent } from "react-native";
 
-import { ContentUnderBarsContext } from "../../../features/bots/chat/content-under/bars/index";
+import { ContentUnderBarsContext } from "../../../features/bots/chat/under-bars/index";
 import { KeyboardPaddedBody } from "../keyboard/padded-body";
 import { useFlatWorkspaceChrome } from "../../../features/layout/workspace/flat/chrome";
 import {

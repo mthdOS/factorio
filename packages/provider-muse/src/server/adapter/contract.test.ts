@@ -11,7 +11,7 @@ import {
   MUSE_PLATFORM_LAYER,
   makeFakeMuse,
   type FakeMuseOptions,
-} from "../fake/muse-host.ts";
+} from "../fake-host.ts";
 
 const makeTestMuseAdapter = Effect.fn("MuseContract.makeAdapter")(function* (
   options: FakeMuseOptions = {},

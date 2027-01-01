@@ -42,7 +42,7 @@ import * as Tracer from "effect/Tracer";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as Statement from "effect/sql/Statement";
 import * as Quiescence from "@t3tools/shared/quiescence";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as WorktreeSetupTracker from "../project/worktree/setup-tracker.ts";
 import * as DelegatedTaskQuestionReactor from "./delegated-task/question-reactor.ts";
 import * as EffectOutbox from "./effect/outbox.ts";
@@ -53,7 +53,7 @@ import * as ProjectionStore from "./projection/store.ts";
 import * as ProviderAdapterRegistry from "./provider/adapter-registry.ts";
 import * as ProviderSessionManager from "./provider/session/manager.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CodexProviderCapabilities } from "./adapters/codex/support.ts";
 
 declare module "node:sqlite" {

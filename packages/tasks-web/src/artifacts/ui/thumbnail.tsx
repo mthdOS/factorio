@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FileTextIcon, ShapesIcon } from "lucide-react";
 
-import { useTheme } from "../../../../../apps/web/src/hooks/use-theme.ts";
+import { useTheme } from "../../../../../apps/web/src/hooks/theme.ts";
 import { type ScopedArtifact, useArtifactPage, useArtifactPicture, useLastValue } from "../data.ts";
 import { ArtifactMarkdown } from "./markdown.tsx";
 

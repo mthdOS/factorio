@@ -11,12 +11,9 @@ import {
   DEFAULT_STATUS_GROUP_ORDER,
   LEGACY_STATUS_GROUP_ORDER,
 } from "@t3tools/tasks-client/task/status/groups";
-import { beforeAfterListLines } from "./before/after-text.tsx";
-import {
-  instructionUpdateCopy,
-  instructionUpdatesNoticeDetail,
-} from "./instruction/update-copy.ts";
-import { instructionUpdatesView, withInstructionUpdates } from "./workflow-updates.ts";
+import { beforeAfterListLines } from "./before-after.tsx";
+import { instructionUpdateCopy, instructionUpdatesNoticeDetail } from "./instruction/copy.ts";
+import { instructionUpdatesView, withInstructionUpdates } from "./instruction/view.ts";
 
 const ENTRY = "task-statuses-v2";
 const status = (

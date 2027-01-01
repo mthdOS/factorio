@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { ComposerContextId } from "@t3tools/contracts/composer-context";
-import type { DraftComposerAttachment } from "../composer/images";
+import type { DraftComposerAttachment } from "../composer/image/index";
 import { composerImageGallery } from "../composer/image/gallery";
 import { contextImageGallery } from "../context/image-gallery";
 import { messageImageGallery } from "../../features/threads/message/image-gallery";

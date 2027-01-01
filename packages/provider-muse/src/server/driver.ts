@@ -11,8 +11,8 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import {
   makeLazyProviderAdapter,
@@ -23,15 +23,15 @@ import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { makeMuseEnvironment, MuseProviderCapabilities } from "./capabilities.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import type { ProviderUsageLimitsReport } from "@t3tools/provider-core/server/snapshot";
 import { makeUsageLimits } from "@t3tools/provider-core/server/usage/limits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { museUsageReader } from "./usage/index.ts";
-import type * as MuseUsageHome from "./muse/usage-home.ts";
+import type * as MuseUsageHome from "./usage/home.ts";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,

@@ -24,7 +24,7 @@ vi.mock("react-native-keyboard-controller", () =>
 
 import { useKeyboardState } from "react-native-keyboard-controller/src/hooks/useKeyboardState";
 import { KeyboardController } from "react-native-keyboard-controller/src/module";
-import { useAdjustsForKeyboard } from "./adjusts-for/use-keyboard";
+import { useAdjustsForKeyboard } from "./use-adjusts";
 
 function emit(name: string, height: number) {
   const event: KeyboardEventData = {

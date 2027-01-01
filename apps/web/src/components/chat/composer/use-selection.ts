@@ -9,9 +9,9 @@ import { createModelSelection, normalizeSelectionOptions } from "@t3tools/shared
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../../composer/draft-store";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { useApplyThreadModelPick } from "../apply-thread/model/use-pick";
-import type { deriveThreadStructureRuntime } from "@t3tools/client/state/thread-execution";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { useApplyThreadModelPick } from "../model/apply-pick";
+import type { deriveThreadStructureRuntime } from "@t3tools/client/state/thread/execution";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../../ui/toast/index";
@@ -20,14 +20,14 @@ import {
   draftModelSelectionApplies,
   resolveNewDraftStartFromOrigin,
   threadHasStarted,
-} from "../../../lib/chat/thread-actions";
+} from "../../../lib/thread/chat-actions";
 import {
   composerTargetKey,
   type DraftThreadEnvMode,
   isSameModel,
   useComposerDraftStore,
 } from "../../../composer/draft-store";
-import { cancelHeldComposerSend } from "../preparing/composer-images";
+import { cancelHeldComposerSend } from "./image/preparing";
 import {
   getStartedThreadModelChangeBlockReason,
   deriveLockedProvider,

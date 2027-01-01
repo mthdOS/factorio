@@ -7,7 +7,7 @@ import type { RelayManagedEndpoint } from "@t3tools/contracts/relay";
 
 import { mSource, msg } from "gt-react";
 
-import { isManagedTunnelActive, t3ConnectMcpUrl } from "@t3tools/client/t3-connect-state";
+import { isManagedTunnelActive, t3ConnectMcpUrl } from "@t3tools/client/connect-state";
 import type { MessageResolver } from "~/i18n/messages";
 
 type Unreachable = Extract<EnvironmentConnectReachability, { readonly status: "unreachable" }>;

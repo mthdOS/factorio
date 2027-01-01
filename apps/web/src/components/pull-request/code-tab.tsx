@@ -6,14 +6,14 @@ import {
   withPullRequestDiffFold,
   type FileDiffFoldChoices,
   type PullRequestDiffFolds,
-} from "@t3tools/client/pull-request-diff-fold";
+} from "@t3tools/client/pull-request/diff-fold";
 import {
   parsePullRequestAnchor,
   pullRequestDiffPathMatches,
   pullRequestLinkCommit,
   resolvePullRequestAnchorRange,
 } from "@t3tools/shared/pull-request/anchor";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { textDirection } from "~/text/direction";
 import type {
   CodeViewItem,
@@ -68,10 +68,10 @@ import {
 import { mSource, msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
 
 import { observeIntersection } from "~/lib/observe/intersection";
-import { useLocalStorage } from "~/hooks/local/use-storage";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { useClientSettings, updateClientSettings } from "~/hooks/use-settings";
-import { useRenderedAppearance } from "~/hooks/use-theme";
+import { useLocalStorage } from "~/hooks/local-storage";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { useClientSettings, updateClientSettings } from "~/hooks/settings";
+import { useRenderedAppearance } from "~/hooks/theme";
 import { areAllDiffFilesCollapsed } from "~/lib/diff/collapse";
 import {
   pullRequestFindingKey,
@@ -81,10 +81,10 @@ import {
 import {
   canEditPullRequestComment,
   canResolvePullRequestThread,
-} from "@t3tools/client/pull-request-editing";
-import { fileDiffRows } from "@t3tools/client/review-guide-tour";
-import { isTestChangedFile } from "@t3tools/shared/changed/file-kind";
-import { orderDiffFilesForReview } from "@t3tools/client/diff-file-order";
+} from "@t3tools/client/pull-request/editing";
+import { fileDiffRows } from "@t3tools/client/review/guide-tour";
+import { isTestChangedFile } from "@t3tools/shared/file/kind";
+import { orderDiffFilesForReview } from "@t3tools/client/diff/file-order";
 import { orderByTime } from "@t3tools/client/time-order";
 import { isWorkspaceImagePreviewPath } from "@t3tools/shared/media-preview";
 import {
@@ -100,7 +100,7 @@ import {
   type RenderablePatch,
 } from "~/lib/diff/rendering";
 import { APP_BASE_NAME } from "~/branding";
-import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax/highlighting";
 import { cn } from "~/lib/utils";
 import { createPullRequestDiffFileContentsLoader } from "~/lib/diff/file-contents";
 import {
@@ -108,23 +108,23 @@ import {
   diffReviewSelectionId,
   resolveDiffReviewAnchor,
   type ReviewCommentContext,
-} from "~/review/comment-context";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+} from "~/review-comments";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { useAtomCommand } from "~/state/atom/use-command";
 
 import { ChatMarkdownAssetImage } from "../chat/markdown/media";
 import { DiffPanelLoadingState } from "../diff/panel/shell";
-import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../diff/worker/pool-provider";
-import { DiffCommentAnnotation } from "../diffs/comment/annotation";
-import { DiffFileTree } from "../diffs/file/tree";
-import { getDiffHeaderFileKey } from "../diffs/header-click";
+import { useDiffWorkerPool, useDiffWorkerPoolReady } from "../diff/worker-pool";
+import { DiffCommentAnnotation } from "../diff/comment/annotation";
+import { DiffFileTree } from "../diff/file/tree";
+import { getDiffHeaderFileKey } from "../diff/header-click";
 import { FileExplorerPane } from "../files/explorer-pane";
-import { useCodeViewFileReveal } from "../diffs/code-view/file/use-reveal";
-import { useCodeViewScrollRestore } from "../diffs/code-view/scroll/use-restore";
-import { useHideTestFiles } from "../diffs/hide-test/use-files";
-import { diffFileTreeEntries } from "../diffs/file/tree.logic";
-import { StyledDiffCodeView } from "../diffs/styled-diff/code-view";
+import { useCodeViewFileReveal } from "../diff/code-view/file-reveal";
+import { useCodeViewScrollRestore } from "../diff/code-view/scroll-restore";
+import { useHideTestFiles } from "../diff/hide-tests";
+import { diffFileTreeEntries } from "../diff/file/tree.logic";
+import { StyledDiffCodeView } from "../diff/code-view/styled-diff";
 import { Button, InlineButton } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible/index";
@@ -152,10 +152,10 @@ import { pullRequestCompletionScope } from "./markdown/textarea";
 import { getFileViewedRange, isLineInFileDiff } from "./diff/index.logic";
 import { PullRequestDiffStat, PullRequestMetaLine } from "./presentation";
 import { PullRequestDiffUnavailableState } from "./diff/unavailable-state";
-import { usePullRequestFilesViewed } from "./pull-request/files/use-viewed";
+import { usePullRequestFilesViewed } from "./files-viewed/use-viewed";
 import { hasCutLines } from "@t3tools/shared/diff/cut-lines";
-import pullRequestCodeTabCss from "./pullRequestCodeTab.css?inline";
-import { markCutLineNotes } from "./cut/line-notes";
+import pullRequestCodeTabCss from "./code-tab.css?inline";
+import { markCutLineNotes } from "./line-notes";
 import {
   nextPendingReviewCommentId,
   pullRequestReviewKey,

@@ -1,12 +1,12 @@
 import {
   alternateComposerDispatchAction,
   type ActiveTurnComposerAction,
-} from "@t3tools/client/state/composer-dispatch";
+} from "@t3tools/client/state/composer/dispatch";
 import { mSource, msg, type Msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";
 
-import type { FollowUpBehavior } from "../../../lib/follow/up-behavior";
+import type { FollowUpBehavior } from "../../../lib/followup-behavior";
 
 export interface ComposerSendPresentation {
   readonly label: string;

@@ -49,8 +49,8 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import { backgroundWorkNotification } from "@t3tools/provider-core/server/notification";
 import { mcpToolPresentation } from "@t3tools/provider-core/server/mcp/tool-presentation";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
@@ -70,7 +70,7 @@ import {
   hasCursorSkillMention,
   rewriteCursorSkillMentions,
 } from "../skills.ts";
-import { cursorWorkspaceMcpServers } from "../workspace/mcp-servers.ts";
+import { cursorWorkspaceMcpServers } from "../mcp-servers.ts";
 import { t3OrchestrationPrompt } from "@t3tools/provider-core/server/orchestration-instructions";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
@@ -80,14 +80,14 @@ import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
 } from "@t3tools/provider-core/server/attachment-prompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
 } from "@t3tools/provider-core/server/subagent-projection";
-import * as CursorAgentSdk from "../cursor/agent-sdk/index.ts";
-import { isCursorSdkError } from "../sdk/index.ts";
+import * as CursorAgentSdk from "../agent-sdk/index.ts";
+import { isCursorSdkError } from "../sdk/loader.ts";
 export { cursorSdkModelSelection } from "../sdk/model.ts";
 
 import { CursorProviderCapabilities } from "../capabilities.ts";

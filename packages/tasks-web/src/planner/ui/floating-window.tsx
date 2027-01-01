@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../../../../apps/web/src/lib/utils.ts";
 import { DIALOG_POPUP_CLASS } from "../../../../../apps/web/src/components/ui/dialog/styles.ts";
 import { Sheet, SheetPopup } from "../../../../../apps/web/src/components/ui/sheet.tsx";
-import { useMediaQuery } from "../../../../../apps/web/src/hooks/media/use-query.ts";
+import { useMediaQuery } from "../../../../../apps/web/src/hooks/media-query.ts";
 import type { WindowPosition } from "../windows/store.ts";
 
 const PADDING = 8;

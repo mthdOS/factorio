@@ -12,7 +12,7 @@ import {
   PersistenceDecodeError,
   PersistenceSqlError,
   type PullRequestFilesViewedRepositoryError,
-} from "../errors.ts";
+} from "../error/index.ts";
 
 export const PullRequestFilesViewedScope = Schema.Struct({
   provider: SourceControlProviderKind,

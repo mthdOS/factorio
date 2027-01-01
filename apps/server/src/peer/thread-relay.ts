@@ -30,8 +30,8 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as McpInvocationContext from "../mcp/invocation-context.ts";
-import { linkedSnapshotHash } from "./linked/snapshot-hash.ts";
-import * as PeerLinks from "./links.ts";
+import { linkedSnapshotHash } from "./snapshot-hash.ts";
+import * as PeerLinks from "./link/index.ts";
 
 /**
  * The linked environment sends a heartbeat every 20 seconds, so a stream this quiet has lost its

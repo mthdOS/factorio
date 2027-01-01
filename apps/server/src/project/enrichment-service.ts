@@ -14,7 +14,7 @@ import type * as Scope from "effect/Scope";
 
 import { withoutParentSpan } from "../activation.ts";
 import * as ProjectFaviconResolver from "./favicon-resolver.ts";
-import * as RepositoryIdentityResolver from "./repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "./repository-identity.ts";
 
 const DEFAULT_CACHE_CAPACITY = 512;
 const DEFAULT_MAX_PENDING = 512;

@@ -1,10 +1,10 @@
 import type { IssueState, IssueTrackerKind } from "@t3tools/contracts/issue";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
 import { JiraIcon, LinearIcon, type Icon } from "~/components/icons";
-import { getSourceControlPresentationForKind } from "~/source/control-presentation";
+import { getSourceControlPresentationForKind } from "~/source-presentation";
 
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { PULL_REQUEST_STATE_PRESENTATION } from "../pull-request/icons";

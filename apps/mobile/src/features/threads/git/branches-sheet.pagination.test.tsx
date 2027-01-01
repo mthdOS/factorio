@@ -77,20 +77,20 @@ vi.mock("../../../state/selected-thread/git/use-actions", () => ({
     },
   }),
 }));
-vi.mock("../../../state/vcs-action/use-state", () => ({
+vi.mock("../../../state/vcs/action-state", () => ({
   useVcsActionState: () => ({ currentLabel: null, hookName: null }),
 }));
 vi.mock("../../../state/source-control", () => ({
   sourceControlEnvironment: { discovery: () => null },
 }));
-vi.mock("../../../state/atom-registry", () => ({ appAtomRegistry: { refresh: () => {} } }));
+vi.mock("../../../state/atom/registry", () => ({ appAtomRegistry: { refresh: () => {} } }));
 vi.mock("../../../state/session", () => ({ environmentSession: {} }));
 vi.mock("../../../state/presentation", () => ({ useEnvironmentPresentation: () => ({}) }));
-vi.mock("../../../state/pull/requests", () => ({ composerPullRequests: {} }));
-vi.mock("../../../state/projects", () => ({ projectEnvironment: {} }));
+vi.mock("../../../state/pull-requests/index", () => ({ composerPullRequests: {} }));
+vi.mock("../../../state/project/index", () => ({ projectEnvironment: {} }));
 vi.mock("../../../state/orchestration", () => ({ orchestrationEnvironment: {} }));
-vi.mock("../../../state/threads", () => ({ olderSettledThreads: {}, threadFamilies: {} }));
-vi.mock("../../../state/vcs", () => ({
+vi.mock("../../../state/thread/index", () => ({ olderSettledThreads: {}, threadFamilies: {} }));
+vi.mock("../../../state/vcs/index", () => ({
   vcsEnvironment: {
     branch: () => null,
     listRefs: ({ input }: { input: VcsListRefsInput }) => {

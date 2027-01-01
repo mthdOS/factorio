@@ -7,13 +7,13 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { providerAuth } from "@t3tools/source-control-core/server/discovery";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/source-control/host";
+import type * as SourceControlHost from "@t3tools/source-control-core/server/host";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@t3tools/source-control-testing/fake-source/control-driver";
+} from "@t3tools/source-control-testing/fake-driver";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../settings/index.ts";

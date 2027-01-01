@@ -22,7 +22,7 @@ import * as EnvironmentAuth from "../../auth/environment-auth/index.ts";
 import * as ServerSecretStore from "../../auth/secret-store.ts";
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ExternalLauncher from "../../process/external-launcher.ts";
 import * as CliTokenManager from "../cli/token-manager.ts";
 import * as CloudLink from "./index.ts";

@@ -13,7 +13,7 @@
         ".coderabbit.config.ts",
         // scripts/i18n/untranslated.ts passes it to `vp lint --config`.
         "vite.i18n-audit.config.ts",
-        ".github/scripts/thread-transfer-report.cjs",
+        ".github/scripts/transfer-report.cjs",
         ".github/scripts/pr-limits.cjs",
         ".github/scripts/test-delta.cjs",
       ],
@@ -30,8 +30,8 @@
       // runs by hand after an upstream merge (docs/branding.md). release-desktop.yml
       // bundles the Windows verify script with esbuild through a path knip does not
       // trace, electron-builder loads the macOS signer and the macOS and Linux afterPack hooks by
-      // path, and mobile-e2e.ts runs
-      // agent-device's CLI by path, and mobile-behavior.ts spawns its runner by path.
+      // path, and scripts/mobile/e2e/index.ts runs
+      // agent-device's CLI by path, and scripts/mobile/behavior/index.ts spawns its runner by path.
       // release-desktop.yml runs the desktop launch check through xvfb-run, which knip
       // does not trace. Upstream's release.yml runs generate-release-notes; ours does not.
       "entry": [
@@ -41,8 +41,8 @@
         "knip/schemas.ts",
         "linux/after-pack.ts",
         "macos/after-pack.ts",
-        "mobile-behavior/fake-fx.ts",
-        "mobile-behavior/run.ts",
+        "mobile/behavior/fake-fx.ts",
+        "mobile/behavior/run.ts",
         "mobile/native/client.ts",
         // e2e loads its config and the scenarios by path, and starts the app script.
         "e2e.config.ts",
@@ -50,10 +50,10 @@
         "scenarios/*.ts",
         "setup-worktree.ts",
         "apply/branding.ts",
-        "sign-macos.ts",
-        "prepare-server/compile-cache.cjs",
+        "macos/sign.ts",
+        "compile-cache.cjs",
         "smoke/desktop-app.ts",
-        "verify-windows/desktop-artifact.ts",
+        "verify-windows.ts",
       ],
       // The `t3` npm package's files: copied into the package, never imported.
       "ignore": ["npm-launcher/**"],
@@ -62,14 +62,14 @@
       // Vite+ pack entries and the launcher used by installed background services.
       "entry": [
         "src/bin.ts!",
-        "src/claude-history-worker.ts!",
+        "src/claude/history/entry.ts!",
         // The server reads these scripts as text and embeds them in the CLI bundle.
         "src/**/*.raw.{js,mjs,cjs}!",
         "scripts/cli/index.ts",
-        "scripts/fetch/expo-schema.ts",
-        "scripts/update-test/shard-weights.ts",
-        "scripts/verify/background-live.ts",
-        "src/provider/test-fixtures/*.mjs",
+        "scripts/expo-schema.ts",
+        "scripts/shard-weights.ts",
+        "scripts/verify-background.ts",
+        "src/provider/codex/fixtures/*.mjs",
         // Up.computer pro imports the build-time extension API by path.
         "src/extension-api.ts!",
         // graphqlgen reads its config.
@@ -101,18 +101,18 @@
         "gnome-extension/extension.js!",
         "src/backend/recovery/worker.ts!",
         "src/electron/windows-foreground/focus/worker.ts!",
-        "src/snapshot/global-shift/shortcut/worker.ts!",
+        "src/snapshot/global-shortcut/worker.ts!",
         "src/snapshot/region-snapshot/worker.ts!",
         "src/snapshot/accessibility/worker.ts!",
         "src/boot.ts!",
         "src/compile-cache.ts!",
-        "src/server/compile-cache.ts!",
+        "src/server-cache.ts!",
         "src/main.ts!",
         "src/preload.ts!",
-        "src/preview/pick-preload.ts!",
-        "src/preview/pip-preload.ts!",
-        "src/mac/permission-preload.ts!",
-        "src/preview/Annotation.css!",
+        "src/preview/pick/entry.ts!",
+        "src/preview/pip/preload.ts!",
+        "src/mac-permissions/preload.ts!",
+        "src/preview/annotation/styles.css!",
       ],
       // The injected runtime resolves Playwright by string; release tooling runs
       // electron-builder from this workspace, outside its package scripts.
@@ -124,10 +124,10 @@
       "ignoreDependencies": ["jsdom", "@t3tools/tasks-contracts"],
       // Worktree setup (scripts/setup-worktree.ts) runs this directly, and evidence
       // fixtures run under node. Up.computer pro imports the build-time extension API
-      // by path. The browser registers the web push service worker by URL (src/cloud/webPush.ts).
+      // by path. The browser registers the web push service worker by URL (src/cloud/push.ts).
       "entry": [
-        "src/epub/preview-main.tsx!",
-        "scripts/warm/dep-cache.ts",
+        "src/epub-preview.tsx!",
+        "scripts/warm-cache.ts",
         "test/fixtures/**/*.mjs",
         "src/extension-api.ts!",
         "public/push-sw.js",
@@ -174,7 +174,7 @@
         "scripts/install-ci.ts",
         "src/run-hook.ts",
         "src/flush.ts",
-        "src/native-run-hook.js",
+        "src/start-hook.js",
         "src/preload.mjs",
       ],
     },
@@ -183,7 +183,7 @@
     },
     "infra/relay": {
       // Alchemy loads src/worker.ts as the Worker entry and reads its default export.
-      "entry": ["alchemy.run.ts!", "src/persistence/schema.ts!", "src/worker.ts!"],
+      "entry": ["alchemy.run.ts!", "src/schema.ts!", "src/worker.ts!"],
       "vitest": { "entry": ["{src,stories}/**/*.{test,story}.ts"] },
     },
     "packages/*": {
@@ -201,8 +201,8 @@
       // The HTML render generator bundles these entries by path.
       "entry": [
         "src/html-render/{bootstrap,escape}.js!",
-        "src/html-render/file/preview-scroll.js!",
-        "src/html-render/native/open-image.js!",
+        "src/html-render/preview-scroll.js!",
+        "src/html-render/open/native.js!",
       ],
     },
     "packages/effect-acp": {
@@ -223,7 +223,7 @@
     },
     "packages/source-control-github": {
       // graphqlgen reads its config; the generated operations export every selection's class.
-      "entry": ["graphql.config.ts", "scripts/measure/pr-preview.ts"],
+      "entry": ["graphql.config.ts", "scripts/measure-preview.ts"],
       "ignoreIssues": { "**/*.graphql.ts": ["exports", "types", "namespaceMembers"] },
     },
   },

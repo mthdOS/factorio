@@ -36,14 +36,14 @@ import {
 import * as Persistence from "../../src/platform/persistence.ts";
 import * as ManagedRelay from "../../src/relay/managed-relay/index.ts";
 import * as RpcHttp from "../../src/rpc/http.ts";
-import { fetchEnvironmentBoundedThreadSnapshot } from "../../src/state/bounded-thread/snapshot-http.ts";
+import { fetchEnvironmentBoundedThreadSnapshot } from "../../src/state/thread/bounded-snapshot.ts";
 import { resolveDeviceHubAccess } from "../../src/state/device/hub-access.ts";
 import {
   executeAuthenticatedEnvironmentHttpRequest,
   executeConnectedEnvironmentHttpRequest,
 } from "../../src/state/environment/http-auth.ts";
 import { v2Projection } from "../../src/state/orchestration/v2/test-fixtures.ts";
-import * as PullRequestDiffLoader from "../../src/state/pull/request/diff-http.ts";
+import * as PullRequestDiffLoader from "../../src/state/pull-request/diff-http.ts";
 import { fetchEnvironmentSessionState, sessionDeniesScope } from "../../src/state/session.ts";
 import { fetchEnvironmentShellSnapshot } from "../../src/state/shell/snapshot-http.ts";
 import { fetchEnvironmentThreadHistoryPage } from "../../src/state/thread/history/http.ts";

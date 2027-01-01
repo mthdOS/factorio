@@ -15,13 +15,13 @@ import { AppText as Text } from "../../../components/ui/app/text";
 import { FilePreviewLoading } from "../preview-feedback";
 import { LoadingStrip } from "../../../components/ui/loading-strip";
 import { PdfPreview } from "../../../components/pdf-preview";
-import { ControlPill } from "../../../components/ui/control-pill";
+import { ControlPill } from "../../../components/ui/control/pill";
 import { useHardwareBack } from "../../../lib/back-handler";
-import { tryOpenWebLink } from "../../../lib/open/external-url";
-import { useCutWebViewLoad } from "../../../lib/cut-web/view/use-load";
+import { tryOpenWebLink } from "../../../lib/external-url";
+import { useCutWebViewLoad } from "../../../lib/web-view/cut-load";
 import { isPdfPreviewUri } from "../../../lib/pdf-preview";
 import { webViewDecelerationRate } from "../../../lib/web-view/deceleration-rate";
-import { useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../../components/ui/bar-inset";
 
 interface LoadHandlers {
   readonly onLoad?: (() => void) | undefined;

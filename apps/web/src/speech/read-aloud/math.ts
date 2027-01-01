@@ -1,6 +1,6 @@
 import { markdownMathRanges } from "@t3tools/shared/markdown/math";
 import { speakTex, type SpeakMath } from "@t3tools/shared/read-aloud";
-import { getClientSettings } from "../../hooks/use-settings";
+import { getClientSettings } from "../../hooks/settings";
 import { getLocale } from "gt-react";
 
 // Speech Rule Engine's rules for the app's languages it covers; the rest hear English. Bundled as

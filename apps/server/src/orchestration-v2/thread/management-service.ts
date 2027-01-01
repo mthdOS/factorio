@@ -56,7 +56,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
 } from "@t3tools/provider-core/server/subagent-projection";
-import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/background-work";
 import { latestUnheldRun, runRanAfter } from "@t3tools/shared/orchestration/v2/thread-error";
 import { threadTranscriptHeader } from "@t3tools/shared/thread/transcript";
 import { AgentScope } from "@t3tools/shared/agent/scope";
@@ -83,10 +83,10 @@ import * as Orchestrator from "../orchestrator.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as HistoryReads from "../../diagnostics/history-reads.ts";
 import { projectedRowEncodedBytes } from "./history-paging.ts";
-import { threadPullRequestsOf } from "../../source-control/thread/pull-requests.ts";
+import { threadPullRequestsOf } from "../../source-control/thread-requests.ts";
 import * as ProviderSessionManager from "../provider/session/manager.ts";
 import * as ThreadCommandExecutor from "./command-executor.ts";
-import { DispatchModeLimit, exceededDispatchModeLimit } from "../dispatch/mode-limit.ts";
+import { DispatchModeLimit, exceededDispatchModeLimit } from "../mode-limit.ts";
 import { isToolOutputExpired, projectTurnItemForDetail } from "../wire-projection.ts";
 import {
   cancelledBeforeStart,
@@ -95,9 +95,9 @@ import {
   neverStarted,
 } from "../restart/background-note.ts";
 import { contextBoundaryOrdinal } from "../context/boundary.ts";
-import * as LegacyV1ThreadImporter from "../legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../legacy/thread-importer.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import { ThreadWorktreeRestore } from "../../workspace/restore/missing-worktree.ts";
+import { ThreadWorktreeRestore } from "../../workspace/missing-worktree.ts";
 import { checkOutput, outputRequestProblem } from "../run/output.ts";
 import { routineSpan } from "@t3tools/shared/observability";
 

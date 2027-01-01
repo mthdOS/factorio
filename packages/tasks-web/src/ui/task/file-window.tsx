@@ -9,7 +9,7 @@ import { WorkspaceEntryIcon } from "../../../../../apps/web/src/components/chat/
 import {
   StandaloneFileViewer,
   type StandaloneFileTarget,
-} from "../../../../../apps/web/src/components/files/standalone/file-viewer.tsx";
+} from "../../../../../apps/web/src/components/files/standalone-viewer.tsx";
 import { FileSurfaceAction } from "../../../../../apps/web/src/components/files/surface-chrome.tsx";
 import { Button } from "../../../../../apps/web/src/components/ui/button.tsx";
 import {
@@ -18,12 +18,12 @@ import {
   DialogTitle,
 } from "../../../../../apps/web/src/components/ui/dialog/index.tsx";
 import { Sheet, SheetPopup, SheetTitle } from "../../../../../apps/web/src/components/ui/sheet.tsx";
-import { useCopyToClipboard } from "../../../../../apps/web/src/hooks/copy-to/use-clipboard.ts";
-import { useMediaQuery } from "../../../../../apps/web/src/hooks/media/use-query.ts";
-import { useTheme } from "../../../../../apps/web/src/hooks/use-theme.ts";
+import { useCopyToClipboard } from "../../../../../apps/web/src/hooks/clipboard.ts";
+import { useMediaQuery } from "../../../../../apps/web/src/hooks/media-query.ts";
+import { useTheme } from "../../../../../apps/web/src/hooks/theme.ts";
 import { useRightPanelStore } from "../../../../../apps/web/src/right-panel/store.ts";
 import { readProject, readThreadShell } from "../../../../../apps/web/src/state/entities.ts";
-import { workerThreadFilePath } from "../worker/thread-file.ts";
+import { workerThreadFilePath } from "../worker-file.ts";
 
 /** Opens a file in a worker thread's right panel, by that thread's own workspace. */
 export function openFileInWorkerThread(

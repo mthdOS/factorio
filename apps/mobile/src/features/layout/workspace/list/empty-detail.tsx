@@ -2,7 +2,7 @@ import { useGT } from "gt-react-native";
 import { Platform } from "react-native";
 
 import { AppBar } from "../../../../components/ui/app/bar/index";
-import { Toolbar } from "../../../../components/ui/toolbar";
+import { Toolbar } from "../../../../components/ui/toolbar/index";
 import { NativeStackScreenOptions } from "../../../../native/stack-header";
 import { useWorkspacePaneState } from "../../adaptive-workspace/context";
 import { WorkspaceEmptyDetail } from "../empty-detail";

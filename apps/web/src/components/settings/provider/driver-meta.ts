@@ -1,1 +1,1 @@
-export { providerClients } from "@t3tools/client/provider-clients";
+export { providerClients } from "@t3tools/client/provider/clients";

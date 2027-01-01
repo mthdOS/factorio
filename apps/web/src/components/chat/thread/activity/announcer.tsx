@@ -1,7 +1,7 @@
 import type { ScreenReaderAnnouncements } from "@t3tools/contracts/settings";
 import { memo, useEffect, useRef } from "react";
 
-import { useLiveRegion } from "../../../../hooks/live/use-region";
+import { useLiveRegion } from "../../../../hooks/live/region";
 import { useMessages } from "gt-react";
 
 import type { TimelineEntry } from "../../../../session-logic";
@@ -10,13 +10,13 @@ import {
   nextThreadAnnouncement,
   type ThreadActivitySnapshot,
   type ThreadAnnouncementMemory,
-} from "@t3tools/client/state/thread-activity-announcement";
+} from "@t3tools/client/state/thread/activity-announcement";
 import {
   nextTurnDetailAnnouncement,
   NO_TURN_DETAIL,
   turnDetail,
   type TurnDetailMemory,
-} from "../../turn/detail-announcement";
+} from "../../turn-announcement";
 
 // Long enough for a screen reader to finish a short label before the next one.
 const ACTIVITY_GAP_MS = 2_000;

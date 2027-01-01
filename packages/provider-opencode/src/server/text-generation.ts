@@ -10,11 +10,11 @@ import { brokenVersionDetail } from "@t3tools/provider-core/server/compatibility
 import type { OpenCodeSettings } from "../settings.ts";
 import { getModelSelectionStringOptionValue } from "@t3tools/shared/model";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
 import { resolveOpenCodeServedModel } from "./automatic-models.ts";
-import * as OpenCodeServerOwner from "./opencode/owner.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
 
 const GENERATION_TIMEOUT = "3 minutes";
 

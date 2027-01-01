@@ -13,7 +13,7 @@ import {
   MIN_TERMINAL_FONT_SIZE,
 } from "@t3tools/contracts/settings";
 import * as Schema from "effect/Schema";
-import { useLocalStorage } from "../../hooks/local/use-storage";
+import { useLocalStorage } from "../../hooks/local-storage";
 import { useScopedSettings, useUpdateScopedSettings } from "./scoped/use-settings";
 import { isMacPlatform } from "../../lib/utils";
 import { Input } from "../ui/input/index";
@@ -42,7 +42,7 @@ import {
   isAdvancedTypographyTarget,
   revealSettingsSearchTarget,
   useSearchableSetting,
-} from "./search";
+} from "./search/index";
 import { isProductFeatureShown } from "../../product/flags";
 
 let fontDefaultFamilies: { readonly sans: string | null; readonly code: string | null } | undefined;

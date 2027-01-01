@@ -8,18 +8,18 @@ import { type ComponentProps, memo, use, useId, useRef, useState } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Menu, MenuPopup, MenuTrigger } from "../../ui/menu";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../ui/tooltip";
-import { ComposerControl, ComposerControlIcon } from "./control";
+import { ComposerControl, ComposerControlIcon } from "./controls/base";
 import { focusRequestedPermission, useComposerMenuProps } from "./event-scope";
 import { ComposerPrimaryActions, type ComposerStopHandle } from "./primary-actions";
 import { resolveModelPickerSelectedModel } from "../model/picker/content";
 import { ProviderModelPicker } from "../provider/model-picker";
-import { ComposerFooterModelPicker } from "../../../composer-footer/model-picker";
-import { resolveRuntimeModeOption } from "../runtime/mode-config";
-import { useComposerMenuState } from "../composer-menu/use-state";
+import { ComposerFooterModelPicker } from "../../../composer/footer/model-picker";
+import { resolveRuntimeModeOption } from "../runtime-mode";
+import { useComposerMenuState } from "./menu/use-state";
 import {
   RuntimeModeLimitsTargetContext,
   useProviderRuntimeModeLimits,
-} from "../../../state/runtime/mode-limits";
+} from "../../../state/mode-limits";
 
 export type RuntimeModeOption = ReturnType<typeof resolveRuntimeModeOption>;
 export const ComposerFooterModeControls = memo(function ComposerFooterModeControls(props: {

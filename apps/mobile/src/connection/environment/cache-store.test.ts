@@ -27,7 +27,7 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as MobileDatabase from "../../persistence/database";
-import { setListScrolling } from "../../lib/list/scroll-activity";
+import { setListScrolling } from "../../lib/scroll-activity";
 import * as EnvironmentCacheStore from "./cache-store";
 
 const make = () => EnvironmentCacheStore.make(async (text) => text);

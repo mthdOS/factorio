@@ -1,7 +1,7 @@
 import type { UsageProviderKind } from "@t3tools/contracts/usage";
 import type { TranscriptUsageFormat } from "@t3tools/provider-core/server/usage";
 import { piUsageFormat } from "@t3tools/provider-pi/server/usage";
-import { grokUsageFormat } from "./grok/transcript-usage.ts";
+import { grokUsageFormat } from "./grok-transcript.ts";
 import { museUsageFormat } from "@t3tools/provider-muse/server/usage";
 
 import { claudeUsageFormat } from "../provider/drivers/claude/usage.ts";

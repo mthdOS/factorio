@@ -1,10 +1,4 @@
 {
   "uuid": "snap-shot@t3.codes",
-  "files": [
-    "metadata.json",
-    "extension.js",
-    "captureService.js",
-    "captureFeedback.js",
-    "feedbackGeometry.js"
-  ]
+  "files": ["metadata.json", "extension.js", "service.js", "feedback.js", "geometry.js"]
 }

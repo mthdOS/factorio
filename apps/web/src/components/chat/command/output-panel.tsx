@@ -1,4 +1,4 @@
-import type { CommandOutputView } from "@t3tools/client/state/command-output";
+import type { CommandOutputView } from "@t3tools/client/state/command/output";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import { TERMINAL_PALETTES, terminalOutputSpans } from "@t3tools/shared/terminal/output";
 import { useAtomValue } from "@effect/atom-react";
@@ -6,19 +6,19 @@ import * as Atom from "effect/reactivity/Atom";
 import { T, Var, useGT, useMessages } from "gt-react";
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
 import { InlineButton } from "../../ui/button";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import {
   ANCHORED_COPY_TOAST_TIMEOUT_MS,
   showAnchoredCopyErrorToast,
-} from "../../ui/anchored/copy-toast";
-import { useViewportSize } from "../../../hooks/viewport/use-size";
+} from "../../ui/toast/anchored-copy";
+import { useViewportSize } from "../../../hooks/viewport-size";
 import { cn } from "../../../lib/utils";
 import { observeResize } from "../../../lib/observe/resize";
-import { useTheme } from "../../../hooks/use-theme";
+import { useTheme } from "../../../hooks/theme";
 import { serverEnvironment } from "../../../state/server/index";
-import { orchestrationEnvironment } from "../../../state/orchestration";
+import { orchestrationEnvironment } from "../../../state/orchestration/index";
 import { useEnvironmentQuery } from "../../../state/query";
 import type { TurnItemSource } from "../timeline/row/context";
 import { isPressMove } from "~/lib/press-pointer";

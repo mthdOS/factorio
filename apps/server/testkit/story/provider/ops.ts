@@ -14,7 +14,7 @@ import type {
   ProviderApprovalDecision,
   ProviderUserInputAnswers,
 } from "@t3tools/contracts/provider/policy";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 interface CallViewBase {
   readonly instanceId: ProviderInstanceId;

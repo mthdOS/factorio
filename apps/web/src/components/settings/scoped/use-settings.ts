@@ -13,10 +13,10 @@ import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
 
-import { persistClientSettingsPatch, useMergedSettings } from "../../../hooks/use-settings";
+import { persistClientSettingsPatch, useMergedSettings } from "../../../hooks/settings";
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
-import { readEnvironment } from "../../../state/environments";
+import { appAtomRegistry } from "../../../atom-registry";
+import { readEnvironment } from "../../../state/environment/index";
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { toastManager } from "../../ui/toast/index";
@@ -36,7 +36,7 @@ import {
   type ScopedSettingsTarget,
   type SettingField,
 } from "./settings";
-import { targetsLackingModel } from "../scoped-model/use-availability";
+import { targetsLackingModel } from "./model-availability";
 
 const readSettings = (environmentId: EnvironmentId) =>
   readEnvironment(environmentId)?.serverConfig?.settings ?? null;

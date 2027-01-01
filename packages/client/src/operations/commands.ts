@@ -39,7 +39,7 @@ import type {
 } from "@t3tools/contracts/provider/policy";
 import { WS_METHODS } from "@t3tools/contracts/rpc";
 import type { ThreadLinkedPullRequest } from "@t3tools/contracts/thread/pull-request";
-import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { derivePendingBackgroundWork } from "@t3tools/shared/orchestration/v2/background-work";
 import { visibleThreadPullRequests } from "@t3tools/shared/thread/pull-requests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

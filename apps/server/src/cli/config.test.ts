@@ -32,7 +32,7 @@ import {
   SERVICE_LAUNCHER_PROTOCOL,
 } from "../cloud/service/protocol.ts";
 import { deriveServerPaths } from "../config.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import { acquireServerOwnership } from "../ownership.ts";
 import { resolveLocalOrigin } from "../startup/access.ts";
 import { resolveServerConfig } from "./config.ts";

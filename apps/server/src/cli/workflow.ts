@@ -8,7 +8,7 @@ import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
 
-import * as Workflows from "../workflows/workflows.ts";
+import * as Workflows from "../workflows/service.ts";
 import { WorkflowRun, WorkflowStep } from "../workflows/store.ts";
 import { projectLocationFlags } from "./config.ts";
 import {

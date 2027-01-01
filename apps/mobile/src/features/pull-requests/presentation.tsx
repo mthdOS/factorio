@@ -1,5 +1,5 @@
 import { AppActivityIndicator } from "../../components/ui/app/activity-indicator";
-import type { ChangeRequestTerminology } from "@t3tools/client/source-control-clients";
+import type { ChangeRequestTerminology } from "@t3tools/client/source-clients";
 import type { PullRequestActor } from "@t3tools/contracts/pull-request";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import { Image } from "expo-image";
@@ -9,7 +9,7 @@ import { useResolveClassNames } from "uniwind";
 
 import { AppText as Text } from "../../components/ui/app/text";
 import { cn } from "../../lib/cn";
-import { changeRequestTermKind } from "../../lib/change/request-term";
+import { changeRequestTermKind } from "../../lib/request-term";
 import { EmptyState } from "../../components/ui/empty-state";
 
 export function PullRequestReadStatus(props: {

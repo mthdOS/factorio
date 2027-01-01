@@ -22,9 +22,9 @@ import * as ServerEnvironment from "../environment/index.ts";
 import * as McpHttpServer from "../mcp/http-server.ts";
 import * as McpInvocationContext from "../mcp/invocation-context.ts";
 import * as McpToolAccess from "../mcp/tool/access.ts";
-import * as PeerLinks from "./links.ts";
+import * as PeerLinks from "./link/index.ts";
 import * as PeerMcpClient from "./mcp-client.ts";
-import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./links.testkit.ts";
+import { descriptorOf, layerLinkingEnvironment, linkTo, servePeer } from "./link/index.testkit.ts";
 
 const Result = Schema.Struct({ modes: Schema.String });
 const toolkit = Toolkit.make(

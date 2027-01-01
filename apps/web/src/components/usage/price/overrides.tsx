@@ -12,7 +12,7 @@ import { environmentPresentations } from "../../../state/presentation";
 import { serverEnvironment } from "../../../state/server/index";
 import { environmentSession, readEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import type { EnvironmentUsageStatus } from "@t3tools/client/state/usage-selection";
+import type { EnvironmentUsageStatus } from "@t3tools/client/state/usage/selection";
 import { Button } from "../../ui/button";
 import {
   Dialog,

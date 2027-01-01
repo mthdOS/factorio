@@ -34,7 +34,7 @@ import {
   providerModelsFromSettings,
   type ServerProviderDraft,
 } from "@t3tools/provider-core/server/snapshot/probe";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
 import {
   automaticZenModel,
   isFreeZenModel,
@@ -46,8 +46,8 @@ import {
 import type { ProbedOpenCode } from "./version-probe.ts";
 import type { Agent, ProviderListResponse } from "@opencode-ai/sdk/v2";
 import * as Predicate from "effect/Predicate";
-import * as OpenCodeServerOwner from "./opencode/owner.ts";
-import { OPENCODE_START_FAILURE_MESSAGES } from "./opencode/startup-failure.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
+import { OPENCODE_START_FAILURE_MESSAGES } from "./startup-failure.ts";
 
 const OPENCODE_PRESENTATION = {
   displayName: "OpenCode",

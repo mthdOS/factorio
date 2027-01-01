@@ -2,12 +2,12 @@ import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import { thrownErrorMessage } from "@t3tools/client/errors";
 import { sideThreadKindOf } from "@t3tools/client/side-thread";
-import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent-display";
-import { selectLatestSubagentsByChildThread } from "@t3tools/client/state/thread-relationships";
+import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent/display";
+import { selectLatestSubagentsByChildThread } from "@t3tools/client/state/thread/relationships";
 import {
   normalizeSubagentStatus,
   reconcileProjectedSubagentWithShell,
-} from "@t3tools/client/state/thread-subagents";
+} from "@t3tools/client/state/thread/subagents";
 import {
   isAtomCommandInterrupted,
   settlePromise,
@@ -22,12 +22,12 @@ import { T, useGT, useMessages } from "gt-react";
 import { ArrowLeftIcon, ArrowUpRightIcon, SquareIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { useClosedViewStore } from "../../../closed/view-store";
+import { useClosedViewStore } from "../../../closed-view/store";
 import { useComposerDraftStore } from "../../../composer/draft-store";
 import { ComposerHandleContext } from "../../../composer/handle-context";
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import { releaseComposerDraftUploads } from "../../../lib/composer/draft-uploads";
-import type { SideChatParentPanel } from "../../../lib/side/chat-pane";
+import type { SideChatParentPanel } from "../../../lib/side-chat";
 import { readLocalApi } from "../../../local/api";
 import {
   hostRightPanel,
@@ -37,10 +37,10 @@ import {
 } from "../../../right-panel/store";
 import { useQuietThreadProjection, useQuietThreadShell } from "../../../state/entities";
 import { providersIgnoringCheckedAtAtom } from "../../../state/server/index";
-import { orchestrationEnvironment } from "../../../state/orchestration";
+import { orchestrationEnvironment } from "../../../state/orchestration/index";
 import { useEnvironmentScope } from "../../../state/session";
 import { useEnvironmentShellStatus } from "../../../state/shell";
-import { threadEnvironment, useEnvironmentThread } from "../../../state/threads";
+import { threadEnvironment, useEnvironmentThread } from "../../../state/thread/index";
 import {
   isThreadRouteSnapshotAuthoritative,
   resolveThreadRouteRenderState,
@@ -56,7 +56,7 @@ import { Spinner } from "../../ui/spinner";
 import { toastManager } from "../../ui/toast/index";
 import { AgentElapsed } from "../agent-elapsed";
 import { BackgroundThreadContext } from "../background/thread";
-import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "../thread/relationship-icon";
+import { ThreadRelationshipIcon, threadRelationshipStatusLabel } from "../thread/relationship/icon";
 import { closeThreadFindIn } from "../thread/find/store";
 import {
   projectionToTimingSource,

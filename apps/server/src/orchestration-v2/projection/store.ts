@@ -81,7 +81,7 @@ import {
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { ProviderRequestKind } from "@t3tools/contracts/provider/policy";
-import { applyThreadPullRequestLinkUpdate } from "../../source-control/thread/pull-requests.ts";
+import { applyThreadPullRequestLinkUpdate } from "../../source-control/thread-requests.ts";
 import { projectTurnItemForWire } from "../wire-projection.ts";
 import * as Digest from "effect/crypto/Digest";
 import * as Stream from "effect/Stream";
@@ -90,10 +90,7 @@ import { HANDOFF_COMMAND_OUTPUT_CHARS } from "@t3tools/provider-core/server/hand
 import { makeThreadFind } from "../thread/find.ts";
 import { isSlashCommandMessage } from "../context/handoff/delivery.ts";
 import { unsentManualContinuationSource } from "@t3tools/shared/orchestration/v2/manual-continuation";
-import {
-  FREE_AGENT_DRIVER,
-  FREE_AGENT_MODEL_LIKE,
-} from "@t3tools/provider-core/server/free/agent-setup";
+import { FREE_AGENT_DRIVER, FREE_AGENT_MODEL_LIKE } from "@t3tools/provider-core/server/free-agent";
 import { truncatedCommandNotificationPrefix } from "@t3tools/shared/tool/activity";
 import {
   latestRootProviderFailure,
@@ -103,7 +100,7 @@ import {
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
 } from "@t3tools/shared/orchestration/v2/thread-error";
-import { threadPullRequestsOf } from "../../source-control/thread/pull-requests.ts";
+import { threadPullRequestsOf } from "../../source-control/thread-requests.ts";
 import {
   anchorsModelSwitch,
   isModelSwitchCandidate,
@@ -117,7 +114,7 @@ import {
   deriveBlockedOnThreadWait,
   derivePendingBackgroundWork,
   deriveRunningSubagentCount,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -135,20 +132,20 @@ import {
   sentMessageFromToolItem,
 } from "@t3tools/shared/tool/output";
 import { normalizeProjectPathForComparison } from "@t3tools/shared/path";
-import { TURN_FOLD_CLASSIFICATION_TEXT_MAX_CHARS } from "@t3tools/shared/turn/fold-replies";
+import { TURN_FOLD_CLASSIFICATION_TEXT_MAX_CHARS } from "@t3tools/shared/fold-replies";
 import { threadHtmlRenderAttachmentIds } from "../../attachment/store.ts";
-import { t3CodeWorktrees } from "../../t3-code-import/worktrees.ts";
+import { t3CodeWorktrees } from "../../t3-import/worktrees.ts";
 import { DELEGATED_TASK_MESSAGE_CONDITION } from "../delegated-task/message.ts";
 import {
   DEFERRED_COMMAND_MESSAGE_CONDITION,
   JAVASCRIPT_TRIM_WHITESPACE,
-} from "../deferred/command-message.ts";
-import { cjkSearchPairs, readableSearchText } from "../message/search-index.ts";
+} from "../deferred-command.ts";
+import { cjkSearchPairs, readableSearchText } from "../message-search.ts";
 import { PULL_REQUEST_WATCH_CANDIDATE_CONDITION } from "../pull-request/watch/index.ts";
 import {
   OPEN_REMOTE_DELEGATED_TASK,
   REMOTE_DELEGATED_TASK_CONDITION,
-} from "../remote/delegated-task.ts";
+} from "../delegated-task/remote.ts";
 import {
   isFoldableTurnItemCandidate,
   isFoldableWorkItem,
@@ -7256,7 +7253,7 @@ export const layer: Layer.Layer<ProjectionStoreV2, never, ProjectionStoreService
               ? undefined
               : messages.map((message) => message.id);
           // Migration 94 indexes exactly this expression, type list and json_valid term: changing
-          // any, even the IN order, silently drops the index. ProjectionStore.test.ts asserts the plan.
+          // any, even the IN order, silently drops the index. store.test.ts asserts the plan.
           const rows = yield* sql<{ message_id: string; ordinal: number }>`
             SELECT json_extract(payload_json, '$.messageId') AS message_id, MIN(ordinal) AS ordinal
             FROM orchestration_v2_projection_turn_items

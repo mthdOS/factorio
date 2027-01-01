@@ -23,13 +23,13 @@ import {
   type ShortcutKeyboardLayoutMap,
   shiftedBracketKey,
   shortcutKeyFromEvent as sharedShortcutKeyFromEvent,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { isElectron } from "../env";
 import { isEditableFocused } from "../lib/editable-focus";
 import { projectScriptIdFromCommand } from "../project/scripts";
 import { getKeyboardLayoutMap } from "@t3tools/shared/keyboard-layout";
 
-export type { ShortcutModifierStateLike } from "@t3tools/shared/keybindings";
+export type { ShortcutModifierStateLike } from "@t3tools/shared/keybinding";
 export function shortcutKeyFromEvent(
   event: Pick<ShortcutEventLike, "key" | "code" | "shiftKey" | "altKey">,
   platform: string,

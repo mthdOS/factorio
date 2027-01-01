@@ -28,8 +28,8 @@ import {
   makeLazyProviderTextGeneration,
 } from "@t3tools/provider-core/server/lazy-adapter";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { AgentScope } from "@t3tools/shared/agent/scope";
 import * as HostProcess from "@t3tools/shared/host/process";
@@ -37,13 +37,13 @@ import { compareSemverVersions } from "@t3tools/shared/semver";
 import type * as OpenCodeAdapter from "./adapter.ts";
 import { withLocalOpenCode } from "./local-opencode.ts";
 import { OpenCode2ProviderCapabilities, OpenCodeProviderCapabilities } from "./capabilities.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/text-generation";
 import { ProviderDriverError } from "@t3tools/provider-core/server/errors";
 import { openCodeUsageReader, type OpenCodeUsageReaderEnv } from "./usage/index.ts";
 import { withUsageAccess, workspaceUsage } from "@t3tools/provider-core/server/usage/limits";
 import { readOpenCodeGoUsageLimits } from "./usage/limits.ts";
-import { loadOpenCode2Catalog, loadOpenCode2DirectoryCatalog } from "./opencode2-catalog.ts";
+import { loadOpenCode2Catalog, loadOpenCode2DirectoryCatalog } from "./v2/catalog.ts";
 import {
   checkOpenCodeProviderStatus,
   followOpenCode2Scans,
@@ -63,16 +63,16 @@ import {
   type OpenCode2Model,
 } from "./status.ts";
 import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
 import {
   makeOpenCodeRuntimeProbe,
   probeOpenCodeRuntime,
   probeOpenCodeBinary,
   type ProbedOpenCode,
 } from "./version-probe.ts";
-import * as OpenCodeServerOwner from "./opencode/owner.ts";
-import * as OpenCode2Client from "./v2/opencode2/client/service.ts";
-import * as OpenCode2Server from "./v2/opencode2/server.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
+import * as OpenCode2Client from "./v2/client/service.ts";
+import * as OpenCode2Server from "./v2/server.ts";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
@@ -799,7 +799,7 @@ export const OpenCodeDriver: ProviderDriver<
     const serverUrl = effectiveConfig.serverUrl.trim();
     const afterUpdate =
       serverUrl.length > 0
-        ? loadProviderModule(() => import("./v2/opencode2/service.ts")).pipe(
+        ? loadProviderModule(() => import("./v2/service.ts")).pipe(
             Effect.flatMap(({ replaceOutdatedService }) =>
               replaceOutdatedService({
                 binaryPath: effectiveConfig.binaryPath,

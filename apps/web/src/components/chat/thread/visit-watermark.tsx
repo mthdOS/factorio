@@ -1,17 +1,17 @@
 import { useAtomMount } from "@effect/atom-react";
 import { scopedThreadKey } from "@t3tools/client/environment";
 import { parseThreadKey, threadKey } from "@t3tools/client/state/entities";
-import { threadWokeAt } from "@t3tools/client/state/thread-settled";
-import { createThreadVisitTracker } from "@t3tools/client/state/thread-visits";
+import { threadWokeAt } from "@t3tools/client/state/thread/settled";
+import { createThreadVisitTracker } from "@t3tools/client/state/thread/visits";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import * as Atom from "effect/reactivity/Atom";
 
 import { environmentCatalog } from "../../../connection/catalog";
-import { useThreadHtmlPreviewTheme } from "../../../hooks/html-render/use-theme";
+import { useThreadHtmlPreviewTheme } from "../../../hooks/html-render/theme";
 import { getDocumentActivity, subscribeDocumentActivity } from "../../../lib/document-activity";
 import { useOwnerWindow } from "../../../lib/owner-window";
 import { useUiStateStore } from "../../../ui/state-store";
-import { environmentThreadShells, threadEnvironment } from "../../../state/threads";
+import { environmentThreadShells, threadEnvironment } from "../../../state/thread/index";
 import { threadOpens } from "~/state/thread/opens";
 
 // A thread pop-out is viewed through its own window, so each window has its own tracker.

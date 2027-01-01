@@ -1,12 +1,12 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
-import { groupIconFallbacks } from "@t3tools/client/state/project-grouping";
+import { groupIconFallbacks } from "@t3tools/client/state/project/grouping";
 import { projectSearchPathTerm } from "@t3tools/shared/palette-search";
 import { mSource, T, useGT } from "gt-react";
 import { Fragment } from "react";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
 import {
   buildCommandPaletteProjectMetadata,
   buildProjectActionItems,

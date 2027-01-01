@@ -11,10 +11,10 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { resolveThreadLinkedDirectories } from "../linked-projects.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import * as AgentSourceControlEnvironment from "../../source-control/agent-source/control-environment.ts";
+import * as AgentSourceControlEnvironment from "../../source-control/agent-environment.ts";
 import * as WorkspaceFolders from "../../workspace/folders.ts";
 import * as ProjectStore from "../project/store.ts";
 

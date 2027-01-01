@@ -45,24 +45,21 @@ import {
 } from "../preview/guest/protocol.ts";
 import { trackHostComposition } from "../preview/guest/input.ts";
 import * as PreviewManager from "../preview/manager.ts";
-import * as PreviewPasskeys from "../preview/passkeys.ts";
+import * as PreviewPasskeys from "../preview/passkey/index.ts";
 import * as DesktopAppSettings from "../settings/app-settings.ts";
 import * as DesktopClientSettings from "../settings/client-settings.ts";
 import * as ElectronApp from "../electron/app/index.ts";
 import * as ElectronDialog from "../electron/dialog.ts";
 import { m } from "../i18n/messages.ts";
 import * as DesktopRendererHistory from "../telemetry/renderer-history.ts";
-import * as WslImagePaste from "./wsl/image-paste.ts";
-import { makeAltMenuTap } from "./alt/menu-tap.ts";
-import { watchMacKeyHold } from "./mac/key-hold.ts";
+import * as WslImagePaste from "./wsl-paste.ts";
+import { makeAltMenuTap } from "./alt-tap.ts";
+import { watchMacKeyHold } from "./key-hold.ts";
 import { makeQuitShortcutHandler } from "./quit-hold.ts";
-import {
-  upcomputerWindowBackgroundColor,
-  upcomputerWindowVibrancyOptions,
-} from "./upcomputer/window-vibrancy.ts";
-import { copyContextMenuImage } from "./context/menu-image.ts";
-import { installMainWindowRemoteRequestHeaderPolicy } from "./remote/request-headers.ts";
-import { resolveSpellCheckerLanguages } from "./spell/checker-languages.ts";
+import { upcomputerWindowBackgroundColor, upcomputerWindowVibrancyOptions } from "./vibrancy.ts";
+import { copyContextMenuImage } from "./menu-image.ts";
+import { installMainWindowRemoteRequestHeaderPolicy } from "./request-headers.ts";
+import { resolveSpellCheckerLanguages } from "./spell-languages.ts";
 import { holdBackgroundThrottlingOff } from "./background-throttling.ts";
 import { renderHtml } from "../html.ts";
 import connectingTemplate from "./connecting.html?raw";

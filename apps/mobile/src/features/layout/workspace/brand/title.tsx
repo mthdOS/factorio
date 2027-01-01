@@ -1,4 +1,4 @@
-import { CompactBrandTitle } from "../../../../components/compact/brand-title";
+import { CompactBrandTitle } from "../../../../components/brand/title";
 import { WorkspaceConnectionTitle } from "../../../home/workspace-connection/title";
 
 /** The title of a workspace list tab: the brand and the connection status. */

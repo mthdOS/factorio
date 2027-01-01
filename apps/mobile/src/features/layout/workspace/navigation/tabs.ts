@@ -6,12 +6,12 @@ import {
   effectiveHiddenNavigationTabs,
   enabledNavigationTabs,
   type NavigationTab,
-} from "./tab-order";
+} from "./order";
 import type { AppSymbolName } from "../../../../components/ui/app/symbol";
 import { mobilePreferencesAtom } from "../../../../state/preferences";
 import { PullRequestGlyph } from "../../../pull-requests/glyphs";
-import { useWorkspaceTabsSelector } from "../tabs/context";
-import { resolveWorkspaceTabOrder } from "../tabs/state";
+import { useWorkspaceTabsSelector } from "../tab/context";
+import { resolveWorkspaceTabOrder } from "../tab/state";
 
 export const WORKSPACE_TAB_LABELS = {
   ...NAVIGATION_TAB_LABELS,

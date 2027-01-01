@@ -7,10 +7,10 @@ import { defineConfig, mergeConfig } from "vite-plus";
 
 import baseConfig from "../../vite.config.ts";
 import { loadRepoEnv } from "../../scripts/lib/public-config.ts";
-import { resolveTaggedSourceVersion } from "../../scripts/lib/tagged/source-version.ts";
+import { resolveTaggedSourceVersion } from "../../scripts/lib/source-version.ts";
 import rootPackageJson from "../../package.json" with { type: "json" };
 import packageJson from "./package.json" with { type: "json" };
-import { WeightedShardSequencer } from "./src/test-utils/weighted/shard-sequencer.ts";
+import { WeightedShardSequencer } from "./src/test-utils/shard/sequencer.ts";
 
 // NSIS install time tracks file count, not bytes.
 import { cliAssets } from "../../scripts/lib/cli/assets.ts";
@@ -147,7 +147,11 @@ export default mergeConfig(
         ? ["src/bin.ts"]
         : packExecutable
           ? { binMain: "src/bin-main.ts" }
-          : ["src/bin.ts", "src/claude-history-worker.ts", "src/server.ts"],
+          : {
+              bin: "src/bin.ts",
+              "claude-history-worker": "src/claude/history/entry.ts",
+              server: "src/server.ts",
+            },
       outDir: packBootstrap ? "dist-exe" : packExecutable ? cliAssetDir : "dist",
       sourcemap: !packExecutable,
       // V8 keeps every loaded module's source resident.
@@ -224,10 +228,7 @@ export default mergeConfig(
       // Parallel sqlite/git/worktree/orchestration tests introduce load-sensitive flakes.
       fileParallelism: false,
       sequence: { sequencer: WeightedShardSequencer },
-      setupFiles: [
-        "./src/test-utils/git-config.setup.ts",
-        "./src/test-utils/managed/service-env.setup.ts",
-      ],
+      setupFiles: ["./src/test-utils/git-config.setup.ts", "./src/test-utils/service-env.setup.ts"],
       hookTimeout: 120_000,
       testTimeout: 120_000,
     },

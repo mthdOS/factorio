@@ -14,9 +14,9 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ServerConfig from "../../config.ts";
 import { makeDpopKey } from "../dpop.testkit.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as EnvironmentAuth from "./index.ts";
-import * as PairingGrantStore from "../pairing/grant-store.ts";
+import * as PairingGrantStore from "../pairing-grants.ts";
 
 import * as ServerSecretStore from "../secret-store.ts";
 import * as SessionStore from "../session-store.ts";

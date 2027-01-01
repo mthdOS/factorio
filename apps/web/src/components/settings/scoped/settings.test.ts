@@ -13,8 +13,8 @@ import { resolveWorktreeCleanup } from "@t3tools/shared/project/settings";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
+import { appAtomRegistry } from "../../../atom-registry";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
 import {
   applyPendingScopedWrites,
   createScopedSettingsWriter,
@@ -40,7 +40,7 @@ vi.mock(import("../../../state/atom/use-command"), async (original) => ({
   ...(await original()),
   useAtomCommand: (() => hook.persistServer) as never,
 }));
-vi.mock(import("../../../state/environments"), async (original) => ({
+vi.mock(import("../../../state/environment/index"), async (original) => ({
   ...(await original()),
   readEnvironment: (() => ({ serverConfig: { settings: hook.settings } })) as never,
 }));

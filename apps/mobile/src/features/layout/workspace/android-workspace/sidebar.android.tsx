@@ -1,11 +1,11 @@
 import { useAndroidFloatingTabs } from "../../../settings/appearance/preferences-provider";
 import { WorkspaceNoTabs } from "../no-tabs";
 import { useEnabledNavigationTabs } from "../navigation/tabs";
-import { NAVIGATION_TAB_ORDER } from "../navigation/tab-order";
-import { workspaceUsesColumns } from "../tabs/state";
+import { NAVIGATION_TAB_ORDER } from "../navigation/order";
+import { workspaceUsesColumns } from "../tab/state";
 import { useNavigationState } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useAndroidControlSizing } from "../../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../../components/ui/android/control-sizing";
 import { FLOATING_TABS } from "../floating/tabs";
 import { View } from "react-native";
 import { ScreenContent } from "../../../../components/ui/screen/content";
@@ -21,10 +21,10 @@ import {
   WorkspaceTabsContext,
   useWorkspaceTabControls,
   useWorkspaceTabsSelector,
-} from "../tabs/context";
+} from "../tab/context";
 import { WorkspaceTabPanes } from "../tab/panes";
 import { WorkspaceThreadSidebar } from "../thread-sidebar";
-import { WorkspaceAppBarScope } from "../../../../components/ui/workspace/app-bar.android";
+import { WorkspaceAppBarScope } from "../../../../components/ui/app/bar/workspace.android";
 import { androidWorkspacePageTab } from "./tabs/index";
 
 /** The Home route in the sidebar column: the selected tab's list. */

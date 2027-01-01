@@ -3,7 +3,7 @@ import { use, type ReactNode } from "react";
 import { Platform, Pressable, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { WindowHingeContext } from "../../native/window/hinge-context";
+import { WindowHingeContext } from "../../native/hinge-context";
 import { WindowOverlay } from "./window-overlay";
 
 export function CameraPanel({

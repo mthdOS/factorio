@@ -16,7 +16,7 @@ import {
   type McpAppCallToolResult,
   type McpAppHost,
   type McpAppHostContext,
-} from "@t3tools/client/mcp-apps";
+} from "@t3tools/client/mcp/apps-host";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
@@ -38,13 +38,13 @@ import { WebView, type WebViewMessageEvent } from "react-native-webview";
 
 import { AppText as Text } from "../../../../components/ui/app/text";
 import { shareGeneratedAttachment } from "../../../../lib/attachment/download";
-import { mobileHtmlRenderTheme } from "../../../../lib/html/render-theme";
-import { tryOpenExternalUrl } from "../../../../lib/open/external-url";
-import { useStableCallback } from "../../../../lib/stable/use-callback";
+import { mobileHtmlRenderTheme } from "../../../../lib/html-theme";
+import { tryOpenExternalUrl } from "../../../../lib/external-url";
+import { useStableCallback } from "../../../../lib/stable-callback";
 import { uuidv4 } from "../../../../lib/uuid";
 import { webViewDecelerationRate } from "../../../../lib/web-view/deceleration-rate";
-import { useAssetUrlState } from "../../../../state/assets";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { useAssetUrlState } from "../../../../state/assets/index";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import {
   resolveThreadLink,
   useEnvironmentPreviewTunnelOff,
@@ -55,11 +55,11 @@ import { orchestrationEnvironment } from "../../../../state/orchestration";
 import { useEnvironmentQuery } from "../../../../state/query/index";
 import { enqueueThreadOutboxMessage } from "../../../../state/thread/outbox/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
-import { loopbackUrlForDevice } from "../../../browser/tabs";
-import { useOpenLocalPreview } from "../../../browser/open-local/use-preview";
+import { loopbackUrlForDevice } from "../../../browser/tab/index";
+import { useOpenLocalPreview } from "../../../browser/local-preview";
 import { useAppearancePreferences } from "../../../settings/appearance/preferences-provider";
 import { mcpAppRelayDocument } from "./relay-document";
-import { useOpenLinkedThread } from "../../open-linked/use-thread";
+import { useOpenLinkedThread } from "../../linked/use-open";
 import { MCP_APP_INLINE_MAX_HEIGHT, mcpAppInlineHeight } from "./sizing";
 
 const ROW_BOTTOM_MARGIN = 8;

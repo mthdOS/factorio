@@ -1,7 +1,7 @@
 import type { PullRequestAction } from "@t3tools/contracts/pull-request";
-import { type EnvironmentPullRequestEntry } from "@t3tools/client/pull-request-list-merge";
+import { type EnvironmentPullRequestEntry } from "@t3tools/client/pull-request/list/merge";
 import { contextMenuSourceOf } from "../../context-menu/source";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { T, useMessages } from "gt-react";
 import { EyeIcon, SearchIcon, type LucideIcon } from "lucide-react";
 import { PullRequestChangeBreakdownStat } from "./change/breakdown/stat";
@@ -11,10 +11,10 @@ import { memo, type ReactNode, type RefCallback } from "react";
 
 import type { MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
-import { getSourceControlPresentationForKind } from "~/source/control-presentation";
+import { getSourceControlPresentationForKind } from "~/source-presentation";
 
 import { PullRequestChecksPopover } from "./checks-popover";
-import { pullRequestPanelReference } from "./pull-request/use-detail";
+import { pullRequestPanelReference } from "./use-detail";
 import { openOnHostLabel, showPullRequestLinkContextMenu } from "./link/context-menu";
 import {
   PULL_REQUEST_PAGE_ROW_CLASS,

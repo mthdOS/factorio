@@ -22,7 +22,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import { ScenarioError } from "./shell.ts";
 
-// The dev runner's web port is 5733 plus an offset. Mirror of BASE_WEB_PORT in dev-runner.ts.
+// The dev runner's web port is 5733 plus an offset. Mirror of BASE_WEB_PORT in scripts/dev/runner.ts.
 const BASE_WEB_PORT = 5733;
 // The replay agent `vp run dev` registers: free, recorded turns through the real adapter.
 const REPLAY = { instanceId: "devReplay", model: "showcase" };

@@ -10,18 +10,18 @@ import type { ComposerContextRecord } from "@t3tools/contracts/composer-context"
 import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { use, useEffect, useId, useRef, useState } from "react";
-import type { DraftComposerAttachment } from "../../../lib/composer/images";
+import type { DraftComposerAttachment } from "../../../lib/composer/image/index";
 import {
   composerAttachmentInlineUri,
   isFileBackedComposerAttachment,
-} from "../../../lib/composer/images";
+} from "../../../lib/composer/image/index";
 import {
   loadLocalAttachmentPreview,
   useLocalAttachmentPreview,
-} from "../../../lib/local/attachment-preview";
+} from "../../../lib/attachment/local-preview";
 import { downloadAndShareAttachment } from "../../../lib/attachment/download";
-import { assetImageSource } from "../../../lib/asset/image-source";
-import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets";
+import { assetImageSource } from "../../../lib/asset-source";
+import { useAssetUrlState, useRefreshAssetUrl } from "../../../state/assets/index";
 import { AppText as Text } from "../../ui/app/text";
 import { FilePreviewModal } from "../../ui/file-preview/modal";
 import { PresentationSource } from "../../ui/native/presentation";

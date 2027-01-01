@@ -11,8 +11,8 @@ import {
 import type { CodexSettings } from "@t3tools/contracts/settings";
 import type * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import type * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { AgentScope } from "@t3tools/shared/agent/scope";
 import type * as CodexClient from "effect-codex-app-server/client";
 import * as Context from "effect/Context";

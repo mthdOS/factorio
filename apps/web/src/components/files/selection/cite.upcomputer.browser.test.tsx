@@ -5,7 +5,7 @@ import { page, userEvent } from "vite-plus/test/browser";
 import "~/index.css";
 
 import { render } from "../../../../test/render";
-import type { ReviewCommentContext } from "~/review/comment-context";
+import type { ReviewCommentContext } from "~/review-comments";
 
 const state = vi.hoisted(() => ({
   added: [] as Array<{ target: unknown; comment: ReviewCommentContext }>,

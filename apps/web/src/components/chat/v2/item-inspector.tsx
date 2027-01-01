@@ -25,26 +25,26 @@ import { memo, type ReactNode, Suspense, use } from "react";
 import { canOpenLinksInApp, resolveLinkTarget } from "../../../browser/link-target";
 import { useOpenLink } from "../../../browser/open/use-link";
 import { isElectron } from "../../../env";
-import { useClientSettings } from "../../../hooks/use-settings";
-import { useRenderedAppearance } from "../../../hooks/use-theme";
+import { useClientSettings } from "../../../hooks/settings";
+import { useRenderedAppearance } from "../../../hooks/theme";
 import { cn } from "../../../lib/utils";
 import { useDiffThemeName } from "../../../lib/diff/rendering";
-import { getSyntaxHighlighterPromise } from "../../../lib/syntax-highlighting";
+import { getSyntaxHighlighterPromise } from "../../../lib/syntax/highlighting";
 import { useTurnItemDetail } from "../../../state/queries";
 import { Button } from "../../ui/button";
-import ChatMarkdown from "../markdown";
+import ChatMarkdown from "../markdown/index";
 import { ChatMarkdownAssetImage } from "../markdown/media";
-import { RenderErrorBoundary } from "../../render/error-boundary";
-import { FileReadResult } from "../file/read-result";
+import { RenderErrorBoundary } from "../../error/boundary";
+import { FileReadResult } from "../file/read/result";
 import { FileSearchResults } from "../file/search-results";
 import {
   CommandOutputNotice,
   CommandOutputPanel,
   useCommandOutputStreaming,
 } from "../command/output-panel";
-import { resolveExternalWebLinkHref } from "../external-link/context-menu";
+import { resolveExternalWebLinkHref } from "../link/context-menu";
 import type { ExpandedImagePreview } from "../expanded-image/preview";
-import { ShellCommandBlock } from "../shell/command-block";
+import { ShellCommandBlock } from "../command/shell-block";
 import type { TurnItemSource } from "../timeline/row/context";
 import {
   fileChangeInspectorPaths,

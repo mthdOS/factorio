@@ -16,7 +16,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { runtime } from "../../lib/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { resolveRelayClerkTokenOptions } from "../public-config";
 import { forgetWebPushDevice } from "../push";
 

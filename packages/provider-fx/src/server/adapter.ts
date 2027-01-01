@@ -13,7 +13,7 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import type * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import type * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import type * as ProviderHost from "@t3tools/provider-core/server/host";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/native-logging";
 import {
@@ -30,14 +30,14 @@ import {
   withFxSessionMode,
 } from "./acp-support.ts";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import type * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import {
   makeAcpAdapter,
   type AcpAdapterFlavor,

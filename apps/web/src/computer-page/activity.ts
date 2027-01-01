@@ -18,12 +18,12 @@ import {
   readDocumentVisible,
   subscribeDocumentVisibility,
 } from "../components/chat/thread/details/machine-load";
-import { useResourceTelemetry, useResourceTelemetryHistory } from "../lib/resource/telemetry-state";
+import { useResourceTelemetry, useResourceTelemetryHistory } from "../lib/resource-telemetry";
 import { useProjects, useQuietThreadShells } from "../state/entities";
 import { environmentHostPressureAtom } from "../state/presentation";
 import { serverEnvironment } from "../state/server/index";
 import { useEnvironmentScope } from "../state/session";
-import type { SidebarComputer } from "../sidebar-computers/sidebar/use-computers";
+import type { SidebarComputer } from "../sidebar/computers/use-computers";
 import { computerReach, groupWorkloads, type Workload } from "./index.logic";
 
 const HISTORY = { windowMs: 15 * 60_000, bucketMs: 30_000 };

@@ -59,7 +59,7 @@ export const terminateDevApps = Effect.fn("DevAppCleanup.terminateDevApps")(func
   }
 });
 
-// dev-electron.mjs is an imperative supervisor; this is its one way into these effects.
+// electron.mjs is an imperative supervisor; this is its one way into these effects.
 export const runDevAppCleanup = <A>(
   effect: Effect.Effect<A, never, ChildProcessSpawner.ChildProcessSpawner>,
 ) => Effect.runPromise(effect.pipe(Effect.provide(NodeServices.layer)));

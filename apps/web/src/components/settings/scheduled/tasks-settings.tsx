@@ -2,8 +2,8 @@ import { thrownErrorMessage } from "@t3tools/client/errors";
 import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { useAtomValue } from "@effect/atom-react";
 import { connectionStatusTitle } from "@t3tools/client/connection";
-import { isServerConfigPending } from "@t3tools/client/state/shared-settings";
-import { scheduledTaskDestinationRows } from "@t3tools/client/scheduled-task-destination";
+import { isServerConfigPending } from "@t3tools/client/state/shared/settings";
+import { scheduledTaskDestinationRows } from "@t3tools/client/scheduled-task/destination";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import {
@@ -73,38 +73,38 @@ import {
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
   cannotInheritWebhookSettings,
-} from "@t3tools/client/scheduled-task-webhook";
-import { nextLocalHour, scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task-time-zone";
-import { scheduledTaskDefaultModel } from "@t3tools/client/scheduled-task-model";
+} from "@t3tools/client/scheduled-task/webhook";
+import { nextLocalHour, scheduleTimeZoneLabel } from "@t3tools/client/scheduled-task/time-zone";
+import { scheduledTaskDefaultModel } from "@t3tools/client/scheduled-task/model";
 import {
   SCHEDULED_TASK_TEMPLATES,
   type ScheduledTaskTemplate,
-} from "@t3tools/client/scheduled-task-templates";
-import { scheduledTaskWorktreeBaseRef } from "@t3tools/client/scheduled-task-worktree";
+} from "@t3tools/client/scheduled-task/templates";
+import { scheduledTaskWorktreeBaseRef } from "@t3tools/client/scheduled-task/worktree";
 import {
   SCHEDULED_TASK_SEND_MODE_COPY,
   SCHEDULED_TASK_SEND_MODES,
-} from "@t3tools/client/scheduled-task-send-mode";
+} from "@t3tools/client/scheduled-task/send-mode";
 import {
   isAtomCommandInterrupted,
   atomCommandFailureMessage,
   squashAtomCommandFailure,
 } from "@t3tools/client/state/runtime";
 
-import { useClientSettings, useEnvironmentSettings } from "../../../hooks/use-settings";
+import { useClientSettings, useEnvironmentSettings } from "../../../hooks/settings";
 import { getCustomModelOptionsByInstance, selectsPlanAgent } from "../../../model/selection";
 import { providerInstanceEntriesFor } from "../../../provider/instances";
 import { usePrimaryCloudLinkState } from "../../../cloud/link/state";
 import { requestConfirmDialog } from "../../../confirm-dialog";
 import { webhookAddress } from "@t3tools/client/webhook-address";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
 import { ScheduledRelativeLabel } from "./relative-label";
 import {
   useEnvironment,
   useEnvironmentHttpBaseUrl,
   type EnvironmentPresentation,
-} from "../../../state/environments";
+} from "../../../state/environment/index";
 import {
   useDestinationThreadShells,
   useProjects,
@@ -112,21 +112,21 @@ import {
   useThreadModelSelection,
 } from "../../../state/entities";
 import { buildThreadRouteParams } from "../../../thread/routes";
-import { linkedThreadRouteParams } from "../../../linked/thread-surface";
-import { useLinkedThreadOpen } from "../../../state/linked/thread-view";
+import { linkedThreadRouteParams } from "../../../thread/linked-surface";
+import { useLinkedThreadOpen } from "../../../state/thread/linked-view";
 import { useThreadTitle } from "../../../state/thread/titles";
-import { threadReferenceRef } from "@t3tools/client/thread-origin";
+import { threadReferenceRef } from "@t3tools/client/thread/origin";
 import { scopeThreadRef } from "@t3tools/client/environment";
-import { environmentAtomList, environmentIdsKey } from "../../../state/environment/atom-list";
+import { environmentAtomList, environmentIdsKey } from "../../../state/environment/atoms";
 import { usePaginatedBranches, useThreadSearch } from "../../../state/queries";
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../../state/query";
 import { providersIgnoringCheckedAtAtom, serverEnvironment } from "../../../state/server/index";
-import { threadFamilies } from "../../../state/threads";
+import { threadFamilies } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { WorktreeBaseBranchPicker } from "../../worktree/base/branch-picker";
+import { WorktreeBaseBranchPicker } from "../../worktree/branch-picker";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
-import { PageEmptyState, PageEmptyTile, PageEmptyTiles } from "../../page/empty-state";
-import { ConnectionStatusDot, connectionPhaseDotClassName } from "../../connection/status-dot";
+import { PageEmptyState, PageEmptyTile, PageEmptyTiles } from "../../page-empty";
+import { ConnectionStatusDot, connectionPhaseDotClassName } from "../../connection-dot";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import { markdownProseDirection, textDirection } from "~/text/direction";
 import { useManagedPolicy } from "~/state/managed-policy";
@@ -188,7 +188,7 @@ import { Switch } from "../../ui/switch";
 import { Textarea } from "../../ui/textarea";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { isProductFeatureShown } from "../../../product/flags";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import {
   SettingsPageContainer,
   SettingsRow,

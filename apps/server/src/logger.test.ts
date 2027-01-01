@@ -16,7 +16,7 @@ import * as EnvironmentAuth from "./auth/environment-auth/index.ts";
 import * as ServerSecretStore from "./auth/secret-store.ts";
 import * as ServerConfig from "./config.ts";
 import * as ServerEnvironment from "./environment/index.ts";
-import * as Sqlite from "./persistence/sqlite.ts";
+import * as Sqlite from "./persistence/sqlite/index.ts";
 import * as ManagedPolicy from "./policy/managed/policy.ts";
 import * as ExternalLauncher from "./process/external-launcher.ts";
 import * as ServerLogger from "./logger.ts";

@@ -4,7 +4,7 @@ import { Engine } from "speech-rule-engine/mjs/common/engine.js";
 import { expect, it, vi } from "vite-plus/test";
 
 const settings = vi.hoisted(() => ({ mathRenderingEnabled: true }));
-vi.mock("../../hooks/use-settings", () => ({ getClientSettings: () => settings }));
+vi.mock("../../hooks/settings", () => ({ getClientSettings: () => settings }));
 
 import { prepareReadAloudMath } from "./math";
 

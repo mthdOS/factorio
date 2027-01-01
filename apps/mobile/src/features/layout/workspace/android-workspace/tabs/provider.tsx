@@ -2,8 +2,8 @@ import type { NavigationState } from "@react-navigation/native";
 import { createContext, use, type ReactNode } from "react";
 import { Platform } from "react-native";
 import { androidWorkspaceSettingsOpen } from "./index";
-import { WorkspaceTabsProvider } from "../../tabs/context";
-import { workspaceTabOf } from "../../tabs/state";
+import { WorkspaceTabsProvider } from "../../tab/context";
+import { workspaceTabOf } from "../../tab/state";
 
 interface AndroidWorkspaceRoot {
   /**

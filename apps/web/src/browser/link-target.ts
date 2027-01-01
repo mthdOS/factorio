@@ -2,7 +2,7 @@ import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { BrowserLinkTarget } from "@t3tools/contracts/settings";
 
-import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/use-settings";
+import { ensureClientSettingsHydrated, getClientSettings } from "~/hooks/settings";
 import { readEnvironmentScope } from "~/state/session";
 import { isPreviewAvailableFor } from "./preview/runtime/index";
 import { isWebUrl } from "@t3tools/shared/url";

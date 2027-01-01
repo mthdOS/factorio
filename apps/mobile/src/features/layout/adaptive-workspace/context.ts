@@ -1,4 +1,4 @@
-import type { WorkspaceTab } from "../workspace/tabs/state";
+import type { WorkspaceTab } from "../workspace/tab/state";
 import { createContext, use } from "react";
 import type { InspectorContent } from "../inspector/panes";
 import type { WorkspaceDetail, WorkspaceDetailSheet } from "../workspace/detail-selection";

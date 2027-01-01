@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { AssistantMessageMarkdown } from "../../../../../apps/web/src/components/chat/assistant/message-markdown.tsx";
 import { AssistantSelectionToolbar } from "../../../../../apps/web/src/components/chat/assistant/selection-toolbar.tsx";
-import type { StandaloneFileTarget } from "../../../../../apps/web/src/components/files/standalone/file-viewer.tsx";
+import type { StandaloneFileTarget } from "../../../../../apps/web/src/components/files/standalone-viewer.tsx";
 import { toastManager } from "../../../../../apps/web/src/components/ui/toast/index.tsx";
 import {
   Tooltip,
@@ -23,14 +23,14 @@ import {
 import { formatAssistantCitationForComposer } from "../../../../../apps/web/src/composer/logic.ts";
 import { useComposerDraftStore } from "../../../../../apps/web/src/composer/draft-store.ts";
 import { useComposerHandleContext } from "../../../../../apps/web/src/composer/handle-context.ts";
-import { useNewThreadHandler } from "../../../../../apps/web/src/hooks/handle-new/use-thread.ts";
+import { useNewThreadHandler } from "../../../../../apps/web/src/hooks/thread/handle-new.ts";
 import {
   captureAssistantTextSelection,
   type AssistantCitationSourceAnchor,
 } from "../../../../../apps/web/src/lib/assistant/text-selection.ts";
-import { useOmittedThreadShell } from "../omitted-thread/use-shell.ts";
+import { useOmittedThreadShell } from "../omitted-shell.ts";
 import { TaskFileWindow, type TaskFileWindowProps } from "./file-window.tsx";
-import { promptQuotesPassage } from "../prompt/quotes-passage.ts";
+import { promptQuotesPassage } from "../prompt-quotes.ts";
 
 /** The comment a block's quote button replies with: approving that point in one click. */
 const BLOCK_REPLY_COMMENT = "ok";

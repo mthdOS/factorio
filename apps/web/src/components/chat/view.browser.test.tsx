@@ -31,8 +31,8 @@ import { cdp, page, userEvent } from "vite-plus/test/browser";
 // takes 6-11s; importing it here keeps that out of the test's timeout.
 import "~/components/chat/view";
 import { deriveTimelineWorking } from "~/components/chat/view.logic";
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { environmentThreadDetails } from "~/state/threads";
+import { appAtomRegistry } from "~/atom-registry";
+import { environmentThreadDetails } from "~/state/thread/index";
 import {
   composerFileNeedsReattach,
   DraftId,
@@ -44,14 +44,14 @@ import {
   forgetVoiceRecording,
   readVoiceRecording,
   saveVoiceRecording,
-} from "~/lib/voice/recording-store";
+} from "~/lib/voice-recordings";
 import { useRightPanelStore } from "~/right-panel/store";
 import {
   addPreparingComposerImages,
   removePreparingComposerImages,
-} from "~/components/chat/preparing/composer-images";
+} from "~/components/chat/composer/image/preparing";
 import { buildAskAboutPullRequestHandoff } from "~/components/pull-request/detail/index.logic";
-import { writeHandoffToComposer } from "~/components/pull-request/pull-request/use-actions";
+import { writeHandoffToComposer } from "~/components/pull-request/use-actions";
 import { openThreadPopout, threadPopoutWindow } from "~/thread/popout/store";
 import {
   CLAUDE_PROVIDER,

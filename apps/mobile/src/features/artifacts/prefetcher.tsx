@@ -10,7 +10,7 @@ import { useEffect } from "react";
 import { mobileNetworkState } from "../../connection/platform";
 import { useAppForeground } from "../../lib/app/state";
 import { scopedThreadKey } from "../../lib/scoped-entities";
-import { environmentConnectedAtom } from "../../state/remote-environment/use-registry";
+import { environmentConnectedAtom } from "../../state/remote/use-registry";
 import { useSidePanel } from "../side-panel/store";
 import { useTasksAccess } from "../tasks/rpc";
 import { artifactStore } from "./data";

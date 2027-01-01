@@ -8,7 +8,7 @@ import * as SqlSchema from "effect/sql/SqlSchema";
 
 import { AuthClientMetadata } from "@t3tools/contracts/auth";
 
-import { type AuthPairingLinkRepositoryError, PersistenceSqlError } from "../errors.ts";
+import { type AuthPairingLinkRepositoryError, PersistenceSqlError } from "../error/index.ts";
 
 export const AuthConnectDeviceRecord = Schema.Struct({
   proofKeyThumbprint: Schema.String,

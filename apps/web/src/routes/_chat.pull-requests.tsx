@@ -8,9 +8,9 @@ import {
   type PullRequestListSort,
 } from "../components/pull-request/list/preferences";
 import { SORT_OPTIONS } from "../components/pull-request/list/options";
-import { type PullRequestsSearch } from "../components/pull-request/pull-request/list/use-view";
+import { type PullRequestsSearch } from "../components/pull-request/list/use-view";
 import { PullRequestsPage } from "../components/pull-request/page";
-import { ensureClientSettingsHydrated } from "../hooks/use-settings";
+import { ensureClientSettingsHydrated } from "../hooks/settings";
 import { isProductFeatureShown } from "../product/flags";
 
 const MAX_SEARCH_LABEL_CANDIDATES = 100;

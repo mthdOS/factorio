@@ -2,11 +2,11 @@ import type { Bot } from "@t3tools/tasks-contracts/v1";
 import { BotRow } from "@t3tools/tasks-web/bots";
 
 import { SidebarMenu, SidebarMenuItem } from "../../../components/ui/sidebar/index";
-import { SIDEBAR_MENU_SCOPE } from "../../../sidebar-metrics/index";
+import { SIDEBAR_MENU_SCOPE } from "../../../sidebar/metrics/index";
 import {
   SidebarCompactThreadRow,
   type SidebarCompactThreadRowProps,
-} from "../../../sidebar-thread-row/sidebar/compact/thread-row";
+} from "../../../sidebar/thread-row/compact/index";
 import { ENVIRONMENT_ID, PROJECT } from "./fixtures";
 import type { UiState } from "../../sheet";
 

@@ -3,7 +3,7 @@ import {
   resolveProviderInstanceDisplayName,
   resolveProviderInstanceInitials,
   shouldShowInstanceBadge,
-} from "@t3tools/client/state/provider-instance-display";
+} from "@t3tools/client/state/instance-display";
 import { msg, type M, mSource } from "gt-react-native";
 
 import type { ProjectId } from "@t3tools/contracts/base-schemas";
@@ -15,9 +15,9 @@ import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import type { ServerConfig as T3ServerConfig } from "@t3tools/contracts/server";
 import { resolveReportedProviderEnabled } from "@t3tools/contracts/settings";
 import { normalizeSelectionOptions } from "@t3tools/shared/model";
-import { resolveModelShortName } from "@t3tools/client/provider-clients";
+import { resolveModelShortName } from "@t3tools/client/provider/clients";
 import { resolveProvidersForCwd } from "@t3tools/client/provider/skills";
-import { resolveUnstartedThreadModelSelection } from "@t3tools/client/state/unstarted-thread-model";
+import { resolveUnstartedThreadModelSelection } from "@t3tools/client/state/thread/unstarted-model";
 
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(m: M, organization: string | undefined, label: string): string {

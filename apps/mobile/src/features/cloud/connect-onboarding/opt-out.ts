@@ -1,8 +1,8 @@
 import { loadPreferences, updatePreferences } from "../../../persistence/imperative";
 
-// Lives apart from connectOnboarding.ts so cloudAccountService.ts (which
+// Lives apart from cloud/connect-onboarding/index.ts so cloud/account/service.ts (which
 // imports the request signal) never pulls the persistence adapter into its
-// module graph; that breaks CloudAuthProvider.test.ts suite loading.
+// module graph; that breaks features/cloud/auth-provider.test.ts suite loading.
 
 export async function isConnectOnboardingOptedOut(accountId: string): Promise<boolean> {
   const preferences = await loadPreferences();

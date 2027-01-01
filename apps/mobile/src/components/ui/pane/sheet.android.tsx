@@ -2,9 +2,9 @@ import { View } from "react-native";
 import { FormSheet } from "react-native-screens";
 import { useResolveClassNames } from "uniwind";
 
-import { BottomSheetContext } from "../bottom/sheet-context";
+import { BottomSheetContext } from "../sheet/bottom-context";
 import { SheetEdge } from "../sheet/edge.android";
-import { SheetOverPage } from "../../../features/layout/workspace/sheet/over-page";
+import { SheetOverPage } from "../../../features/layout/workspace/page-sheet";
 import type { PaneSheetProps } from "./sheet.types";
 export type { PaneSheetProps } from "./sheet.types";
 

@@ -1,4 +1,4 @@
-import { resolveQueuedEditExit } from "@t3tools/client/queued-run-edit";
+import { resolveQueuedEditExit } from "@t3tools/client/queued-edit";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type {
   ChatAttachment,
@@ -24,12 +24,12 @@ import {
 import { getMessages, msg } from "gt-react";
 
 import { movePendingKeys } from "../pending/keys";
-import { discardComposerDraftContent } from "../../../lib/discard/composer-draft";
+import { discardComposerDraftContent } from "../../../lib/draft/discard";
 import {
   attachmentContextRecord,
   isSameComposerContextPayload,
 } from "../../../lib/composer/context-records";
-import { removeInlineContextReference } from "@t3tools/client/composer-editor/inline-context-references";
+import { removeInlineContextReference } from "@t3tools/client/composer/editor/context-references";
 
 export function isQueuedImageAttachment(
   attachment: ChatAttachment,

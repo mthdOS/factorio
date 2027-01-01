@@ -16,7 +16,7 @@ import * as AcpErrors from "effect-acp/errors";
 import type * as AcpSchema from "effect-acp/compat";
 
 import { makeAntigravityAuth, type AntigravityAuth, type AntigravityAuthRuntime } from "./index.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 const instanceId = ProviderInstanceId.make("antigravity-auth-test");
 const owner = "t3-auth-session-owner";

@@ -13,7 +13,7 @@ import { SymbolView as ExpoSymbolView } from "expo-symbols";
 import { withUniwind } from "uniwind";
 import type { AppSymbolViewProps } from "./symbol.android";
 import { UpIconView, upIconProps } from "../../up-icons/index";
-import { upIconOfSymbol } from "../../up-icons/up/symbol";
+import { upIconOfSymbol } from "../../up-icons/symbol";
 
 export type { SFSymbol } from "expo-symbols";
 export type { AppSymbolName, AppSymbolViewProps } from "./symbol.android";

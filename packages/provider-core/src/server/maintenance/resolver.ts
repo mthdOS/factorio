@@ -10,7 +10,7 @@ import type {
 } from "@t3tools/provider-core/server/maintenance";
 import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import type { ServerProvider, ServerProviderVersionAdvisory } from "@t3tools/contracts/server";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/app/image/runtime-env";
+import { stripAppImageRuntimeEnv } from "@t3tools/shared/appimage-env";
 import { compareSemverVersions, satisfiesSemverRange } from "@t3tools/shared/semver";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { causeErrorTag } from "@t3tools/shared/observability";
@@ -34,8 +34,8 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "../collect/stream-text.ts";
-import * as ProviderLatestVersions from "../provider/latest-versions.ts";
+import { collectUint8StreamText } from "../stream-text.ts";
+import * as ProviderLatestVersions from "../latest-versions.ts";
 
 const LATEST_VERSION_TIMEOUT_MS = 4_000;
 const PROBE_TIMEOUT_MS = 10_000;

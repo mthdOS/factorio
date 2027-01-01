@@ -8,14 +8,14 @@ import { Platform } from "react-native";
 import { useGT, useMessages } from "gt-react-native";
 
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
+import { pickableProjectGroups } from "@t3tools/client/state/project/grouping";
 import {
   enterThreadSelection,
   exitThreadSelection,
   IDLE_THREAD_SELECTION,
   type ThreadSelectionState,
-} from "@t3tools/client/state/thread-selection";
-import { useRememberThreadSearch } from "../thread-search/use-history";
+} from "@t3tools/client/state/thread/selection";
+import { useRememberThreadSearch } from "../thread/search-history";
 
 import { useProjects } from "../../../state/entities";
 import { readNewThreadProject } from "../../../state/new/thread-project";
@@ -24,14 +24,14 @@ import {
   searchThreadShellsAtom,
   steadyNavigationThreadShellsAtom,
   useThreadListOnScreen,
-} from "../../../state/threads";
-import { useLaunchingThreads, usePendingNewTasks } from "../../../state/pending-new/use-tasks";
+} from "../../../state/thread/index";
+import { useLaunchingThreads, usePendingNewTasks } from "../../../state/pending/use-tasks";
 import { useWorkspaceState } from "../../../state/workspace/index";
 import {
   useAdaptiveWorkspaceLayout,
   useWorkspacePaneState,
 } from "../../layout/adaptive-workspace/layout";
-import { reviewPrompt } from "../../app-store/review-prompt";
+import { reviewPrompt } from "../../app/store/review-prompt";
 import { HomeScreen } from "../screen";
 import { useHomeListOptions } from "../list/options";
 import { runWhenHomeCovered, useAtomValueWhileVisible, useHomeRouteVisible } from "./visibility";
@@ -40,12 +40,12 @@ import {
   resolveHomeProjectFilterScope,
   sortHomeProjectScopes,
 } from "../thread/list/index";
-import { usePendingTaskListActions } from "../pending-task/list/use-actions";
-import { useThreadListActions } from "../thread-list/use-actions";
+import { usePendingTaskListActions } from "../pending-actions";
+import { useThreadListActions } from "../thread/list/use-actions";
 import {
   useWorkspaceTabControls,
   useWorkspaceTabsSelector,
-} from "../../layout/workspace/tabs/context";
+} from "../../layout/workspace/tab/context";
 import { openSettings } from "../../settings/navigation/index";
 import { useSelectWorkspaceTab } from "../../layout/workspace/select-workspace/use-tab";
 import { useSelectWorkspaceDetail } from "../../layout/workspace/select-workspace/use-detail";

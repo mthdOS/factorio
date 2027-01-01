@@ -12,11 +12,11 @@ import * as Scope from "effect/Scope";
 import { msg } from "gt-i18n";
 
 import { codexAuthDeliveryUrl, readCodexAuthHandoff } from "@t3tools/shared/codex/auth/handoff";
-import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./codex/auth-callback.ts";
+import { receiveCodexAuthCallback, CodexAuthCallbackError } from "./codex-callback.ts";
 import * as ElectronDialog from "../electron/dialog.ts";
 import * as ElectronShell from "../electron/shell.ts";
 import { m } from "../i18n/messages.ts";
-import { providerAuthReturnUrl } from "@t3tools/shared/provider/auth/return-url";
+import { providerAuthReturnUrl } from "@t3tools/shared/provider/return-url";
 import { promptLinkAppPath } from "@t3tools/shared/prompt-links";
 import { readPairingAppLink } from "@t3tools/shared/remote";
 import * as HostProcess from "@t3tools/shared/host/process";
@@ -358,7 +358,7 @@ export const make = Effect.gen(function* () {
       const appSchemePrefix = `${ElectronProtocol.getDesktopScheme(environment.isDevelopment)}://`;
       let relaunchAfterQuit = false;
       handleSecondInstance = (argv, additionalData) => {
-        // dev-electron.mjs tags its launches. One that lost the single-instance lock to a
+        // scripts/dev/electron.mjs tags its launches. One that lost the single-instance lock to a
         // window still running must not pull that window forward.
         if (argv?.includes(DEV_SUPERVISED_LAUNCH_FLAG)) return;
         // Quit has closed every window but still holds the lock, so this launch already quit.

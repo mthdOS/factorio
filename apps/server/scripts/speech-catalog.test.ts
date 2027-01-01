@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 
 import { catalog } from "@handy-computer/models";
-import policy from "../../../packages/shared/src/speechRecommendationPolicy.json" with { type: "json" };
+import policy from "../../../packages/shared/src/speech/recommendation-policy.json" with { type: "json" };
 import { expect, it } from "vite-plus/test";
 
 import manifest from "../package.json" with { type: "json" };

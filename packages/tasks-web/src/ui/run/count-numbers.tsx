@@ -7,7 +7,7 @@ import {
 import {
   RunCountNumbers,
   runCountSummary,
-} from "../../../../../apps/web/src/sidebar-thread-row/run/count-badge.tsx";
+} from "../../../../../apps/web/src/sidebar/thread-row/run-badge.tsx";
 import type { TaskRunCountGroup } from "../task/run/presentation.ts";
 
 /** A task's run counts in a table row: numbers, words in the tooltip, a click per status. */

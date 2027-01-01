@@ -3,15 +3,15 @@ import { PlayIcon, WrapTextIcon, CheckIcon, CopyIcon } from "lucide-react";
 import { toHtml } from "hast-util-to-html";
 import React, { use, useEffect, useState, type ReactNode } from "react";
 
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
+import { useClientSettings } from "../../../hooks/settings";
 import type { DiffThemeName } from "../../../lib/diff/rendering";
 import {
   createIncrementalHighlightedDocument,
   highlightCodeToHast,
 } from "../../../lib/incremental-highlighting";
 import { LRUCache } from "../../../lib/lru-cache";
-import { getSyntaxHighlighterPromise } from "../../../lib/syntax-highlighting";
+import { getSyntaxHighlighterPromise } from "../../../lib/syntax/highlighting";
 import { cn } from "../../../lib/utils";
 import {
   hasSpecificPierreIconForFileName,
@@ -27,7 +27,7 @@ import {
   highlighterLanguageOf,
 } from "./code-block.logic";
 import { reportMarkdownActionFailure } from "./action-failure";
-import { PierreEntryIcon } from "../pierre/entry-icon";
+import { PierreEntryIcon } from "../entry-icon";
 
 const MAX_HIGHLIGHT_CACHE_ENTRIES = 500;
 const MAX_HIGHLIGHT_CACHE_MEMORY_BYTES = 50 * 1024 * 1024;

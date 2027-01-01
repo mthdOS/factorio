@@ -2,11 +2,11 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { UserInputAttachments } from "@t3tools/contracts/provider/policy";
 import { Image } from "expo-image";
 import { Pressable, View } from "react-native";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 import type { getQuestionAnswerHistory } from "@t3tools/client/work-log/user-input";
 import { AppText as Text } from "../../../components/ui/app/text";
-import { assetImageSource } from "../../../lib/asset/image-source";
-import { useAssetUrl } from "../../../state/assets";
+import { assetImageSource } from "../../../lib/asset-source";
+import { useAssetUrl } from "../../../state/assets/index";
 
 function AnswerFile(props: {
   environmentId: EnvironmentId;

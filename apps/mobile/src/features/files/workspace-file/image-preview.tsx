@@ -2,7 +2,7 @@ import { useGT } from "gt-react-native";
 import { useId, useState } from "react";
 import { Image, Pressable, View } from "react-native";
 
-import { useBarOverlap } from "../../../components/ui/bar/use-inset";
+import { useBarOverlap } from "../../../components/ui/bar-inset";
 import { FilePreviewLoading } from "../preview-feedback";
 import { EmptyState } from "../../../components/ui/empty-state";
 import {
@@ -11,7 +11,7 @@ import {
 } from "../../../components/ui/file-preview/modal";
 import { PresentationSource } from "../../../components/ui/native/presentation";
 import { useMediaActions } from "../../../state/media-actions";
-import { type MediaActionsSource } from "../../../lib/media-actions/source";
+import { type MediaActionsSource } from "../../../lib/media/actions/source";
 import { MediaActionsMenu } from "../../../components/media/actions-menu";
 
 function ResolvedWorkspaceFileImagePreview(props: {

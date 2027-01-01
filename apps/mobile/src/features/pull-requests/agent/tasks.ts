@@ -1,5 +1,5 @@
-import type { PullRequestAgentTask } from "@t3tools/client/pull-request-agent-tasks";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import type { PullRequestAgentTask } from "@t3tools/client/pull-request/agent-tasks";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import type { MenuAction } from "@react-native-menu/menu";
 import type {
   PullRequestDetail,
@@ -8,7 +8,7 @@ import type {
 import { mSource, msg, select } from "gt-react-native";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { changeRequestTermKind } from "../../../lib/request-term";
 
 export function pullRequestAgentThreadActions(
   threads: PullRequestLinkedThreadsResult["threads"],

@@ -9,7 +9,7 @@ import {
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
 } from "@t3tools/contracts/server";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/app/image/runtime-env";
+import { stripAppImageRuntimeEnv } from "@t3tools/shared/appimage-env";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { resolveSpawnCommand } from "@t3tools/shared/shell";
 import * as Cause from "effect/Cause";
@@ -42,9 +42,9 @@ import {
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
 } from "@t3tools/provider-core/server/maintenance/resolver";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import type { ProviderMaintenanceCapabilities } from "@t3tools/provider-core/server/maintenance/resolver";
-import { collectUint8StreamText } from "@t3tools/provider-core/server/collect/stream-text";
+import { collectUint8StreamText } from "@t3tools/provider-core/server/stream-text";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 const UPDATE_OUTPUT_MAX_BYTES = 10_000;

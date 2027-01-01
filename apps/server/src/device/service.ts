@@ -65,17 +65,17 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 import * as HttpClient from "effect/http/HttpClient";
 
 import * as ServerSettings from "../settings/index.ts";
-import { isLocalSshDeviceHost, remoteSshDeviceHosts } from "./local/ssh/device-host.ts";
+import { isLocalSshDeviceHost, remoteSshDeviceHosts } from "./local/ssh-host.ts";
 
 import { readDeviceDetail, runDeviceAction } from "./actions.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import * as SecretResolverLayer from "../secrets/resolver.ts";
-import { requireSettingsSecret } from "../secrets/settings/secret-value.ts";
+import { requireSettingsSecret } from "../secrets/value.ts";
 import * as DeviceHost from "./host.ts";
 import * as SshDeviceHost from "./ssh-device/host.ts";
 import * as EasDeviceHost from "./eas/host.ts";
-import * as SimlockDeviceHost from "./simlock/device-host.ts";
+import * as SimlockDeviceHost from "./simlock-host.ts";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { makeExpoApi } from "./expo-api.ts";
 import * as Exit from "effect/Exit";

@@ -1,7 +1,7 @@
 import { UsageProviderKind } from "@t3tools/contracts/usage";
 import * as Schema from "effect/Schema";
 
-import { getLocalStorageItem, setLocalStorageItem } from "../../../hooks/local/use-storage";
+import { getLocalStorageItem, setLocalStorageItem } from "../../../hooks/local-storage";
 
 const STORAGE_KEY = "t3code:usage-page-preferences:v1";
 const UsagePagePreferencesSchema = Schema.Struct({

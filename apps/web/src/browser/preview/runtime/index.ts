@@ -7,7 +7,7 @@ import * as Atom from "effect/reactivity/Atom";
 import { environmentCatalog } from "~/connection/catalog";
 import { isElectron } from "~/env";
 import { isPreviewSupportedInRuntime } from "~/preview/state-store";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { primaryEnvironmentIdAtom } from "~/state/primary-environment";
 import {
   readEnvironmentSupportsServerBrowser,

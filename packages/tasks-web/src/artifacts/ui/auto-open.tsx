@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ArtifactCreated } from "@t3tools/tasks-client/artifacts/store";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 
-import { useMediaQuery } from "../../../../../apps/web/src/hooks/media/use-query.ts";
+import { useMediaQuery } from "../../../../../apps/web/src/hooks/media-query.ts";
 import { RIGHT_PANEL_INLINE_LAYOUT_MEDIA_QUERY } from "../../../../../apps/web/src/right-panel/layout.ts";
 import { useTasksWebAccess } from "../../environment-api.ts";
 import { artifactStore } from "../data.ts";

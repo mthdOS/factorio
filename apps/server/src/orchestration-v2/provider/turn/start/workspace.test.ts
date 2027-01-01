@@ -11,23 +11,23 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
 import * as ServerConfig from "../../../../config.ts";
-import * as SqlitePersistence from "../../../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../../../../policy/managed/policy.ts";
 import * as ProjectEnrichmentService from "../../../../project/enrichment-service.ts";
 import * as ProjectFaviconResolver from "../../../../project/favicon-resolver.ts";
-import * as RepositoryIdentityResolver from "../../../../project/repository/identity-resolver.ts";
-import * as T3ProjectFileLoader from "../../../../project/t3-project/file-loader.ts";
+import * as RepositoryIdentityResolver from "../../../../project/repository-identity.ts";
+import * as T3ProjectFileLoader from "../../../../project/file-loader.ts";
 import * as ServerSettings from "../../../../settings/index.ts";
 import * as GitVcsDriver from "../../../../vcs/git/driver/index.ts";
-import * as LayoutCommandApprovals from "../../../../workspace/layout-command/approvals.ts";
-import * as WorktreeRestore from "../../../../workspace/restore/missing-worktree.ts";
-import * as TaskFolders from "../../../../workspace/task/folders.ts";
-import * as TaskFolderStore from "../../../../workspace/task/folder-store.ts";
+import * as LayoutCommandApprovals from "../../../../workspace/layout-approvals/index.ts";
+import * as WorktreeRestore from "../../../../workspace/missing-worktree.ts";
+import * as TaskFolders from "../../../../workspace/task-folders/index.ts";
+import * as TaskFolderStore from "../../../../workspace/task-folders/store.ts";
 import * as WorkspacePaths from "../../../../workspace/paths.ts";
 import { withTurnStartLease } from "../../../../workspace/lease.ts";
 import * as ProjectStore from "../../../project/store.ts";
 import * as ProjectionStore from "../../../projection/store.ts";
-import { layerRealGit } from "../../../../../testkit/provider/turn/start-fixtures.ts";
+import { layerRealGit } from "../../../../../testkit/provider/turn-fixtures.ts";
 import * as RuntimeLayer from "../../../runtime/layer.ts";
 
 const layerProjectMetadata = ProjectEnrichmentService.layer.pipe(

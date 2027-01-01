@@ -3,11 +3,11 @@ import { errorDisplayMessage } from "@t3tools/client/errors";
 
 import type { ToolCallDiffTarget } from "../../../diff/panel-store";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
-import { errorToastDescription } from "~/components/errors/details";
-import { formatFilePathForClipboard } from "@t3tools/client/media-actions";
+import { errorToastDescription } from "~/components/error/details";
+import { formatFilePathForClipboard } from "@t3tools/client/media/actions";
 import { resolveWorkspaceFilePath } from "@t3tools/shared/path";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { writeTextToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { writeTextToClipboard } from "../../../hooks/clipboard";
 import type { DeviceServiceState } from "@t3tools/contracts/device";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { PreviewSessionSnapshot } from "@t3tools/contracts/preview";
@@ -29,11 +29,11 @@ import {
   useRightPanelStore,
   withPullRequestUrlHost,
 } from "../../../right-panel/store";
-import { closeRightPanel } from "../../../lib/close/right-panel";
+import { closeRightPanel } from "../../../lib/panel-close";
 import { requestWorkspaceContentFocus, requestWorkspaceFocus } from "../../../lib/workspace-focus";
 import { readThreadPreviewState, setActivePreviewTab } from "../../../preview/state-store";
-import { isBrowserSettingsReadError } from "../../../browser/open-file/in-preview";
-import { addBrowserSurface } from "../../preview/add/browser-surface";
+import { isBrowserSettingsReadError } from "../../../browser/open/file";
+import { addBrowserSurface } from "../../preview/browser/surface";
 import { focusActivePanelTerminal, focusTerminal } from "../../../lib/terminal/focus";
 import { useOwnerWindow } from "../../../lib/owner-window";
 import { subscribePreviewAction } from "../../preview/action-bus";
@@ -45,7 +45,7 @@ import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { openDeviceSetupDialog } from "../overlay-hosts";
 import { previewEnvironment } from "../../../state/preview/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import type { ChatShortcutCommands } from "../chat/use-shortcuts";
+import type { ChatShortcutCommands } from "../use-shortcuts";
 interface RightPanelActionsInput {
   readonly activeThreadRef: ScopedThreadRef | null;
   readonly activeProject: EnvironmentProject | null;

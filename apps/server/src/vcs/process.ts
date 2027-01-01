@@ -21,11 +21,11 @@ import {
   VcsProcessTimeoutError,
 } from "@t3tools/contracts/vcs";
 import * as HostProcess from "@t3tools/shared/host/process";
-import type { SourceControlProcessInput } from "@t3tools/source-control-core/server/source-control/host";
+import type { SourceControlProcessInput } from "@t3tools/source-control-core/server/host";
 
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/metrics.ts";
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 
 export interface VcsProcessInput {
   readonly operation: string;

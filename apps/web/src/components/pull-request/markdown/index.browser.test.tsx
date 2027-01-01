@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import type { AssetResource } from "@t3tools/contracts/assets";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { expect, it, vi } from "vite-plus/test";
@@ -7,7 +7,7 @@ import { render } from "../../../../test/render";
 import { PullRequestMarkdown, PullRequestMarkdownContext } from "./index";
 
 const requested = vi.hoisted(() => [] as Array<AssetResource | null>);
-vi.mock(import("~/assets/urls"), async (original) => ({
+vi.mock(import("~/assets/url/index"), async (original) => ({
   ...(await original()),
   useAssetUrlState: (_environmentId, resource) => {
     requested.push(resource);

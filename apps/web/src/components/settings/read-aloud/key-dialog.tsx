@@ -17,8 +17,8 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useId, useState } from "react";
-import { runEnvironmentSpeech } from "../../../speech/run/environment-speech";
-import type { EnvironmentPresentation } from "../../../state/environments";
+import { runEnvironmentSpeech } from "../../../speech/run-speech";
+import type { EnvironmentPresentation } from "../../../state/environment/index";
 import { useEnvironmentScope, usePreparedConnection } from "../../../state/session";
 import { Button } from "../../ui/button";
 import {
@@ -32,8 +32,8 @@ import {
 } from "../../ui/dialog/index";
 import { Input } from "../../ui/input/index";
 import { Label } from "../../ui/label";
-import { useCloudRead } from "../cloud/voice-configuration";
-import { OpenRouterSignIn } from "../open/router/sign-in";
+import { useCloudRead } from "../voice/cloud";
+import { OpenRouterSignIn } from "../openrouter";
 import { SecretInput } from "../secret/input";
 import { SecretSourceSelect } from "../secret/source-input";
 

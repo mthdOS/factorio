@@ -5,8 +5,8 @@ import {
   handoffRequestDisplay,
   type HandoffRequestItem,
   handoffRequestTarget,
-} from "@t3tools/client/handoff-request";
-import { linkRequestFailureMessage, type LinkableMachine } from "@t3tools/client/link-request";
+} from "@t3tools/client/handoff/request";
+import { linkRequestFailureMessage, type LinkableMachine } from "@t3tools/client/link/request";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthMcpClientAccess } from "@t3tools/contracts/auth";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
@@ -30,7 +30,7 @@ import { threadHandoffEnvironment, useCanMoveThreads } from "../../../state/thre
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { threadHasQueuedMessages, useQueuedThreadKeys } from "../../../state/thread/use-outbox";
 import { useHandoffProject } from "./use-project";
-import { LINK_ACCESS_CHOICES } from "../link/request-card";
+import { LINK_ACCESS_CHOICES } from "../link-request";
 
 const TITLE = msg("Move this thread");
 const LOCK_SYMBOL: AppSymbolName = { ios: "lock", android: "lock" };

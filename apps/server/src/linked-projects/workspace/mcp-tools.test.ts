@@ -22,8 +22,8 @@ import { planThreadProjectLinks } from "../../orchestration-v2/linked-projects.t
 import * as ProjectStore from "../../orchestration-v2/project/store.ts";
 import * as ThreadSearch from "../../orchestration-v2/thread/search.ts";
 import * as ThreadManagementService from "../../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ProjectService from "../../project/service.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";

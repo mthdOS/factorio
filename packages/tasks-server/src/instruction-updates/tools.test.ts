@@ -21,14 +21,14 @@ import {
   ThreadManagementService,
 } from "../../../../apps/server/src/extension-api.ts";
 import * as ServerSettings from "../../../../apps/server/src/settings/index.ts";
-import { RemoteTaskAgentRuns } from "../agents/remote-task/agent-runs.ts";
+import { RemoteTaskAgentRuns } from "../agents/remote-runs.ts";
 import { TaskAgentService } from "../agents/task/service.ts";
 import { BotService } from "../bots/service.ts";
-import { TaskToolContextResolver } from "../context/task-tool/context-resolver.ts";
-import { InboxProject } from "../inbox/project.ts";
-import { AllChatsInstructionsLive } from "../persistence/all/chats-instructions.ts";
+import { TaskToolContextResolver } from "../context/tool-resolver.ts";
+import { InboxProject } from "../inbox-project.ts";
+import { AllChatsInstructionsLive } from "../persistence/chats-instructions.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../persistence/migrations/index.ts";
-import { TaskPromptSettingsStoreLive } from "../persistence/task/prompt/settings-store.ts";
+import { TaskPromptSettingsStoreLive } from "../persistence/task/prompt-settings.ts";
 import { TaskRepository } from "../persistence/task/repository/index.ts";
 import { TaskRepositoryLive } from "../persistence/task/repository/live.ts";
 import { TaskScheduleService } from "../schedule/task/service.ts";

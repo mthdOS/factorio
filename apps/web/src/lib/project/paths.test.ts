@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { findProjectByPath } from "@t3tools/client/state/projects";
+import { findProjectByPath } from "@t3tools/client/state/project";
 
 describe("projectPaths", () => {
   it("finds existing projects even when the input formatting differs", () => {

@@ -18,7 +18,7 @@ const activeThreadRef = {
   threadId: ThreadId.make("thread-1"),
 } as const;
 
-vi.mock(import("../../../hooks/active-project/use-target"), () => ({
+vi.mock(import("../../../hooks/project/active-target"), () => ({
   useActiveProjectTarget: () => ({
     environmentId: primaryEnvironmentId,
     cwd: "/repo",
@@ -30,7 +30,7 @@ vi.mock(import("../../../state/filesystem"), async (original) => ({
   ...(await original()),
   useFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false, error: null }),
 }));
-vi.mock(import("../../../state/projects"), async (original) => {
+vi.mock(import("../../../state/project/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,

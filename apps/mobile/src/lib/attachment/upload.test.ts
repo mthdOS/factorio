@@ -1,5 +1,5 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { shouldRetryThreadOutboxDelivery } from "@t3tools/client/state/thread-outbox";
+import { shouldRetryThreadOutboxDelivery } from "@t3tools/client/state/thread/outbox";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "@effect/vitest";
 import { beforeEach, vi } from "vite-plus/test";
@@ -48,7 +48,7 @@ vi.mock("@t3tools/client/state/runtime", async () => {
   };
 });
 
-vi.mock("../../state/atom-registry", () => ({
+vi.mock("../../state/atom/registry", () => ({
   appAtomRegistry: { get: mocks.readAtom },
 }));
 
@@ -56,7 +56,7 @@ vi.mock("../composer/attachment/preview-retention", () => ({
   retainComposerAttachmentFileForPreview: () => () => {},
 }));
 
-vi.mock("../../state/assets", () => ({
+vi.mock("../../state/assets/index", () => ({
   assetEnvironment: { createUrl: mocks.createAssetUrl },
 }));
 
@@ -151,7 +151,7 @@ function prepare(
       ),
   });
 }
-import type { DraftComposerAttachment } from "../composer/images";
+import type { DraftComposerAttachment } from "../composer/image/index";
 
 const environmentId = EnvironmentId.make("environment-1");
 const MINTED_ID = "pending-00000000-0000-4000-8000-000000000001-pdf";

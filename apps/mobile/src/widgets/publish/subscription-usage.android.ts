@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { tryOpenExternalUrl } from "../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../lib/external-url";
 import type { SubscriptionUsageSnapshot } from "../subscription-usage/snapshot";
 
 let tapUrl: string | undefined;

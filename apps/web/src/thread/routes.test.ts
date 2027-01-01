@@ -4,7 +4,7 @@ import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   type EnvironmentThreadState,
   ThreadSyncError,
-} from "@t3tools/client/state/threads";
+} from "@t3tools/client/state/thread";
 import { ThreadId } from "@t3tools/contracts/base-schemas";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";

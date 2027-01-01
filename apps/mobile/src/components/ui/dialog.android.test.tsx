@@ -35,7 +35,7 @@ vi.mock("./native/theme-host.android", () => ({
 vi.mock("../../features/settings/appearance/preferences-provider", () => ({
   useAppearancePreferences: () => ({ themeVariables: {} }),
 }));
-vi.mock("../../features/settings/appearance/scaled-text/use-role", () => ({
+vi.mock("../../features/settings/appearance/text-role", () => ({
   useScaledTextRole: () => ({}),
 }));
 vi.mock("../../lib/theme/index", () => ({ themeColorWithContrast: () => "#ffffff" }));

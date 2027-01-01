@@ -105,7 +105,7 @@ import {
   pickComposerImages,
   pickComposerMedia,
   removePersistedComposerAttachmentFile,
-} from "./images";
+} from "./image/index";
 import { isForegroundHandoffActive } from "../foreground-handoff";
 
 const STORED = "file:///documents/t3-composer-attachments/attachment-id";

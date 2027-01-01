@@ -4,7 +4,7 @@ import {
   type AuthEnvironmentScope,
 } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { clientRpcRequiredScopes } from "@t3tools/contracts/client/rpc-permissions";
+import { clientRpcRequiredScopes } from "@t3tools/contracts/rpc/permissions";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

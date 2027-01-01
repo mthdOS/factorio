@@ -4,12 +4,12 @@ import { DraftEnvironmentControl } from "../../draft/environment-control";
 import { NativeScrollEdgeEffectsContext } from "../../../../native/scroll/view-marker";
 import { DraftThreadHeader } from "../../draft/header";
 import { DRAFT_SHOWS_HERO } from "../../draft/layout";
-import { useComposerAttachmentActions } from "../../../../state/composer-attachment/use-actions";
+import { useComposerAttachmentActions } from "../../../../state/composer/attachment/use-actions";
 import { useWorkspaceBackNavigation } from "../../../layout/workspace/android-workspace/use-navigation";
 import { submittedThreadParams } from "../../route/state";
 import { ThreadScreenBinding, ThreadScreenFallback } from "../../screen-host";
 import { draftThreadShell } from "../../draft/shell";
-import { useRememberThreadProject } from "../../remember-thread/use-project";
+import { useRememberThreadProject } from "../../remember-project";
 import { scopedProjectKey } from "../../../../lib/scoped-entities";
 import { connectionTone } from "../../../connection/tone";
 import { runtimeConnectionErrorText } from "../../../connection/environment/status-text";
@@ -24,7 +24,7 @@ import * as Dialog from "../../../../components/ui/dialog";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
+import { pickableProjectGroups } from "@t3tools/client/state/project/grouping";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
   CommonActions,
@@ -49,7 +49,7 @@ import {
   composerAttachmentUploadBlockReason,
   composerAttachmentsStillUploading,
   composerAttachmentUploadsAtom,
-} from "../../../../state/composer/attachment-uploads";
+} from "../../../../state/composer/attachment/uploads";
 
 import { SymbolView } from "../../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";
@@ -66,7 +66,7 @@ import {
 import { useEnvironmentServerConfig, useProjects } from "../../../../state/entities";
 import { readNewThreadProject } from "../../../../state/new/thread-project";
 import { useProjectClone } from "../../../../state/project/clones";
-import { projectEnvironment } from "../../../../state/projects";
+import { projectEnvironment } from "../../../../state/project/index";
 import { sourceControlEnvironment } from "../../../../state/source-control";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { ProjectCloneBanner } from "../../project/clone-banner";
@@ -79,26 +79,26 @@ import { enqueueThreadOutboxMessage } from "../../../../state/thread/outbox/inde
 import {
   useRemoteConnections,
   useRemoteEnvironmentRuntime,
-} from "../../../../state/remote-environment/use-registry";
+} from "../../../../state/remote/use-registry";
 import { useNewTaskFlow } from "../flow/provider";
 import {
   nextEnvironmentId,
   useHardwareKeyboardCommand,
-} from "../../../keyboard/hardware-keyboard/commands";
+} from "../../../keyboard/hardware-commands/index";
 import { resolveProjectThreadCreationBranch } from "../../project/creation-validation";
-import { resolveDraftProjectSelection } from "../project-selection";
+import { resolveDraftProjectSelection } from "../project/selection";
 import { resolveNewTaskBranchLabel, resolveNewTaskWorkspaceLabel } from "../context/presentation";
 import {
   handedShareIdAtom,
   incomingShareImports,
   noHandedShareIdAtom,
   useIncomingShare,
-} from "../../../sharing/incoming-share/provider";
-import { idleShareFlagAtom, idleShareImportPhaseAtom } from "../../incoming/share-import";
+} from "../../../sharing/provider";
+import { idleShareFlagAtom, idleShareImportPhaseAtom } from "../../share-import";
 import { newTaskFlowKey } from "../flow/state";
-import { EnvironmentMachineSymbol } from "../../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../../components/machine-symbol";
 import { ConnectionStatusDot } from "../../../connection/status-dot";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { mobilePreferencesAtom } from "../../../../state/preferences";
 
 import { readEnvironmentScope, useEnvironmentScope } from "../../../../state/session";

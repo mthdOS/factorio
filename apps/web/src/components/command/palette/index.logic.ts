@@ -1,5 +1,5 @@
 import { plainErrorSentence } from "@t3tools/client/errors";
-import { resolveThreadActivityTimestamp } from "@t3tools/client/state/thread-sort";
+import { resolveThreadActivityTimestamp } from "@t3tools/client/state/thread/sort";
 import {
   foldSearchQuery,
   isMessagePhraseMatch,
@@ -18,7 +18,7 @@ import {
   filterSearchableThreads,
   insertLead,
   threadSearchSubject,
-} from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/search";
 import type { CommandPaletteLinkedThreads } from "../../../command-palette/bus";
 import type { DraftId } from "../../../composer/draft-store";
 import type { ShortcutMatchContext } from "../../../keybindings/index";

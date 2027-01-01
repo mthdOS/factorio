@@ -10,7 +10,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerSettings from "../settings/index.ts";
 import * as BackgroundPolicy from "./policy.ts";
-import * as HostPowerMonitor from "./host/power-monitor.ts";
+import * as HostPowerMonitor from "./power-monitor.ts";
 
 const TEST_NOW = DateTime.makeUnsafe("2026-05-13T00:00:00.000Z");
 

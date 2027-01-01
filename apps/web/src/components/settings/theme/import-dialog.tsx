@@ -22,7 +22,7 @@ import {
   parseThemeImport,
   resolveThemeLabelCollisions,
   truncateThemeName,
-} from "@t3tools/shared/vscode/theme-import";
+} from "@t3tools/shared/theme/import";
 import { isReservedThemeId } from "@t3tools/shared/theme/file";
 import { Alert } from "../../ui/alert/index";
 import { Button } from "../../ui/button";

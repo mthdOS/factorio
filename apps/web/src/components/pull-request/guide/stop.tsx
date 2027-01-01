@@ -20,7 +20,7 @@ import { getDiffLineStat } from "~/lib/diff/rendering";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
 
-import { DiffWorkerPoolProvider } from "../../diff/worker/pool-provider";
+import { DiffWorkerPoolProvider } from "../../diff/worker-pool";
 import { Alert, AlertDescription, AlertTitle } from "../../ui/alert/index";
 import { Button } from "../../ui/button";
 import { Kbd } from "../../ui/kbd";
@@ -31,7 +31,7 @@ import { GuideExcerpt, type ExcerptCommenting } from "./excerpt";
 import { GuideFileDiff } from "./file-diff";
 import { GuideNotes } from "./notes";
 import { GuideProse } from "./prose";
-import { letterStopNotes } from "@t3tools/client/review-guide-tour";
+import { letterStopNotes } from "@t3tools/client/review/guide-tour";
 
 const ATTENTION_LABELS = {
   tradeoff: msg("A tradeoff to weigh"),

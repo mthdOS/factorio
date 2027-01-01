@@ -18,7 +18,7 @@ import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
 import * as McpInvocationContext from "../../invocation-context.ts";
-import * as WorktreeMcpService from "../../worktree/mcp-service.ts";
+import * as WorktreeMcpService from "../../worktree-service.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,

@@ -1,4 +1,4 @@
-import { scopedIdleCompaction } from "@t3tools/client/provider-advanced";
+import { scopedIdleCompaction } from "@t3tools/client/provider/advanced";
 import { thrownErrorMessage } from "@t3tools/client/errors";
 
 import { useAtomValue } from "@effect/atom-react";
@@ -6,11 +6,11 @@ import { NotificationSettings } from "./notification-settings";
 import { TelemetrySettings } from "./telemetry/settings";
 import { WebPushSettings } from "./push-settings";
 import { SidebarNavigationSettings } from "./sidebar/navigation-settings";
-import { useHiddenNavigationEntries } from "../../hooks/hidden-navigation/use-entries";
+import { useHiddenNavigationEntries } from "../../hooks/hidden-navigation";
 import {
   DEFAULT_RESIZE_IMAGE_ATTACHMENTS,
   useResizeImageAttachments,
-} from "../../hooks/resize-image/use-attachments";
+} from "../../hooks/image-resize";
 import { PRIVACY_POLICY_URL } from "../../legal-links";
 import { CheckIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
@@ -46,9 +46,9 @@ import {
   HOSTED_APP_CHANNEL,
   HOSTED_APP_CHANNEL_LABEL,
 } from "../../branding";
-import { AboutVersionTitle } from "./about/version-title";
-import { CliCommandSettingsRow } from "./cli-command/settings-row";
-import { MobileAppSettingsRow } from "./mobile-app/settings-row";
+import { AboutVersionTitle } from "./version-title";
+import { CliCommandSettingsRow } from "./cli-command";
+import { MobileAppSettingsRow } from "./mobile-app";
 import {
   canCheckForUpdate,
   getDesktopUpdateButtonTooltip,
@@ -57,7 +57,7 @@ import {
   isDesktopUpdateButtonDisabled,
   manualUpdateGuidance,
   resolveDesktopUpdateButtonAction,
-} from "../desktop-update.logic";
+} from "../desktop/update.logic";
 import { ProviderModelPicker } from "../chat/provider/model-picker";
 import { TraitsPicker } from "../chat/traits/picker";
 import { isElectron } from "../../env";
@@ -67,19 +67,19 @@ import {
   readThemeHalves,
   readThemePreference,
   useTheme,
-} from "../../hooks/use-theme";
+} from "../../hooks/theme";
 import { DEFAULT_THEME_PREFERENCE } from "../../theme/palette";
 import {
   useScopedSettings,
   useScopedSettingsMixed,
   useUpdateScopedSettings,
 } from "./scoped/use-settings";
-import { useScopedModelDisabledReason } from "./scoped-model/use-availability";
+import { useScopedModelDisabledReason } from "./scoped/model-availability";
 import { useOptionalSettingsScope, useSettingsScope } from "./scope/context";
-import { localSidebarRowLayoutSetAt } from "../../hooks/default/use-theme";
+import { localSidebarRowLayoutSetAt } from "../../hooks/default-theme";
 import { ProjectDefaultsSettings } from "./project/defaults-settings";
-import { ThreadTitleInstructionsSettings } from "./thread/title/instructions-settings";
-import { SnoozePresetsRow, sameSnoozePresets } from "./snooze/presets-settings";
+import { ThreadTitleInstructionsSettings } from "./thread/title-instructions";
+import { SnoozePresetsRow, sameSnoozePresets } from "./snooze-presets";
 import { useDesktopUpdateState } from "../../state/desktop/update";
 import { usePrimaryManagedPolicy } from "../../state/managed-policy";
 import {
@@ -90,7 +90,7 @@ import {
 import { useTextGenerationTargets } from "../../text/generators";
 import { ensureLocalApi, readLocalApi } from "../../local/api";
 import { isDefaultSidebarRowLayout, resolveSidebarRowLayout } from "../sidebar/row-layout";
-import { useSidebarRowLayoutDefaults } from "../../sidebar-thread-row/compact/row-layout";
+import { useSidebarRowLayoutDefaults } from "../../sidebar/thread-row/compact/layout";
 import {
   isDefaultThreadDetailsOrder,
   isDefaultThreadDetailsVisibility,
@@ -103,7 +103,7 @@ import {
   useEnvironmentProvidersIgnoringCheckedAt,
   useEnvironments,
   usePrimaryEnvironmentId,
-} from "../../state/environments";
+} from "../../state/environment/index";
 import { EMPTY_SERVER_PROVIDERS } from "../../state/server/index";
 import { Button } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";
@@ -136,22 +136,22 @@ import {
   SettingsRow,
   SettingsSection,
 } from "./layout";
-import { useSearchableSetting } from "./search";
+import { useSearchableSetting } from "./search/index";
 import { nativeLanguageName, SYSTEM_LANGUAGE } from "@t3tools/client/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { isProductFeatureShown } from "../../product/flags";
-import { showsAutoSettleSettings } from "../../product/auto/settle-settings";
-import { BackgroundActivitySettingsRow } from "./background/activity-settings";
+import { showsAutoSettleSettings } from "../../product/auto-settle";
+import { BackgroundActivitySettingsRow } from "./background-activity";
 import { AdvancedSettings } from "./advanced-settings";
 import { PullRequestLinksOpenInAppSetting } from "./integrations-settings";
-import { StorageCleanupSections } from "./storage-settings";
-import { UpdateTrackSwitchDialog } from "./update-track/switch/dialog";
+import { StorageCleanupSections } from "./storage/settings";
+import { UpdateTrackSwitchDialog } from "./update-track/dialog";
 import { UpdateTrackDownloadHint } from "../../update-track/download-hint";
-import { switchDesktopUpdateChannel } from "../../update-track/switch-desktop/update-channel";
-import { environmentIdsKey } from "~/state/environment/atom-list";
+import { switchDesktopUpdateChannel } from "../../update-track/switch-channel";
+import { environmentIdsKey } from "~/state/environment/atoms";
 import { environmentSessionStatesAtom } from "~/state/session";
 import { useCheckProviderUpdates } from "../provider/updates-action";
-import { canUpdateServer } from "../server/update-action";
+import { canUpdateServer } from "../update-action";
 import { confirmAndInstallLocalUpdate, downloadLocalUpdate } from "../sidebar/update/pill";
 import { useUpdateEverythingRun } from "../sidebar/update/everything/run";
 import { awaitsTrackSwitch, channelSwitchLabel } from "../sidebar/update/everything/index.logic";
@@ -159,7 +159,7 @@ import { isHostedByThisApp } from "../sidebar/update/use-everything";
 import { IssuesSettingsRow } from "../../issues-setting/row";
 import { areSubagentsShown, useSubagentsShown } from "../../subagents-setting/subagents/shown";
 import { SubagentsSettingsRow } from "../../subagents-setting/row";
-import { PullRequestsSettingsRow } from "../../pull-requests-setting/row";
+import { PullRequestsSettingsRow } from "../../pr-setting/row";
 
 const RESPONSE_STREAMING_MODE_LABELS: Record<ResponseStreamingMode, string> = {
   turn: msg("Wait for the full response"),

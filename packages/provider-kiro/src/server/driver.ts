@@ -6,7 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import type * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,

@@ -6,7 +6,7 @@ import {
   ToggleGroupItem,
 } from "../../../../../apps/web/src/components/ui/toggle/group.tsx";
 import type { PlannerKind } from "../data/preferences.ts";
-import { HeaderSwitchLabel } from "./header/switch-label.tsx";
+import { HeaderSwitchLabel } from "./switch-label.tsx";
 
 const kindOf = (value: unknown) => (value === "task" || value === "routine" ? value : null);
 

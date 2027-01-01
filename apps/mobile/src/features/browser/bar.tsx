@@ -18,7 +18,7 @@ import { SymbolView, type AppSymbolName } from "../../components/ui/app/symbol";
 import { AppText } from "../../components/ui/app/text";
 import { deriveSharedTopBand } from "../../lib/reserved-regions";
 import { isDarkThemeColor, themeColorWithAlpha } from "../../lib/theme/index";
-import { useBarInset } from "../../components/ui/bar/use-inset";
+import { useBarInset } from "../../components/ui/bar-inset";
 import { WorkspaceColumnMetricsContext } from "../../native/v5/workspace-context";
 import { isDuoDevice } from "../../lib/device-type";
 import { useDeviceType, useNativeColumnLayoutMetrics } from "../../native/layout/metrics";

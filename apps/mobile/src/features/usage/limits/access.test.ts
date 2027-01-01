@@ -1,4 +1,4 @@
-import type { UsageAccessPrompt } from "@t3tools/client/state/usage-access";
+import type { UsageAccessPrompt } from "@t3tools/client/state/usage/access";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { expect, it } from "vite-plus/test";
 

@@ -12,7 +12,7 @@ import { updateSidePanel } from "../../../side-panel/store";
 import { useThreadBot } from "../../data";
 import type { BotChatMenuRow } from "../panel/context";
 import type { DraggedItem } from "../dragged-item";
-import { BOT_CHAT_GAP } from "../floating/control-layout";
+import { BOT_CHAT_GAP } from "../control-layout";
 
 /**
  * The bot chat's floating controls, each platform's own size: Back, the bot pill and the menu at

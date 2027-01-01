@@ -35,7 +35,7 @@ import {
   hostedAppUrlConfig,
   type CloudCliOAuthConfig,
 } from "../public-config.ts";
-import { renderLoopbackAuthorizationCompleteHtml } from "./auth-html.ts";
+import { renderLoopbackAuthorizationCompleteHtml } from "./auth-page.ts";
 
 const CLOUD_CLI_OAUTH_TOKEN_SECRET = "cloud-cli-oauth-token";
 const CLOUD_CLI_OAUTH_CALLBACK_TIMEOUT = Duration.minutes(10);

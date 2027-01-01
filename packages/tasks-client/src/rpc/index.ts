@@ -1,4 +1,4 @@
 export * from "./capability-gate.ts";
-export * from "./tasks-rpc/group.ts";
-export * from "./tasks-rpc/client.ts";
-export * from "./task-changes.ts";
+export * from "./group.ts";
+export * from "./client.ts";
+export * from "./changes.ts";

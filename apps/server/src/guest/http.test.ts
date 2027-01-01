@@ -21,7 +21,7 @@ import {
   type OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as RelayClient from "@t3tools/shared/relay/client";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
@@ -43,7 +43,7 @@ import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-registry.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
 import * as DocumentText from "../provider/document-text.ts";
 import * as ProviderRegistry from "../provider/registry.ts";

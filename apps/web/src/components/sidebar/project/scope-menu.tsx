@@ -1,5 +1,5 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
-import { groupIconFallbacks } from "@t3tools/client/state/project-grouping";
+import { groupIconFallbacks } from "@t3tools/client/state/project/grouping";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
@@ -15,10 +15,10 @@ import {
   useState,
 } from "react";
 
-import { useOrderWhileOpen } from "~/hooks/order-while/use-open";
-import { useProjectPin } from "~/hooks/project-group/use-update";
+import { useOrderWhileOpen } from "~/hooks/order-hold";
+import { useProjectPin } from "~/hooks/project/group-update";
 import { shortcutLabelForCommand } from "~/keybindings/index";
-import type { SidebarProjectSnapshot } from "~/sidebar/project-grouping";
+import type { SidebarProjectSnapshot } from "~/sidebar/projects/grouping";
 import { textDirection } from "~/text/direction";
 import { SidebarEnvironmentFilter } from "../environment-filter";
 import { ProjectRowActions } from "../../project/combobox-row";
@@ -26,7 +26,7 @@ import { ProjectEnvironmentBadge } from "../../project/environment-badge";
 import { ProjectFavicon } from "../../project/favicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../../project/pin-button";
 import { ADD_PROJECT_SCOPE_ITEM_VALUE, reduceSidebarProjectScopeMenuState } from "../index.logic";
-import { useVirtualizedCombobox, VirtualizedComboboxList } from "../../virtualized/combobox-list";
+import { useVirtualizedCombobox, VirtualizedComboboxList } from "../../combobox-list";
 import { Button } from "../../ui/button";
 import {
   Combobox,

@@ -23,7 +23,7 @@ import {
   createAndroidFoldScene,
   DEFAULT_FOLD_INNER_ASPECT,
   isFoldInnerAspect,
-} from "../android/fold-scene.ts";
+} from "../fold-scene.ts";
 import { createRenderScheduler } from "../render-scheduler.ts";
 import { createDeviceMotion } from "../motion.ts";
 import { createDeviceFraming } from "../framing.ts";

@@ -4,7 +4,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { render } from "../../../../test/render";
 import "../../../index.css";
 
-import { ensureClientSettingsHydrated } from "../../../hooks/use-settings";
+import { ensureClientSettingsHydrated } from "../../../hooks/settings";
 import { MarkdownCodeBlock, SuspenseShikiCodeBlock } from "./code-block";
 
 it("copies a fenced command without the fence's closing newline", async () => {

@@ -11,7 +11,7 @@ import {
 import { useRef, useState } from "react";
 import { useMessages, T, useGT } from "gt-react";
 
-import { useEnvironments, useProviderUpdateCandidates } from "~/state/environments";
+import { useEnvironments, useProviderUpdateCandidates } from "~/state/environment/index";
 import { serverEnvironment } from "~/state/server/index";
 import { useEnvironmentsWithScope } from "~/state/session";
 import { useAtomCommand } from "~/state/atom/use-command";
@@ -19,7 +19,7 @@ import {
   getProviderUpdateRunToastView,
   type ProviderUpdateRun,
   updateProvidersOn,
-} from "@t3tools/client/provider-update-all";
+} from "@t3tools/client/provider/update/all";
 import { Button } from "../ui/button";
 import { stackedThreadToast, toastManager } from "../ui/toast/index";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

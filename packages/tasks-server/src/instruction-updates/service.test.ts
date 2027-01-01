@@ -18,12 +18,12 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 import { runExperimentalFeatureMigrations } from "../../../../apps/server/src/extension-api.ts";
 import { TaskAgentService } from "../agents/task/service.ts";
-import { AllChatsInstructions } from "../persistence/all/chats-instructions.ts";
+import { AllChatsInstructions } from "../persistence/chats-instructions.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../persistence/migrations/index.ts";
 import {
   TaskPromptSettingsStore,
   TaskPromptSettingsStoreLive,
-} from "../persistence/task/prompt/settings-store.ts";
+} from "../persistence/task/prompt-settings.ts";
 import { TaskRepository, type PersistTaskInput } from "../persistence/task/repository/index.ts";
 import { TaskRepositoryLive } from "../persistence/task/repository/live.ts";
 import { InstructionUpdatesService, InstructionUpdatesServiceLive } from "./service.ts";

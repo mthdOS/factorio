@@ -7,7 +7,7 @@ import { editedThreadGroup, groupDraft, threadGroupEdits } from "../../../thread
 import { previewThreads } from "../../../thread/row/preview-threads.ts";
 import { threadGroupEditTargets } from "../groups.ts";
 import { sortActiveThreadsByOrderKey } from "../sort.ts";
-// Import through the same entry as the apps so threadList.ts initializes before threadListLayout.ts.
+// Import through the same entry as the apps so state/thread/list/index.ts initializes before layout.ts.
 import {
   buildThreadListItems,
   buildThreadListRowItems,

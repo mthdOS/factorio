@@ -1,5 +1,5 @@
 import { isSshRemoteUrl } from "@t3tools/shared/source-control";
-import { parseDiffFilePaths } from "@t3tools/source-control-core/server/diff/file-revisions";
+import { parseDiffFilePaths } from "@t3tools/source-control-core/server/file-revisions";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -88,16 +88,16 @@ import {
 import type { ThreadPullRequestKey } from "@t3tools/contracts/thread/pull-request";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import { foldPullRequestCompletionSearch } from "@t3tools/shared/pull-request/composer-trigger";
-import { mergeListSlices, parseResumePoint } from "../source-control/merged/list-page.ts";
+import { mergeListSlices, parseResumePoint } from "../source-control/merged-list.ts";
 import { sourceControlDefinitions } from "../source-control/definitions.ts";
 
 import * as ProjectService from "../project/service.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as PullRequestFilesViewed from "../persistence/pull-request/files-viewed.ts";
-import * as RepositoryIdentityResolver from "../project/repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "../project/repository-identity.ts";
 import * as SourceControlProviderRegistry from "../source-control/provider-registry.ts";
-import type { SourceControlProviderContext } from "@t3tools/source-control-core/server/source-control/provider";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+import type { SourceControlProviderContext } from "@t3tools/source-control-core/server/provider";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import {
   type ProviderArtifacts,
   type ProviderChangeRequest,

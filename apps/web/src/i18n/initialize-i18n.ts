@@ -1,6 +1,6 @@
 import { initializeGT } from "gt-react";
 
-import { loadOptionalChunk } from "../lib/chunk/reload-guard";
+import { loadOptionalChunk } from "../lib/chunk-reload";
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "./locales";
 
 // English is the source text, so it never loads a chunk.

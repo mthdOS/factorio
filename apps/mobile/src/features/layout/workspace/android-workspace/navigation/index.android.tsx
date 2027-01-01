@@ -1,4 +1,4 @@
-import { selectedNavigationTab, visibleNavigationTabs } from "../../navigation/tab-order";
+import { selectedNavigationTab, visibleNavigationTabs } from "../../navigation/order";
 import { uiTapReporter, workspaceTabTrack } from "../../../../observability/ui-analytics/index";
 import { requireNativeView } from "expo";
 import { useGT } from "gt-react-native";
@@ -14,7 +14,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { useAndroidControlSizing } from "../../../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../../../components/ui/android/control-sizing";
 import { useToolbarLayout } from "../../../../../components/ui/toolbar/use-layout";
 import { settingsHasColumns } from "../../../../../lib/layout/index";
 import { rootNavigationRef } from "../../../../../lib/root/navigation";
@@ -25,11 +25,11 @@ import {
   type AndroidWorkspaceNavigationTab,
 } from "../tabs/index";
 import { useAppearancePreferences } from "../../../../settings/appearance/preferences-provider";
-import { useSoftKeyboardShowing } from "../../../../keyboard/soft-keyboard/use-showing";
+import { useSoftKeyboardShowing } from "../../../../keyboard/use-showing";
 import { useAdaptiveWorkspaceLayout } from "../../../adaptive-workspace/context";
 import { useAndroidWorkspaceRoot } from "../tabs/provider";
 import { useNavigationTabOrder, useHiddenNavigationTabs } from "../../navigation/tabs";
-import { useWorkspaceTabs } from "../../tabs/context";
+import { useWorkspaceTabs } from "../../tab/context";
 import {
   FLOATING_TABS,
   capsuleTabsMetrics,
@@ -38,7 +38,7 @@ import {
   floatingTabsMetrics,
 } from "../../floating/tabs";
 import { MORE_TAB } from "../../more/tab";
-import { useBottomBarItems } from "../../bottom-bar/use-items";
+import { useBottomBarItems } from "../../bottom-items";
 import { BOT_CHAT_FADE_SHARE, BotChatBottomFade } from "../../../../bots/chat/edge-fade";
 
 // Matches RAIL_WIDTH in the native rail.

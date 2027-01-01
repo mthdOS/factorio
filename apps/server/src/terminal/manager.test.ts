@@ -48,32 +48,32 @@ import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as RuntimeLayer from "../orchestration-v2/runtime/layer.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../policy/managed/policy.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as WindowsProcessTable from "../process/windows/table.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as ProjectEnrichmentService from "../project/enrichment-service.ts";
 import * as ProjectFaviconResolver from "../project/favicon-resolver.ts";
-import * as ProjectSetupScriptRunner from "../project/setup/script-runner.ts";
-import * as RepositoryIdentityResolver from "../project/repository/identity-resolver.ts";
-import * as T3ProjectFileLoader from "../project/t3-project/file-loader.ts";
+import * as ProjectSetupScriptRunner from "../project/setup-script.ts";
+import * as RepositoryIdentityResolver from "../project/repository-identity.ts";
+import * as T3ProjectFileLoader from "../project/file-loader.ts";
 import * as TerminalManager from "./manager.ts";
 import * as GitWorkflowService from "../git/workflow-service.ts";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
 import * as VcsDriverRegistry from "../vcs/driver/registry.ts";
 import * as VcsProcess from "../vcs/process.ts";
 import * as VcsProjectConfig from "../vcs/project-config.ts";
-import * as LayoutCommandApprovals from "../workspace/layout-command/approvals.ts";
+import * as LayoutCommandApprovals from "../workspace/layout-approvals/index.ts";
 import {
   layerThreadWorktreeRestore,
   makePrepareTerminalLaunch,
   ThreadWorktreeRestore,
-} from "../workspace/restore/missing-worktree.ts";
-import * as TaskFolders from "../workspace/task/folders.ts";
-import * as TaskFolderStore from "../workspace/task/folder-store.ts";
+} from "../workspace/missing-worktree.ts";
+import * as TaskFolders from "../workspace/task-folders/index.ts";
+import * as TaskFolderStore from "../workspace/task-folders/store.ts";
 import * as WorkspacePaths from "../workspace/paths.ts";
-import { layerRealGit } from "../../testkit/provider/turn/start-fixtures.ts";
+import { layerRealGit } from "../../testkit/provider/turn-fixtures.ts";
 import { withWorkspaceLease } from "../workspace/lease.ts";
 import { terminalOutputStream } from "./output-protocol.ts";
 import * as PtyAdapter from "@t3tools/shared/pty-adapter";

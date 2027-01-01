@@ -1,7 +1,7 @@
-import { resolveAccessEnvironmentId } from "@t3tools/client/environment-access";
+import { resolveAccessEnvironmentId } from "@t3tools/client/environment/access";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 
-import { useEnvironments, usePrimaryEnvironmentId } from "../../../state/environments";
+import { useEnvironments, usePrimaryEnvironmentId } from "../../../state/environment/index";
 import { settingsScopeEnvironmentLabel } from "../scope/axis";
 
 /**

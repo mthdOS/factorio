@@ -27,12 +27,12 @@ import {
   SpeechTextField,
   TextFieldDictationCover,
   TextFieldSpeechControls,
-} from "~/speech/text-field/use-speech";
+} from "~/speech/field-speech";
 
 import { Button } from "../../ui/button";
 import { toastManager } from "../../ui/toast/index";
 import { PullRequestEditButton } from "../edit-button";
-import { isCommentSubmitShortcut } from "../../diffs/comment/submit-shortcut";
+import { isCommentSubmitShortcut } from "../../diff/comment/submit-shortcut";
 import {
   editPullRequestThreadComment,
   mergePullRequestThreadComments,

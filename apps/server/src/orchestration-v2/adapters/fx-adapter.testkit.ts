@@ -16,7 +16,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { resolveSelfInvocation } from "@t3tools/shared/node/runtime";
 
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import type { ProviderReplayGate } from "@t3tools/provider-testing/replay/gate";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../../../testkit/provider/replay/harness.ts";

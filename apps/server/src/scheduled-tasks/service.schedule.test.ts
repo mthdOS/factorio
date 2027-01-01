@@ -24,22 +24,16 @@ import * as TestClock from "effect/testing/TestClock";
 import * as EffectWorker from "../orchestration-v2/effect/worker.ts";
 import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as ThreadManagementService from "../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as AnalyticsService from "../telemetry/analytics-service.ts";
-import {
-  type CapturedTurn,
-  makeCapturingCodexAdapter,
-} from "../../testkit/capturing/codex-adapter.ts";
+import { type CapturedTurn, makeCapturingCodexAdapter } from "../../testkit/codex-adapter.ts";
 import {
   makeMessage,
   makeProviderThread,
   makeRun,
   makeThread,
 } from "../../testkit/persistence/fixtures.ts";
-import {
-  makeScheduledTaskServiceLayer,
-  makeStubLaunchResult,
-} from "../../testkit/scheduled/task-harness.ts";
+import { makeScheduledTaskServiceLayer, makeStubLaunchResult } from "../../testkit/task-harness.ts";
 import * as ScheduledTaskService from "./service.ts";
 
 const decodeUpsertInput = Schema.decodeUnknownEffect(ScheduledTaskUpsertInput);

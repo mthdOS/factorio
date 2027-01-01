@@ -25,7 +25,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
 import * as Orchestrator from "../src/orchestration-v2/orchestrator.ts";
-import type { RecordedCommandOutput } from "./command/output-recorder.ts";
+import type { RecordedCommandOutput } from "./output-recorder.ts";
 import type { ProviderReplayGate } from "@t3tools/provider-testing/replay/gate";
 
 export type OrchestratorV2ScenarioStep =

@@ -8,18 +8,18 @@ import { useAtomCommand } from "../../../state/atom/use-command";
 import { SettingsSwitchRow } from "../components/switch-row";
 import { useGT } from "gt-react-native";
 import { Platform } from "react-native";
-import { AndroidNavigationAppearanceSection } from "./sections/android-navigation/appearance-section";
+import { AndroidNavigationAppearanceSection } from "./sections/android-navigation";
 import { ScreenScrollView as ScrollView } from "../../../components/ui/screen/scroll-view";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { SettingsRow } from "../components/row";
 import { SettingsScreen } from "../components/screen";
 import { SettingsSection } from "../components/section";
-import { CodeAppearanceSection } from "./sections/code/appearance-section";
-import { TerminalAppearanceSection } from "./sections/terminal/appearance-section";
-import { TextAppearanceSection } from "./sections/text/appearance-section";
-import { ThemeAppearanceSection } from "./sections/theme/appearance-section";
-import { ToolCallsAppearanceSection } from "./sections/tool-calls/appearance-section";
+import { CodeAppearanceSection } from "./sections/code";
+import { TerminalAppearanceSection } from "./sections/terminal";
+import { TextAppearanceSection } from "./sections/text";
+import { ThemeAppearanceSection } from "./sections/theme";
+import { ToolCallsAppearanceSection } from "./sections/tool-calls";
 
 export function SettingsAppearanceRouteScreen() {
   const gt = useGT();

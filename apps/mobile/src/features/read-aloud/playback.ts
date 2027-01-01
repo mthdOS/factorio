@@ -17,7 +17,7 @@ import * as Option from "effect/Option";
 import { AppState, Platform } from "react-native";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ReadAloudSettings } from "@t3tools/contracts/read-aloud";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { mobilePreferencesAtom } from "../../state/preferences";
 import { environmentSession } from "../../state/session";
 import { createAudioPlaybackSession, disposeAudioPlayer } from "../../lib/audio-session";

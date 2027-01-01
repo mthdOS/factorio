@@ -6,14 +6,14 @@ import {
   type LiveLane,
   type TaskQueryLane,
 } from "../lanes.ts";
-import { filtersByLastRun, TaskPageLoader, type TaskPageLoadState } from "../page-loader.ts";
-import { recentTaskPages, type ScopedTaskListItem } from "../pages.ts";
+import { filtersByLastRun, TaskPageLoader, type TaskPageLoadState } from "../page/loader.ts";
+import { recentTaskPages, type ScopedTaskListItem } from "../page/index.ts";
 import {
   recentStatusCounts,
   TaskStatusCountsLoader,
   type TaskStatusCountsState,
 } from "../status-counts.ts";
-import type { TasksStateTarget } from "../../tasks-state.ts";
+import type { TasksStateTarget } from "../state.ts";
 import { choiceShowsTags } from "../../../filter-choice.ts";
 import {
   foldedStatusGroups,

@@ -1,6 +1,6 @@
 import * as Cause from "effect/Cause";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
-import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client/state/pull-requests";
+import { PULL_REQUEST_ACTIVITY_STALE_TIME_MS } from "@t3tools/client/state/pull-request";
 import { scopedProjectKey } from "@t3tools/client/environment";
 import {
   AuthOrchestrationOperateScope,
@@ -33,7 +33,7 @@ vi.mock(import("@t3tools/client/state/runtime"), async (original) => ({
   executeAtomQuery: ((...args: unknown[]) => executeQuery(...args)) as never,
 }));
 
-vi.mock(import("~/hooks/handle-new/use-thread"), () => ({
+vi.mock(import("~/hooks/thread/handle-new"), () => ({
   useNewThreadHandler: (() => newThread) as never,
 }));
 vi.mock(import("~/state/session"), async (original) => ({
@@ -51,7 +51,7 @@ vi.mock(import("~/state/source-control/actions"), async (original) => ({
     error: null,
   })) as never,
 }));
-vi.mock(import("../pull-request/use-detail"), async (original) => ({
+vi.mock(import("../use-detail"), async (original) => ({
   ...(await original()),
   usePullRequestDetail: (() => ({
     canWriteSourceControl: permissions.checkout,
@@ -73,7 +73,7 @@ vi.mock(import("~/state/pull-request/use-stack"), async (original) => ({
     refresh: vi.fn(),
   })) as never,
 }));
-vi.mock(import("~/state/pull-requests"), async (original) => {
+vi.mock(import("~/state/pull-request/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -91,9 +91,9 @@ vi.mock(import("~/state/atom/use-command"), async (original) => ({
   useAtomCommand: (() => command) as never,
 }));
 import { BackgroundThreadContext } from "../../chat/background/thread";
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import { pullRequestEnvironment } from "~/state/pull-requests";
-import { useGuideRunStore } from "../guide/run-store";
+import { appAtomRegistry } from "~/atom-registry";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
+import { useGuideRunStore } from "../guide/run/store";
 import { PullRequestDetailPanel } from "./panel";
 
 const detail: PullRequestDetailView = {

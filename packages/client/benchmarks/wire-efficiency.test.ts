@@ -47,7 +47,7 @@ import {
   type ServerConfig as ServerConfigType,
 } from "@t3tools/contracts/server";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
-import { MAX_SOCKET_ACK_WINDOW } from "@t3tools/shared/socket/frame-parts";
+import { MAX_SOCKET_ACK_WINDOW } from "@t3tools/shared/frame-parts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -71,9 +71,9 @@ import {
   type VisitThreadInput,
 } from "../src/operations/commands.ts";
 import { v2Now, v2Projection, v2ThreadId } from "../src/state/orchestration/v2/test-fixtures.ts";
-import { createIssueEnvironmentAtoms } from "../src/state/issues.ts";
+import { createIssueEnvironmentAtoms } from "../src/state/issue/index.ts";
 import { createOrchestrationEnvironmentAtoms } from "../src/state/orchestration/index.ts";
-import { createLinkedPullRequestSummaryAtomFamily } from "../src/state/pull/requests.ts";
+import { createLinkedPullRequestSummaryAtomFamily } from "../src/state/pull-request/index.ts";
 import { createReviewEnvironmentAtoms } from "../src/state/review.ts";
 import { environmentSessionGenerationAtom } from "../src/state/runtime.ts";
 import { createServerEnvironmentAtoms } from "../src/state/server/index.ts";

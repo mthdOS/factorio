@@ -6,7 +6,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as PlatformError from "effect/PlatformError";
 
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as AutomaticPort from "./automatic-port.ts";
 
 const WSL_KERNEL = "6.6.87.2-microsoft-standard-WSL2\n";

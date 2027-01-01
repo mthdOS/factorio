@@ -1,4 +1,4 @@
-import { applyThreadPullRequestLinkUpdate } from "../../../thread/pull/requests.ts";
+import { applyThreadPullRequestLinkUpdate } from "../../../thread/pull-requests/index.ts";
 import type { MessageId, PlanId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import {
   applyOrchestrationV2ThreadVisit,

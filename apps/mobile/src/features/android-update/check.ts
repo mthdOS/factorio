@@ -5,7 +5,7 @@ import Constants from "expo-constants";
 import { AppState, Platform } from "react-native";
 
 import { environmentCatalog } from "../../connection/catalog/index";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { describeOutdatedServer, environmentServerConfigsAtom } from "../../state/server";
 import {
   installedApkVersionCode,

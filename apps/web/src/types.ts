@@ -25,7 +25,7 @@ import type {
   EnvironmentThreadShell,
   ThreadRuntimeSummary,
 } from "@t3tools/client/state/shell";
-import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread-checkpoints";
+import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread/checkpoints";
 import { videoMimeType } from "@t3tools/shared/video";
 
 export { videoMimeType } from "@t3tools/shared/video";

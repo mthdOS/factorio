@@ -7,7 +7,7 @@ import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { readClaudeLaunchArgSettings } from "../../../provider/drivers/claude/skills.ts";
+import { readClaudeLaunchArgSettings } from "../../../provider/drivers/claude/skill/index.ts";
 import { ClaudeAgentSdkQueryRunnerError } from "./support.ts";
 
 export interface ClaudeBypassAvailability {

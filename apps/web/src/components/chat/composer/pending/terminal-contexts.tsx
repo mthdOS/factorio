@@ -1,6 +1,6 @@
 import { type TerminalContextDraft, isTerminalContextExpired } from "~/lib/terminal/context";
 import type { ContextPresentationCapability } from "../../../context/presentation-registry";
-import { TerminalContextInlineChip } from "../../terminal/context/inline-chip";
+import { TerminalContextInlineChip } from "../../terminal/inline-chip";
 
 interface ComposerPendingTerminalContextChipProps {
   context: TerminalContextDraft;

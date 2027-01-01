@@ -26,20 +26,20 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as UrlParams from "effect/http/UrlParams";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as ProviderMaintenance from "@t3tools/provider-core/server/maintenance/resolver";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import * as OpenCode2Client from "./v2/opencode2/client/service.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCode2Client from "./v2/client/service.ts";
 import { OpenCodeDriver, openCodeUpdateFor } from "./driver.ts";
 import {
   OPENCODE_2_RESPONSES,
   OPENCODE_2_WORKSPACE_RESPONSES,
   replayOpenCodeServer,
 } from "./probe-responses.fixture.ts";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 
 const serverStarts: Array<string> = [];
 const reachedServer = (operation: string) =>

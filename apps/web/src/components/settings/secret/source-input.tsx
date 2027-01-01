@@ -13,7 +13,7 @@ import { useGT, useMessages } from "gt-react";
 import { AlertTriangleIcon, CheckIcon, KeyRoundIcon, RefreshCwIcon, TypeIcon } from "lucide-react";
 import { useId, useState, type ComponentProps, type ComponentType, type ReactNode } from "react";
 
-import { useEnvironmentSettings } from "../../../hooks/use-settings";
+import { useEnvironmentSettings } from "../../../hooks/settings";
 import { OnePasswordIcon } from "../../icons";
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";

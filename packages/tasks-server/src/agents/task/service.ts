@@ -20,7 +20,7 @@ import {
   type OrchestrationV2Run,
   type OrchestrationV2Subagent,
 } from "@t3tools/contracts/orchestration/v2";
-import { taskAgentRunEndInterruptReason } from "@t3tools/shared/task/agent/run-interrupt";
+import { taskAgentRunEndInterruptReason } from "@t3tools/shared/task/run-interrupt";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -50,7 +50,7 @@ import { TaskRepository } from "../../persistence/task/repository/index.ts";
 import {
   composeTaskPromptSettings,
   TaskPromptSettingsStore,
-} from "../../persistence/task/prompt/settings-store.ts";
+} from "../../persistence/task/prompt-settings.ts";
 import { RECENT_EVENTS_READ_LIMIT } from "./run/context.ts";
 import {
   claimLine,
@@ -59,11 +59,7 @@ import {
   remotePrompt,
   type RunTrigger,
 } from "./run/prompt.ts";
-import {
-  RemoteComputerError,
-  RemoteTaskAgentRuns,
-  type RemoteRunTarget,
-} from "../remote-task/agent-runs.ts";
+import { RemoteComputerError, RemoteTaskAgentRuns, type RemoteRunTarget } from "../remote-runs.ts";
 import {
   BLOCKED_TASK_STATUS,
   FAILED_TASK_STATUS,

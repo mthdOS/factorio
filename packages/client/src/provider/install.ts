@@ -5,7 +5,7 @@ import { type M, mSource, msg, type Msg } from "gt-i18n";
 import { providerClients } from "./clients.ts";
 import { readCodexSetupMode } from "./instance/settings.ts";
 import { readProviderConfigString } from "./settings-form.ts";
-import { isProviderCheckPending } from "../state/provider/instance-display.ts";
+import { isProviderCheckPending } from "../state/instance-display.ts";
 
 export const isProviderInstallActive = (
   installation: Pick<ProviderInstallState, "phase"> | null | undefined,

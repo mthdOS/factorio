@@ -6,10 +6,10 @@ import * as Atom from "effect/reactivity/Atom";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { getMessages, msg } from "gt-react";
 import type { TimelineEntry } from "../../session-logic";
-import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
+import { environmentThreadDetails, threadEnvironment } from "../../state/thread/index";
 import { toastManager } from "../ui/toast/index";
 import type { AssistantCitationRequest } from "./assistant/citation/source";
-import type { MessagesTimelineRow } from "./messages-timeline.logic";
+import type { MessagesTimelineRow } from "./timeline/index.logic";
 
 /** Whether the cited response is in the loaded history, after paging toward it. */
 export type CitedHistory =

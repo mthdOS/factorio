@@ -1,4 +1,4 @@
-import "../adaptive-sidebar/adaptiveSidebar.css";
+import "../adaptive-sidebar/index.css";
 
 import { DndContext } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
@@ -6,7 +6,7 @@ import { BotsSection } from "@t3tools/tasks-web/bots";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
-import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/sidebar/width-mode";
+import { SIDEBAR_COMPACT_WIDTH } from "../adaptive-sidebar/width-mode";
 import { SidebarChromeFooter, SidebarChromeHeader } from "../components/sidebar/chrome/index";
 import {
   SidebarListSectionMarker,
@@ -16,16 +16,16 @@ import { createSearchHighlight } from "../components/sidebar/search-results";
 import { SidebarThreadHeader } from "../components/sidebar/thread/header";
 import { SidebarContent, SidebarGroup, SidebarProvider } from "../components/ui/sidebar/index";
 import { ProductSidebarNavigation } from "../product/slots";
-import type { SidebarProjectSnapshot } from "../sidebar/project-grouping";
-import { SidebarProjectsSection } from "../sidebar-projects/section";
+import type { SidebarProjectSnapshot } from "../sidebar/projects/grouping";
+import { SidebarProjectsSection } from "../sidebar/projects/section/index";
 import {
   SidebarPinnedSectionHeader,
   SidebarThreadsSectionHeader,
-} from "../sidebar-projects/sidebar/threads-section";
+} from "../sidebar/projects/thread/section";
 import {
   SidebarCompactThreadRow,
   type SidebarCompactThreadRowProps,
-} from "../sidebar-thread-row/sidebar/compact/thread-row";
+} from "../sidebar/thread-row/compact/index";
 import { act } from "../../test/render";
 import { ENVIRONMENT_ID, HOUR, PROJECTS, at, bot, threadShell } from "./sidebar/row/fixtures";
 import { captureUiStateSheet, type UiState } from "./sheet";

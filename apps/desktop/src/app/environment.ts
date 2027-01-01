@@ -13,10 +13,10 @@ import * as Path from "effect/Path";
 
 import * as DesktopAppSettings from "../settings/app-settings.ts";
 import * as DesktopConfig from "./config.ts";
-import { resolveLinuxDesktopEntryName } from "./early/electron-startup.ts";
+import { resolveLinuxDesktopEntryName } from "./early-startup.ts";
 import { resolveDesktopBaseDir, resolveDesktopStateDir } from "./state/paths.ts";
 import { isNightlyDesktopVersion } from "../updates/channels.ts";
-import { CLIENT_SETTINGS_FILE_NAME } from "@t3tools/shared/client/settings-file";
+import { CLIENT_SETTINGS_FILE_NAME } from "@t3tools/shared/settings-file";
 import type { OtlpProtocol } from "@t3tools/shared/observability";
 import {
   resolveUpcomputerLocalBuildIdentity,

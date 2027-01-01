@@ -1,6 +1,6 @@
 import type { ClientSettings } from "@t3tools/contracts/settings";
 
-import { getClientSettings, useClientSettings } from "../../hooks/use-settings";
+import { getClientSettings, useClientSettings } from "../../hooks/settings";
 import { isProductFeatureShown } from "../../product/flags";
 
 const selectSubagentsEnabled = (settings: Pick<ClientSettings, "subagentsEnabled">) =>

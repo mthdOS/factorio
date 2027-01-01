@@ -10,9 +10,9 @@ import {
   type SubagentThreadTarget,
   type ThreadSubagentOverviewRow,
   type ThreadTurnSubagents,
-} from "@t3tools/client/state/thread-subagents";
+} from "@t3tools/client/state/thread/subagents";
 import type { SubagentWorkflowGroup } from "@t3tools/client/state/subagent/runtime";
-import { threadFamilyRead } from "@t3tools/client/state/threads";
+import { threadFamilyRead } from "@t3tools/client/state/thread";
 import type { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationProjectShell } from "@t3tools/contracts/orchestration/project";
 import {
@@ -51,7 +51,7 @@ import {
   environmentThreadDetails,
   environmentThreadShells,
   threadFamilies,
-} from "../../../state/threads";
+} from "../../../state/thread/index";
 import { InspectorSheetContext } from "../../layout/workspace/inspector/sheet";
 import {
   buildSubagentProviderLookup,
@@ -60,14 +60,14 @@ import {
 } from "../subagent/row";
 import { SUBAGENT_TONE_TEXT_CLASS, SubagentStatusDot } from "../subagent/status-dot";
 import { resolveSubagentRowPresentation } from "./presentation";
-import { useVisibleElapsedClock } from "../visible-second/use-clock";
+import { useVisibleElapsedClock } from "../visible-clock";
 import { useSubagentStop } from "../subagent/use-stop";
 import { MetaSeparator, ThreadWorkflowGroup } from "../workflow/group";
 import { ScreenContent } from "../../../components/ui/screen/content";
 import { useLinkedThreadReach } from "../../../state/linked-thread";
 
 import { useOpenThreadInspector } from "../inspector/navigation";
-import { useOpenLinkedThreadRead } from "../open-linked/use-thread";
+import { useOpenLinkedThreadRead } from "../linked/use-open";
 
 const CARD_RADIUS = LIST_SECTION_RADIUS;
 

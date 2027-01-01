@@ -18,9 +18,9 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ServerConfig from "../config.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as GitVcsDriver from "../vcs/git/driver/index.ts";
-import * as TaskFolderStore from "./task/folder-store.ts";
+import * as TaskFolderStore from "./task-folders/store.ts";
 import * as WorkspaceFolders from "./folders.ts";
 
 const isWithin = (path: Path.Path, root: string, target: string) => {

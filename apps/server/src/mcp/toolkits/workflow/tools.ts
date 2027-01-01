@@ -8,7 +8,7 @@ import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
 import * as ThreadManagementService from "../../../orchestration-v2/thread/management-service.ts";
-import * as Workflows from "../../../workflows/workflows.ts";
+import * as Workflows from "../../../workflows/service.ts";
 import { WorkflowRun, WorkflowRunStatus, WorkflowStep } from "../../../workflows/store.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
 

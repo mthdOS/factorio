@@ -9,9 +9,9 @@ import {
   issueTrackerKey,
   createIssuePageRereader,
   type HeldIssuePage,
-} from "@t3tools/client/issue-list";
-import { issueTrackerDetailText } from "@t3tools/client/state/issue-trackers";
-import { issueEntryKey } from "@t3tools/client/state/issues";
+} from "@t3tools/client/issue/list";
+import { issueTrackerDetailText } from "@t3tools/client/state/issue/trackers";
+import { issueEntryKey } from "@t3tools/client/state/issue";
 import { leftOutEnvironmentIds } from "@t3tools/client/state/workspace";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type {
@@ -51,10 +51,7 @@ import {
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { IssueDetailPanel } from "~/components/issue/detail/panel";
 import { IssueRow, type IssueRowTarget } from "~/components/issue/row";
-import {
-  issuePanelReference,
-  useIssueIntentPrefetch,
-} from "~/components/issue/issue-intent/use-prefetch";
+import { issuePanelReference, useIssueIntentPrefetch } from "~/components/issue/intent-prefetch";
 import {
   issueListPreferences,
   writeIssueListPreferences,
@@ -75,14 +72,14 @@ import { resolveFilterOptions } from "../pull-request/list/options";
 import { IssueFiltersMenu } from "./list/filter-pickers";
 import { issueFilterProjects, issueListTargets, issueProjectKeys } from "./search.logic";
 import { ISSUE_SAVED_VIEWS } from "./saved-views";
-import { SavedViewsMenu } from "~/components/saved/views-menu";
-import { PullRequestCompactFilterMenu } from "../pull-request/compact/filter-menu";
+import { SavedViewsMenu } from "~/components/saved-views";
+import { PullRequestCompactFilterMenu } from "../pull-request/filter-menu";
 import { PullRequestsUnavailableState } from "~/components/pull-request/unavailable-state";
 import { RightPanelTabs, type RightPanelTabsHandle } from "~/components/right-panel/tabs";
 import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/workspace/breadcrumb";
 import { WorkspacePageContainer } from "~/components/workspace/page/container";
 import { WorkspacePageHeader } from "~/components/workspace/page/header";
-import { PanelLayoutControls } from "~/components/chat/panel/layout-controls";
+import { PanelLayoutControls } from "~/components/chat/panel-controls";
 import { Button } from "~/components/ui/button";
 import { Separator } from "~/components/ui/separator";
 import {
@@ -97,11 +94,11 @@ import { Menu, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "~/c
 import { SidebarInset } from "~/components/ui/sidebar/index";
 import { isCommandPaletteOpen } from "~/command-palette/bus";
 import { isElectron } from "~/env";
-import { useActiveCopyReferenceReader } from "~/hooks/active-copy/reference/use-target";
-import { useLiveRefresh } from "~/hooks/live/use-refresh";
-import { copyActiveReference } from "~/lib/copy/thread-reference";
+import { useActiveCopyReferenceReader } from "~/hooks/copy-target";
+import { useLiveRefresh } from "~/hooks/live/refresh";
+import { copyActiveReference } from "~/lib/thread/copy-reference";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "~/keybindings/index";
-import { isRightPanelShortcutBlockedByContextMenu } from "~/shortcuts/right/panel-shortcuts";
+import { isRightPanelShortcutBlockedByContextMenu } from "~/shortcuts/panel-shortcuts";
 import { isTerminalFocused } from "~/lib/terminal/focus";
 import { workspaceAreaProps } from "~/lib/workspace-focus";
 import { usePanelAnimationSettings, usePanelPresence } from "~/panel-animations";
@@ -117,8 +114,8 @@ import {
 import { useAtomCommand } from "~/state/atom/use-command";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { useProjects } from "~/state/entities";
-import { useEnvironments, useIssuesSupported } from "~/state/environments";
-import { issueEnvironment, useIssueList } from "~/state/issues";
+import { useEnvironments, useIssuesSupported } from "~/state/environment/index";
+import { issueEnvironment, useIssueList } from "~/state/issue/index";
 import { environmentSummaries } from "~/state/presentation";
 import { useDebouncedValue } from "~/state/queries";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";

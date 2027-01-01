@@ -21,12 +21,12 @@ import * as Atom from "effect/reactivity/Atom";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { AppText as Text } from "../../../../components/ui/app/text";
 import { useProjects } from "../../../../state/entities";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { rootNavigationRef } from "../../../../lib/root/navigation";
 import { threadSelectionDeferral } from "../../../layout/deferred-navigation";
 import { useWorkspaceState } from "../../../../state/workspace/index";
-import { vcsEnvironment } from "../../../../state/vcs";
-import { checkoutNewTaskBranch } from "../../checkout-new/task-branch";
+import { vcsEnvironment } from "../../../../state/vcs/index";
+import { checkoutNewTaskBranch } from "../../task-checkout";
 import { resolveNewTaskBranchWorktreePath } from "../context/presentation";
 import {
   type BranchCheckoutResult,
@@ -34,7 +34,7 @@ import {
   makeNewTaskBranchCheckouts,
 } from "../branch-checkout";
 import { liveNewTaskFlowKeys, newTaskFlowKey } from "../flow/state";
-import { useEnvironmentProjectsLoading } from "../../environment-projects/use-loading";
+import { useEnvironmentProjectsLoading } from "../../project/use-loading";
 import { AppBar } from "../../../../components/ui/app/bar/index";
 import { useWorkspaceBackNavigation } from "../../../layout/workspace/android-workspace/use-navigation";
 

@@ -1,7 +1,7 @@
 import { useGT } from "gt-react-native";
 import { View } from "react-native";
 
-import { RenderErrorBoundary, RenderFailureView } from "../../../components/render/error-boundary";
+import { RenderErrorBoundary, RenderFailureView } from "../../../components/error-boundary";
 import { PaneContext } from "../../../components/ui/pane/index";
 import { WorkspaceSlotOptionsContext } from "../../../native/v5/workspace-context";
 import { InspectorCloseContext, useInspectorBarSlot } from "./bar-store";

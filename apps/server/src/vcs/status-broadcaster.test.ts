@@ -31,7 +31,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { applyGitStatusStreamEvent } from "@t3tools/shared/git";
 
-import * as VcsAutomaticFetchInterval from "./automatic/fetch-interval.ts";
+import * as VcsAutomaticFetchInterval from "./fetch-interval.ts";
 import * as VcsStatusBroadcaster from "./status-broadcaster.ts";
 import * as BackgroundPolicy from "../background/policy.ts";
 import * as GitWorkflowService from "../git/workflow-service.ts";

@@ -57,14 +57,14 @@ vi.mock("../../../connection/catalog/index", () => ({
   environmentCatalog: { catalogValueAtom: { isReady: false } },
 }));
 vi.mock("../../../state/presentation", () => ({ environmentPresentations: {} }));
-vi.mock("../../../state/atom-registry", () => ({
+vi.mock("../../../state/atom/registry", () => ({
   appAtomRegistry: { get: (atom: unknown) => atom },
 }));
 // The shell has loaded without a row for the chat: it leaves an idle subagent out.
 vi.mock("../../../state/shell", () => ({
   environmentShell: { stateValueAtom: () => ({ removedAt: new Map() }) },
 }));
-vi.mock("../../../state/threads", () => ({
+vi.mock("../../../state/thread/index", () => ({
   environmentThreadShells: { environmentThreadIndexAtom: () => new Map() },
   startOpeningEnvironmentThread: vi.fn(),
 }));

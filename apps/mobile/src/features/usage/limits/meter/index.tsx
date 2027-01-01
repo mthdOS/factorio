@@ -20,7 +20,7 @@ import {
   type LimitsMeterGroup,
 } from "./model";
 import { useRefreshLimits } from "../section";
-import { usageProviderKind, useProviderColors } from "../../providers";
+import { usageProviderKind, useProviderColors } from "../../provider/index";
 
 /** The Limits page's pools as meter groups, in the page's order; none while not `live`. */
 export function useLimitsMeterGroups(now: number, live = true): ReadonlyArray<LimitsMeterGroup> {

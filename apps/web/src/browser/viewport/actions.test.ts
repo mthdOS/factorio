@@ -12,7 +12,7 @@ vi.mock("@t3tools/client/state/runtime", () => ({
   runAtomCommand: mocks.runAtomCommand,
   squashAtomCommandFailure: (result: { readonly error: unknown }) => result.error,
 }));
-vi.mock("~/rpc/atom-registry", () => ({ appAtomRegistry: {} }));
+vi.mock("~/atom-registry", () => ({ appAtomRegistry: {} }));
 vi.mock("~/state/preview/index", () => ({ previewEnvironment: { resize: mocks.resize } }));
 vi.mock("~/preview/state-store", () => ({
   updatePreviewServerSnapshot: mocks.updatePreviewServerSnapshot,

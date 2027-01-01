@@ -5,7 +5,7 @@ import {
   groupIconNames,
   groupIconSvg,
   groupIconColorLabels,
-} from "@t3tools/client/thread-group-editor";
+} from "@t3tools/client/thread/group-editor";
 import type { ThreadGroup } from "@t3tools/contracts/orchestration/v2";
 import { ProjectIconColor, type ProjectIconOverride } from "@t3tools/contracts/project";
 import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobile/theme";

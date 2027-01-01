@@ -33,8 +33,8 @@ vi.mock("./presentation", () => ({
     connection: { phase: state.phase, error: null },
   }),
 }));
-vi.mock("./pull/requests", () => ({ composerPullRequests: {} }));
-vi.mock("./projects", () => ({
+vi.mock("./pull-requests/index", () => ({ composerPullRequests: {} }));
+vi.mock("./project/index", () => ({
   projectEnvironment: {
     searchEntries: (target: unknown) => {
       state.searchRequests(target);
@@ -42,10 +42,10 @@ vi.mock("./projects", () => ({
     },
   },
 }));
-vi.mock("./atom-registry", () => ({ appAtomRegistry: {} }));
+vi.mock("./atom/registry", () => ({ appAtomRegistry: {} }));
 vi.mock("./orchestration", () => ({ orchestrationEnvironment: {} }));
-vi.mock("./threads", () => ({}));
-vi.mock("./vcs", () => ({ vcsEnvironment: {} }));
+vi.mock("./thread/index", () => ({}));
+vi.mock("./vcs/index", () => ({ vcsEnvironment: {} }));
 vi.mock("./query/index", () => ({
   useEnvironmentQuery: (atom: unknown) => ({
     data:

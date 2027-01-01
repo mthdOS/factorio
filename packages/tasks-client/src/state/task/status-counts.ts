@@ -5,8 +5,8 @@ import type {
 } from "@t3tools/tasks-contracts/v1";
 
 import { RecentMap } from "../recent.ts";
-import { filtersByLastRun, isDisconnectError } from "./page-loader.ts";
-import type { TasksStateTarget } from "../tasks-state.ts";
+import { filtersByLastRun, isDisconnectError } from "./page/loader.ts";
+import type { TasksStateTarget } from "./state.ts";
 
 export interface TaskStatusCountsState {
   readonly counts: readonly TaskStatusCount[] | undefined;

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@t3tools/client/state/project-grouping";
+import { selectProjectGroupingSettings } from "@t3tools/client/state/project/grouping";
 import { scopeProjectRef } from "@t3tools/client/environment";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/models";
 import type { ProjectId } from "@t3tools/contracts/base-schemas";
@@ -8,20 +8,20 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";
 
-import { useClientSettings } from "~/hooks/use-settings";
-import { useProjectIconFallbacks } from "~/state/projects";
+import { useClientSettings } from "~/hooks/settings";
+import { useProjectIconFallbacks } from "~/state/project/index";
 import { useOwnerWindow } from "~/lib/owner-window";
-import { resolveThreadOpenRoute } from "~/lib/side/chat-pane";
+import { resolveThreadOpenRoute } from "~/lib/side-chat";
 import { textDirection } from "~/text/direction";
 import { buildThreadRouteParams } from "~/thread/routes";
 import { readThreadShell, useProject } from "~/state/entities";
-import { orchestrationEnvironment } from "~/state/orchestration";
+import { orchestrationEnvironment } from "~/state/orchestration/index";
 import { useEnvironmentQuery } from "~/state/query";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import { ContextChip, ContextChipLabel } from "../context/chip/index";
 import { ProjectFavicon } from "../project/favicon";
-import { ThreadChipHoverCard } from "./chip/hover-card";
-import { ThreadHoverCardPopup } from "./hover-card";
+import { ThreadChipHoverCard } from "./hover-card/chip";
+import { ThreadHoverCardPopup } from "./hover-card/index";
 import { Tooltip, TooltipTrigger } from "../ui/tooltip";
 
 const selectShellTitle = (shell: EnvironmentThreadShell | null) =>

@@ -3,7 +3,7 @@ import * as Notifications from "expo-notifications";
 import { whenRootNavigationReady } from "../../../lib/root/navigation";
 import { consumeAndroidLaunchIntent } from "../../../native/android/launch-intent";
 import { setAndroidThreadOnScreen } from "../android-notifications";
-import { foregroundNotificationBehavior } from "../foreground/notification-behavior";
+import { foregroundNotificationBehavior } from "./behavior";
 import { routeAgentNotificationResponseOnce, threadDeepLinkOnScreen } from "./payload";
 import { consumeLastAgentNotificationResponse } from "./response-consumer";
 

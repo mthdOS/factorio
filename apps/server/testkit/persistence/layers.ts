@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as Layer from "effect/Layer";
 
-import * as SqlitePersistence from "../../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../src/persistence/sqlite/index.ts";
 import * as CommandReceiptStore from "../../src/orchestration-v2/command/receipt-store.ts";
 import * as EffectOutbox from "../../src/orchestration-v2/effect/outbox.ts";
 import * as EventSink from "../../src/orchestration-v2/event/sink.ts";

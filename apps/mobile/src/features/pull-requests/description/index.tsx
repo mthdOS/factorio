@@ -1,5 +1,5 @@
-import { mediaReferenceFileName } from "@t3tools/client/media-reference";
-import { splitPullRequestBody } from "@t3tools/client/pull-request-markdown";
+import { mediaReferenceFileName } from "@t3tools/client/media/reference";
+import { splitPullRequestBody } from "@t3tools/client/pull-request/markdown";
 import {
   PullRequestImageAttachment,
   PullRequestMedia,
@@ -18,7 +18,7 @@ import {
 import { AppText as Text } from "../../../components/ui/app/text";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import type { FilePreviewItem } from "../../../components/ui/file-preview/modal";
-import { isBotBadgeImage } from "../bot/badge-images";
+import { isBotBadgeImage } from "../badge-images";
 import { ChangeRequestContext, PullRequestMarkdown, resolvePullRequestMediaUrl } from "../markdown";
 import { pullRequestDescriptionContent } from "./content";
 

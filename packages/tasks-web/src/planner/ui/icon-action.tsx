@@ -14,7 +14,7 @@ import {
 /** An icon button with its name in a tooltip (wande used native titles). */
 export function IconAction(props: {
   readonly label: string;
-  /** The analytics name for clicks; see apps/web `uiAnalytics.ts`. */
+  /** The analytics name for clicks; see apps/web `ui-analytics.ts`. */
   readonly track?: string;
   readonly onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   readonly children: ReactNode;

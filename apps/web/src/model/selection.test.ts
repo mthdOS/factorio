@@ -13,7 +13,7 @@ import {
   shownDefaultModelDraftCount,
   useComposerDraftStore,
 } from "../composer/draft-store";
-import { getComposerProviderState } from "../components/chat/composer/provider-state";
+import { getComposerProviderState } from "../components/chat/composer/provider/state";
 import { resolveComposerProviderSelection } from "../components/chat/view.logic";
 import { NO_PROVIDER_MODEL_SELECTION, providerInstanceEntriesFor } from "../provider/instances";
 import { resolveModelPickerSelectedModel } from "../components/chat/model/picker/content";

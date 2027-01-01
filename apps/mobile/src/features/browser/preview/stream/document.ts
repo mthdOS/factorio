@@ -5,7 +5,7 @@ import type {
   PreviewStreamDownload,
   PreviewStreamFileChooser,
   PreviewStreamSelectMenu,
-} from "@t3tools/client/preview/server-browser-stream";
+} from "@t3tools/client/preview/browser-stream";
 
 export interface PreviewStreamConfiguration {
   readonly access: DeviceHubAccess;

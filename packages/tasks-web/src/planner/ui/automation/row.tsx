@@ -5,7 +5,7 @@ import { Maximize2Icon, MoreHorizontalIcon } from "lucide-react";
 import type { TaskAutomationListItem } from "@t3tools/tasks-contracts/v1";
 
 import { cn } from "../../../../../../apps/web/src/lib/utils.ts";
-import { describeCron } from "../../../ui/automation/calendar-schedule.ts";
+import { describeCron } from "../../../ui/automations/calendar-schedule.ts";
 import { TablePill } from "../../../ui/table/pill.tsx";
 import { AUTOMATION_STATUS_LABELS, shortDateTime } from "../../logic/automation-form.ts";
 import { IconAction } from "../icon-action.tsx";

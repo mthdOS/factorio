@@ -22,27 +22,27 @@ import {
   threadLinkContextReferences,
 } from "@t3tools/shared/composer/context/references";
 import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { resolveAssetUrl } from "@t3tools/client/state/assets";
+import { resolveAssetUrl } from "@t3tools/client/state/asset";
 import * as Option from "effect/Option";
-import { appAtomRegistry } from "../../../state/atom-registry";
-import { assetEnvironment } from "../../../state/assets";
+import { appAtomRegistry } from "../../../state/atom/registry";
+import { assetEnvironment } from "../../../state/assets/index";
 import { environmentSession } from "../../../state/session";
-import { environmentThreadShells } from "../../../state/threads";
+import { environmentThreadShells } from "../../../state/thread/index";
 import { workspaceConnections } from "../../../state/workspace/index";
 import { downloadAttachmentForPreview } from "../../attachment/download";
-import { notifyClipboardWriteStart } from "../../clipboard/write-observer";
+import { notifyClipboardWriteStart } from "../../clipboard-observer";
 import {
   persistComposerAttachmentFile,
   removePersistedComposerAttachmentFile,
   type DraftComposerAttachment,
-} from "../images";
+} from "../image/index";
 import { referencedComposerContext, reidentifyComposerContext } from "./index";
 import { uuidv4 } from "../../uuid";
 import {
   findLocalComposerClipboardAttachment,
   waitForComposerDraftsLoaded,
 } from "../../../state/composer/use-drafts";
-import { loadLocalAttachmentPreview } from "../../local/attachment-preview";
+import { loadLocalAttachmentPreview } from "../../attachment/local-preview";
 
 export interface NativeContextClipboard {
   readonly text: string;

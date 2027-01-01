@@ -28,7 +28,7 @@ import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import * as PtyAdapter from "@t3tools/shared/pty-adapter";
-import * as AcpRegistrySupport from "./acp-registry/support.ts";
+import * as AcpRegistrySupport from "./support.ts";
 import {
   findModelConfigOption,
   parseSessionModeState,
@@ -37,9 +37,9 @@ import {
   acpProviderOptionDescriptors,
   flattenSelectChoices,
   isAcpThoughtLevelOption,
-} from "@t3tools/provider-acp/server/session-config";
-import * as AcpRegistryRuntimeCoordinator from "./acp-registry/runtime-coordinator.ts";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+} from "@t3tools/provider-acp/server/session/config";
+import * as AcpRegistryRuntimeCoordinator from "./runtime-coordinator.ts";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 const MAX_AUTH_METHODS = 32;
 const MAX_ID_LENGTH = 128;

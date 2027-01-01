@@ -4,12 +4,12 @@ import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { ScreenContent } from "../../../components/ui/screen/content";
-import { useBarInset } from "../../../components/ui/bar/use-inset";
+import { useBarInset } from "../../../components/ui/bar-inset";
 import { NativeScrollEdgeEffectsContext } from "../../../native/scroll/view-marker";
 import { BotChatTopFade } from "./edge-fade";
 import { BOT_CHAT_TOP_BAR_HEIGHT, useBotChatChrome } from "./chrome/index";
 import { BotChatScreenContext } from "./panel/context";
-import { ContentUnderBarsContext } from "./content-under/bars/index";
+import { ContentUnderBarsContext } from "./under-bars/index";
 
 /**
  * The thread screen's body. In a phone's bot chat the messages run full bleed under the floating

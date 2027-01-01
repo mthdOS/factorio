@@ -8,11 +8,11 @@ import type { PullRequestFilesViewedResult, PullRequestRef } from "@t3tools/cont
 
 import { getMessages, msg } from "gt-react";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import {
   pullRequestEnvironment,
   subscribePullRequestFilesViewedAnswers,
-} from "~/state/pull-requests";
+} from "~/state/pull-request/index";
 
 import { toastManager } from "../../ui/toast/index";
 import {

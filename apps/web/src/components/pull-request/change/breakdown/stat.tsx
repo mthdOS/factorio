@@ -1,10 +1,10 @@
-import { formatDiffCount } from "@t3tools/client/diff-count";
+import { formatDiffCount } from "@t3tools/client/diff/count";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { PullRequestRef } from "@t3tools/contracts/pull-request";
 import { T } from "gt-react";
 import { useState } from "react";
 
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../../ui/tooltip";

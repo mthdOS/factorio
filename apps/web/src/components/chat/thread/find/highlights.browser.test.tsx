@@ -8,7 +8,7 @@ import {
   findRunRange,
   useThreadFindHighlights,
 } from "./highlights";
-import { readThreadFindPosition } from "./position";
+import { readThreadFindPosition } from "./position/index";
 
 function row(html: string) {
   const container = document.createElement("div");

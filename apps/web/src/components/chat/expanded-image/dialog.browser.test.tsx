@@ -17,7 +17,7 @@ const PIXEL = vi.hoisted(
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
 );
 
-vi.mock(import("../../../assets/urls"), async (original) => ({
+vi.mock(import("../../../assets/url/index"), async (original) => ({
   ...(await original()),
   useAssetUrlRefresh: () => async () => PIXEL,
 }));

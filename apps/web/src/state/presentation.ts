@@ -7,7 +7,7 @@ import {
   createEnvironmentPresentationAtoms,
   createEnvironmentSummaryAtoms,
 } from "@t3tools/client/state/presentation";
-import { createMcpFailuresAtom } from "@t3tools/client/tools-settings";
+import { createMcpFailuresAtom } from "@t3tools/client/tools/settings";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { HostPressure } from "@t3tools/contracts/resource-telemetry";
 import type { ServerConfig } from "@t3tools/contracts/server";

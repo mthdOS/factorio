@@ -15,7 +15,7 @@ import {
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@t3tools/client/state/usage-access";
+} from "@t3tools/client/state/usage/access";
 import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usage/merge";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -24,7 +24,7 @@ import { use, useCallback, useMemo } from "react";
 
 import { useAtomValueWhileVisible } from "../features/home/route/visibility";
 import { NativeWorkspaceTabActivityContext } from "../native/v5/workspace-context";
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";
 import { environmentSession, readEnvironmentScope, sessionHasScope } from "./session";

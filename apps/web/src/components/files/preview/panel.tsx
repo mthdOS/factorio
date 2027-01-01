@@ -13,7 +13,7 @@ import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { shortcutLabelForCommand } from "~/keybindings/index";
 import { type MessageResolver } from "~/i18n/messages";
 import { useFormattingLocale } from "~/i18n/provider";
-import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/clipboard";
 import { Button } from "~/components/ui/button";
 import { Spinner } from "~/components/ui/spinner";
 import type { AssetResource } from "@t3tools/contracts/assets";
@@ -48,11 +48,11 @@ import {
   type EditorOptions,
 } from "@pierre/diffs/edit";
 import { EditProvider, File, Virtualizer } from "@pierre/diffs/react";
-import { DiffWorkerPoolProvider } from "../../diff/worker/pool-provider";
-import { useEditableAfterHighlight } from "../editable-after/use-highlight";
+import { DiffWorkerPoolProvider } from "../../diff/worker-pool";
+import { useEditableAfterHighlight } from "../editable-highlight";
 import { useFilesystemReadAccess } from "~/state/filesystem";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
-import { mediaFileReference } from "@t3tools/client/media-reference";
+import { mediaFileReference } from "@t3tools/client/media/reference";
 import { FolderTree, Globe2, WrapTextIcon } from "lucide-react";
 import * as Schema from "effect/Schema";
 import {
@@ -68,28 +68,24 @@ import {
   type RefObject,
 } from "react";
 
-import { isBrowserPreviewFile, openFileInPreview } from "~/browser/open-file/in-preview";
-import { useAssetUrlRefresh } from "~/assets/urls";
-import { useOpenAssetUrlState } from "~/assets/open/asset-url";
-import { clientHostEnvironmentAtom } from "~/state/client/host-environment";
-import { dismissChatOverlaysIn } from "~/components/chat/dismiss-chat/overlays-in";
-import { OpenInPicker } from "~/components/chat/open-in/picker/index";
-import { fileManagerActionForPath } from "~/components/chat/open-in/picker/index.logic";
+import { isBrowserPreviewFile, openFileInPreview } from "~/browser/open/file";
+import { useAssetUrlRefresh } from "~/assets/url/index";
+import { useOpenAssetUrlState } from "~/assets/url/use-open";
+import { clientHostEnvironmentAtom } from "~/state/host-environment";
+import { dismissChatOverlaysIn } from "~/components/chat/dismiss-overlays";
+import { OpenInPicker } from "~/components/chat/open-picker/index";
+import { fileManagerActionForPath } from "~/components/chat/open-picker/index.logic";
 import { MediaVideoPlayer } from "~/components/media/video-player";
 import { MediaActions, type MediaActionSource } from "~/components/media/actions";
 import { useRemoteOpenState } from "~/remote-open";
-import { useClientSettings } from "~/hooks/use-settings";
-import { useTheme } from "~/hooks/use-theme";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import {
-  getLocalStorageItem,
-  setLocalStorageItem,
-  useLocalStorage,
-} from "~/hooks/local/use-storage";
+import { useClientSettings } from "~/hooks/settings";
+import { useTheme } from "~/hooks/theme";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "~/hooks/local-storage";
 import { useDiffThemeName } from "~/lib/diff/rendering";
 import { observeResize } from "~/lib/observe/resize";
 import { useOwnerWindow } from "~/lib/owner-window";
-import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax-highlighting";
+import { PREFERRED_HIGHLIGHTER } from "~/lib/syntax/highlighting";
 import { cn } from "~/lib/utils";
 import { requestWorkspaceFocus } from "~/lib/workspace-focus";
 import type { ChatFileAttachment } from "~/types";
@@ -102,23 +98,23 @@ import {
   buildFileReviewComment,
   fileLineRange,
   type ReviewCommentContext,
-} from "~/review/comment-context";
+} from "~/review-comments";
 import { assetEnvironment } from "~/state/assets";
-import { useFileDownload } from "../file/use-download";
+import { useFileDownload } from "../use-download";
 import { usePreviewAvailable } from "~/browser/preview/runtime/index";
-import { useEnvironmentHttpBaseUrl, usePrimaryEnvironmentId } from "~/state/environments";
+import { useEnvironmentHttpBaseUrl, usePrimaryEnvironmentId } from "~/state/environment/index";
 import { hostEnvironmentIdAtom } from "~/state/primary-environment";
 import { previewEnvironment } from "~/state/preview/index";
 import { serverEnvironment } from "~/state/server/index";
 import { useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/atom/use-command";
-import { useAtomQueryRunner } from "~/state/atom-query/use-runner";
+import { useAtomQueryRunner } from "~/state/atom/query-runner";
 
 import type { AttachPreviewFile } from "../../media/content";
-import { AttachmentFilePreview } from "../attachment/file-preview";
-import { AudioPreview, browserCanPlayAudio } from "../audio-preview";
+import { AttachmentFilePreview } from "../attachment-preview";
+import { AudioPreview, browserCanPlayAudio } from "../audio-preview/index";
 import { BrowserDocumentFrame, isPdfPreviewFile } from "../browser/document-frame";
-import { DelimitedTablePreview } from "../delimited/table-preview";
+import { DelimitedTablePreview } from "../table/delimited";
 import { PreviewImage } from "./image/index";
 import FileBrowserPanel from "../browser/panel";
 import { FileExplorerPane } from "../explorer-pane";
@@ -147,7 +143,7 @@ import {
   FileSurfaceFailure,
   FileSurfaceLoading,
 } from "../surface-chrome";
-import SourceFilePreview, { type ReadOnlySourceQuoteSelection } from "../read/only/source-preview";
+import SourceFilePreview, { type ReadOnlySourceQuoteSelection } from "../source/preview";
 import { FileSelectionCite } from "../selection/cite";
 import { hasQuotableEditorSelection } from "../selection/quote";
 import {
@@ -160,11 +156,11 @@ import {
   resolveVisibleSelectionPlacement,
 } from "../selection/toolbar";
 import LargeFilePreview from "../large/preview";
-import { countLineBreaks } from "../full/file-text";
+import { countLineBreaks } from "../full-text";
 import { FULL_TEXT_MAX_BYTES } from "../large/text/protocol";
 import { resolveCenteredFileLineScrollTop } from "../line-reveal";
-import { DiffCommentAnnotation } from "../../diffs/comment/annotation";
-import { useLongLineNotes } from "../../diffs/styled-diff/code-view";
+import { DiffCommentAnnotation } from "../../diff/comment/annotation";
+import { useLongLineNotes } from "../../diff/code-view/styled-diff";
 import { projectFileCacheKey } from "../content-revision";
 import {
   filePreviewReadErrorMessage,
@@ -191,7 +187,7 @@ import {
   setProjectFileQueryData,
   useProjectFileQuery,
 } from "../project/query-state";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 
 const NO_FILE_REVISION_ATOM = Atom.make(null);
 

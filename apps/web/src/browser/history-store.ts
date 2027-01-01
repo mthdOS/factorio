@@ -14,7 +14,7 @@ import {
   readThreadPreviewState,
   type ThreadPreviewState,
 } from "~/preview/state-store";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import {
   readProject,
   readProjects,
@@ -22,7 +22,7 @@ import {
   useProjects,
   useThreadWorkspace,
 } from "~/state/entities";
-import { readPrimaryEnvironmentId, usePrimaryEnvironmentId } from "~/state/environments";
+import { readPrimaryEnvironmentId, usePrimaryEnvironmentId } from "~/state/environment/index";
 import { readPreparedConnection } from "~/state/session";
 
 import { isLocalLoopbackHost, normalizeHostname } from "./target-resolver";
@@ -32,14 +32,14 @@ import {
   getClientSettings,
   isClientSettingsHydrated,
   useClientSettings,
-} from "../hooks/use-settings";
+} from "../hooks/settings";
 import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKey,
   selectProjectGroupingSettings,
   type ProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
-import { buildPhysicalToLogicalProjectKeyMap } from "../sidebar/project-grouping";
+} from "@t3tools/client/state/project/grouping";
+import { buildPhysicalToLogicalProjectKeyMap } from "../sidebar/projects/grouping";
 import type { Project } from "../types";
 
 export type BrowserHistoryEntry = { url: string; lastVisitedAt: number; title?: string };

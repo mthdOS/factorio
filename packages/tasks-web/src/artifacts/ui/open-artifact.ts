@@ -3,7 +3,7 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { type AnyRouter, useNavigate, useRouter } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 
-import { useClosedViewStore } from "../../../../../apps/web/src/closed/view-store.ts";
+import { useClosedViewStore } from "../../../../../apps/web/src/closed-view/store.ts";
 import { useComposerDraftStore } from "../../../../../apps/web/src/composer/draft-store.ts";
 import {
   rightPanelHostRef,

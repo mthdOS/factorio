@@ -14,7 +14,7 @@ import {
   seedRowsDraft,
   type SettingsFormDefinition,
   toCommandArgumentRows,
-} from "@t3tools/client/provider-settings-form";
+} from "@t3tools/client/provider/settings-form";
 import { T, useGT, useMessages } from "gt-react";
 import { XIcon } from "lucide-react";
 

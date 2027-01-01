@@ -9,10 +9,10 @@ import { WebView } from "react-native-webview";
 import { useAppForeground } from "../../../lib/app/state";
 import { uuidv4 } from "../../../lib/uuid";
 import { webViewDecelerationRate } from "../../../lib/web-view/deceleration-rate";
-import { WebPageEdge } from "../../../native/web/page-edge";
+import { WebPageEdge } from "../../../native/page-edge";
 import { BotChatPanelContext } from "../../bots/chat/panel/context";
 import { useAdaptiveWorkspaceLayout } from "../../layout/adaptive-workspace/context";
-import { useHtmlRenderTheme } from "../../threads/html-render/web-view";
+import { useHtmlRenderTheme } from "../../threads/html-render";
 import { ArtifactNotice } from "../notice";
 import {
   artifactHostScript,

@@ -13,13 +13,13 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import Constants from "expo-constants";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { View } from "react-native";
-import { tryOpenExternalUrl } from "../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../lib/external-url";
 
 import { AppText as Text } from "../../components/ui/app/text";
 import { Button } from "../../components/ui/button";
 import { environmentCatalog } from "../../connection/catalog/index";
 import { cn } from "../../lib/cn";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
 
 const HOP_MARK = { ok: "✓", failed: "✕", unchecked: "–" } as const;
 

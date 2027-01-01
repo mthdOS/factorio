@@ -3,7 +3,7 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { type ReactNode, useLayoutEffect } from "react";
 import { cn } from "~/lib/utils";
-import { SIDEBAR_LIST_ROW_SPACING, SIDEBAR_SECTION_GAP } from "~/sidebar-metrics/index";
+import { SIDEBAR_LIST_ROW_SPACING, SIDEBAR_SECTION_GAP } from "~/sidebar/metrics/index";
 import {
   animateSidebarLayoutChanges,
   sidebarMarkerId,

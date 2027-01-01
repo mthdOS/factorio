@@ -1,5 +1,5 @@
 import { type FunctionComponent, type ReactNode, Suspense, useLayoutEffect, useState } from "react";
-import { preloadChunk, trackRequiredChunkLoad } from "./chunk/reload-guard";
+import { preloadChunk, trackRequiredChunkLoad } from "./chunk-reload";
 
 // Suspense can keep its fallback for 300 ms after an import resolves. Mount panels from
 // state instead. The browser deduplicates imports, and a failed preload stays retryable.

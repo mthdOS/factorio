@@ -101,7 +101,7 @@ const decodeFloors = decodeJson(Floors);
 const encodeFloors = Schema.encodeEffect(fromJsonStringPretty(Floors));
 
 /** The harness's own replay agent, so an older checkout still plays the bench recordings. */
-const REPLAY_AGENT = new URL("../../../apps/server/scripts/dev/replay-agent.ts", import.meta.url);
+const REPLAY_AGENT = new URL("../../../apps/server/scripts/dev/replay/agent.ts", import.meta.url);
 const VIEWPORT = { width: 1512, height: 900 };
 /** How long a switch is watched: probes read the frames and long frames in this window. */
 const SETTLE_MS = 1_600;

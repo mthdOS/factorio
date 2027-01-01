@@ -5,7 +5,7 @@ import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { WorktreeLayoutCommand } from "@t3tools/contracts/workspace-folders";
 import { getMessages, msg } from "gt-react";
 
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { appAtomRegistry } from "../atom-registry";
 import { filesystemEnvironment } from "../state/filesystem";
 import { environmentPresentations } from "../state/presentation";
 import { readEnvironmentScope } from "../state/session";

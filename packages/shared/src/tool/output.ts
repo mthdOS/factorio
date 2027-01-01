@@ -8,7 +8,7 @@ import {
   HTML_RENDER_TOOL_NAME,
   readHtmlRenderReference,
   type HtmlRenderReference,
-} from "../html-render.ts";
+} from "../html-render/index.ts";
 import {
   claudeMcpToolName,
   MCP_APP_OUTPUT_KEY,

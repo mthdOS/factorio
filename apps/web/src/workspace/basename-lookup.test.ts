@@ -13,7 +13,7 @@ import {
   pickProjectLinkMatch,
   pickWorkspaceBasenameMatch,
   pickWorkspaceLinkMatch,
-} from "@t3tools/client/workspace-basename-lookup";
+} from "@t3tools/client/basename-lookup";
 
 describe("pickWorkspaceBasenameMatch", () => {
   const entries = [

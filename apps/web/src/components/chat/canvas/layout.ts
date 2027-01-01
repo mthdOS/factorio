@@ -6,7 +6,7 @@ import {
   type PreviewMiniPlayerObstacles,
   type PreviewMiniPlayerSourceSize,
 } from "../../preview/mini-player/layout";
-import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/preview/mini/player-store";
+import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/preview/mini-player";
 
 export interface ChatCanvasPreview {
   readonly key: string;

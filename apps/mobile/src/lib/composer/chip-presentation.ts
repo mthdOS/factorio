@@ -1,12 +1,12 @@
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { imageMimeType } from "@t3tools/shared/image";
 import { videoMimeType } from "@t3tools/shared/video";
 import { mSource, msg } from "gt-react-native";
 
 import type { MessageResolver } from "../../i18n/messages";
 
-import type { CONTEXT_CHIP_ICON_SOURCES } from "../contextChipIcons.generated";
-import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "../markdown/links";
+import type { CONTEXT_CHIP_ICON_SOURCES } from "../context/chip/icons.generated";
+import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "../markdown/link/index";
 import {
   flattenThemeColor,
   isDarkThemeColor,
@@ -23,7 +23,7 @@ interface ContextChipPresentation {
 
 /**
  * These are the sRGB form of the same OKLCH set web uses, so a chip looks the same on every
- * surface. See `ContextChip.tsx`.
+ * surface. See `context/chip/index.tsx`.
  */
 const CONTEXT_CHIP_PRESENTATIONS = {
   // Attachments take the text's color: their tiles show them, the words only name them.

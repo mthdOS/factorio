@@ -7,7 +7,7 @@ import {
   type ExperimentalWebThreadAccessoryProps,
 } from "../product/feature/index";
 
-const LazyThreadLinkedProjects = lazy(() => import("./thread/linked-projects"));
+const LazyThreadLinkedProjects = lazy(() => import("./thread-projects"));
 
 /** The open chat's linked projects after its title, with a menu to link and unlink. */
 function ChatHeaderLinkedProjects(props: ExperimentalWebThreadAccessoryProps) {

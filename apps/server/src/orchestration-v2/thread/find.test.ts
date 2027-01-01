@@ -35,7 +35,7 @@ import * as Tracer from "effect/Tracer";
 import { extractedTextPath } from "../../attachment/paths.ts";
 import { createAttachmentId } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProjectionStore from "../projection/store.ts";
 import * as ProjectStore from "../project/store.ts";
 import * as EventStore from "../event/store.ts";

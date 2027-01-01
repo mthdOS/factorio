@@ -29,7 +29,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as CheckpointDiffQuery from "../../checkpointing/checkpoint/diff-query.ts";
 import * as CheckpointStore from "../../checkpointing/checkpoint/store.ts";
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as VcsDriverRegistry from "../../vcs/driver/registry.ts";
 import * as VcsProcess from "../../vcs/process.ts";

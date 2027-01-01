@@ -12,7 +12,7 @@ import {
   nextProviderConfigWithFieldValue,
   readProviderConfigString,
 } from "../settings-form.ts";
-import { normalizeProviderAccentColor } from "../../state/provider/instance-display.ts";
+import { normalizeProviderAccentColor } from "../../state/instance-display.ts";
 
 const HEX_COLOR = /^#[\da-f]{6}$/i;
 

@@ -5,8 +5,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 import { render } from "../../../../test/render";
 import { openCommandPalette } from "../../../command-palette/bus";
 import { useCommandPaletteStore } from "../../../command-palette/store";
-import { LAST_USED_PROJECT_STORAGE_KEY } from "../../../hooks/handle-new/use-thread";
-import { removeLocalStorageItem } from "../../../hooks/local/use-storage";
+import { LAST_USED_PROJECT_STORAGE_KEY } from "../../../hooks/thread/handle-new";
+import { removeLocalStorageItem } from "../../../hooks/local-storage";
 import { makeThreadFixture } from "../../../test-fixtures";
 import type { Project, Thread } from "../../../types";
 import { CommandPalette } from "./index";
@@ -27,7 +27,7 @@ vi.mock("../../chat/right-panel/surface/preload", async (original) => ({
 vi.mock("../../../state/server/index", async (original) => {
   const actual = await original<typeof import("../../../state/server/index")>();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@t3tools/shared/keybinding");
   const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@t3tools/contracts/keybindings");
   // The default jump bindings are desktop-only; these hold in the browser too.
   const jumpBindings = compileResolvedKeybindingsConfig(
@@ -38,8 +38,8 @@ vi.mock("../../../state/server/index", async (original) => {
   );
   return { ...actual, primaryServerKeybindingsAtom: Atom.make(jumpBindings) };
 });
-vi.mock("../../../hooks/handle-new/use-thread", async (original) => {
-  const actual = await original<typeof import("../../../hooks/handle-new/use-thread")>();
+vi.mock("../../../hooks/thread/handle-new", async (original) => {
+  const actual = await original<typeof import("../../../hooks/thread/handle-new")>();
   return {
     ...actual,
     useHandleNewThread: () => ({

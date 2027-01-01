@@ -13,7 +13,7 @@ import * as Stream from "effect/Stream";
 
 import * as BackgroundPolicy from "../../src/background/policy.ts";
 import * as GitManager from "../../src/git/manager.ts";
-import * as RepositoryIdentityResolver from "../../src/project/repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "../../src/project/repository-identity.ts";
 import * as PullRequestService from "../../src/pull-request/service.ts";
 
 export interface PullRequestTestThread {

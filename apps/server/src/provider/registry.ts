@@ -35,7 +35,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as HostProcess from "@t3tools/shared/host/process";
 
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
 import { usageProbeTime } from "@t3tools/provider-core/server/usage/limits";
 import * as ModelManifest from "./model-manifest.ts";
 import { applyProviderCompatibility } from "./compatibility.ts";

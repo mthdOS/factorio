@@ -33,7 +33,7 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 
 import RelayStack from "../alchemy.run.ts";
-import * as ClerkHttpClient from "../src/auth/clerk/http-client.ts";
+import * as ClerkHttpClient from "../src/auth/clerk-client.ts";
 import * as PreviewTunnelSweep from "../src/preview/tunnel-sweep.ts";
 import * as Crypto from "../testkit/story/crypto.ts";
 

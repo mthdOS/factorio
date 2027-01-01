@@ -12,21 +12,21 @@ import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import * as VcsProcess from "../../vcs/process.ts";
-import * as TaskFolderStore from "../../workspace/task/folder-store.ts";
+import * as TaskFolderStore from "../../workspace/task-folders/store.ts";
 import * as WorkspaceFolders from "../../workspace/folders.ts";
 import * as ProjectStore from "../project/store.ts";
 import * as RuntimePolicy from "./policy.ts";
-import * as AgentSourceControlEnvironment from "../../source-control/agent-source/control-environment.ts";
+import * as AgentSourceControlEnvironment from "../../source-control/agent-environment.ts";
 
 const projectId = ProjectId.make("project:runtime-policy");
 const providerInstanceId = ProviderInstanceId.make("codex");

@@ -5,7 +5,7 @@ import { CheckIcon } from "lucide-react";
 
 import { formatEnvironmentQueryError, useEnvironmentQuery } from "../../../../state/query";
 import { serverEnvironment } from "../../../../state/server/index";
-import { threadEnvironment } from "../../../../state/threads";
+import { threadEnvironment } from "../../../../state/thread/index";
 import { useAtomCommand } from "../../../../state/atom/use-command";
 import { McpServerIcon } from "../../../mcp/server-icon";
 import { Button } from "../../../ui/button";

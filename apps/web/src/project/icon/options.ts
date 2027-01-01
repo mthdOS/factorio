@@ -3,7 +3,7 @@ import { ProjectMonogramText } from "@t3tools/contracts/project";
 import { countProjectMonogramGraphemes } from "@t3tools/shared/project/monogram";
 import * as Schema from "effect/Schema";
 import { msg, type Msg } from "gt-react";
-import { lucideIconNames } from "../../lib/lucide-icon/by-name";
+import { lucideIconNames } from "../../lib/lucide-icons";
 export { PROJECT_ICON_COLORS, projectIconColorClassName } from "./colors";
 
 const isProjectMonogramText = Schema.is(ProjectMonogramText);
@@ -194,7 +194,7 @@ export function filterProjectIconNames(query: string): ReadonlyArray<string> {
   return searchIconNames(lucideIconNames, query) ?? CATEGORY_ICONS;
 }
 
-// The server also rejects monograms longer than two graphemes (ProjectCommands.ts).
+// The server also rejects monograms longer than two graphemes (orchestration-v2/project/commands.ts).
 export function isValidProjectMonogram(text: string): boolean {
   if (!isProjectMonogramText(text)) return false;
   const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });

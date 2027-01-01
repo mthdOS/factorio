@@ -15,7 +15,7 @@ import {
 import { getMessages, msg } from "gt-react";
 
 import { toastManager } from "../../../../apps/web/src/components/ui/toast/index.tsx";
-import { appAtomRegistry } from "../../../../apps/web/src/rpc/atom-registry.ts";
+import { appAtomRegistry } from "../../../../apps/web/src/atom-registry.ts";
 import { environmentSummaries } from "../../../../apps/web/src/state/presentation.ts";
 import {
   readTasksWebAccess,

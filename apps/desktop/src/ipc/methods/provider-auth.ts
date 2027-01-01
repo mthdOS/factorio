@@ -5,7 +5,7 @@ import {
   receiveCodexAuthCallback,
   cancelCodexAuthCallback,
   CodexAuthCallbackError,
-} from "../../app/codex/auth-callback.ts";
+} from "../../app/codex-callback.ts";
 import * as ElectronShell from "../../electron/shell.ts";
 import * as ElectronWindow from "../../electron/window.ts";
 import * as DesktopIpc from "../index.ts";

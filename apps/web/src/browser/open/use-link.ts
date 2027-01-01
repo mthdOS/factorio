@@ -10,8 +10,8 @@ import {
   resolveLinkTarget,
   type ResolveLinkTargetInput,
 } from "../link-target";
-import { isBrowserSettingsReadError, openUrlInPreview } from "../open-file/in-preview";
-import { useOpenInSystemBrowser } from "../open-in/system/use-browser";
+import { isBrowserSettingsReadError, openUrlInPreview } from "./file";
+import { useOpenInSystemBrowser } from "./use-system";
 
 const NO_MODIFIER = { metaKey: false, ctrlKey: false } as const;
 

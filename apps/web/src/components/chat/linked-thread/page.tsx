@@ -5,8 +5,8 @@ import { useGT } from "gt-react";
 
 import { isElectron } from "~/env";
 import { textDirection } from "~/text/direction";
-import { linkedThreadSurface } from "../../../linked/thread-surface";
-import { useEnvironmentConnected, useEnvironmentLabel } from "../../../state/environments";
+import { linkedThreadSurface } from "../../../thread/linked-surface";
+import { useEnvironmentConnected, useEnvironmentLabel } from "../../../state/environment/index";
 import { useLinkedEnvironments } from "../../../state/peer/links";
 import { buildThreadRouteParams } from "../../../thread/routes";
 import { SidebarInset } from "../../ui/sidebar/index";

@@ -39,7 +39,7 @@ import { PreviewAutomationError } from "@t3tools/contracts/preview/automation";
 import { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
 
 import packageJson from "../../package.json" with { type: "json" };
-import * as PendingUploadOwners from "../assets/pending/upload-owners.ts";
+import * as PendingUploadOwners from "../assets/upload-owners.ts";
 import { parseBearerToken } from "../auth/environment-auth/index.ts";
 import * as SessionStore from "../auth/session-store.ts";
 import * as ServerConfig from "../config.ts";
@@ -61,12 +61,12 @@ import {
   MAX_REPORTED_DEPTH,
   toolOutcome,
 } from "../telemetry/provider/dimensions.ts";
-import { advertisedJsonSchema } from "./advertised/json-schema.ts";
+import { advertisedJsonSchema } from "./advertised-schema.ts";
 import * as McpClientInput from "./client/input.ts";
 import * as McpInvocationContext from "./invocation-context.ts";
 import * as McpToolAccess from "./tool/access.ts";
 import * as McpToolExposure from "./tool/exposure.ts";
-import * as OwnToolCounts from "../telemetry/own/tool-counts.ts";
+import * as OwnToolCounts from "../telemetry/tool/counts.ts";
 import * as ToolFailures from "./tool/failures.ts";
 import * as McpWebhookTransport from "./webhook-transport.ts";
 import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/html-render";
@@ -84,8 +84,8 @@ import {
   parseMcpToolExposureMode,
 } from "@t3tools/provider-core/server/mcp/session";
 import * as OrchestratorMcpService from "./orchestrator-mcp/service.ts";
-import { PreviewControlsToolkit } from "./toolkits/preview-controls/tools.ts";
-import * as PreviewControlsHandlers from "./toolkits/preview-controls/handlers.ts";
+import { PreviewControlsToolkit } from "./toolkits/preview/controls/tools.ts";
+import * as PreviewControlsHandlers from "./toolkits/preview/controls/handlers.ts";
 import * as FeedbackHandlers from "./toolkits/feedback/handlers.ts";
 import { FeedbackToolkit } from "./toolkits/feedback/tools.ts";
 import * as Feedback from "../feedback/service.ts";
@@ -103,9 +103,9 @@ import { ThreadToolkit } from "./toolkits/thread/tools.ts";
 import { WorkflowToolkit } from "./toolkits/workflow/tools.ts";
 import * as WorkflowHandlers from "./toolkits/workflow/handlers.ts";
 import * as ThreadHandlers from "./toolkits/thread/handlers.ts";
-import * as ThreadMetadataMcpService from "./thread/metadata/mcp-service.ts";
+import * as ThreadMetadataMcpService from "./thread/metadata-service.ts";
 import * as McpSessionRegistry from "./session-registry.ts";
-import * as PreviewAutomationBroker from "./preview/automation-broker.ts";
+import * as PreviewAutomationBroker from "./preview-broker.ts";
 import * as OrchestratorHandlers from "./toolkits/orchestrator/handlers.ts";
 import { OrchestratorToolkit } from "./toolkits/orchestrator/tools.ts";
 import * as PreviewHandlers from "./toolkits/preview/handlers.ts";
@@ -116,7 +116,7 @@ import {
 } from "./toolkits/preview/tools.ts";
 import * as WorktreeHandlers from "./toolkits/worktree/handlers.ts";
 import { WorktreeToolkit } from "./toolkits/worktree/tools.ts";
-import * as WorktreeMcpService from "./worktree/mcp-service.ts";
+import * as WorktreeMcpService from "./worktree-service.ts";
 import * as PullRequestsHandlers from "./toolkits/pull-requests/handlers.ts";
 import * as ToolSearchHandlers from "./toolkits/tool-search/handlers.ts";
 import { ToolSearchToolkit } from "./toolkits/tool-search/tools.ts";
@@ -1867,7 +1867,7 @@ export const layerMcpTransport = <RA, RE, RR>(registrations: Layer.Layer<RA, RE,
     registrations,
   }).pipe(Layer.provide(layerMcpAuthMiddleware));
 
-/** Every tool the T3 MCP server advertises. AgentContextBudget.test.ts measures this set. */
+/** Every tool the T3 MCP server advertises. provider/context-budget.test.ts measures this set. */
 export const layerTools = Layer.mergeAll(
   layerPreviewToolkit,
   layerOrchestratorToolkit,

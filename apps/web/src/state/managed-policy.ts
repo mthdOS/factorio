@@ -7,7 +7,7 @@ import { mSource, msg } from "gt-react";
 import type { MessageResolver } from "../i18n/messages";
 
 import { serverEnvironment } from "./server/index";
-import { usePrimaryEnvironmentId } from "./environments";
+import { usePrimaryEnvironmentId } from "./environment/index";
 
 const EMPTY_MANAGED_POLICY_ATOM = Atom.make<ManagedPolicySummary | undefined>(undefined).pipe(
   Atom.withLabel("web-managed-policy:empty"),

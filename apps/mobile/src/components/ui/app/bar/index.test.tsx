@@ -24,7 +24,7 @@ vi.mock("../../../../native/stack-header", () => ({
   },
   useScreenOptionsWriter: () => null,
 }));
-vi.mock("../../toolbar", () => {
+vi.mock("../../toolbar/index", () => {
   const Toolbar = () => null;
   return { Toolbar: Object.assign(Toolbar, { Button: () => null, Custom: () => null }) };
 });
@@ -36,17 +36,17 @@ vi.mock("../../../../native/workspace/columns", () => ({
   useNativeWorkspaceColumnsSupported: () => false,
 }));
 vi.mock("../../../../native/layout/metrics", () => ({ useDeviceType: () => "phone" }));
-vi.mock("../../../../native/native-mail/search/use-toolbar", () => ({
+vi.mock("../../../../native/search/mail-toolbar", () => ({
   useNativeMailSearchToolbar: () => false,
 }));
 vi.mock("../../../../features/layout/adaptive-workspace/layout", () => ({
   useAdaptiveWorkspaceLayout: () => ({ layout: { usesSplitView: false } }),
 }));
-vi.mock("../../../../features/layout/sidebar/use-toggle", () => ({ useSidebarToggle: () => null }));
+vi.mock("../../../../features/layout/sidebar-toggle", () => ({ useSidebarToggle: () => null }));
 vi.mock("../../../../features/layout/inspector/bar-store", () => ({
   InspectorCloseContext: createContext(null),
 }));
-vi.mock("../../../../features/layout/native/mail/search-toolbar", () => ({
+vi.mock("../../../../features/layout/native/search-toolbar", () => ({
   createNativeMailSearchToolbarItem: () => null,
   NATIVE_MAIL_SEARCH_TOOLBAR_SUPPORTED: false,
 }));

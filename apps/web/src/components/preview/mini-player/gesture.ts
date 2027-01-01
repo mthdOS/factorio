@@ -1,5 +1,5 @@
 import type { BrowserViewportResizeDirection } from "~/browser/viewport/layout";
-import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/preview/mini/player-store";
+import type { PreviewMiniPlayerPosition, PreviewMiniPlayerSize } from "~/preview/mini-player";
 
 import {
   clampPreviewMiniPlayerPosition,

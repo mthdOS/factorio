@@ -5,7 +5,7 @@ import { ExpandedImageDialog } from "~/components/chat/expanded-image/dialog";
 import { useFormattingLocale } from "~/i18n/provider";
 import { observeResize } from "~/lib/observe/resize";
 import { AttachmentImage } from "../../../media/attachment-image";
-import { cancelDetachedImage } from "../../../media/cancel/detached-image";
+import { cancelDetachedImage } from "../../../media/detached-image";
 import { FileSurfaceAction, FileSurfaceFailure } from "../../surface-chrome";
 import { previewDownloadFailure, type PreviewFailure } from "../failure/index";
 import { previewErrorText } from "../failure/messages";

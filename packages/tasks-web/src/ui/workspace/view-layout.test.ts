@@ -35,7 +35,7 @@ test("pages use upstream's page header and leave the sidebar toggle to the share
 
 test("page content sits inside the header's gutters", () => {
   NodeAssert.match(source, /pl-\(--workspace-gutter-start\) pr-\(--workspace-gutter-end\)/);
-  for (const view of ["../tasks/view.tsx", "../agents/view.tsx"]) {
+  for (const view of ["../task/view.tsx", "../agent/view.tsx"]) {
     const viewSource = NodeFS.readFileSync(new URL(`./${view}`, import.meta.url), "utf8");
     // Content adds no horizontal padding or centering of its own.
     NodeAssert.doesNotMatch(viewSource, /max-w-\[1600px\]/);
@@ -43,7 +43,7 @@ test("page content sits inside the header's gutters", () => {
 });
 
 test("the Tasks header has one Filters button, wide or narrow", () => {
-  const tasksView = NodeFS.readFileSync(new URL("../tasks/view.tsx", import.meta.url), "utf8");
+  const tasksView = NodeFS.readFileSync(new URL("../task/view.tsx", import.meta.url), "utf8");
   const toolbar = tasksView.slice(
     tasksView.indexOf("toolbar={"),
     tasksView.indexOf("onNavigateBack={"),
@@ -52,9 +52,9 @@ test("the Tasks header has one Filters button, wide or narrow", () => {
 });
 
 test("Tasks has a project filter apart from the sidebar's scope, and Agents has none", () => {
-  const tasksRoute = NodeFS.readFileSync(new URL("../tasks/route.tsx", import.meta.url), "utf8");
+  const tasksRoute = NodeFS.readFileSync(new URL("../task/route.tsx", import.meta.url), "utf8");
   NodeAssert.match(tasksRoute, /usePagesProjectFilter\(\)/);
-  for (const file of ["../agents/route.tsx", "../agents/view.tsx"]) {
+  for (const file of ["../agent/route.tsx", "../agent/view.tsx"]) {
     const agentsSource = NodeFS.readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     NodeAssert.doesNotMatch(
       agentsSource,
@@ -70,7 +70,7 @@ test("Tasks has a project filter apart from the sidebar's scope, and Agents has 
 test("no muted context label follows the page title", () => {
   NodeAssert.doesNotMatch(source, /titleDetail|context/);
   NodeAssert.doesNotMatch(source, /" · "/);
-  for (const view of ["../tasks/view.tsx", "../agents/view.tsx"]) {
+  for (const view of ["../task/view.tsx", "../agent/view.tsx"]) {
     const viewSource = NodeFS.readFileSync(new URL(`./${view}`, import.meta.url), "utf8");
     NodeAssert.doesNotMatch(viewSource, /titleDetail=/);
   }

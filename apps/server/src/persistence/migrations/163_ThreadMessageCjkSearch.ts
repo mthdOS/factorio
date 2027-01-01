@@ -5,7 +5,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   cjkSearchPairs,
   createMessageCjkSearchTriggers,
-} from "../../orchestration-v2/message/search-index.ts";
+} from "../../orchestration-v2/message-search.ts";
 
 /**
  * Trigrams cannot find a two-character word, so those searches scanned only the newest

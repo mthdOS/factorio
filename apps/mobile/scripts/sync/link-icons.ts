@@ -5,17 +5,14 @@ import * as NodeModule from "node:module";
 import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 
-import {
-  sourceControlClients,
-  type SourceControlIcon,
-} from "@t3tools/client/source-control-clients";
+import { sourceControlClients, type SourceControlIcon } from "@t3tools/client/source-clients";
 
 const appDirectory = NodePath.resolve(
   NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)),
   "../..",
 );
 const outputDirectory = NodePath.join(appDirectory, "assets/link-icons");
-const generatedModulePath = NodePath.join(appDirectory, "src/lib/markdownLinkIcons.generated.ts");
+const generatedModulePath = NodePath.join(appDirectory, "src/lib/markdown/link/icons.generated.ts");
 const sharp = NodeModule.createRequire(
   NodePath.resolve(appDirectory, "../../scripts/package.json"),
 )("sharp");
@@ -73,7 +70,7 @@ NodeFS.writeFileSync(
     .toSorted()
     .map(
       (kind) =>
-        `  ${/^\w+$/u.test(kind) ? kind : `"${kind}"`}: require("../../assets/link-icons/${kind}.png"),`,
+        `  ${/^\w+$/u.test(kind) ? kind : `"${kind}"`}: require("../../../../assets/link-icons/${kind}.png"),`,
     )
     .join("\n")}\n};\n`,
 );

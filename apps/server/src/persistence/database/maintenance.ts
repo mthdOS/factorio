@@ -19,9 +19,9 @@ import * as NodeURL from "node:url";
 import type * as Migrator from "effect/sql/Migrator";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import { checkMigrations, checkDatabaseFile, isDatabaseBusy } from "../migrations.ts";
+import { checkMigrations, checkDatabaseFile, isDatabaseBusy } from "../migrations/index.ts";
 import * as ProjectionMaintenance from "../../orchestration-v2/projection/maintenance.ts";
-import { rebuildMessageSearch } from "../../orchestration-v2/message/search-index.ts";
+import { rebuildMessageSearch } from "../../orchestration-v2/message-search.ts";
 import * as ServerOwnership from "../../ownership.ts";
 
 export class DatabaseMissingError extends Schema.TaggedError<DatabaseMissingError>()(

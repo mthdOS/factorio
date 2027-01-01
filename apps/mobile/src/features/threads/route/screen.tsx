@@ -1,17 +1,17 @@
 import { ConfirmDialog } from "../../../components/ui/confirm-dialog";
 import * as Dialog from "../../../components/ui/dialog";
-import { projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectPanelPath } from "@t3tools/client/project/entry-path";
 import { type EnvironmentConnectionPhase } from "@t3tools/client/connection";
 import { errorDisplayMessage } from "@t3tools/client/errors";
-import { useRememberThreadProject } from "../remember-thread/use-project";
-import { useOpenPullRequest } from "../../../native/open-pull/use-request";
+import { useRememberThreadProject } from "../remember-project";
+import { useOpenPullRequest } from "../../../native/open-pr";
 import { makeTurnCommandMetadata } from "../../../lib/command-metadata";
-import { buildProjectThreadStartTurnInput } from "../../../lib/project/thread/start-turn";
+import { buildProjectThreadStartTurnInput } from "../../../lib/project/start-turn";
 import { armAgentAwarenessLiveActivityForLocalWork } from "../../agent-awareness/remote-registration";
-import { useWorktreeSetup } from "../worktree/use-setup";
+import { useWorktreeSetup } from "../worktree-setup/use-setup";
 import { worktreeSetupAgentStarted } from "@t3tools/client/worktree-setup";
 import { AppBar, type AppBarMenuItem } from "../../../components/ui/app/bar/index";
-import { resolveThreadRequest } from "@t3tools/client/state/thread-status";
+import { resolveThreadRequest } from "@t3tools/client/state/thread/status";
 import { threadHandoffClosesComposer } from "@t3tools/client/state/peer/links";
 import {
   StackActions,
@@ -53,12 +53,12 @@ import {
 import { ScreenScrollView } from "../../../components/ui/screen/scroll-view";
 import { useConnectionsReady, workspaceConnections } from "../../../state/workspace/index";
 import { useEnvironmentShellReadiness, useShellRemovedThread } from "../../../state/shell";
-import { restoredNewTaskDraftKey } from "../../../state/new/task/draft-key";
+import { restoredNewTaskDraftKey } from "../../../state/new/task-key";
 import { clearPendingThreadCreationOutcome } from "../../../state/pending/thread-creation";
-import { recoverFailedThreadDraft } from "../../../state/recover-failed/thread-draft";
+import { recoverFailedThreadDraft } from "../../../state/thread/recover-draft";
 import { useEnvironmentQuery } from "../../../state/query/index";
-import { dismissGitActionResult, useGitActionProgress } from "../../../state/vcs-action/use-state";
-import { vcsEnvironment } from "../../../state/vcs";
+import { dismissGitActionResult, useGitActionProgress } from "../../../state/vcs/action-state";
+import { vcsEnvironment } from "../../../state/vcs/index";
 import { LoadingScreen } from "../../../components/loading-screen";
 import { Platform, Pressable, View } from "react-native";
 import { HeaderHeightContext } from "@react-navigation/elements";
@@ -66,17 +66,17 @@ import { AppActivityIndicator } from "../../../components/ui/app/activity-indica
 import { AppText as Text } from "../../../components/ui/app/text";
 import { cn } from "../../../lib/cn";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { useDelayedStatus } from "../../../lib/delayed/use-status";
-import { useStableCallback } from "../../../lib/stable/use-callback";
+import { useDelayedStatus } from "../../../lib/delayed-status";
+import { useStableCallback } from "../../../lib/stable-callback";
 import { connectionRetryLabel } from "../floating-working/status";
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { useQuietThreadShell } from "../../../state/entities";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../../native/glass/index";
 import { connectionTone } from "../../connection/tone";
 import { runtimeConnectionErrorText } from "../../connection/environment/status-text";
-import { useRetryEnvironment } from "../../connection/retry/use-environment";
+import { useRetryEnvironment } from "../../connection/use-retry";
 import { useEnvironmentPresentation } from "../../../state/presentation";
-import { useRemoteEnvironmentRuntime } from "../../../state/remote-environment/use-registry";
+import { useRemoteEnvironmentRuntime } from "../../../state/remote/use-registry";
 import { useKnownTerminalSessions } from "../../../state/terminal/use-session";
 import { uuidv4 } from "../../../lib/uuid";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
@@ -90,7 +90,7 @@ import {
   useSelectedThreadDetailStatus,
 } from "../../../state/thread/use-detail";
 import { useThreadSelection } from "../../../state/thread/use-selection";
-import { GitActionProgressOverlay } from "../git/action/progress-overlay";
+import { GitActionProgressOverlay } from "../git/progress-overlay";
 import {
   buildTerminalMenuSessions,
   nextOpenTerminalId,
@@ -109,23 +109,23 @@ import {
 } from "../new-task/draft/route-screen";
 import { GitOverviewSheet } from "../git/overview-sheet";
 import { ThreadAgentsSheet, useThreadHasSubagents } from "../agents/sheet";
-import { useHardwareKeyboardCommand } from "../../keyboard/hardware-keyboard/commands";
+import { useHardwareKeyboardCommand } from "../../keyboard/hardware-commands/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { useSelectedThreadGitActions } from "../../../state/selected-thread/git/use-actions";
 import { useSelectedThreadGitState } from "../../../state/selected-thread/git/use-state";
 import { useSelectedThreadRequests } from "../../../state/selected-thread/use-requests";
 import { useSelectedThreadWorktree } from "../../../state/selected-thread/use-worktree";
-import { useMissingWorkspace } from "../thread/use-workspace";
-import { useThreadComposerState } from "../../../state/thread-composer/use-state";
+import { useMissingWorkspace } from "../use-workspace";
+import { useThreadComposerState } from "../../../state/thread/composer/use-state";
 import type { ThreadStructure, ThreadStructureVisibleTurnItem } from "@t3tools/client/state/models";
-import { resolveMergeBackTargetThreadId } from "@t3tools/client/state/thread-relationships";
-import { resolveProjectDisplayTitle } from "@t3tools/client/state/project-grouping";
-import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-project-title";
+import { resolveMergeBackTargetThreadId } from "@t3tools/client/state/thread/relationships";
+import { resolveProjectDisplayTitle } from "@t3tools/client/state/project/grouping";
+import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-title";
 import { type EnvironmentProject, SYNCING_SHOW_DELAY_MS } from "@t3tools/client/state/shell";
-import { resolveLatestMergeBackRun } from "@t3tools/client/state/thread-workflows";
-import { threadEnvironment, unconfirmedEnvironmentAtom } from "../../../state/threads";
-import { threadErrorText, type ThreadSyncError } from "@t3tools/client/state/threads";
-import { workspacePreparationRetryRunIds } from "@t3tools/client/state/turn-item-presentation";
+import { resolveLatestMergeBackRun } from "@t3tools/client/state/thread/workflows";
+import { threadEnvironment, unconfirmedEnvironmentAtom } from "../../../state/thread/index";
+import { threadErrorText, type ThreadSyncError } from "@t3tools/client/state/thread";
+import { workspacePreparationRetryRunIds } from "@t3tools/client/state/item/presentation";
 import { useProjects, useSideChats } from "../../../state/entities";
 import { useMobileProjectGroupingSettings } from "../../../state/project/grouping";
 import {
@@ -139,7 +139,7 @@ import {
   useWorkspacePaneState,
 } from "../../layout/adaptive-workspace/layout";
 import { ThreadFileNavigatorPane } from "../../files/thread/navigator-pane";
-import { ThreadSidePanel } from "../../side-panel/thread/side-panel";
+import { ThreadSidePanel } from "../../side-panel/thread-panel";
 import { InspectorSheetContext } from "../../layout/workspace/inspector/sheet";
 import type { InspectorContent } from "../../layout/inspector/panes";
 import {
@@ -153,7 +153,7 @@ import {
 } from "./hydration";
 import { resumeThread } from "@t3tools/client/state/resume-thread";
 import { ArtifactPrefetcher } from "../../artifacts/prefetcher";
-import { ChatThreadHeader } from "../../side-panel/chat/thread-header";
+import { ChatThreadHeader } from "../../side-panel/chat-header";
 import { BotChatPanelSource } from "../../bots/chat/panel/layer";
 import { BotChatPanelContext } from "../../bots/chat/panel/context";
 import { ChatPreviewContext } from "../../side-panel/split-panel/chat/index";
@@ -163,13 +163,13 @@ import {
 } from "../../layout/workspace/android-workspace/use-navigation";
 import { ThreadInspectorHeader, type ThreadInspectorPresentation } from "../inspector/header";
 import { InspectorContentScope, ThreadInspectorPreview } from "../inspector/preview";
-import { useStartSideChat } from "../start-side/use-chat";
-import { useThreadStatusAnnouncements } from "../thread-status/use-announcements";
+import { useStartSideChat } from "../side-chat/use-start";
+import { useThreadStatusAnnouncements } from "../status/use-announcements";
 import type { ThreadInspectorMode, ThreadInspectorTarget } from "../inspector/navigation";
 import { useSelectWorkspaceDetail } from "../../layout/workspace/select-workspace/use-detail";
-import { ThreadRunsSeen } from "../../tasks/thread/run-counts";
-import { useReopenSidePanelOnReturn } from "../../side-panel/reopen-side/panel-on/use-return";
-import { useSubagentsShown } from "../subagents/shown";
+import { ThreadRunsSeen } from "../../tasks/run/counts";
+import { useReopenSidePanelOnReturn } from "../../side-panel/use-reopen";
+import { useSubagentsShown } from "../subagent/shown";
 import { threadActivityMenu } from "../activity-menu";
 import {
   forgetWorkspaceThread,

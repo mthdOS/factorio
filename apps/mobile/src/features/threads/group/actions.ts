@@ -1,13 +1,13 @@
-import { groupDraft, threadGroupEdits } from "@t3tools/client/thread-group-editor";
+import { groupDraft, threadGroupEdits } from "@t3tools/client/thread/group-editor";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
-import { threadGroupEditTargets, threadGroupName } from "@t3tools/client/state/thread-groups";
+import { threadGroupEditTargets, threadGroupName } from "@t3tools/client/state/thread/groups";
 import {
   resolveThreadGroupHeadingAction,
   type ThreadGroupHeadingAction,
   type ThreadListGroupHeading,
-} from "@t3tools/client/state/thread-list";
+} from "@t3tools/client/state/thread/list";
 import { AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
 import type { ThreadGroup } from "@t3tools/contracts/orchestration/v2";
 import * as Cause from "effect/Cause";
@@ -15,9 +15,9 @@ import { getMessages, type M, msg, part, plural } from "gt-react-native";
 
 import * as Dialog from "../../../components/ui/dialog";
 import { uuidv4 } from "../../../lib/uuid";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { readEnvironmentScope } from "../../../state/session";
-import { environmentThreadShells, threadEnvironment } from "../../../state/threads";
+import { environmentThreadShells, threadEnvironment } from "../../../state/thread/index";
 import type { BulkThreadListHandlers } from "../list/selection-bar";
 
 // Native menus and prompts call these outside React, as the web dialog's actions do.

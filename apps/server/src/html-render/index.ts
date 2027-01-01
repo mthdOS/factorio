@@ -31,7 +31,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { openMediaFile } from "../assets/media-file.ts";
+import { openMediaFile } from "../assets/media/file.ts";
 import { extractedTextPath, resolveAttachmentRelativePath } from "../attachment/paths.ts";
 import { createAttachmentId, removeAttachmentFiles } from "../attachment/store.ts";
 import { makeIsServerInternalPath } from "../auth/internal-paths.ts";
@@ -40,7 +40,7 @@ import * as ServerConfig from "../config.ts";
 import { decodeHtmlAttribute } from "../project/favicon-resolver.ts";
 import * as HeadlessChrome from "./headless-chrome.ts";
 import * as ThreadViewers from "../orchestration-v2/thread/viewers.ts";
-import * as PreviewBrowser from "../preview/browser/preview-browser.ts";
+import * as PreviewBrowser from "../preview/browser/index.ts";
 import * as PreviewBrowserHost from "../preview/browser/host.ts";
 
 const MIB = 1024 * 1024;

@@ -1,7 +1,7 @@
 import { redirect, type ParsedLocation, type SearchMiddleware } from "@tanstack/react-router";
 
 import { validateSettingsScopeSearch, type SettingsScopeSearch } from "./index";
-import { movedSettingsPath } from "../search";
+import { movedSettingsPath } from "../search/index";
 
 export function validateSettingsRouteSearch(raw: Record<string, unknown>) {
   const scope = validateSettingsScopeSearch(raw);

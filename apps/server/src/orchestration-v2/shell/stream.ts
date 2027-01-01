@@ -35,7 +35,7 @@ import type * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 
 import type * as OrchestrationEventStore from "../../persistence/orchestration/event-store.ts";
-import { bufferLatestLiveStream } from "../live/stream-budget.ts";
+import { bufferLatestLiveStream } from "../stream-budget.ts";
 import type { ActiveShellIndexEntry } from "../projection/store.ts";
 import type { ShellChanges } from "./change-log.ts";
 

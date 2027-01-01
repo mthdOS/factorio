@@ -1,4 +1,4 @@
-import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-request";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { PullRequestListEntry, PullRequestSummary } from "@t3tools/contracts/pull-request";
 import { textDirection } from "~/text/direction";
@@ -17,7 +17,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 
 import { useOpenLink } from "~/browser/open/use-link";
 import { useFormattingLocale } from "~/i18n/provider";

@@ -17,11 +17,7 @@ import { and, eq, gte, isNotNull, lt, or, sql } from "drizzle-orm";
 
 import * as RelayDb from "../db/index.ts";
 import * as EnvironmentLinks from "../environments/links.ts";
-import {
-  relayEnvironmentLinks,
-  relayLiveActivities,
-  relayMobileDevices,
-} from "../persistence/schema.ts";
+import { relayEnvironmentLinks, relayLiveActivities, relayMobileDevices } from "../schema.ts";
 import { MAX_AGENT_ACTIVITY_ROW_TTL_MS } from "./payloads.ts";
 
 export class LiveActivityRegistrationPersistenceError extends Schema.TaggedError<LiveActivityRegistrationPersistenceError>()(

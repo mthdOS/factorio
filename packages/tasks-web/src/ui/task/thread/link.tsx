@@ -8,7 +8,7 @@ import { useGT, useMessages } from "gt-react";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import { cn } from "../../../../../../apps/web/src/lib/utils.ts";
 import { taskRunPresentation } from "../run/presentation.ts";
-import { useOmittedThreadShell } from "../../omitted-thread/use-shell.ts";
+import { useOmittedThreadShell } from "../../omitted-shell.ts";
 
 export interface TaskThreadLinkProps {
   readonly environmentId: EnvironmentId;

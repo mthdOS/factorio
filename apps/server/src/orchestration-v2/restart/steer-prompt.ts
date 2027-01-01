@@ -3,7 +3,7 @@ import {
   type OrchestrationV2RunAttempt,
   withMessageSenderNote,
 } from "@t3tools/contracts/orchestration/v2";
-import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/provider/adapter";
+import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/adapter";
 import { projectComposerContextForProvider } from "@t3tools/shared/composer/context/references";
 import * as Effect from "effect/Effect";
 

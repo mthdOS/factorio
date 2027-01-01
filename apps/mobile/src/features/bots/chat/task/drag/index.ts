@@ -3,7 +3,7 @@ import { createContext, useSyncExternalStore } from "react";
 import { makeMutable, withTiming } from "react-native-reanimated";
 
 import { draggedItemId, type DraggedItem } from "../../dragged-item";
-import type { DragPoint } from "../../floating/control-layout";
+import type { DragPoint } from "../../control-layout";
 
 /** A task or an artifact held over a phone bot chat, from the list it was lifted out of. */
 export interface TaskDrag {

@@ -1,17 +1,17 @@
 import * as Effect from "effect/Effect";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import ApplicationEventSequenceIndexes from "./orchestration-v2/ApplicationEventSequenceIndexes.ts";
-import ApplicationEventSource from "./orchestration-v2/ApplicationEventSource.ts";
-import OrchestrationV2EffectCancellation from "./orchestration-v2/EffectCancellation.ts";
-import OrchestrationV2Foundation from "./orchestration-v2/Foundation.ts";
-import LegacyV1ImportState from "./orchestration-v2/LegacyV1ImportState.ts";
-import OrchestrationV2ProviderSessionBindings from "./orchestration-v2/ProviderSessionBindings.ts";
-import OrchestrationV2RecoveryIndexes from "./orchestration-v2/RecoveryIndexes.ts";
-import ScheduledTasks from "./orchestration-v2/ScheduledTasks.ts";
-import OrchestrationV2ShellIndexes from "./orchestration-v2/ShellIndexes.ts";
-import OrchestrationV2Subagents from "./orchestration-v2/Subagents.ts";
-import OrchestrationV2ThreadLaunchWorkflows from "./orchestration-v2/ThreadLaunchWorkflows.ts";
+import ApplicationEventSequenceIndexes from "./orchestration-v2/sequence-indexes.ts";
+import ApplicationEventSource from "./orchestration-v2/event-source.ts";
+import OrchestrationV2EffectCancellation from "./orchestration-v2/effect-cancellation.ts";
+import OrchestrationV2Foundation from "./orchestration-v2/foundation.ts";
+import LegacyV1ImportState from "./orchestration-v2/import-state.ts";
+import OrchestrationV2ProviderSessionBindings from "./orchestration-v2/session-bindings.ts";
+import OrchestrationV2RecoveryIndexes from "./orchestration-v2/recovery-indexes.ts";
+import ScheduledTasks from "./orchestration-v2/scheduled-tasks.ts";
+import OrchestrationV2ShellIndexes from "./orchestration-v2/shell-indexes.ts";
+import OrchestrationV2Subagents from "./orchestration-v2/subagents.ts";
+import OrchestrationV2ThreadLaunchWorkflows from "./orchestration-v2/launch-workflows.ts";
 
 const OrchestrationV2Base = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

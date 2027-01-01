@@ -1,7 +1,7 @@
 import { useGT, useLocale, useMessages } from "gt-react-native";
-import { iosThreadMenuTitle } from "@t3tools/client/mobile-thread-title";
+import { iosThreadMenuTitle } from "@t3tools/client/mobile/thread-title";
 
-import { Toolbar } from "../../toolbar";
+import { Toolbar } from "../../toolbar/index";
 import { AppActivityIndicator } from "../activity-indicator";
 import type {
   HeaderBarButtonMailSearchToolbarItem,
@@ -19,17 +19,17 @@ import { useNativeWorkspaceColumnsSupported } from "../../../../native/workspace
 import { useDeviceType } from "../../../../native/layout/metrics";
 import { isDuoDevice } from "../../../../lib/device-type";
 import { useAdaptiveWorkspaceLayout } from "../../../../features/layout/adaptive-workspace/layout";
-import { useSidebarToggle } from "../../../../features/layout/sidebar/use-toggle";
+import { useSidebarToggle } from "../../../../features/layout/sidebar-toggle";
 import { InspectorCloseContext } from "../../../../features/layout/inspector/bar-store";
 import {
   createNativeMailSearchToolbarItem,
   NATIVE_MAIL_SEARCH_TOOLBAR_SUPPORTED,
-} from "../../../../features/layout/native/mail/search-toolbar";
+} from "../../../../features/layout/native/search-toolbar";
 import { useAppearancePreferences } from "../../../../features/settings/appearance/preferences-provider";
 import type { AppBarMenu, AppBarMenuItem, AppBarProps } from "./index.types";
 import { withTrackedAppBarMenus } from "./analytics";
 import type { AppSymbolName } from "../symbol";
-import { useNativeMailSearchToolbar } from "../../../../native/native-mail/search/use-toolbar";
+import { useNativeMailSearchToolbar } from "../../../../native/search/mail-toolbar";
 import { useControlTheme } from "../../control/use-theme";
 
 // Fabric flattens a bare <View /> away, leaving no title view, and UIKit then draws the title.

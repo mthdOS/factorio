@@ -13,7 +13,7 @@ import { useAtomCommand } from "../../../state/atom/use-command";
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input/index";
 import { Label } from "../../ui/label";
-import { ConnectionStatusDot } from "../../connection/status-dot";
+import { ConnectionStatusDot } from "../../connection-dot";
 import { useSettingsScope } from "../scope/context";
 import { useScopedSettings } from "../scoped/use-settings";
 import { SettingsSection } from "../layout";

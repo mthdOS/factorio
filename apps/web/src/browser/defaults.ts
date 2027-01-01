@@ -14,7 +14,7 @@ import {
   ensureClientSettingsHydrated,
   getClientSettings,
   useClientSettings,
-} from "~/hooks/use-settings";
+} from "~/hooks/settings";
 
 import { resolveResponsiveBrowserViewportSize } from "./viewport/layout";
 

@@ -13,9 +13,9 @@ import {
 import type { Nodes } from "hast";
 
 import { renderCodexDirectivesForCopy } from "~/markdown/text";
-import { isEscapedAlertQuote, isMarkdownHardBreak, markdownTree } from "~/markdown/words-hast";
+import { isEscapedAlertQuote, isMarkdownHardBreak, markdownTree } from "~/markdown/words/hast";
 
-import type { MessagesTimelineRow } from "../../messages-timeline.logic";
+import type { MessagesTimelineRow } from "../index.logic";
 
 export interface TimelineMinimapItem {
   readonly id: string;

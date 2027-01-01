@@ -45,7 +45,7 @@ import * as SqlError from "effect/sql/SqlError";
 import * as Stream from "effect/Stream";
 
 import * as McpSessionRegistry from "../../../mcp/session-registry.ts";
-import * as McpAppModelContext from "../../../mcp-apps/model-context.ts";
+import * as McpAppModelContext from "../../../mcp/apps/model-context.ts";
 import * as PreviewAgentActivity from "../../../preview/agent-activity.ts";
 import * as ServerSettings from "../../../settings/index.ts";
 import * as CheckpointService from "../../checkpoint/service.ts";
@@ -55,10 +55,10 @@ import { shouldPrepareBackgroundCompaction } from "../../background-compaction/i
 import * as DelegateLaunches from "../../delegate-launches.ts";
 import * as EventSink from "../../event/sink.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { PROVIDER_STOP_REASON_SIGNAL } from "@t3tools/provider-core/server/subagent-projection";
 import * as ProviderEventIngestor from "../../provider/event-ingestor.ts";
-import { readMessageMediaSizes, readViewedImageSize } from "../../../assets/message/media-sizes.ts";
+import { readMessageMediaSizes, readViewedImageSize } from "../../../assets/media/sizes.ts";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
@@ -74,8 +74,8 @@ import {
 import { makeInterruptResultTurnItem } from "../interrupt-result.ts";
 import * as RunFinalizationService from "../finalization-service.ts";
 import * as ThreadCommandExecutor from "../../thread/command-executor.ts";
-import * as TurnItemPositionStore from "../../turn/item/position-store.ts";
-import { userFacingDatabaseErrorMessage } from "../../user/facing-errors.ts";
+import * as TurnItemPositionStore from "../../turn/item-positions.ts";
+import { userFacingDatabaseErrorMessage } from "../../user-errors.ts";
 
 export interface ProviderEventRoutingState {
   readonly ownedThreadIds: ReadonlySet<ThreadId>;

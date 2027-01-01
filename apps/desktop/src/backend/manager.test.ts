@@ -11,7 +11,7 @@ import {
   DATABASE_MIGRATION_PROGRESS_MESSAGE,
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
-} from "@t3tools/shared/database/migration-log";
+} from "@t3tools/shared/migration-log";
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as NetService from "@t3tools/shared/net";
 import { assert, describe, it } from "@effect/vitest";
@@ -38,7 +38,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as DesktopBackendManager from "./manager.ts";
-import { resolveTailscaleAdvertisedEndpoints } from "./tailscale/endpoint-provider.ts";
+import { resolveTailscaleAdvertisedEndpoints } from "./tailscale-endpoints.ts";
 import * as DesktopObservability from "../app/observability.ts";
 import * as DesktopProductEvents from "../telemetry/product-events.ts";
 import * as DesktopTelemetryPublisher from "../telemetry/publisher.ts";

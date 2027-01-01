@@ -1,4 +1,4 @@
-import type { SelectableMarkdownModel } from "../selectable/markdown-text.types";
+import type { SelectableMarkdownModel } from "../selectable-markdown.types";
 import type { OrchestrationMessageContext } from "@t3tools/contracts/composer-context";
 import type { ServerProviderSkill } from "@t3tools/contracts/server";
 import type { Ref } from "react";

@@ -10,7 +10,7 @@ import {
   taskProjectsOf,
   type PlannerProject,
 } from "@t3tools/tasks-web/planner";
-import { buildSidebarProjectSnapshots } from "../sidebar/project-grouping";
+import { buildSidebarProjectSnapshots } from "../sidebar/projects/grouping";
 import type { Project } from "../types";
 import { captureUiStateSheet, type UiState } from "./sheet";
 

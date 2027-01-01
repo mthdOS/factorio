@@ -15,11 +15,11 @@ import { resolveSpeechPresentation } from "~/components/chat/composer/speech-but
 import { VoiceInputSetup } from "~/components/chat/voice/input/setup";
 import { toastManager } from "~/components/ui/toast/index";
 import { useComposerDraftStore } from "~/composer/draft-store";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { useDictationShortcut, type DictationKeyHandlers } from "~/speech/dictation/use-shortcut";
-import { useEnvironmentSpeechInput } from "~/speech/environment-speech/use-input";
+import { useEnvironmentSpeechInput } from "~/speech/environment-input";
 import { useProject } from "~/state/entities";
-import { environmentThreadShells } from "~/state/threads";
+import { environmentThreadShells } from "~/state/thread/index";
 import { previewBridge } from "./bridge";
 
 /**

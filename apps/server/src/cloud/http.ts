@@ -25,7 +25,7 @@ import * as ManagedLimits from "../policy/managed/limits.ts";
 import * as CloudLink from "./link/index.ts";
 import * as ConnectReachability from "./connect-reachability.ts";
 import type { RelayRequestError } from "./relay/response.ts";
-import { traceRelayRequest } from "./trace/relay-request.ts";
+import { traceRelayRequest } from "./relay/request-trace.ts";
 
 const CLOUD_CREDENTIAL_RESPONSE_HEADERS = {
   "cache-control": "no-store",

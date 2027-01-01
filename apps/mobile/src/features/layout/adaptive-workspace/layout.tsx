@@ -65,10 +65,10 @@ import {
   settingsHasColumns,
 } from "../../../lib/layout/index";
 import type { ThreadListFilters } from "../../../persistence/preferences";
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { useProjects } from "../../../state/entities";
 import { readNewThreadProject } from "../../../state/new/thread-project";
-import { environmentThreadShells } from "../../../state/threads";
+import { environmentThreadShells } from "../../../state/thread/index";
 import { withKnownPullRequestSummary } from "../../../state/thread/use-pr";
 import { mobilePreferencesAtom } from "../../../state/preferences";
 import { workspaceConnections } from "../../../state/workspace/index";
@@ -79,12 +79,12 @@ import {
 import {
   parseActiveThreadPath,
   useHardwareKeyboardCommand,
-} from "../../keyboard/hardware-keyboard/commands";
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
+} from "../../keyboard/hardware-commands/index";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
 import { useEnabledNavigationTabs } from "../workspace/navigation/tabs";
-import { navigationBarSlotCount } from "../workspace/navigation/tab-order";
+import { navigationBarSlotCount } from "../workspace/navigation/order";
 import { floatingTabsClearance, floatingTabsMetrics } from "../workspace/floating/tabs";
-import { PageSafeArea } from "../workspace/sheet/over-page";
+import { PageSafeArea } from "../workspace/page-sheet";
 import {
   AndroidWorkspaceNavigation,
   FloatingWorkspaceTabs,
@@ -96,7 +96,7 @@ import {
   type WorkspaceDetailSheet,
 } from "../workspace/detail-selection";
 import { startOpeningDetail } from "../workspace/select-workspace/use-detail";
-import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../workspace/tabs/context";
+import { useWorkspaceTabControls, useWorkspaceTabsSelector } from "../workspace/tab/context";
 import { HomeListOptionsProvider } from "../../home/list/options";
 import {
   buildHomeProjectScopes,
@@ -106,8 +106,8 @@ import {
   newTaskDestination,
   newTaskFilteredProject,
   newTaskListEnvironmentId,
-} from "../../threads/new-task/project-selection";
-import { RenderErrorBoundary, RenderFailureView } from "../../../components/render/error-boundary";
+} from "../../threads/new-task/project/selection";
+import { RenderErrorBoundary, RenderFailureView } from "../../../components/error-boundary";
 import { PaneContext } from "../../../components/ui/pane/index";
 import { WORKSPACE_PANE_TIMING } from "../workspace/pane/animation";
 import { FlatColumnDivider } from "../workspace/flat/column-divider";
@@ -125,7 +125,7 @@ import {
 
 import { useNativeLayoutMetrics } from "../../../native/layout/metrics";
 import { AndroidHingeObserver } from "../../../native/android/hinge-observer";
-import { WindowHingeContext } from "../../../native/window/hinge-context";
+import { WindowHingeContext } from "../../../native/hinge-context";
 import { useAndroidWorkspaceRoot } from "../workspace/android-workspace/tabs/provider";
 import { androidWorkspacePageTab } from "../workspace/android-workspace/tabs/index";
 import { dispatchRootStackReset, rootStackState } from "../../../lib/root/stack-reset";
@@ -139,7 +139,7 @@ import {
   workspaceTabColumns,
   workspaceTabNavigationState,
 } from "../workspace/tab/navigation";
-import { workspaceTabOf, workspaceUsesColumns, type WorkspaceTab } from "../workspace/tabs/state";
+import { workspaceTabOf, workspaceUsesColumns, type WorkspaceTab } from "../workspace/tab/state";
 import { workspaceRoutesOf, workspaceTabRoutesOf } from "../workspace/overlay-routes";
 import { SettingsWorkspaceLayout } from "../../settings/workspace-layout";
 import { WorkspaceThreadSidebar } from "../workspace/thread-sidebar";

@@ -7,7 +7,7 @@ import {
   type OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/provider/adapter";
+import type { ProviderAdapterSessionRuntime } from "@t3tools/provider-core/server/adapter";
 
 export function delegatedCompletionText(taskIds: ReadonlyArray<string>): string {
   return taskIds.length === 1

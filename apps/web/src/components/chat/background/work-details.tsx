@@ -1,33 +1,33 @@
 import { scopeThreadRef } from "@t3tools/client/environment";
 import type { ThreadStructure } from "@t3tools/client/state/shell";
-import type { CommandOutputView } from "@t3tools/client/state/command-output";
-import { commandDisplayText } from "@t3tools/client/work-log/command-label";
-import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent-display";
+import type { CommandOutputView } from "@t3tools/client/state/command/output";
+import { commandDisplayText } from "@t3tools/client/work-log/command/label";
+import { formatSubagentDisplayTitle } from "@t3tools/client/state/subagent/display";
 import type { EnvironmentId, ThreadId, TurnItemId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2PendingBackgroundTask } from "@t3tools/contracts/orchestration/v2";
 import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
-} from "@t3tools/shared/orchestration/v2/pending/background-work";
+} from "@t3tools/shared/orchestration/v2/background-work";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useMessages } from "gt-react";
 import { useId, useState, type ComponentProps } from "react";
 
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
-import { useSideThreadTrigger } from "../../../hooks/side-thread/use-trigger";
+import { useSideThreadTrigger } from "../../../hooks/thread/side-trigger";
 import { useChildThreadInputs, useQuietThreadShell } from "../../../state/entities";
-import { orchestrationEnvironment } from "../../../state/orchestration";
+import { orchestrationEnvironment } from "../../../state/orchestration/index";
 import { useEnvironmentQuery } from "../../../state/query";
 import { InlineButton } from "../../ui/button";
 import { BackgroundWorkStatus } from "../agent-elapsed";
 import { CommandOutputPanel, useCommandOutputStreaming } from "../command/output-panel";
-import { ShellCommandBlock } from "../shell/command-block";
+import { ShellCommandBlock } from "../command/shell-block";
 import { ThreadDetailsControl } from "../thread/details/control";
 import { useThreadNowDisclosure } from "../thread/now";
-import { threadRelationshipStatusLabel } from "../thread/relationship-icon";
+import { threadRelationshipStatusLabel } from "../thread/relationship/icon";
 import { SubagentTurnItemLink } from "../v2/lifecycle-row";
-import { WatchedPullRequests } from "../watched/pull-requests";
+import { WatchedPullRequests } from "../pull-request/watched";
 
 interface BackgroundWorkCommonProps {
   readonly environmentId: EnvironmentId;

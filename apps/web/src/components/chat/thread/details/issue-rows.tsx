@@ -11,7 +11,7 @@ import { cn } from "~/lib/utils";
 import { useRightPanelStore } from "~/right-panel/store";
 import { useThreadIssueLinks } from "~/state/entities";
 import { useIssuesShown } from "~/issues-setting/issues-shown";
-import { useLinkedIssueDetail } from "~/state/issues";
+import { useLinkedIssueDetail } from "~/state/issue/index";
 import { environmentPresentations } from "~/state/presentation";
 import { textDirection } from "~/text/direction";
 import {

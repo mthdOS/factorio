@@ -55,7 +55,7 @@ import * as PullRequestReviewGuideService from "../../../pull-request/review/gui
 import * as PullRequestService from "../../../pull-request/service.ts";
 import { reviewPositionsInPatch } from "../../../pull-request/review/position.ts";
 import { ownPullRequestRepositories, pullRequestSyncKey } from "../../../pull-request/sync-key.ts";
-import { endedNote } from "../../../source-control/merged/list-page.ts";
+import { endedNote } from "../../../source-control/merged-list.ts";
 import { sourceControlDefinitions } from "../../../source-control/definitions.ts";
 import {
   normalizeThreadPullRequestKey,
@@ -64,9 +64,9 @@ import {
   threadPullRequestKeysEqual,
   threadPullRequestsOf,
   visibleThreadPullRequests,
-} from "../../../source-control/thread/pull-requests.ts";
+} from "../../../source-control/thread-requests.ts";
 import * as ServerSettings from "../../../settings/index.ts";
-import * as TaskFolders from "../../../workspace/task/folders.ts";
+import * as TaskFolders from "../../../workspace/task-folders/index.ts";
 import * as WorkspaceFolders from "../../../workspace/folders.ts";
 import * as McpClientInput from "../../client/input.ts";
 import * as McpInvocationContext from "../../invocation-context.ts";
@@ -98,7 +98,7 @@ import {
   CHILD_PULL_REQUEST_REPORT_NEXT,
 } from "./tools.ts";
 import { INLINE_PATCH_MAX_CHARS, patchFileName, patchFiles, savePatch } from "./patch-file.ts";
-import { shortenStatusComment } from "./shorten/status-comment.ts";
+import { shortenStatusComment } from "./status-comment.ts";
 
 const ReadCursor = Schema.Union([
   Schema.Struct({ diff: TrimmedNonEmptyString }),

@@ -2,7 +2,7 @@ import { NonNegativeInt, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { VcsError } from "@t3tools/contracts/vcs";
 import * as Schema from "effect/Schema";
 
-import type { ProjectionRepositoryError } from "../persistence/errors.ts";
+import type { ProjectionRepositoryError } from "../persistence/error/index.ts";
 
 export const CheckpointDiffOperation = Schema.Literals([
   "CheckpointDiffQuery.getTurnDiff",

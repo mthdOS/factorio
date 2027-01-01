@@ -1,11 +1,11 @@
 import { getFiletypeFromFileName } from "@pierre/diffs/utils/getFiletypeFromFileName";
 import { msg, T, useGT, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
-import { useNativeFileDrag } from "../../../native-file/use-drag";
+import { useNativeFileDrag } from "../../../file/native-drag";
 import { resolvePathLinkTarget } from "@t3tools/shared/file/links";
 import { documentChipKindForFileName } from "~/pierre/icons";
 import { PullRequestGlyph } from "../../pull-request/icons";
-import { ReadOnlySourcePreview } from "../../files/attachment/file-preview";
+import { ReadOnlySourcePreview } from "../../files/attachment-preview";
 import { useRightPanelStore } from "~/right-panel/store";
 import { readThreadShell } from "~/state/entities";
 import {
@@ -13,9 +13,9 @@ import {
   type ComposerContextId,
   type KnownComposerContextRecord,
 } from "@t3tools/contracts/composer-context";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { fileQuotePreview } from "@t3tools/client/user-message";
-import { useRenderedAppearance } from "~/hooks/use-theme";
+import { useRenderedAppearance } from "~/hooks/theme";
 import { useFormattingLocale } from "~/i18n/provider";
 import { lazy, Suspense, use, type ReactNode } from "react";
 import {
@@ -26,7 +26,7 @@ import {
 } from "../../../types";
 import { EnvironmentContextChip } from "../../environment/context-chip";
 import { ThreadContextChip } from "../../thread/context-chip";
-import { RenderErrorBoundary } from "../../render/error-boundary";
+import { RenderErrorBoundary } from "../../error/boundary";
 import {
   fileToolResultGridClassName,
   fileToolResultLineNumberClassName,
@@ -40,11 +40,11 @@ import {
 import { Popover, PopoverPopup, PopoverTitle, PopoverTrigger } from "../../ui/popover";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/text/direction";
-import { isFileQuoteReviewComment } from "@t3tools/shared/review/comment-format";
+import { isFileQuoteReviewComment } from "@t3tools/shared/comment-format";
 import { MessageCircleIcon, MousePointerClickIcon, PaintbrushIcon } from "lucide-react";
 import { buildExpandedImagePreview } from "../expanded-image/preview";
 import { WorkspaceEntryIcon, WorkspaceEntryTooltip } from "../workspace/entry-icon";
-import { TerminalContextInlineChip } from "../terminal/context/inline-chip";
+import { TerminalContextInlineChip } from "../terminal/inline-chip";
 import {
   ContextChipPopover as UserMessageContextPopover,
   FileChip,
@@ -63,18 +63,14 @@ import {
 import { formatComposerContextReference } from "@t3tools/shared/composer/context/references";
 import { ContextChip, ContextChipLabel, type ContextChipKind } from "../../context/chip/index";
 import { createContextPresentationRegistry } from "../../context/presentation-registry";
-import type { ChatMarkdownContextReference } from "../markdown";
-import {
-  SkillChipPopover,
-  skillInstructionsOpener,
-  skillPopoverDescription,
-} from "../skill/inline-text";
-import { preloadChunk, trackRequiredChunkLoad } from "../../../lib/chunk/reload-guard";
+import type { ChatMarkdownContextReference } from "../markdown/index";
+import { SkillChipPopover, skillInstructionsOpener, skillPopoverDescription } from "../skill-text";
+import { preloadChunk, trackRequiredChunkLoad } from "../../../lib/chunk-reload";
 import { TimelineRowCtx } from "../timeline/row/context";
-import { userMessageFileLabel } from "../timeline/user/message-row.logic";
+import { userMessageFileLabel } from "../timeline/message-row.logic";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
-const loadUserMessageReviewCommentCard = () => import("./review/comment-card");
+const loadUserMessageReviewCommentCard = () => import("./comment-card");
 
 const LazyUserMessageReviewCommentCard = lazy(() =>
   trackRequiredChunkLoad(loadUserMessageReviewCommentCard),

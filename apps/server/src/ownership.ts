@@ -29,11 +29,8 @@ import {
   serviceStateActiveVersion,
   serviceStateHasPendingUpdate,
 } from "./cloud/service/protocol.ts";
-import {
-  legacyOwnerStartedBeforeRecord,
-  legacyOwnerStartTimeCommand,
-} from "./legacy/server-owner.ts";
-import * as ProcessRunner from "./process-runner.ts";
+import { legacyOwnerStartedBeforeRecord, legacyOwnerStartTimeCommand } from "./legacy-owner.ts";
+import * as ProcessRunner from "./process/runner.ts";
 import { lockOwnerMachine } from "./owner-machine.ts";
 import {
   clearPersistedServerRuntimeState,

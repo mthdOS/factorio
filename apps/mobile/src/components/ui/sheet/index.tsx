@@ -11,8 +11,8 @@ import { useResolveClassNames } from "uniwind";
 
 import { nativeHeaderScrollEdgeEffects } from "../../../native/stack-header";
 import { formSheetDetents } from "../../../native/sheet-surface";
-import { NativeHeader, NativeScreen } from "../../../native/themed/screen-stack";
-import { upBarIconOfSymbol } from "../../up-icons/up/bar-icons";
+import { NativeHeader, NativeScreen } from "../../../native/themed-stack";
+import { upBarIconOfSymbol } from "../../up-icons/bar-icons";
 import type { AppBarConfirm, AppBarMenu, AppBarMenuItem } from "../app/bar/index.types";
 import { withTrackedAppBarMenus } from "../app/bar/analytics";
 import { AppActivityIndicator } from "../app/activity-indicator";

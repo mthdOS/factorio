@@ -13,9 +13,9 @@ import {
 
 import { ChunkedMarkdown } from "../chunked-markdown";
 import { FileSurfaceLoading } from "../surface-chrome";
-import { countLineBreaks, useFullFileMarkdown, useFullFileText } from "../full/file-text";
+import { countLineBreaks, useFullFileMarkdown, useFullFileText } from "../full-text";
 import { FULL_TEXT_MAX_BYTES } from "./text/protocol";
-import SourceFilePreview, { type ReadOnlySourceQuoteSelection } from "../read/only/source-preview";
+import SourceFilePreview, { type ReadOnlySourceQuoteSelection } from "../source/preview";
 
 const LargeTextViewer = lazy(() => import("./text/viewer"));
 

@@ -65,7 +65,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock(import("~/browser/open/use-link"), () => ({ useOpenLink: () => state.openLink }));
 // Our Issues switch reads client settings, which import use-atom-command: its mock factory
-// below imports ~/state/issues, so the real switch would deadlock module loading. Core: shown.
+// below imports ~/state/issue, so the real switch would deadlock module loading. Core: shown.
 vi.mock(import("~/issues-setting/issues-shown"), () => ({
   isIssuesSettingShown: () => false,
   areIssuesShown: () => true,
@@ -73,7 +73,7 @@ vi.mock(import("~/issues-setting/issues-shown"), () => ({
 }));
 vi.mock(import("~/state/atom/use-command"), async (original) => {
   const actual = await original();
-  const { issueEnvironment } = await import("~/state/issues");
+  const { issueEnvironment } = await import("~/state/issue/index");
   return {
     useAtomCommand: ((command, options) =>
       command.label === issueEnvironment.comment.label
@@ -87,7 +87,7 @@ vi.mock(import("~/state/session"), async (original) => ({
   ...(await original()),
   useEnvironmentScope: () => true,
 }));
-vi.mock(import("~/state/issues"), async (original) => {
+vi.mock(import("~/state/issue/index"), async (original) => {
   const { Atom } = await import("effect/reactivity");
   const Cause = await import("effect/Cause");
   const actual = await original();

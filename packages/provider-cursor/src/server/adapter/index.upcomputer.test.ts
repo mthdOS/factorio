@@ -3,7 +3,7 @@ import { ProjectId } from "@t3tools/contracts/base-schemas";
 import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
 import * as Effect from "effect/Effect";
 
-import { CURSOR_TEST_LAYER, openCursorHarness } from "../fake/cursor-runner.ts";
+import { CURSOR_TEST_LAYER, openCursorHarness } from "../fake-runner.ts";
 
 it.effect("sends the thread's project its own All chats instructions", () =>
   Effect.gen(function* () {

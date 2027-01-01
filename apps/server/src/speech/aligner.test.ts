@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import * as LocalSpeechSynthesis from "./local/synthesis/index.ts";
+import * as LocalSpeechSynthesis from "./synthesis/local/index.ts";
 import * as SpeechAligner from "./aligner.ts";
 import { speechSentenceSpans } from "./synthesis/audio.ts";
 

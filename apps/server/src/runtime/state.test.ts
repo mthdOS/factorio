@@ -16,7 +16,7 @@ import {
   SERVICE_LAUNCHER_PROTOCOL,
   type SupportedLauncherProtocol,
 } from "../cloud/service/protocol.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as ServerOwnership from "../ownership.ts";
 import * as ServerRuntimeState from "./state.ts";
 

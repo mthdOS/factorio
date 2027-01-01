@@ -1,6 +1,6 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { T3_PROJECT_FILE_NAME, type T3ProjectFile } from "@t3tools/contracts/t3/project-file";
-import { parseT3ProjectFile } from "@t3tools/shared/t3/project-file";
+import { T3_PROJECT_FILE_NAME, type T3ProjectFile } from "@t3tools/contracts/project/file";
+import { parseT3ProjectFile } from "@t3tools/shared/project/file";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
@@ -8,10 +8,10 @@ import { useMessages } from "gt-react";
 import { createContext, type ReactNode, useContext } from "react";
 
 import { environmentCatalog } from "../../../connection/catalog";
-import { type EnvironmentPresentation, useEnvironments } from "../../../state/environments";
+import { type EnvironmentPresentation, useEnvironments } from "../../../state/environment/index";
 import { localEnvironmentIdAtom } from "../../../state/primary-environment";
 import { getProjectFileQueryAtom, optimisticFileAtom } from "../../files/project/query-state";
-import { useSettingsProjectGroups } from "../settings-project/use-groups";
+import { useSettingsProjectGroups } from "../project/use-groups";
 import {
   applyPendingScopedWrites,
   pendingScopedWritesAtom,

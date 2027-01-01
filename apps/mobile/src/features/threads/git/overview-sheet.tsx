@@ -1,16 +1,16 @@
 import * as Dialog from "../../../components/ui/dialog";
-import { useOpenPullRequest } from "../../../native/open-pull/use-request";
+import { useOpenPullRequest } from "../../../native/open-pr";
 import {
   type GitActionRequestInput,
   buildMenuItems,
   getGitActionDisabledReason,
   requiresDefaultBranchConfirmation,
 } from "@t3tools/client/state/vcs";
-import type { ThreadRepositorySection } from "@t3tools/client/state/thread-repositories";
+import type { ThreadRepositorySection } from "@t3tools/client/state/thread/repositories";
 import { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { resolveCheckoutBranch } from "@t3tools/client/checkout-branch";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import {
   CommonActions,
   StackActions,
@@ -46,15 +46,15 @@ import { useThreadSelection } from "../../../state/thread/use-selection";
 import { useSelectedThreadGitActions } from "../../../state/selected-thread/git/use-actions";
 import { useSelectedThreadGitState } from "../../../state/selected-thread/git/use-state";
 import { useSelectedThreadWorktree } from "../../../state/selected-thread/use-worktree";
-import { vcsEnvironment } from "../../../state/vcs";
+import { vcsEnvironment } from "../../../state/vcs/index";
 import { menuItemIconName, statusSummary } from "./sheet-components";
 import { ThreadRepositoryRows } from "./repository-rows";
 import {
   LinkedPullRequestRow,
   linkedPullRequestKey,
   useLinkedPullRequestLines,
-} from "../linked/pull/request-list";
-import { useLinkedPullRequestActions } from "../linked-pull/request/use-actions";
+} from "../linked/pull-request/list";
+import { useLinkedPullRequestActions } from "../linked/pull-request/use-actions";
 
 type GitOverviewSheetProps = StaticScreenProps<
   {

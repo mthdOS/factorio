@@ -13,7 +13,7 @@ import type {
 } from "@t3tools/contracts/orchestration/v2";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { modelSelectionsEqual } from "@t3tools/shared/model";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 // Codex starts its own background compaction at 65% of its compaction point
 // (model_async_compact_threshold_percent), so other harnesses start there too.

@@ -3,12 +3,12 @@ import { SymbolView } from "../../../components/ui/app/symbol";
 import { Platform, Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
-import { NewThreadButton } from "../../../components/new/thread-button";
-import { FloatingActionButton } from "../../../components/ui/floating/action-button";
+import { NewThreadButton } from "../../../components/thread-button";
+import { FloatingActionButton } from "../../../components/ui/action-button";
 import { EmptyState } from "../../../components/ui/empty-state";
 import { ScreenContent } from "../../../components/ui/screen/content";
 import { TasksEmptyDetail } from "../../tasks/empty-detail";
-import { workspaceUsesColumns, type WorkspaceTab } from "./tabs/state";
+import { workspaceUsesColumns, type WorkspaceTab } from "./tab/state";
 
 export function WorkspaceEmptyDetail(props: {
   readonly tab?: WorkspaceTab | "settings";

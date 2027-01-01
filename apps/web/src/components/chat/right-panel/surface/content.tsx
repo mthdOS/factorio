@@ -17,9 +17,9 @@ import SideThreadPane from "../../side/thread-pane";
 import { ThreadSubagentsPanel } from "../../thread/subagents-panel";
 import type { ComposerImageAttachment, DraftId } from "../../../../composer/draft-store";
 import type { ShortcutMatchContext } from "../../../../keybindings/index";
-import { trackRequiredChunkLoad } from "../../../../lib/chunk/reload-guard";
+import { trackRequiredChunkLoad } from "../../../../lib/chunk-reload";
 import { lazyPanel } from "../../../../lib/lazy-panel";
-import type { SideChatParentPanel } from "../../../../lib/side/chat-pane";
+import type { SideChatParentPanel } from "../../../../lib/side-chat";
 import {
   type FileTabMode,
   type RightPanelSurface,
@@ -28,7 +28,7 @@ import {
 import {
   PersistentThreadTerminalPanel,
   type PersistentThreadTerminalPanelProps,
-} from "../../../persistent/thread-terminals";
+} from "../../../persistent-terminals";
 import { IssueGlyph } from "../../../issue/presentation";
 import { getConfiguredPreviewUrls } from "../../../preview/empty-state/logic";
 import { pullRequestPanelContext } from "../../../pull-request/detail/index.logic";

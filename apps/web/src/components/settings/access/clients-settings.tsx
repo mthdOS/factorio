@@ -22,9 +22,9 @@ import {
   otherClientsTargets,
   sessionRevocationCopy,
   withUnansweredPlaces,
-} from "@t3tools/client/access-matrix";
+} from "@t3tools/client/access/matrix";
 import { toServerClock } from "@t3tools/client/clock";
-import { isConnectClientSession, revokesConnectDevices } from "@t3tools/client/environment-access";
+import { isConnectClientSession, revokesConnectDevices } from "@t3tools/client/environment/access";
 import {
   isAtomCommandInterrupted,
   runAtomCommand,
@@ -32,7 +32,7 @@ import {
 } from "@t3tools/client/state/runtime";
 import { AuthAccessWriteScope, type AuthEnvironmentScope } from "@t3tools/contracts/auth";
 import type { AdvertisedEndpoint } from "@t3tools/contracts/remote-access";
-import { matrixState, matrixStateLabel } from "@t3tools/client/environment-matrix";
+import { matrixState, matrixStateLabel } from "@t3tools/client/environment/matrix";
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { T, useGT, useMessages } from "gt-react";
@@ -49,13 +49,13 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
-import { useClientSettings } from "../../../hooks/use-settings";
-import { useNowSecond } from "../../../hooks/now/use-second";
-import { useNowMinute } from "../../../hooks/now/use-minute";
+import { useClientSettings } from "../../../hooks/settings";
+import { useNowSecond } from "../../../hooks/now/second";
+import { useNowMinute } from "../../../hooks/now/minute";
 import { cn } from "../../../lib/utils";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { authEnvironment } from "../../../state/auth";
-import { useEnvironments } from "../../../state/environments";
+import { useEnvironments } from "../../../state/environment/index";
 import { readEnvironmentScope } from "../../../state/session";
 import { textDirection } from "../../../text/direction";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
@@ -81,10 +81,10 @@ import {
   sessionRevokeRun,
 } from "./revoke-dialog";
 import { formatAccessTimestamp } from "../connections-settings.logic";
-import { openUseInAnotherApp } from "../../mcp/in-another/app-dialog/use-store";
+import { openUseInAnotherApp } from "../../mcp/another-app/store";
 import { stackedThreadToast, toastManager } from "../../ui/toast/index";
-import { AccessScopeSummary, PairingLinkListRow } from "../authorized/clients-settings";
-import { useBroadcastModeEnabled } from "../../../hooks/broadcast/use-mode";
+import { AccessScopeSummary, PairingLinkListRow } from "../authorized-clients";
+import { useBroadcastModeEnabled } from "../../../hooks/broadcast-mode";
 import { accessEnvironmentsAtom } from "./environments";
 import { SettingsGroup } from "../group";
 import { SettingsRow, SettingsSection } from "../layout";

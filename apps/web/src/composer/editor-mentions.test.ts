@@ -8,9 +8,9 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   selectionTouchesMentionBoundary,
   splitPromptIntoComposerSegments,
-} from "@t3tools/client/composer-editor/mentions";
+} from "@t3tools/client/composer/editor/mentions";
 import { formatTerminalContextReference } from "../lib/terminal/context";
-import { markdownMathRanges } from "../markdown/words-hast";
+import { markdownMathRanges } from "../markdown/words/hast";
 
 const citation: AssistantCitation = {
   version: 1,

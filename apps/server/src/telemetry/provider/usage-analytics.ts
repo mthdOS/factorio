@@ -78,7 +78,7 @@ export interface ProviderTurnReport {
   readonly ttftMs?: number;
   /** Tool calls the turn made, by kind. Full only: `../event-projection.ts` drops them at Minimal. */
   readonly toolCounts?: Readonly<Partial<Record<ToolCountField, number>>>;
-  /** Generic tool calls the turn made, by a key from the closed list in `../tool-names.ts`. Full only. */
+  /** Generic tool calls the turn made, by a key from the closed list in `../tool/names.ts`. Full only. */
   readonly toolNameCounts?: Readonly<Record<string, number>>;
   /** Successful calls of this server's own tools since the thread's last answer. */
   readonly toolSuccessCounts?: Readonly<Record<string, number>> | undefined;

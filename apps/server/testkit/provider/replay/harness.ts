@@ -19,15 +19,15 @@ import type * as SqlError from "effect/sql/SqlError";
 
 import { checkpointWorkspace } from "@t3tools/provider-testing/replay/workspace";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 import * as CheckpointStore from "../../../src/checkpointing/checkpoint/store.ts";
 import * as ServerConfig from "../../../src/config.ts";
 import * as McpSessionRegistryTestkit from "../../../src/mcp/session-registry.testkit.ts";
-import * as SqlitePersistence from "../../../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../src/persistence/sqlite/index.ts";
 import * as ManagedPolicy from "../../../src/policy/managed/policy.ts";
 import * as PreviewAgentActivity from "../../../src/preview/agent-activity.ts";
-import * as ProjectSetupScriptRunner from "../../../src/project/setup/script-runner.ts";
+import * as ProjectSetupScriptRunner from "../../../src/project/setup-script.ts";
 import * as WorktreeSetupTracker from "../../../src/project/worktree/setup-tracker.ts";
 import * as ProviderInstallationGate from "../../../src/provider/installation/gate.ts";
 import * as ProviderInstanceRegistry from "../../../src/provider/instance-registry/index.ts";
@@ -39,20 +39,20 @@ import * as VcsProcess from "../../../src/vcs/process.ts";
 import {
   layerThreadWorktreeRestore,
   ThreadWorktreeRestore,
-} from "../../../src/workspace/restore/missing-worktree.ts";
+} from "../../../src/workspace/missing-worktree.ts";
 import * as EffectOutbox from "../../../src/orchestration-v2/effect/outbox.ts";
 import * as EffectWorker from "../../../src/orchestration-v2/effect/worker.ts";
 import type * as EventSink from "../../../src/orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../../../src/orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../../src/orchestration-v2/projection/store.ts";
 import type * as ProviderAdapterRegistry from "../../../src/orchestration-v2/provider/adapter-registry.ts";
-import * as ProviderRuntimeRecoveryService from "../../../src/orchestration-v2/provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecoveryService from "../../../src/orchestration-v2/provider/runtime-recovery.ts";
 import type * as ProviderSessionManager from "../../../src/orchestration-v2/provider/session/manager.ts";
-import * as ProviderTurnStartServiceTestkit from "../turn/start-fixtures.ts";
+import * as ProviderTurnStartServiceTestkit from "../turn-fixtures.ts";
 import * as RuntimeLayer from "../../../src/orchestration-v2/runtime/layer.ts";
 import * as RuntimePolicy from "../../../src/orchestration-v2/runtime/policy.ts";
 import * as ThreadCommandExecutor from "../../../src/orchestration-v2/thread/command-executor.ts";
-import * as CommandOutputRecorder from "../../command/output-recorder.ts";
+import * as CommandOutputRecorder from "../../output-recorder.ts";
 import {
   runOrchestratorV2Scenario,
   type OrchestratorV2ScenarioStepError,

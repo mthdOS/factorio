@@ -1,18 +1,18 @@
-import { changeRequestReferenceAutolinker } from "@t3tools/client/pull-request-references";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { changeRequestReferenceAutolinker } from "@t3tools/client/pull-request/references";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import type { Nodes } from "hast";
 
 import {
   splitPullRequestBody as splitBody,
   type PullRequestBodySegment as BodySegment,
-} from "@t3tools/client/pull-request-markdown";
+} from "@t3tools/client/pull-request/markdown";
 import {
   markdownFootnoteCitations,
   markdownFootnoteLabels,
   markdownReferenceDefinitions,
   wordsHast,
   type MarkdownExtensions,
-} from "~/markdown/words-hast";
+} from "~/markdown/words/hast";
 import { scriptNumber } from "@t3tools/shared/script-number";
 
 type FootnoteMode = NonNullable<MarkdownExtensions["footnotes"]>;

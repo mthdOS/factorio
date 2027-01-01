@@ -10,8 +10,8 @@ import * as Result from "effect/Result";
 import * as Stream from "effect/Stream";
 
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as EffectOutbox from "../effect/outbox.ts";
 import type * as Orchestrator from "../orchestrator.ts";
 import * as ThreadManagementService from "../thread/management-service.ts";

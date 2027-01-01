@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../../../test/render";
-import { __resetClientSettingsPersistenceForTests } from "../../../hooks/use-settings";
+import { __resetClientSettingsPersistenceForTests } from "../../../hooks/settings";
 import {
   CUSTOM_THEMES_STORAGE_KEY,
   getCustomThemes,
@@ -10,18 +10,18 @@ import {
   invalidateCustomThemes,
   themeColorToHex,
 } from "../../../theme/palette";
-import { parseVsCodeThemeFile } from "@t3tools/shared/vscode/theme-import";
+import { parseVsCodeThemeFile } from "@t3tools/shared/theme/import";
 import { ThemeImportDialog } from "./import-dialog";
 
 const searchOpenVsxThemes = vi.hoisted(() => vi.fn());
 
-vi.mock("../../chat/global-voice/input-indicator", () => ({
+vi.mock("../../chat/voice/global-indicator", () => ({
   GlobalVoiceInputIndicator: () => null,
 }));
-vi.mock("../../../hooks/environment/use-theme", () => ({
+vi.mock("../../../hooks/environment/theme", () => ({
   useEnvironmentThemeDefinitions: () => [],
 }));
-vi.mock("@t3tools/shared/open/vsx-themes", () => ({
+vi.mock("@t3tools/shared/openvsx-themes", () => ({
   searchOpenVsxThemes,
   importOpenVsxThemeExtension: vi.fn(),
 }));

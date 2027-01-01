@@ -14,7 +14,7 @@ import { getMessages, msg } from "gt-react-native";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 
 import * as Dialog from "../../components/ui/dialog";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 import { connectedEnvironmentIdsAtom } from "../../state/presentation";
 import { readTasksAccess, readTasksClient, subscribeTasksAccess } from "../tasks/rpc";
 import { artifactDiskCache } from "./disk-cache";

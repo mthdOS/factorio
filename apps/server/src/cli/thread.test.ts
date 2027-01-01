@@ -21,7 +21,7 @@ import * as TestConsole from "effect/testing/TestConsole";
 import * as Command from "effect/cli/Command";
 import { vi } from "vite-plus/test";
 
-import type { McpToolSession } from "../mcp/acp-mcp/stdio-bridge.ts";
+import type { McpToolSession } from "../mcp/stdio/acp-bridge.ts";
 import { makePersistedServerRuntimeState, persistServerRuntimeState } from "../runtime/state.ts";
 import {
   launchModelSelection,

@@ -17,7 +17,7 @@ import type {
   ToolActivityIcon,
   ToolActivitySource,
 } from "@t3tools/contracts/provider/runtime";
-import { extractToolActivityPresentation } from "@t3tools/client/work-log/tool-presentation";
+import { extractToolActivityPresentation } from "@t3tools/client/work-log/tool/presentation";
 import { classifyToolActivity, collectToolFilePaths } from "@t3tools/shared/tool/activity";
 import { formatReadToolLabel, formatSearchToolLabel } from "@t3tools/shared/tool/activity/copy";
 import type { HtmlRenderReference } from "@t3tools/shared/html-render";
@@ -36,18 +36,18 @@ import {
   providerErrorPresentation,
   workEntryIndicatesToolFailure,
 } from "@t3tools/client/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread-checkpoints";
-import type { ThreadHistoryGapSeam } from "@t3tools/client/state/threads";
+import type { ThreadCheckpointSummary } from "@t3tools/client/state/thread/checkpoints";
+import type { ThreadHistoryGapSeam } from "@t3tools/client/state/thread";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@t3tools/client/state/thread-requests";
+} from "@t3tools/client/state/thread/requests";
 import type { ThreadRunSummary, ThreadRuntimeSummary } from "@t3tools/client/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@t3tools/client/state/thread-execution";
+import { threadRuntimeHasInterruptibleRun } from "@t3tools/client/state/thread/execution";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "@t3tools/client/state/turn-item-presentation";
+} from "@t3tools/client/state/item/presentation";
 
 import {
   isImageAttachment,

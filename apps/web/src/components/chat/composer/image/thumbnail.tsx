@@ -2,7 +2,7 @@ import { memo, useLayoutEffect, useState, type ReactNode } from "react";
 
 import { cn } from "~/lib/utils";
 
-import { readResizeImageAttachments } from "../../../../hooks/resize-image/use-attachments";
+import { readResizeImageAttachments } from "../../../../hooks/image-resize";
 import {
   createComposerImageThumbnail,
   isHeicImageFile,

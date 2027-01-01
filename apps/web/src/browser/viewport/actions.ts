@@ -1,4 +1,4 @@
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { PreviewViewportSetting } from "@t3tools/contracts/preview";
@@ -8,7 +8,7 @@ import { getMessages, msg } from "gt-react";
 import { toastManager } from "~/components/ui/toast/index";
 
 import { updatePreviewServerSnapshot } from "~/preview/state-store";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { previewEnvironment } from "~/state/preview/index";
 
 /** One browser tab as both the server (thread + tab id) and this window's runtime know it. */

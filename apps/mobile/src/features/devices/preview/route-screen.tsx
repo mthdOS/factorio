@@ -19,7 +19,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppActivityIndicator } from "../../../components/ui/app/activity-indicator";
 import { AppText } from "../../../components/ui/app/text";
-import { ControlPill } from "../../../components/ui/control-pill";
+import { ControlPill } from "../../../components/ui/control/pill";
 import { Menu } from "../../../components/ui/menu/index";
 import { GlassSurface } from "../../../components/ui/glass/surface";
 import {
@@ -28,7 +28,7 @@ import {
 } from "../../../components/ui/menu/action-items";
 import { AppBar } from "../../../components/ui/app/bar/index";
 
-import { useBarOverlap } from "../../../components/ui/bar/use-inset";
+import { useBarOverlap } from "../../../components/ui/bar-inset";
 import type { AppBarMenuItem } from "../../../components/ui/app/bar/index.types";
 import { useAppForeground } from "../../../lib/app/state";
 import { useHardwareBack } from "../../../lib/back-handler";
@@ -44,7 +44,7 @@ import {
   selectedThreadDevicePreview,
   threadDevicePreviews,
   type ThreadDevicePreview,
-} from "../thread/device-previews";
+} from "../thread-previews";
 import { createShakeDetector } from "../shake-detector";
 
 const OVERLAY_ENTERING = FadeIn.duration(160).reduceMotion(ReduceMotion.System);

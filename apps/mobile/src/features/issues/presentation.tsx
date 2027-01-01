@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { issueWriteAccess } from "@t3tools/client/issue-presentation";
+import { issueWriteAccess } from "@t3tools/client/issue/presentation";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { IssueDetail, IssueLabel, IssueState } from "@t3tools/contracts/issue";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -9,10 +9,10 @@ import { View } from "react-native";
 import type { AppSymbolName } from "../../components/ui/app/symbol";
 import { AppText as Text } from "../../components/ui/app/text";
 import type { MessageResolver } from "../../i18n/messages";
-import { issueEnvironment } from "../../state/issues";
+import { issueEnvironment } from "../../state/issue/index";
 import { ENVIRONMENT_REQUEST_INTERRUPTED } from "../../state/query/index";
 import { pullRequestLabelColor } from "../pull-requests/list/index";
-import { usePullRequestConnected } from "../pull-requests/pull-request/use-connected";
+import { usePullRequestConnected } from "../pull-requests/hooks/connected";
 import { issueTarget, type IssueParams } from "./params";
 
 // Open and completed wear the pull request colors for open and merged; closed any other way

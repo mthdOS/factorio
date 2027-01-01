@@ -4,7 +4,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import {
   rebuildMessageSearch,
   recreateMessageSearchTriggers,
-} from "../../orchestration-v2/message/search-index.ts";
+} from "../../orchestration-v2/message-search.ts";
 
 export default Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;

@@ -1,20 +1,17 @@
-import * as ClientState from "@t3tools/client/state/client-state";
+import * as ClientState from "@t3tools/client/state";
 import { Connection } from "@t3tools/client/connection";
 import { ClientCapabilities } from "@t3tools/client/platform";
 import { ShellSnapshotLoader } from "@t3tools/client/state/shell";
-import { PullRequestDiffLoader } from "@t3tools/client/state/pull-requests";
-import {
-  BoundedThreadSnapshotLoader,
-  ThreadHistoryController,
-} from "@t3tools/client/state/threads";
+import { PullRequestDiffLoader } from "@t3tools/client/state/pull-request";
+import { BoundedThreadSnapshotLoader, ThreadHistoryController } from "@t3tools/client/state/thread";
 import { Platform } from "react-native";
 import * as Layer from "effect/Layer";
 import * as Atom from "effect/reactivity/Atom";
 
-import type { FoundationHotModule } from "../lib/foundation/fast-refresh";
-import { hotSwappableAtomRuntime } from "../lib/hot-swappable/atom-runtime";
+import type { FoundationHotModule } from "../lib/fast-refresh";
+import { hotSwappableAtomRuntime } from "../lib/hot-runtime";
 import * as Runtime from "../lib/runtime";
-import { appAtomRegistry } from "../state/atom-registry";
+import { appAtomRegistry } from "../state/atom/registry";
 import * as BackgroundActivity from "./background-activity";
 import { makeTasksSessionRpcClient } from "../features/tasks/session-rpc";
 import * as ConnectionPlatform from "./platform";

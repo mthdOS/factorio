@@ -35,13 +35,13 @@ import { beforeEach, expect, vi } from "vite-plus/test";
 
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as Broker from "../../mcp/preview/automation-broker.ts";
-import * as DesktopChannel from "../desktop/browser-channel.ts";
+import * as Broker from "../../mcp/preview-broker.ts";
+import * as DesktopChannel from "../desktop-channel.ts";
 import * as Manager from "../manager.ts";
 import * as PreviewAgentActivity from "../agent-activity.ts";
 import * as ServerBrowser from "./server-browser.ts";
 import * as ServerBrowserPage from "./page.ts";
-import * as PreviewBrowser from "./preview-browser.ts";
+import * as PreviewBrowser from "./index.ts";
 import { SessionControl } from "../session-control.ts";
 
 const fakeContextsLayer = Layer.succeed(ServerBrowser.ServerBrowserContextsProvider, {

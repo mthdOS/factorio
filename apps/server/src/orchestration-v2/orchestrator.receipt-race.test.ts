@@ -9,12 +9,12 @@ import * as Exit from "effect/Exit";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as Orchestrator from "./orchestrator.ts";
 import * as ProjectionStore from "./projection/store.ts";
 import * as ProviderAdapterRegistry from "./provider/adapter-registry.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { CodexProviderCapabilities } from "./adapters/codex/support.ts";
 
 const instanceId = ProviderInstanceId.make("codex");

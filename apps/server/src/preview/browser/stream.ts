@@ -22,7 +22,7 @@ import * as Socket from "effect/socket/Socket";
 import { authenticateMediaRequest, failEnvironmentInternal } from "../../auth/http.ts";
 import * as SessionStore from "../../auth/session-store.ts";
 import { assetResponseHeaders } from "../../http/index.ts";
-import * as PreviewBrowser from "./preview-browser.ts";
+import * as PreviewBrowser from "./index.ts";
 import * as PreviewBrowserHost from "./host.ts";
 import { makePreviewFrameWindow } from "../frame-window.ts";
 import * as ServerBrowser from "./server-browser.ts";

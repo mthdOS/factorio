@@ -1,4 +1,4 @@
-// The desktop's Winter accessories (apps/web/src/components/bot-character-configurable/winter-accessories.tsx)
+// The desktop's Winter accessories (apps/web/src/components/bot-character/winter-accessories.tsx)
 // for react-native-svg, without the details the desktop hides at small sizes.
 import { Circle, G, Path, Rect } from "react-native-svg";
 

@@ -29,14 +29,14 @@ import {
   type ProcessState,
   type TelemetryCounters,
 } from "./model.ts";
-import * as NativeTelemetryClient from "./native/telemetry-client.ts";
+import * as NativeTelemetryClient from "./native-client.ts";
 import * as ResourceAttribution from "./resource/attribution.ts";
 import {
   buildResourceTelemetryHistory,
   normalizeResourceTelemetryHistoryInput,
   type ResourceTelemetryHistoryWithLegacyBuckets,
 } from "./history.ts";
-import { subscribeBeforeSnapshot } from "../utils/subscribe/before-snapshot.ts";
+import { subscribeBeforeSnapshot } from "../snapshot-subscribe.ts";
 
 export class ResourceTelemetryRefreshFailed extends Schema.TaggedError<ResourceTelemetryRefreshFailed>()(
   "ResourceTelemetryRefreshFailed",

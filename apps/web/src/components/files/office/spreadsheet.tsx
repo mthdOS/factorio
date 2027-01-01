@@ -1,11 +1,11 @@
 import * as Schema from "effect/Schema";
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 import { observeResize } from "~/lib/observe/resize";
 import { useMessages, msg, useGT, plural, part } from "gt-react";
 import { useEffectEvent, useEffect, useRef, useState, type RefObject } from "react";
 
 import { textDirection } from "~/text/direction";
-import { writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "~/hooks/clipboard";
 import {
   cellAtPoint,
   normalizeRange,

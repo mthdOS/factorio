@@ -1,26 +1,26 @@
 import { textDirection } from "~/text/direction";
-import { providerStatusText } from "@t3tools/client/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider/status/text";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ProviderAuthState, ProviderInstallState } from "@t3tools/contracts/provider/setup";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import type { ServerSettings } from "@t3tools/contracts/settings";
-import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/instance-display";
 import { thrownErrorMessage } from "@t3tools/client/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
 } from "@t3tools/client/state/runtime";
-import { vendorInstallerNote } from "@t3tools/client/provider-install";
-import { vendorCliInstallCommand } from "@t3tools/shared/vendor/cli-install";
+import { vendorInstallerNote } from "@t3tools/client/provider/install";
+import { vendorCliInstallCommand } from "@t3tools/shared/cli/vendor-install";
 import type * as Atom from "effect/reactivity/Atom";
 import { type M, msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { isWebUrl } from "@t3tools/shared/url";
-import { useCopyToClipboard } from "../../../hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "../../../hooks/clipboard";
 import { ensureLocalApi } from "../../../local/api";
 import { cn } from "../../../lib/utils";
 import {
@@ -37,7 +37,7 @@ import {
   type WelcomeSetupStep,
 } from "../../../onboarding/welcome/setup.logic";
 import { isFirstClassAgentDriver, welcomeAgentState } from "../../../onboarding/welcome/page.logic";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
@@ -45,7 +45,7 @@ import { waitForQuerySettled } from "../../../state/wait-for/query-settled";
 import { CommandBlock } from "../../command/block";
 import { ProviderInstanceIcon } from "../../chat/provider/instance-icon";
 import { ProviderAuthCredentialsForm } from "../../settings/provider/authentication-section";
-import { readProviderAuthCallbackMode } from "../../settings/provider/sign/in-routing";
+import { readProviderAuthCallbackMode } from "../../settings/provider/auth/routing";
 import { Button, InlineButton } from "../../ui/button";
 import { Input } from "../../ui/input/index";
 

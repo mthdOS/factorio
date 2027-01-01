@@ -20,13 +20,13 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as SqlitePersistence from "../../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../src/persistence/sqlite/index.ts";
 import * as PreviewAgentActivity from "../../src/preview/agent-activity.ts";
 import * as EffectWorker from "../../src/orchestration-v2/effect/worker.ts";
 import * as EventSink from "../../src/orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../../src/orchestration-v2/orchestrator.ts";
 import * as ProviderAdapterRegistry from "../../src/orchestration-v2/provider/adapter-registry.ts";
-import * as ProviderRuntimeRecoveryService from "../../src/orchestration-v2/provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecoveryService from "../../src/orchestration-v2/provider/runtime-recovery.ts";
 import * as ProviderReplayHarness from "../provider/replay/harness.ts";
 import * as Calls from "./calls.ts";
 import { isRecord } from "./match.ts";

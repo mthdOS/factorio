@@ -1,4 +1,4 @@
-import { resolveThreadAlertKinds } from "@t3tools/client/state/thread-alert-kinds";
+import { resolveThreadAlertKinds } from "@t3tools/client/state/thread/alert-kinds";
 import type { RelayDeviceRegistrationRequest } from "@t3tools/contracts/relay";
 
 import type { Preferences } from "../../persistence/preferences";

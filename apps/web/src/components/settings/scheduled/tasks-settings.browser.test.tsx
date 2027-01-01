@@ -20,7 +20,7 @@ import "~/index.css";
 import { createModelCapabilities } from "@t3tools/shared/model";
 import { act, render } from "../../../../test/render";
 import { ScheduledTasksSettings } from "./tasks-settings";
-import { ConfirmDialogHost } from "../../confirm/dialog-host";
+import { ConfirmDialogHost } from "../../confirm-dialog";
 
 const environmentId = EnvironmentId.make("laptop");
 const projectId = ProjectId.make("project");
@@ -165,7 +165,7 @@ vi.mock(import("../../../state/server/index"), async (original) => {
     },
   };
 });
-vi.mock(import("../../../state/threads"), async (original) => {
+vi.mock(import("../../../state/thread/index"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -185,7 +185,7 @@ vi.mock(import("../../../state/query"), async (original) => ({
     refresh: vi.fn(),
   })) as never,
 }));
-vi.mock(import("../../../state/environments"), async (original) => ({
+vi.mock(import("../../../state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironment: ((id: EnvironmentId) =>
     id === secondaryId ? secondaryEnvironment() : environment()) as never,
@@ -194,7 +194,7 @@ vi.mock(import("../../../state/entities"), async (original) => ({
   ...(await original()),
   useProjects: (() => [{ id: projectId, environmentId, title: "Project" }]) as never,
 }));
-vi.mock(import("../../../hooks/use-settings"), async (original) => ({
+vi.mock(import("../../../hooks/settings"), async (original) => ({
   ...(await original()),
   useEnvironmentSettings: (() => state.settings) as never,
 }));

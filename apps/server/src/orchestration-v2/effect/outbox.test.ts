@@ -30,7 +30,7 @@ import * as EffectOutbox from "./outbox.ts";
 import * as EffectWorker from "./worker.ts";
 import * as EventSink from "../event/sink.ts";
 import * as ProjectionStore from "../projection/store.ts";
-import * as ProviderRuntimeRecovery from "../provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecovery from "../provider/runtime-recovery.ts";
 import {
   makeProviderSession,
   makeProviderThread,

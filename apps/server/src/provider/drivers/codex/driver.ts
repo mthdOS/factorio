@@ -22,12 +22,12 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import type * as CodexUsageHistory from "../../../usage/codex/history.ts";
-import { makeCodexTextGeneration } from "../../../text-generation/codex/text-generation.ts";
-import * as ProviderLatestVersions from "@t3tools/provider-core/server/provider/latest-versions";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import { makeCodexTextGeneration } from "../../../text-generation/codex.ts";
+import * as ProviderLatestVersions from "@t3tools/provider-core/server/latest-versions";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as ServerConfig from "../../../config.ts";
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazy-adapter";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import {
@@ -37,7 +37,7 @@ import {
   type CodexAdapterDriverEnv,
 } from "../../../orchestration-v2/adapters/codex/support.ts";
 import { ProviderDriverError } from "../../errors.ts";
-import * as ResetCreditCoordinator from "../../reset/credit-coordinator.ts";
+import * as ResetCreditCoordinator from "../../credit-coordinator.ts";
 import {
   checkCodexProviderStatus,
   makeCodexAppServerHelper,
@@ -48,10 +48,7 @@ import {
   withCodexAppServerClient,
 } from "../../codex/provider.ts";
 import { resolveCodexLaunchArgs } from "../../codex/launch-args.ts";
-import {
-  watchDirectoryEntry,
-  watchDirectoryReplacements,
-} from "../../../watch/directory-replacements.ts";
+import { watchDirectoryEntry, watchDirectoryReplacements } from "../../../directory-watch.ts";
 import { makeManagedServerProvider } from "@t3tools/provider-core/server/managed-provider";
 import * as ModelCatalog from "@t3tools/provider-core/server/model-catalog";
 import { applyCodexModelCatalog } from "../../codex/model-catalog.ts";

@@ -5,15 +5,15 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { createPendingThreadOrder } from "../../features/threads/order/index";
 import { makeThreadShellFixture } from "../../test-fixtures";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { beginPendingThreadOrder, getPendingThreadOrder } from "./order";
-import { steadyNavigationThreadShellsAtom } from "../threads";
+import { steadyNavigationThreadShellsAtom } from "./index";
 
-vi.mock("../atom-registry", async () => {
+vi.mock("../atom/registry", async () => {
   const { AtomRegistry } = await import("effect/reactivity");
   return { appAtomRegistry: AtomRegistry.make() };
 });
-vi.mock("../threads", async () => {
+vi.mock("./index", async () => {
   const { Atom } = await import("effect/reactivity");
   return {
     steadyNavigationThreadShellsAtom: Atom.make([]).pipe(Atom.keepAlive),

@@ -16,8 +16,8 @@ import { COMPOSER_DRAFT_STORAGE_KEY, useComposerDraftStore } from "../composer/d
 import { SidebarMenu, SidebarProvider } from "../components/ui/sidebar/index";
 import { ToastProvider } from "../components/ui/toast/index";
 import { createWorkspaceFocusController, workspaceAreaProps } from "../lib/workspace-focus";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
-import { SidebarNotifications } from "../sidebar-notifications/index";
+import { AppAtomRegistryProvider } from "../atom-registry";
+import { SidebarNotifications } from "../sidebar/notifications/index";
 import { bot } from "../ui-states/sidebar/row/fixtures";
 import { render } from "../../test/render";
 
@@ -79,7 +79,7 @@ vi.mock("../../../../packages/tasks-web/src/environment-api.ts", async (importOr
     }),
   };
 });
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   usePrimaryEnvironmentId: () => source.primary,
 }));

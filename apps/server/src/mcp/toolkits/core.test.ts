@@ -34,7 +34,7 @@ import * as TestClock from "effect/testing/TestClock";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import {
   makeRun,
   makeTurnItem,
@@ -56,7 +56,7 @@ import {
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
 import * as ThreadViewers from "../../orchestration-v2/thread/viewers.ts";
-import * as PreviewBrowser from "../../preview/browser/preview-browser.ts";
+import * as PreviewBrowser from "../../preview/browser/index.ts";
 import * as DocumentText from "../../provider/document-text.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
 import * as McpHttpServer from "../http-server.ts";

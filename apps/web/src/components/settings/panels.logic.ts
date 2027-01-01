@@ -13,7 +13,7 @@ import {
   normalizeBackgroundActivitySettings,
   normalizeServerBackgroundActivitySettings,
   resolveServerBackgroundActivitySettings,
-} from "@t3tools/shared/background/activity-settings";
+} from "@t3tools/shared/background-activity";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import { mSource, msg } from "gt-react";

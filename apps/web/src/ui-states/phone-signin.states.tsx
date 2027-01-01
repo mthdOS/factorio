@@ -12,12 +12,12 @@ import { ProviderPackageIcon } from "../components/chat/provider/package-icon";
 import { AntigravityIcon, ClaudeAI, OpenAI } from "../components/icons";
 import { providerClients } from "../components/settings/provider/driver-meta";
 import { Button, InlineButton } from "../components/ui/button";
-import { PhoneSignInStep } from "../phone-sign-in/step";
+import { PhoneSignInStep } from "../sign-in/phone/step";
 import type {
   PhoneSignInMethod,
   PhoneSignInPlace,
   PhoneSignInView,
-} from "../phone-sign-in/index.logic";
+} from "../sign-in/phone/index.logic";
 import { DEFAULT_THEME_PREFERENCE, applyThemePalette } from "../theme/palette";
 import "./sheet";
 

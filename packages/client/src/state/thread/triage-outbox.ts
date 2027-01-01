@@ -21,7 +21,7 @@ import {
   type PendingThreadTriage,
   type PendingThreadTriages,
   ThreadTriageOutboxStore,
-} from "../../platform/thread/triage/outbox-store.ts";
+} from "../../platform/thread/triage-outbox.ts";
 import { EnvironmentRpcUnavailableError, isRpcClientError } from "../../rpc/client.ts";
 import { EMPTY_SHELL_STATE, type EnvironmentShells } from "../environment/shells.ts";
 import * as ThreadShellUpdates from "./shell/updates.ts";

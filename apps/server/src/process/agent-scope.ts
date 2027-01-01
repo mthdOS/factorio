@@ -20,7 +20,7 @@ import * as Path from "effect/Path";
 import * as Semaphore from "effect/Semaphore";
 
 import * as ServerConfig from "../config.ts";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "./runner.ts";
 import * as ProviderProcesses from "./provider-processes.ts";
 import { type WindowsKillJob, windowsKillJob } from "./windows/job.ts";
 

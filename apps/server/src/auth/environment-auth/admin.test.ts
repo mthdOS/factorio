@@ -7,11 +7,11 @@ import * as Layer from "effect/Layer";
 
 import * as ServerConfig from "../../config.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as EnvironmentAuth from "./index.ts";
 import * as ServerSecretStore from "../secret-store.ts";
 import * as SessionStore from "../session-store.ts";
-import * as PairingGrantStore from "../pairing/grant-store.ts";
+import * as PairingGrantStore from "../pairing-grants.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 
 const layerServerConfig = (

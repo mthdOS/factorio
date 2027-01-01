@@ -19,7 +19,7 @@ vi.mock(import("../../connection/runtime"), () => ({
       }),
   } as never,
 }));
-vi.mock(import("../../state/environments"), () => ({
+vi.mock(import("../../state/environment/index"), () => ({
   usePrimaryEnvironmentId: () => null,
 }));
 vi.mock(import("../../state/session"), () => ({
@@ -34,7 +34,7 @@ vi.mock(import("../../state/server/index"), () => ({
   } as never,
 }));
 
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { serverEnvironment } from "../../state/server/index";
 import { readCachedCloudLinkState } from "./state";
 

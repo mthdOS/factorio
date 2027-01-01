@@ -13,8 +13,8 @@ import {
   isProcessAuditToken,
   loadMacProcessAuditToken,
   type MacProcessAuditToken,
-} from "../mac-process/audit-token.ts";
-import { linuxProcessIdentity } from "../linux/process-identity.ts";
+} from "../audit-token.ts";
+import { linuxProcessIdentity } from "../process-identity.ts";
 import { ownsPrivateFile, recoveryDirectory } from "./directory.ts";
 
 const exec = NodeUtil.promisify(NodeChildProcess.execFile);

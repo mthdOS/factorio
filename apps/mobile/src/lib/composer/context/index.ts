@@ -1,7 +1,7 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@t3tools/client/composer-model-mentions";
+} from "@t3tools/client/composer/model-mentions";
 import { isProviderSkillUserInvocable } from "@t3tools/client/provider/skills";
 import { pastedSecretReferenceFiles } from "@t3tools/client/secret-request";
 import { filePreviewKind } from "@t3tools/shared/file/preview";
@@ -36,7 +36,7 @@ import {
 } from "@t3tools/shared/composer/inline-tokens";
 import { markdownMathRanges } from "@t3tools/shared/markdown/math";
 import { collectArtifactLinks } from "@t3tools/tasks-contracts/v1";
-import { citationChipLabel } from "../../citation/chip-label";
+import { citationChipLabel } from "../../citation/label";
 
 export { reidentifyComposerContext } from "@t3tools/shared/composer/context/references";
 

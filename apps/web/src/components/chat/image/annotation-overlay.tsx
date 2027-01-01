@@ -6,7 +6,7 @@ import {
   type StrokeGeometry,
 } from "~/lib/annotation-stroke";
 import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@t3tools/contracts/ipc";
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 import { useGT } from "gt-react";
 import { EraserIcon, MoveUpRightIcon, PencilIcon, TypeIcon, Undo2Icon } from "lucide-react";
 import { use, useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
@@ -15,7 +15,7 @@ import { isContextMenuOpen } from "../../../context-menu/fallback";
 import { createCanvas, readImageColorSpace } from "../../../lib/image/canvas";
 import { encodeCanvas } from "../../../lib/image/compression";
 import { isElementOfAnyWindow, useOwnerWindow } from "../../../lib/owner-window";
-import { surfaceShortcutKey } from "~/lib/surface/shortcut-key";
+import { surfaceShortcutKey } from "~/lib/surface-shortcut";
 import { cn, isMacPlatform } from "~/lib/utils";
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input/index";

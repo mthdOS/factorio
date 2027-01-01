@@ -6,12 +6,12 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { getProviderOptionDescriptors } from "@t3tools/shared/model";
 
 import type { ModelOption } from "../../../../lib/model-options";
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import { modelOptionMemoryAtom } from "../../../../state/composer/use-drafts";
 import {
   rememberModelOptions,
   withRememberedModelOptions,
-} from "../../../../state/model-option/use-memory";
+} from "../../../../state/model/option-memory";
 import { canCommitPendingModel, favoriteCatalogModels, pendingModelAfterPress } from "./state";
 
 function modelOption(

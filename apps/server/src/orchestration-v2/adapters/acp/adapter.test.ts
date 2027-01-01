@@ -22,8 +22,8 @@ import type { ProviderUserInputAnswers, RuntimeMode } from "@t3tools/contracts/p
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_LITERAL_EMPTY_OPTION_VALUE,
-} from "@t3tools/provider-acp/server/session-config";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+} from "@t3tools/provider-acp/server/session/config";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import {
   AcpProviderCapabilities,
   type AcpAdapterExtensionContext,
@@ -58,9 +58,9 @@ import { t3AcpPromptWithInstructions } from "@t3tools/provider-core/server/orche
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import { resolveSelfInvocation } from "@t3tools/shared/node/runtime";
 import { SpawnExecutableResolution } from "@t3tools/shared/shell";

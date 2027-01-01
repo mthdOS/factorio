@@ -10,7 +10,7 @@ import { managedTelemetryOffMessage, usePrimaryManagedPolicy } from "../../../st
 import { serverEnvironment } from "../../../state/server/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { Switch } from "../../ui/switch";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import { SettingsRow } from "../layout";
 
 /** The server's usage data choice, with what locks it; null until it is read. */

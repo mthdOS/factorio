@@ -11,7 +11,7 @@ import {
 import { spokenWordAt } from "@t3tools/shared/read-aloud";
 import { readPreparedConnection } from "../../state/session";
 import { canCapturePlayback, playbackLevels } from "../playback-levels";
-import { runEnvironmentSpeech } from "../run/environment-speech";
+import { runEnvironmentSpeech } from "../run-speech";
 
 function systemPlayback(
   text: string,

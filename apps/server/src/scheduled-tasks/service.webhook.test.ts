@@ -22,10 +22,7 @@ import * as Tracer from "effect/Tracer";
 
 import type * as ThreadLaunchService from "../orchestration-v2/thread/launch-service.ts";
 import * as AnalyticsService from "../telemetry/analytics-service.ts";
-import {
-  makeScheduledTaskServiceLayer,
-  makeStubLaunchResult,
-} from "../../testkit/scheduled/task-harness.ts";
+import { makeScheduledTaskServiceLayer, makeStubLaunchResult } from "../../testkit/task-harness.ts";
 import * as ScheduledTaskService from "./service.ts";
 import { UPCOMPUTER_PRODUCT_FLAGS } from "@t3tools/shared/product-flags";
 import { ServerProduct, composeExperimentalServerFeatures } from "../product/index.ts";

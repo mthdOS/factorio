@@ -1,16 +1,13 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import {
-  readHostCredentialSettings,
-  sourceControlClients,
-} from "@t3tools/client/source-control-clients";
+import { readHostCredentialSettings, sourceControlClients } from "@t3tools/client/source-clients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 
-import { useEnvironmentSettings } from "../../../hooks/use-settings";
+import { useEnvironmentSettings } from "../../../hooks/settings";
 import { cn } from "../../../lib/utils";
 import { useEnvironmentQuery } from "../../../state/query";
 import { sourceControlEnvironment } from "../../../state/source-control/index";
-import { T3AppIcon } from "../../t3/app-icon";
+import { T3AppIcon } from "../../app/icon";
 import { InlineButton } from "../../ui/button";
 
 /**

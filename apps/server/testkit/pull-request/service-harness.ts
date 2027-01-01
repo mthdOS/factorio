@@ -7,12 +7,12 @@ import type { ServerSettings } from "@t3tools/contracts/settings";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import type { PullRequestProviderApi } from "@t3tools/source-control-core/server/pull-request/provider";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/source-control/rate-limit";
+import * as SourceControlRateLimit from "@t3tools/source-control-core/server/rate-limit";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@t3tools/source-control-testing/fake-source/control-driver";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/test-source/control-host";
+} from "@t3tools/source-control-testing/fake-driver";
+import * as TestSourceControlHost from "@t3tools/source-control-testing/test-host";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as KeyValueStore from "effect/persistence/KeyValueStore";
@@ -24,18 +24,18 @@ import * as CommandReceiptStore from "../../src/orchestration-v2/command/receipt
 import * as EffectOutbox from "../../src/orchestration-v2/effect/outbox.ts";
 import * as EventSink from "../../src/orchestration-v2/event/sink.ts";
 import * as EventStore from "../../src/orchestration-v2/event/store.ts";
-import * as LegacyV1ThreadImporter from "../../src/orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../../src/orchestration-v2/legacy/thread-importer.ts";
 import * as ProjectionStore from "../../src/orchestration-v2/projection/store.ts";
 import * as ProjectStore from "../../src/orchestration-v2/project/store.ts";
 import * as ThreadViewers from "../../src/orchestration-v2/thread/viewers.ts";
-import * as TurnItemPositionStore from "../../src/orchestration-v2/turn/item/position-store.ts";
+import * as TurnItemPositionStore from "../../src/orchestration-v2/turn/item-positions.ts";
 import * as PullRequestFilesViewed from "../../src/persistence/pull-request/files-viewed.ts";
-import * as SqlitePersistence from "../../src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../src/persistence/sqlite/index.ts";
 import * as ProjectEnrichmentService from "../../src/project/enrichment-service.ts";
 import * as ProjectFaviconResolver from "../../src/project/favicon-resolver.ts";
 import * as ProjectService from "../../src/project/service.ts";
-import * as RepositoryIdentityResolver from "../../src/project/repository/identity-resolver.ts";
-import * as T3ProjectFileLoader from "../../src/project/t3-project/file-loader.ts";
+import * as RepositoryIdentityResolver from "../../src/project/repository-identity.ts";
+import * as T3ProjectFileLoader from "../../src/project/file-loader.ts";
 import * as PullRequestProviderRegistry from "../../src/pull-request/provider-registry.ts";
 import * as PullRequestReadCache from "../../src/pull-request/read-cache.ts";
 import * as PullRequestService from "../../src/pull-request/service.ts";

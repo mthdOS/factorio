@@ -27,10 +27,10 @@ import * as SecretResolver from "../../secrets/resolver.ts";
 import { BUILT_IN_DRIVERS, type BuiltInDriversEnv } from "../built-in/drivers.ts";
 import * as ProviderInstanceRegistry from "./index.ts";
 import * as ProviderInstanceRegistryMutator from "./mutator.ts";
-import * as ProviderOrchestrationAdapterInfrastructure from "../orchestration/adapter-infrastructure.ts";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/acp-registry/support";
+import * as ProviderOrchestrationAdapterInfrastructure from "../adapter-infrastructure.ts";
+import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/support";
 import * as ProviderHostLive from "../host/live.ts";
-import type * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import type * as ProviderHost from "@t3tools/provider-core/server/host";
 import type * as BackgroundPolicy from "../../background/policy.ts";
 import * as ServerConfig from "../../config.ts";
 import type * as PortScanner from "../../preview/port-scanner.ts";
@@ -105,7 +105,7 @@ const seedDevReplayInstance = Effect.fn("ProviderInstanceRegistryHydration.seedD
     if (config.devUrl === undefined) return;
     const path = yield* Path.Path;
     const agentPath = yield* path.fromFileUrl(
-      new URL("../../../scripts/dev/replay-agent.ts", import.meta.url),
+      new URL("../../../scripts/dev/replay/agent.ts", import.meta.url),
     );
     if (!(yield* (yield* FileSystem.FileSystem).exists(agentPath))) return;
     const commandPath = yield* HostProcess.ExecutablePath;

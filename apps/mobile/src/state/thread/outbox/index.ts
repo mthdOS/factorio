@@ -1,4 +1,4 @@
-import { appAtomRegistry } from "../../atom-registry";
+import { appAtomRegistry } from "../../atom/registry";
 import { createThreadOutboxManager } from "./manager";
 import type { QueuedThreadMessage } from "./model";
 import { expoThreadOutboxStorage, flushThreadOutboxWrites } from "./storage";

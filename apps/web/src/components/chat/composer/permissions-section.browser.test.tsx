@@ -15,7 +15,7 @@ import {
   useComposerMenuProps,
 } from "./event-scope";
 import { ComposerPermissionsSection } from "./footer-controls";
-import { resolveRuntimeModeOption, runtimeModeOptions } from "../runtime/mode-config";
+import { resolveRuntimeModeOption, runtimeModeOptions } from "../runtime-mode";
 
 const options = runtimeModeOptions.map((mode) => resolveRuntimeModeOption(mode));
 

@@ -12,7 +12,7 @@ import {
   BotAccessoryIcon,
   ConfigurableBotCharacter,
   botAppearanceCatalog,
-} from "../../../../apps/web/src/components/bot-character-configurable/configurable/bot-character.tsx";
+} from "../../../../apps/web/src/components/bot-character/index.tsx";
 import {
   SettingsRow,
   SettingsSection,

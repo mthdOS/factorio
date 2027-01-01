@@ -6,9 +6,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { type DraftId, useComposerDraftStore } from "~/composer/draft-store";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { isSelectionRectVisible, observeSelectionActions } from "~/lib/selection-actions";
-import { buildFileReviewComment } from "~/review/comment-context";
+import { buildFileReviewComment } from "~/review-comments";
 import { Button } from "../../ui/button";
 import { nextFileCommentId } from "../comment-annotations";
 import { type FileQuote, quoteFromRenderedMarkdown } from "./quote";

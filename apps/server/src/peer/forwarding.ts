@@ -21,7 +21,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import type * as Tool from "effect/ai/Tool";
 
-import { runtimeModeRank } from "../mcp/delegated/task-modes.ts";
+import { runtimeModeRank } from "../mcp/task-modes.ts";
 import { assertNotLinked } from "../mcp/link-origin.ts";
 import * as McpInvocationContext from "../mcp/invocation-context.ts";
 import {
@@ -32,7 +32,7 @@ import {
   validateThreadWaitTimeoutMs,
 } from "../mcp/thread/access.ts";
 import * as ThreadManagement from "../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "./links.ts";
+import * as PeerLinks from "./link/index.ts";
 import * as PeerMcpClient from "./mcp-client.ts";
 
 type Scope = McpInvocationContext.McpInvocationScope;

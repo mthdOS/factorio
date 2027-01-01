@@ -70,7 +70,7 @@ export interface InstructionUpdateEntry {
 /**
  * Every entry, oldest first. Their before and after texts chain: an entry's
  * "before" is the previous entry's "after", and the last "after" is today's
- * default (instructionUpdates.test.ts checks it). Never edit a shipped entry's
+ * default (instruction-updates.test.ts checks it). Never edit a shipped entry's
  * changes: write the texts out literally before changing a default they name.
  */
 export const INSTRUCTION_UPDATES: ReadonlyArray<InstructionUpdateEntry> = [

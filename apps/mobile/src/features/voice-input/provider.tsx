@@ -21,13 +21,13 @@ import {
 import { getLocalVoiceTranscriber } from "../../native/voice/transcription";
 import { createVoiceRecorder } from "../../native/voice/recorder";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
-import { getNativeShowcaseScene } from "../showcase/native/showcase-scene";
+import { getNativeShowcaseScene } from "../showcase/native-scene";
 import {
   resolveVoiceInputState,
   voiceInputBlocksSubmission,
   type VoiceTranscriber,
 } from "@t3tools/client/voice-input";
-import { createLazyVoiceRecorder } from "./lazy/voice-recorder";
+import { createLazyVoiceRecorder } from "./voice/recorder";
 import { VOICE_WAVEFORM_SAMPLE_COUNT } from "./metering";
 import { VoiceInputSession } from "./session";
 import { createVoiceRecordingPermission } from "./voice/recording-permission";
@@ -38,7 +38,7 @@ import {
   voiceSpeechStatusAtom,
 } from "./voice/destination";
 import { subscribeAppActive } from "../../lib/app/state";
-import { makePermissionStatusAtom } from "../../lib/permission/status-atom";
+import { makePermissionStatusAtom } from "../../lib/permission-status";
 import { whenLaunchSettled } from "../../lib/launch/settled";
 import {
   acquireAudioSession,

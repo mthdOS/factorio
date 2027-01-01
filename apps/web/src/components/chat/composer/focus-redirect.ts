@@ -1,4 +1,4 @@
-import { surfaceShortcutKey } from "~/lib/surface/shortcut-key";
+import { surfaceShortcutKey } from "~/lib/surface-shortcut";
 import { eventDocument, isElementOfAnyWindow } from "~/lib/owner-window";
 import { splitTransferredFiles } from "../workspace/file-drop";
 

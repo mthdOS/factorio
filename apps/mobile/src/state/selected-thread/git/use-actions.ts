@@ -22,22 +22,19 @@ import { type M, useMessages, msg } from "gt-react-native";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 import { useBranches } from "../../queries";
-import { threadEnvironment } from "../../threads";
-import { vcsActionManager, vcsEnvironment } from "../../vcs";
+import { threadEnvironment } from "../../thread/index";
+import { vcsActionManager, vcsEnvironment } from "../../vcs/index";
 import { uuidv4 } from "../../../lib/uuid";
-import { appAtomRegistry } from "../../atom-registry";
+import { appAtomRegistry } from "../../atom/registry";
 import { readEnvironmentScope, useEnvironmentScope } from "../../session";
-import {
-  environmentConnectedAtom,
-  setPendingConnectionError,
-} from "../../remote-environment/use-registry";
+import { environmentConnectedAtom, setPendingConnectionError } from "../../remote/use-registry";
 import { useAtomCommand } from "../../atom/use-command";
 import type { GitRepositoryTarget } from "../../thread/git-target";
 import {
   noteRepositoryGitAction,
   showGitActionResult,
   type GitActionResultNotification,
-} from "../../vcs-action/use-state";
+} from "../../vcs/action-state";
 import { useThreadSelection } from "../../thread/use-selection";
 import { useSelectedThreadWorktree } from "../use-worktree";
 

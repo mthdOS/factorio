@@ -15,8 +15,8 @@ import { AcpRequestError } from "effect-acp/errors";
 
 import * as PtyAdapter from "@t3tools/shared/pty-adapter";
 import { makeAcpRegistryAuth } from "./auth.ts";
-import * as AcpRegistrySupport from "./acp-registry/support.ts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as AcpRegistrySupport from "./support.ts";
+import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 const decodeSettings = Schema.decodeSync(AcpRegistrySettings);
 const instanceId = ProviderInstanceId.make("acp-auth-test");

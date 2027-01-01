@@ -10,7 +10,7 @@ import {
 } from "../../thread/notifications";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { SettingsRow } from "./layout";
-import { useSearchableSetting } from "./search";
+import { useSearchableSetting } from "./search/index";
 import { useScopedSettings, useUpdateScopedSettings } from "./scoped/use-settings";
 
 export function NotificationSettings() {

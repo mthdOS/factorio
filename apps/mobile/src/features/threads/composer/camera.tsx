@@ -1,5 +1,5 @@
 import { useIsFocused, useRoute } from "@react-navigation/native";
-import { fitImageAttachmentSize } from "@t3tools/client/image-attachment-size";
+import { fitImageAttachmentSize } from "@t3tools/client/image-size";
 import { Camera, CameraView, type CameraType } from "expo-camera";
 import type { ImageManipulatorContext, ImageRef } from "expo-image-manipulator";
 import type { ImagePickerResult } from "expo-image-picker";
@@ -10,7 +10,7 @@ import { KeyboardController } from "react-native-keyboard-controller";
 
 import { CameraPanel } from "../../../components/ui/camera-panel";
 import * as Dialog from "../../../components/ui/dialog";
-import { removeTemporaryCapture } from "../../../lib/composer/images";
+import { removeTemporaryCapture } from "../../../lib/composer/image/index";
 import { NativeWorkspaceTabActivityContext } from "../../../native/v5/workspace-context";
 
 type Capture = {

@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 import type { DesktopCaptureHelperState } from "@t3tools/contracts/ipc";
 import type { LinuxWindowSnapshot } from "./linux/snapshot.ts";
 import { CaptureSetupRequiredError, readPortalPng } from "./linux/capture-session.ts";
-import { startNativeCaptureFeedback } from "./native/capture-feedback.ts";
+import { startNativeCaptureFeedback } from "./native-feedback.ts";
 import { HYPRLAND_CAPTURE_ACTION } from "./linux/capture-session.ts";
 export { isHyprlandCaptureSession } from "./linux/capture-session.ts";
 

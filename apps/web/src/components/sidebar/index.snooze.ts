@@ -6,11 +6,11 @@ import {
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@t3tools/client/state/thread-settled";
+} from "@t3tools/client/state/thread/settled";
 
 import type { MessageResolver } from "../../i18n/messages";
 import { getFormattingLocale } from "../../i18n/runtime";
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 import { serverEnvironment } from "../../state/server/index";
 import { formatShortTimestamp } from "../../timestamp-format";
 import { toastManager } from "../ui/toast/index";

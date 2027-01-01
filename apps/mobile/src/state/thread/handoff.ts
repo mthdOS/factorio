@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { offersLinkedEnvironments } from "@t3tools/client/link-request";
+import { offersLinkedEnvironments } from "@t3tools/client/link/request";
 import { createThreadHandoffEnvironmentAtoms } from "@t3tools/client/state/peer/links";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 

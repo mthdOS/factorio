@@ -2,10 +2,7 @@ import { scopedThreadKey, scopeThreadRef } from "@t3tools/client/environment";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../../right-panel/store";
-import {
-  selectThreadTerminalUiState,
-  useTerminalUiStateStore,
-} from "../../terminal/ui/state-store";
+import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminal/ui-state";
 import { isThreadPoppedOut } from "../../thread/popout/store";
 
 export type TerminalFocusOwner = "drawer" | "right-panel";

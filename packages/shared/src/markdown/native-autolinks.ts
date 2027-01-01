@@ -3,10 +3,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { SCRIPT_PUNCTUATION } from "./links.ts";
-import {
-  isBareLink,
-  remarkEndAutolinksAtScriptPunctuation,
-} from "./script/punctuation-autolinks.ts";
+import { isBareLink, remarkEndAutolinksAtScriptPunctuation } from "./punctuation-autolinks.ts";
 import { remarkKeepWindowsProsePaths } from "./windows-paths.ts";
 
 // md4c, which the mobile apps render with, autolinks a narrower set of bare URLs than GFM (ASCII

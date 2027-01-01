@@ -28,7 +28,7 @@ import {
   getBrowseParentPath,
   hasTrailingPathSeparator,
   isFilesystemBrowseQuery,
-} from "./projects.ts";
+} from "./project/index.ts";
 import {
   createEnvironmentQueryAtomFamily,
   createEnvironmentRpcCommand,

@@ -5,11 +5,11 @@ import { ThreadPullRequestLink } from "@t3tools/contracts/thread/pull-request";
 import { useMessages } from "gt-react";
 import * as Atom from "effect/reactivity/Atom";
 import * as Schema from "effect/Schema";
-import { savedPullRequestStack } from "@t3tools/client/pull-request-stack";
+import { savedPullRequestStack } from "@t3tools/client/pull-request/stack";
 import { pullRequestStackView } from "../../components/pull-request/stack/snapshot";
-import { pullRequestStackAtom } from "../pull-requests";
+import { pullRequestStackAtom } from "./index";
 import { useEnvironmentQuery } from "../query";
-import { environmentThreadShells } from "../threads";
+import { environmentThreadShells } from "../thread/index";
 
 const NOT_ANSWERED = Atom.make(false);
 

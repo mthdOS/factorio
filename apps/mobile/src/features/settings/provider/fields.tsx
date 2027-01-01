@@ -2,24 +2,24 @@ import type { ArgumentRow } from "@t3tools/client/argument-rows";
 import {
   type ProviderInstanceDescription,
   withProviderConfig,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import {
   type ProviderInstanceDraft,
   providerArgumentRows,
   type ProviderTextId,
   savedProviderText,
-} from "@t3tools/client/provider-instance-draft";
+} from "@t3tools/client/provider/instance/draft";
 import {
   providerConfigSecret,
   type ProviderSecretSetting,
   providerSetupSecrets,
-} from "@t3tools/client/provider-secret-forms";
+} from "@t3tools/client/provider/secret-forms";
 import {
   nextProviderConfigWithFieldValue,
   type ProviderSettingsFieldModel,
   readProviderConfigBoolean,
   readSelectValue,
-} from "@t3tools/client/provider-settings-form";
+} from "@t3tools/client/provider/settings-form";
 import type { ProviderInstanceConfig } from "@t3tools/contracts/provider/instance";
 import { isSecretReference } from "@t3tools/contracts/settings/secret-value";
 import { useGT } from "gt-react-native";

@@ -55,21 +55,17 @@ import {
   type BotChatTabs,
 } from "./chrome/index";
 import { BotChatLiftedTab } from "./lifted-tab";
-import { ICON_TAB_WIDTH, LAST_GAP, revealTab, ROW_EDGE } from "./tab-drag";
+import { ICON_TAB_WIDTH, LAST_GAP, revealTab, ROW_EDGE } from "./tab/drag";
 import { BotChatTaskDragLayer } from "./task/drag/layer";
 import { setTaskTabOver, useIsItemLifted } from "./task/drag/index";
 import { draggedItemId, type DraggedItem } from "./dragged-item";
 import type { BotChatMenuRow } from "./panel/context";
 import { useBotChatRaisedStyle, useBotChatSurface } from "./surface";
 import { ChromeCapsule } from "./chrome/capsule";
-import { BOT_CHAT_GAP } from "./floating/control-layout";
+import { BOT_CHAT_GAP } from "./control-layout";
 import { DragOverlay } from "./drag-overlay";
 import { SMOKE_MS } from "./smoke-puff";
-import {
-  useBotChatTabDrag,
-  type BotChatComposerPlace,
-  type BotChatTabDrag,
-} from "./bot-chat/tab/use-drag";
+import { useBotChatTabDrag, type BotChatComposerPlace, type BotChatTabDrag } from "./tab/use-drag";
 
 const CHAT_TAB = "chat";
 const ADD_TAB = "add";

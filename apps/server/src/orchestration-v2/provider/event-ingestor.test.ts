@@ -34,11 +34,11 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { makeTestAnalytics } from "../../../testkit/analytics-fixtures.ts";
 import * as ServerConfig from "../../config.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
 import * as AnalyticsService from "../../telemetry/analytics-service.ts";
-import { OwnToolCounts } from "../../telemetry/own/tool-counts.ts";
+import { OwnToolCounts } from "../../telemetry/tool/counts.ts";
 import * as ProviderUsageAnalytics from "../../telemetry/provider/usage-analytics.ts";
 import * as GitVcsDriver from "../../vcs/git/driver/index.ts";
 import * as EventSink from "../event/sink.ts";

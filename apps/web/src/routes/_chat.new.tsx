@@ -1,8 +1,8 @@
 import { parseNewThreadLink } from "@t3tools/client/prompt-links";
 import { createFileRoute } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
-import { NewThreadLinkView } from "../components/prompt-links/new-thread/link-view";
-import { useRawLocationSearch } from "../components/prompt-links/raw-location/use-search";
+import { NewThreadLinkView } from "../components/prompt-links/new-view";
+import { useRawLocationSearch } from "../components/prompt-links/raw-search";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../components/ui/empty";
 import { SidebarInset } from "../components/ui/sidebar/index";
 import { useFormattingLocale } from "../i18n/provider";

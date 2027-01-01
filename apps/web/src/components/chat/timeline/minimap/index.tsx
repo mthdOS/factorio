@@ -20,7 +20,7 @@ import {
   resolveTimelineMinimapNavigationInteractive,
   resolveTimelineMinimapTopPercent,
   TIMELINE_MINIMAP_MIN_ITEMS,
-} from "../../messages-timeline.logic";
+} from "../index.logic";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../../../ui/tooltip";
 import { cn } from "~/lib/utils";
 import { observeResize } from "~/lib/observe/resize";

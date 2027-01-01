@@ -2,11 +2,11 @@ import type { ContextMenuItem, ContextMenuSource } from "@t3tools/contracts/ipc"
 import {
   type SourceControlDefinition,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@t3tools/client/source-control-clients";
+} from "@t3tools/client/source-clients";
 
 import { type M, mSource, getMessages, msg } from "gt-react";
 
-import { writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
+import { writeTextToClipboard } from "~/hooks/clipboard";
 import type { MessageResolver } from "~/i18n/messages";
 import { readLocalApi } from "~/local/api";
 

@@ -56,7 +56,7 @@ import {
   PRIMARY_PASTE_DISABLED_ARGUMENT,
 } from "../preview/guest/protocol.ts";
 import * as PreviewManager from "../preview/manager.ts";
-import * as PreviewPasskeys from "../preview/passkeys.ts";
+import * as PreviewPasskeys from "../preview/passkey/index.ts";
 
 const environmentInput = {
   dirname: "/repo/apps/desktop/dist-electron",

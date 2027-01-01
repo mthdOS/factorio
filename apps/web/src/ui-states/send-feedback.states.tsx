@@ -5,8 +5,8 @@ import { userEvent } from "vite-plus/test/browser";
 
 import { Dialog } from "../components/ui/dialog/index";
 import { SidebarMenu, SidebarProvider } from "../components/ui/sidebar/index";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
-import { SidebarNotifications } from "../sidebar-notifications/index";
+import { AppAtomRegistryProvider } from "../atom-registry";
+import { SidebarNotifications } from "../sidebar/notifications/index";
 import { UserSurveyDialogPopup } from "../user-survey/dialog";
 import { EMPTY_DRAFT_ANSWER } from "../user-survey/index.logic";
 import { captureUiStateSheet, type UiState } from "./sheet";
@@ -57,7 +57,7 @@ vi.mock("../state/entities", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useServerConfigs: () => new Map(),
 }));
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useEnvironments: () => ({ environments: [] }),
   useEnvironmentProviders: () => new Map(),
@@ -81,7 +81,7 @@ vi.mock("../components/sidebar/update/use-everything", async (importOriginal) =>
     }),
   };
 });
-vi.mock("../user-survey/user/use-survey", () => ({
+vi.mock("../user-survey/use-survey", () => ({
   useUserSurvey: () =>
     source.survey
       ? {
@@ -94,14 +94,14 @@ vi.mock("../user-survey/user/use-survey", () => ({
         }
       : null,
 }));
-vi.mock("../send-feedback/connect/account-email", () => ({
+vi.mock("../send-feedback/account-email", () => ({
   WithConnectAccountEmail: ({
     children,
   }: {
     readonly children: (accountEmail: string | null) => unknown;
   }) => children(source.accountEmail),
 }));
-vi.mock("../send-feedback/send/use-feedback", async (importOriginal) => ({
+vi.mock("../send-feedback/use-feedback", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useSendFeedbackAvailable: () => true,
   useSendFeedback: () => ({

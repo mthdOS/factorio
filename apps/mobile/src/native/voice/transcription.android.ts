@@ -3,7 +3,7 @@ import type { RecorderState, RecordingStatus } from "expo-audio";
 import { msg, type Msg } from "gt-react-native";
 import { translatableMessage } from "@t3tools/client/errors";
 import { Platform } from "react-native";
-import type { NativeVoiceRecorder } from "../../features/voice-input/lazy/voice-recorder";
+import type { NativeVoiceRecorder } from "../../features/voice-input/voice/recorder";
 
 import {
   VoiceTranscriptionError,

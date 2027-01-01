@@ -37,12 +37,12 @@ export async function runCliCommand() {
     const { runServicePreflightCli } = await import("./cli/service/preflight.ts");
     runServicePreflightCli(process.argv.slice(3));
   } else if (command === "__managed-chatgpt-token") {
-    const { runManagedChatGptTokenCli } = await import("./cli/managed/chatgpt-token.ts");
+    const { runManagedChatGptTokenCli } = await import("./cli/chatgpt-token.ts");
     await runManagedChatGptTokenCli(process.argv.slice(3));
   } else if (command === "acp-mcp-bridge" || command === "acp-mcp-call") {
     // Spawned per ACP session and per fallback tool call, so reuse the compiled Effect chunks.
     enableCliCompileCache();
-    const { runAcpMcpCliFastPath } = await import("./mcp/acp-mcp/stdio-bridge.ts");
+    const { runAcpMcpCliFastPath } = await import("./mcp/stdio/acp-bridge.ts");
     await runAcpMcpCliFastPath(command, process.argv.slice(3));
   } else if (command === "__shell-open") {
     const { runWindowsShellOpenWorker } = await import("./process/windows/shell-open/worker.ts");
@@ -53,7 +53,7 @@ export async function runCliCommand() {
   } else if (command === "__speech-worker") {
     const mode = process.argv[3];
     if (mode === "synthesis") {
-      const { runLocalSynthesisWorker } = await import("./speech/local/synthesis/worker.ts");
+      const { runLocalSynthesisWorker } = await import("./speech/synthesis/local/worker.ts");
       await runLocalSynthesisWorker();
       return;
     }
@@ -63,7 +63,7 @@ export async function runCliCommand() {
   } else if (command === "__cursor-sdk-worker") {
     const [NodeServices, { runCursorSdkWorker }] = await Promise.all([
       import("@effect/platform-node/NodeServices"),
-      import("@t3tools/provider-cursor/server/worker"),
+      import("@t3tools/provider-cursor/server/agent-sdk/worker"),
     ]);
     await runCursorSdkWorker(NodeServices.layer);
   } else {

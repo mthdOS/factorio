@@ -1,6 +1,6 @@
 import * as NodeUtil from "node:util";
 import { AgentScope } from "@t3tools/shared/agent/scope";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import {
   CommandId,
@@ -60,7 +60,7 @@ import {
 } from "../../../observability/metrics.ts";
 import * as DocumentText from "../../../provider/document-text.ts";
 import { ProviderWorkspaceMissingError } from "../../../provider/errors.ts";
-import { toolCallHintsFor } from "../../../provider/tool/call-hints.ts";
+import { toolCallHintsFor } from "../../../provider/call-hints.ts";
 import * as ProviderInstallationGate from "../../../provider/installation/gate.ts";
 import * as PortScanner from "../../../preview/port-scanner.ts";
 import * as ProjectService from "../../../project/service.ts";
@@ -74,7 +74,7 @@ import {
 import * as HostProcess from "@t3tools/shared/host/process";
 import * as CommandRelay from "../../../mcp/command-relay.ts";
 import * as McpGateway from "../../../mcp/gateway/index.ts";
-import { agentTools, resolveAgentTools } from "../../../mcp/resolve/agent-tools.ts";
+import { agentTools, resolveAgentTools } from "../../../mcp/agent/tools.ts";
 import {
   environmentReferenceNames,
   expandEnvironmentReferences,
@@ -95,7 +95,7 @@ import * as CommandOutputHub from "../../command/output-hub.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as ProviderEventIngestor from "../event-ingestor.ts";
 import * as ProviderTelemetry from "../../../telemetry/provider/telemetry.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import {
   endOrphanedNativeSubagent,

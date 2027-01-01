@@ -1,4 +1,4 @@
-import type { NavigationTab } from "../navigation/tab-order";
+import type { NavigationTab } from "../navigation/order";
 
 /**
  * Up.computer's bottom bar: Chats, Tasks, Limits and Notifications, then More in the fifth

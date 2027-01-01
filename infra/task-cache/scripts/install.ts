@@ -39,7 +39,7 @@ if (process.argv.includes("--uninstall")) {
   }
   try {
     const config = JSON.parse(await NodeFSP.readFile(hookConfig, "utf8"));
-    if (config.module === NodePath.join(installed, "run-hook.ts")) await NodeFSP.unlink(hookConfig);
+    if (NodePath.dirname(String(config.module)) === installed) await NodeFSP.unlink(hookConfig);
   } catch (error) {
     if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
   }
@@ -218,7 +218,7 @@ for (const file of [
   "flush.ts",
   "telemetry.ts",
   "native-hook.js",
-  "native-run-hook.js",
+  "start-hook.js",
   "preload.mjs",
 ]) {
   const destination = NodePath.join(installed, file);
@@ -244,7 +244,12 @@ for (const [path, { original }] of targets) {
   await NodeFSP.rm(NodePath.join(NodePath.dirname(path), "run-hook.js"), { force: true });
 }
 for (const file of [
+  "nativeHook.js",
   "nativeHook.ts",
+  "nativeRunHook.js",
+  "native-run-hook.js",
+  "remoteCache.ts",
+  "runHook.ts",
   "launcher-telemetry.ts",
   "launcherTelemetry.ts",
   "vp.ts",

@@ -1,5 +1,5 @@
 import { APP_DISPLAY_NAME } from "~/branding";
-import { useBroadcastMode } from "~/hooks/broadcast/use-mode";
+import { useBroadcastMode } from "~/hooks/broadcast-mode";
 import { useAtomValue } from "@effect/atom-react";
 import { threadKey } from "@t3tools/client/state/entities";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -21,7 +21,7 @@ import {
 } from "../../../shortcuts/dispatcher";
 import { useQuietThreadShell } from "../../../state/entities";
 import { useEnvironmentShellStatus } from "../../../state/shell";
-import { environmentThreadShells, useEnvironmentThread } from "../../../state/threads";
+import { environmentThreadShells, useEnvironmentThread } from "../../../state/thread/index";
 import {
   isThreadRoutePathname,
   isThreadRouteSnapshotAuthoritative,
@@ -35,9 +35,9 @@ import {
   type ThreadPopout,
 } from "../../../thread/popout/store";
 import type { ChatComposerHandle } from "../../chat/composer/index";
-import { registerOpenFavoriteEditorCommand } from "../../chat/open-in/picker/shortcut";
-import { ConfirmDialogHost } from "../../confirm/dialog-host";
-import { QuitHoldOverlay } from "../../quit/hold-overlay";
+import { registerOpenFavoriteEditorCommand } from "../../chat/open-picker/shortcut";
+import { ConfirmDialogHost } from "../../confirm-dialog";
+import { QuitHoldOverlay } from "../../quit-hold";
 import { Button } from "../../ui/button";
 import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "../../ui/empty";
 import { dispatchPreviewAction } from "../../preview/action-bus";

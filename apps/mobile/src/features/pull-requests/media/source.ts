@@ -1,8 +1,8 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { SOURCE_CONTROL_MEDIA_ASSET } from "@t3tools/contracts/assets";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { FilePreviewItem } from "../../../components/ui/file-preview/modal.types";
-import type { AssetUrlState } from "../../../state/asset/url-state";
+import type { AssetUrlState } from "../../../state/assets/url-state";
 
 export interface PullRequestMediaLocation {
   readonly environmentId: EnvironmentId;

@@ -14,9 +14,9 @@ import { defaultMinSize, fillMaxWidth, size } from "@expo/ui/jetpack-compose/mod
 import { View } from "react-native";
 
 import { useControlTheme } from "./control/use-theme";
-import { useScaledTextRole } from "../../features/settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../features/settings/appearance/text-role";
 import type { ButtonProps } from "./button";
-import { useAndroidControlSizing } from "./android-control/use-sizing";
+import { useAndroidControlSizing } from "./android/control-sizing";
 import { trackedPress } from "../../features/observability/ui-analytics/index";
 
 export function Button(props: ButtonProps) {

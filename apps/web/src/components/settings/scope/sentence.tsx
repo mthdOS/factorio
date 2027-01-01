@@ -10,17 +10,17 @@ import {
   handleHighlightedPinKeyDown,
   isPinnedSectionBoundary,
   useSetEnvironmentPinned,
-} from "../../../hooks/environment/use-pin";
-import { useOrderWhileOpen } from "../../../hooks/order-while/use-open";
+} from "../../../hooks/environment/pin";
+import { useOrderWhileOpen } from "../../../hooks/order-hold";
 import { shortcutLabelForCommand } from "../../../keybindings/index";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
-import { useEnvironments, type EnvironmentPresentation } from "../../../state/environments";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
+import { useEnvironments, type EnvironmentPresentation } from "../../../state/environment/index";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { textDirection } from "../../../text/direction";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { ProjectFavicon } from "../../project/favicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../../project/pin-button";
-import { useVirtualizedCombobox, VirtualizedComboboxList } from "../../virtualized/combobox-list";
+import { useVirtualizedCombobox, VirtualizedComboboxList } from "../../combobox-list";
 import { Button } from "../../ui/button";
 import {
   Combobox,
@@ -39,7 +39,7 @@ import {
   MenuSeparator,
   MenuTrigger,
 } from "../../ui/menu";
-import { PickerRowContent } from "../../ui/picker/row-content";
+import { PickerRowContent } from "../../ui/picker-row";
 import { useOptionalSettingsScope, useSettingsScope } from "./context";
 import { resolveSettingsScope, type SettingsScopeSearch } from "./index";
 import {
@@ -61,7 +61,7 @@ import {
   settingsScopeProjectMachines,
 } from "./axis";
 import { useAccessEnvironment } from "../access/use-environment";
-import { useRenderedSettingsPathname } from "../rendered-settings/use-pathname";
+import { useRenderedSettingsPathname } from "../rendered-pathname";
 
 export const SETTINGS_DEVICE_ONLY_PATHS: ReadonlySet<string> = new Set([
   "/settings/general",

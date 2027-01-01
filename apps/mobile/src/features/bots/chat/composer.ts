@@ -2,7 +2,7 @@ import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { use, useMemo } from "react";
 import { Platform, type ViewStyle } from "react-native";
 
-import type { ScaledTextRole } from "../../settings/appearance/scaled-text/use-role";
+import type { ScaledTextRole } from "../../settings/appearance/text-role";
 import { useAdaptiveWorkspaceLayout } from "../../layout/adaptive-workspace/context";
 import { botChatKey, useBotChatChrome } from "./chrome/index";
 import { BotChatPanelContext } from "./panel/context";
@@ -10,7 +10,7 @@ import { useAppearancePreferences } from "../../settings/appearance/preferences-
 import { themeColorWithAlpha } from "../../../lib/theme/index";
 import { useBotChatRaisedStyle } from "./surface";
 import { useTaskDropState } from "./task/drag/index";
-import { BOT_CHAT_COMPOSER_RADIUS } from "./floating/control-layout";
+import { BOT_CHAT_COMPOSER_RADIUS } from "./control-layout";
 
 /** Drawn inside, so nothing moves. */
 const ring = (width: number, color: string): ViewStyle["boxShadow"] => [

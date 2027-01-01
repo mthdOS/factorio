@@ -13,8 +13,8 @@ import {
   type StaticScreenProps,
 } from "@react-navigation/native";
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { groupIconFallbacks, pickableProjectGroups } from "@t3tools/client/state/project-grouping";
-import { isScratchProject } from "@t3tools/client/state/projects";
+import { groupIconFallbacks, pickableProjectGroups } from "@t3tools/client/state/project/grouping";
+import { isScratchProject } from "@t3tools/client/state/project";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -29,21 +29,21 @@ import { AppText as Text } from "../../../components/ui/app/text";
 import { ProjectFavicon } from "../../../components/project-favicon";
 import { useProjects, useServerConfigs } from "../../../state/entities";
 import { readNewThreadProject } from "../../../state/new/thread-project";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { retargetSavedNewTaskDraft } from "../../../state/composer/use-drafts";
-import { useRemoteConnectionStatus } from "../../../state/remote-environment/use-registry";
+import { useRemoteConnectionStatus } from "../../../state/remote/use-registry";
 import type { WorkspaceState } from "../../../state/workspace/model";
 import type { MessageResolver } from "../../../i18n/messages";
 import { useWorkspaceState } from "../../../state/workspace/index";
 
-import { useIncomingShare } from "../../sharing/incoming-share/provider";
+import { useIncomingShare } from "../../sharing/provider";
 import { useNewTaskFlow } from "./flow/provider";
 import {
   filterProjectScopes,
   getProjectScopeSelectionTarget,
   resolveNewTaskScratchOption,
-} from "./project-selection";
+} from "./project/selection";
 import { useSelectWorkspaceDetail } from "../../layout/workspace/select-workspace/use-detail";
 
 type NewTaskRouteParams = {

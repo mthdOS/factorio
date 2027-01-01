@@ -14,16 +14,16 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 
-import * as BuiltInDrivers from "./built/in-drivers.ts";
+import * as BuiltInDrivers from "./builtin-drivers.ts";
 import { sourceControlDefinitions } from "./definitions.ts";
-import * as SourceControlProvider from "@t3tools/source-control-core/server/source-control/provider";
+import * as SourceControlProvider from "@t3tools/source-control-core/server/provider";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
   type SourceControlProviderDiscoverySpec,
   type UnknownRemoteVerdict,
 } from "@t3tools/source-control-core/server/discovery";
-import * as SourceControlHost from "@t3tools/source-control-core/server/source-control/host";
+import * as SourceControlHost from "@t3tools/source-control-core/server/host";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../settings/index.ts";

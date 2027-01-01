@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vite-plus/test";
 import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts/base-schemas";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
-import { planProjectRemoval } from "@t3tools/client/state/projects";
+import { planProjectRemoval } from "@t3tools/client/state/project";
 
-import { buildSidebarProjectSnapshots } from "../../../sidebar/project-grouping";
+import { buildSidebarProjectSnapshots } from "../../../sidebar/projects/grouping";
 import type { Project } from "../../../types";
 import { scopeProjectSettingsGroup } from "./panel.logic";
 

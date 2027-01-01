@@ -1,0 +1,37 @@
+import { NativeHeaderToolbar } from "../../../native/header/toolbar";
+import { NativeThemeHost } from "../native/theme-host.android";
+import { HorizontalFloatingToolbar, RNHostView } from "@expo/ui/jetpack-compose";
+import type { ToolbarProps } from "./index.types";
+
+import { useControlTheme } from "../control/use-theme";
+
+function ToolbarRoot(props: ToolbarProps) {
+  const { colors } = useControlTheme();
+  if (props.placement) return <NativeHeaderToolbar {...props} />;
+  return (
+    <NativeThemeHost
+      matchContents
+      ignoreSafeAreaKeyboardInsets
+      style={{ alignSelf: "center", maxWidth: "100%" }}
+    >
+      <HorizontalFloatingToolbar
+        colors={{
+          toolbarContainerColor: colors["--color-grouped-card"],
+          toolbarContentColor: colors["--color-foreground"],
+        }}
+      >
+        <RNHostView matchContents>{props.children}</RNHostView>
+      </HorizontalFloatingToolbar>
+    </NativeThemeHost>
+  );
+}
+
+export const Toolbar = Object.assign(ToolbarRoot, {
+  Button: NativeHeaderToolbar.Button,
+  Custom: NativeHeaderToolbar.Custom,
+  Label: NativeHeaderToolbar.Label,
+  Menu: NativeHeaderToolbar.Menu,
+  MenuAction: NativeHeaderToolbar.MenuAction,
+  SearchBarSlot: NativeHeaderToolbar.SearchBarSlot,
+  Spacer: NativeHeaderToolbar.Spacer,
+});

@@ -13,7 +13,7 @@ import {
   withCodexSetupMode,
   withProviderAccentColor,
   withProviderEnabled,
-} from "@t3tools/client/provider-instance-settings";
+} from "@t3tools/client/provider/instance/settings";
 import {
   applyProviderDraft,
   clearedProviderDraft,
@@ -26,15 +26,15 @@ import {
   withoutProviderDraftText,
   withProviderDraftArguments,
   withProviderDraftText,
-} from "@t3tools/client/provider-instance-draft";
-import { getProviderRestartNotice, isProviderUpdateActive } from "@t3tools/client/provider-update";
-import { providerPageStatus } from "@t3tools/client/provider-page-text";
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
-import { groupIconColorLabels } from "@t3tools/client/thread-group-editor";
+} from "@t3tools/client/provider/instance/draft";
+import { getProviderRestartNotice, isProviderUpdateActive } from "@t3tools/client/provider/update";
+import { providerPageStatus } from "@t3tools/client/provider/page-text";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
+import { groupIconColorLabels } from "@t3tools/client/thread/group-editor";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { ProjectIconColor } from "@t3tools/contracts/project";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import { providerSecretSettings } from "@t3tools/client/provider-secret-forms";
+import { providerSecretSettings } from "@t3tools/client/provider/secret-forms";
 import { PROJECT_ICON_COLORS } from "@t3tools/shared/mobile/theme";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages } from "gt-react-native";
@@ -50,8 +50,8 @@ import { ListInputRow } from "../../../components/ui/list/input-row";
 import { ListRow } from "../../../components/ui/list/row/index";
 import { ListRowLayout } from "../../../components/ui/list/row/layout";
 import { ScreenScrollView } from "../../../components/ui/screen/scroll-view";
-import { useBarOverlap } from "../../../components/ui/bar/use-inset";
-import { useEnvironments } from "../../../state/environments";
+import { useBarOverlap } from "../../../components/ui/bar-inset";
+import { useEnvironments } from "../../../state/environment/index";
 import { environmentSession } from "../../../state/session";
 import { settingsShowsColumns } from "../../layout/workspace/selection-store";
 import { useReasonAlert } from "../components/problem-row";
@@ -68,10 +68,10 @@ import { ProviderModelsRow } from "./models/row";
 import { ProviderSecretSheet, ProviderVariableSheet } from "./secret-sheets";
 import { useSettingsEnvironmentFilter, type SettingsTarget } from "../environment/filter";
 import { leaveSettingsPage, pushSettingsPage } from "../navigation/index";
-import { ProviderAccount } from "./account";
+import { ProviderAccount } from "./account/index";
 import { ProviderProgramSection, ProviderVersionSection } from "./program";
 import { ProviderUsageAccess } from "./usage-access";
-import { useProviderInstanceEditor } from "../provider-instance/use-editor";
+import { useProviderInstanceEditor } from "./instance-editor";
 
 export function SettingsProviderRouteScreen({
   route,

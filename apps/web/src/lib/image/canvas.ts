@@ -1,10 +1,10 @@
-import { fitImageAttachmentSize } from "@t3tools/client/image-attachment-size";
+import { fitImageAttachmentSize } from "@t3tools/client/image-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
 } from "@t3tools/shared/image/dimensions";
 
-// Canvas work shared by the main thread and imageCompression.worker.ts, so it imports no UI code.
+// Canvas work shared by the main thread and compression.worker.ts, so it imports no UI code.
 
 export const MAX_IMAGE_METADATA_BYTES = 1024 * 1024;
 

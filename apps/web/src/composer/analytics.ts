@@ -24,7 +24,7 @@ import {
   useComposerDraftStore,
 } from "./draft-store";
 import { getOnboardingProviderState } from "../onboarding/provider-readiness.logic";
-import type { FirstRunAgentStatus } from "../onboarding-surface/up/computer-onboarding.logic";
+import type { FirstRunAgentStatus } from "../onboarding/surface/index.logic";
 
 type ComposerEvent = Extract<
   ClientTelemetryEvent,

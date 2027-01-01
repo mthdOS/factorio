@@ -1,7 +1,7 @@
 import { unified } from "unified";
 import { describe, expect, it, vi } from "vite-plus/test";
 
-import { ENRICHED_INLINE_FILE_LINK_REGEX } from "../enriched/link-presentation";
+import { ENRICHED_INLINE_FILE_LINK_REGEX } from "../enriched/link";
 import {
   markdownForNativeParsing,
   markdownForNativeRendering,

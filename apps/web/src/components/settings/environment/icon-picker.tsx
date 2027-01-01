@@ -8,7 +8,7 @@ import { resolveEnvironmentMachineKind, type ServerConfig } from "@t3tools/contr
 import { mSource, msg, T, useGT, useMessages } from "gt-react";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import { useUpdateEnvironmentSettings } from "../../../hooks/use-settings";
+import { useUpdateEnvironmentSettings } from "../../../hooks/settings";
 import { useEnvironmentScope } from "../../../state/session";
 import {
   ENVIRONMENT_MACHINE_KIND_LABELS,

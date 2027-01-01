@@ -17,11 +17,11 @@ import {
   deriveMenuHorizontalPlacement,
   deriveMenuVerticalPlacement,
 } from "../../../lib/menu/placement";
-import { WindowHingeContext } from "../../../native/window/hinge-context";
-import { BottomSheetContext } from "../bottom/sheet-context";
+import { WindowHingeContext } from "../../../native/hinge-context";
+import { BottomSheetContext } from "../sheet/bottom-context";
 import { OverlayPortal } from "../overlay-portal";
-import { RoutedFormSheetContext } from "../routed-form/sheet-context";
-import { useAndroidControlSizing } from "../android-control/use-sizing";
+import { RoutedFormSheetContext } from "../sheet/form/context";
+import { useAndroidControlSizing } from "./control-sizing";
 import { MenuPopup } from "../menu/popup/index";
 
 const SCREEN_MARGIN = 12;

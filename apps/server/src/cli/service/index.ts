@@ -18,7 +18,7 @@ import type { PinnedRuntimeProgress } from "../../cloud/pinned-runtime.ts";
 import * as ServiceProtection from "../../cloud/service/protection.ts";
 import { compareExactServiceVersions, SERVICE_ENV_FILE } from "../../cloud/service/protocol.ts";
 import * as ServerConfig from "../../config.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "../config.ts";
 import { resolveEntryPath, resolveHostCliHint } from "../invocation.ts";
 import { createUpdateProgress } from "../update/progress.ts";

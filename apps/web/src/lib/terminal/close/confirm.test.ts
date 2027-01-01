@@ -9,7 +9,7 @@ const { confirmMock, settingsMock, hydrateMock } = vi.hoisted(() => {
   };
 });
 
-vi.mock("~/hooks/use-settings", () => ({
+vi.mock("~/hooks/settings", () => ({
   getClientSettings: () => settingsMock,
   ensureClientSettingsHydrated: () => hydrateMock(),
 }));

@@ -8,12 +8,12 @@ import {
 } from "@t3tools/contracts/base-schemas";
 import { threadMoveMessageId } from "@t3tools/contracts/orchestrator-mcp";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import { OrchestratorDispatchError } from "../orchestrator.ts";
 import * as ProjectionStore from "../projection/store.ts";

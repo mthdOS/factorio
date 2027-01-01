@@ -38,7 +38,7 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Tool from "effect/ai/Tool";
 import { withExecutedModelNote } from "@t3tools/provider-core/server/subagent-projection";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 
 import type * as McpInvocationContext from "../../mcp/invocation-context.ts";
 import { ProjectToolkit } from "../../mcp/toolkits/project/tools.ts";
@@ -48,14 +48,14 @@ import {
   resolveRuntimeMode,
   taskPrompt,
   withoutAgentModePicks,
-} from "../../mcp/delegated/task-modes.ts";
+} from "../../mcp/task-modes.ts";
 import { followUpOwnerRun } from "../../orchestration-v2/command/policy.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as ProjectService from "../../project/service.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
-import * as RepositoryIdentityResolver from "../../project/repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "../../project/repository-identity.ts";
 import { forkParked } from "../../activation.ts";
 import * as PeerForwarding from "../forwarding.ts";
 import {
@@ -63,7 +63,7 @@ import {
   remoteQuestionNotice,
   remoteQuestionPrefix,
 } from "./question.ts";
-import * as PeerLinks from "../links.ts";
+import * as PeerLinks from "../link/index.ts";
 
 /** How long one follow of a remote task waits on its thread there before checking again. */
 const FOLLOW_WAIT_MS = 10 * 60 * 1_000;

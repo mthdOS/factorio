@@ -12,10 +12,10 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import { checkOptions } from "./options.ts";
-import { type StepReferences, stepReferences } from "./run-references.ts";
-import type { WorkflowDefinition } from "./workflow.ts";
+import { type StepReferences, stepReferences } from "./run/references.ts";
+import type { WorkflowDefinition } from "./run/context.ts";
 import { type SubjectInput, subjectReference, WorkflowForge } from "./forge/index.ts";
-import type { WorkflowError, WorkflowInputError } from "./workflows.ts";
+import type { WorkflowError, WorkflowInputError } from "./service.ts";
 import {
   prefixUpperBound,
   type ReferenceInput,

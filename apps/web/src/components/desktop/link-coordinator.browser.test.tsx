@@ -31,7 +31,7 @@ vi.mock(import("@tanstack/react-router"), async (original) => ({
     state: { matches: [{ params: state.routeParams }] },
   })) as never,
 }));
-vi.mock(import("../../state/environments"), async (original) => ({
+vi.mock(import("../../state/environment/index"), async (original) => ({
   ...(await original()),
   usePrimaryEnvironmentId: () => "local" as EnvironmentId,
   usePrimaryEnvironment: (() =>
@@ -79,7 +79,7 @@ vi.mock(import("../../state/entities"), async (original) => ({
     ref.threadId === "thread" ? ({ projectId: "effect", worktreePath: null } as never) : null,
   readProject: () => state.projects[0] ?? null,
 }));
-vi.mock(import("../../hooks/scratch/use-project"), async (original) => ({
+vi.mock(import("../../hooks/project/scratch"), async (original) => ({
   ...(await original()),
   useScratchProject: (() => ({
     scratchEnvironmentId: () => "local",
@@ -88,7 +88,7 @@ vi.mock(import("../../hooks/scratch/use-project"), async (original) => ({
   })) as never,
 }));
 
-vi.mock("../../state/atom-query/use-runner", () => ({
+vi.mock("../../state/atom/query-runner", () => ({
   useAtomQueryRunner: () => state.preview,
 }));
 vi.mock("../../browser/open/use-link", () => ({ useOpenLink: () => state.openLink }));
@@ -111,7 +111,7 @@ vi.mock(import("../../state/atom/use-command"), async (original) => {
   };
 });
 
-import { AppAtomRegistryProvider, appAtomRegistry } from "../../rpc/atom-registry";
+import { AppAtomRegistryProvider, appAtomRegistry } from "../../atom-registry";
 import { allReachableShellsLiveAtom } from "../../state/shell";
 import { selectThreadDiffPanelSelection, useDiffPanelStore } from "../../diff/panel-store";
 import { selectActiveRightPanel, useRightPanelStore } from "../../right-panel/store";

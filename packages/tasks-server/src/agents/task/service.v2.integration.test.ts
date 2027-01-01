@@ -69,13 +69,13 @@ import * as ServerSettings from "../../../../../apps/server/src/settings/index.t
 import { ServerConfig } from "../../../../../apps/server/src/config.ts";
 import { ServerSecretStore } from "../../../../../apps/server/src/auth/secret-store.ts";
 import { ServerEnvironment } from "../../../../../apps/server/src/environment/index.ts";
-import { RepositoryIdentityResolver } from "../../../../../apps/server/src/project/repository/identity-resolver.ts";
+import { RepositoryIdentityResolver } from "../../../../../apps/server/src/project/repository-identity.ts";
 import { ProjectService } from "../../../../../apps/server/src/project/service.ts";
-import { ManagedProjectFolders } from "../../../../../apps/server/src/project/managed/project-folders.ts";
+import { ManagedProjectFolders } from "../../../../../apps/server/src/project/managed-folders.ts";
 import { ThreadWorkspaceService } from "../../../../../apps/server/src/project/thread-workspace/service.ts";
-import * as SqlitePersistence from "../../../../../apps/server/src/persistence/sqlite.ts";
+import * as SqlitePersistence from "../../../../../apps/server/src/persistence/sqlite/index.ts";
 import { CodexProviderCapabilities } from "../../../../../apps/server/src/orchestration-v2/adapters/codex/support.ts";
-import type * as ProviderAdapter from "../../../../provider-core/src/server/provider/adapter.ts";
+import type * as ProviderAdapter from "../../../../provider-core/src/server/adapter/index.ts";
 import * as ProviderAdapterRegistry from "../../../../../apps/server/src/orchestration-v2/provider/adapter-registry.ts";
 import * as ProjectStore from "../../../../../apps/server/src/orchestration-v2/project/store.ts";
 import * as CommandReceiptStore from "../../../../../apps/server/src/orchestration-v2/command/receipt-store.ts";
@@ -86,13 +86,13 @@ import * as ProviderReplayHarness from "../../../../../apps/server/testkit/provi
 import * as EffectOutbox from "../../../../../apps/server/src/orchestration-v2/effect/outbox.ts";
 import * as EventSink from "../../../../../apps/server/src/orchestration-v2/event/sink.ts";
 import * as ProjectionStore from "../../../../../apps/server/src/orchestration-v2/projection/store.ts";
-import * as ProviderRuntimeRecovery from "../../../../../apps/server/src/orchestration-v2/provider/runtime/recovery-service.ts";
+import * as ProviderRuntimeRecovery from "../../../../../apps/server/src/orchestration-v2/provider/runtime-recovery.ts";
 import {
   continueRestartedRun,
   restartContinuationRun,
 } from "../../../../../apps/server/src/orchestration-v2/restart/continuation/index.ts";
 import * as IdAllocator from "../../../../provider-core/src/server/id-allocator.ts";
-import { limitRecoveryCommand } from "../../../../../apps/server/src/orchestration-v2/usage-limit/recovery/index.ts";
+import { limitRecoveryCommand } from "../../../../../apps/server/src/orchestration-v2/limit-recovery/index.ts";
 import { checkpointWorkspace } from "../../../../provider-testing/src/replay/workspace.ts";
 import {
   composeExperimentalServerFeatures,
@@ -106,7 +106,7 @@ import { TASK_MIGRATION_CONTRIBUTION } from "../../persistence/migrations/index.
 import { TASK_TOOL_SPECS } from "../../tools/task/definitions.ts";
 import { TaskRepository } from "../../persistence/task/repository/index.ts";
 import { ArtifactToolkit } from "../../artifacts/tool-definitions.ts";
-import { TASKS_SERVER_FEATURE } from "../../server-feature.ts";
+import { TASKS_SERVER_FEATURE } from "../../feature.ts";
 import { TaskAgentRunWaits, TaskAgentService } from "./service.ts";
 import { BotService } from "../../bots/service.ts";
 import { SOURCE_SETTLE_MS, TaskSourceWake } from "./source-wake.ts";

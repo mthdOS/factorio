@@ -24,7 +24,7 @@ import { makeDpopKey } from "../dpop.testkit.ts";
 import * as ServerEnvironment from "../../environment/index.ts";
 import * as ServerHttp from "../../http/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
-import * as Sqlite from "../../persistence/sqlite.ts";
+import * as Sqlite from "../../persistence/sqlite/index.ts";
 import * as EnvironmentAuth from "../environment-auth/index.ts";
 import * as McpOAuth from "./index.ts";
 import * as McpOAuthHttp from "./http.ts";

@@ -12,11 +12,11 @@ import * as Schema from "effect/Schema";
 
 import { OpenCodeAdapterDriver } from "@t3tools/provider-opencode/server";
 import { OpenCodeDriver } from "@t3tools/provider-opencode/server/driver";
-import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/opencode/runtime";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as OpenCodeRuntime from "@t3tools/provider-opencode/server/runtime";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter-driver";
+import { ProviderAdapterDriverCreateError } from "@t3tools/provider-core/server/adapter/driver";
 import * as ProviderAdapterRegistry from "../provider/adapter-registry.ts";
 import { type OrchestratorV2ProviderReplayHarness } from "../../../testkit/provider/replay/harness.ts";
 import {

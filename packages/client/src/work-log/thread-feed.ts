@@ -6,11 +6,11 @@ import {
   selectRetainedTurnFoldAssistantIds,
   turnItemFoldReplyEntry,
   type TurnFoldReplyEntry,
-} from "../turn/fold-replies.ts";
+} from "../fold-replies.ts";
 import {
   turnItemIsWithdrawnReply,
   turnItemIsWorkspacePreparation,
-} from "../state/turn/item-presentation.ts";
+} from "../state/item/presentation.ts";
 import { formatSubagentDisplayTitle, subagentGroupSummary } from "../state/subagent/display.ts";
 import {
   isLiveSubagentTurnItem,
@@ -18,7 +18,7 @@ import {
   createSubagentWakeMatcher,
   waitingOnSubagentsLabel,
 } from "../state/subagent/runtime.ts";
-import { extractToolActivityPresentation } from "./tool-presentation.ts";
+import { extractToolActivityPresentation } from "./tool/presentation.ts";
 import { getQuestionAnswerHistory, getQuestionTextPreview } from "./user-input.ts";
 import {
   turnItemDetailRevision,
@@ -57,7 +57,7 @@ import {
   type T3McpToolLogo,
   type T3McpToolPresentation,
 } from "@t3tools/shared/t3-mcp/tool-presentation";
-import { resolveT3McpToolPresentation } from "@t3tools/shared/t3-mcp/tool/presentation-copy";
+import { resolveT3McpToolPresentation } from "@t3tools/shared/t3-mcp/presentation-copy";
 import {
   type EnvironmentId,
   type MessageId,

@@ -6,7 +6,7 @@ import {
 } from "@t3tools/client/ui-analytics";
 import type { AppView } from "@t3tools/contracts/server";
 
-import type { WorkspaceTab } from "../../layout/workspace/tabs/state";
+import type { WorkspaceTab } from "../../layout/workspace/tab/state";
 import { isDraftThreadRoute } from "../../threads/route/state";
 
 /** The workspace list Home shows; desktop's `/` is the chat list too. */

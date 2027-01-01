@@ -6,7 +6,7 @@ import {
   type SpeechBenchmarkTier,
 } from "@t3tools/contracts/speech";
 import * as Schema from "effect/Schema";
-import recommendationPolicy from "../speechRecommendationPolicy.json" with { type: "json" };
+import recommendationPolicy from "./recommendation-policy.json" with { type: "json" };
 
 const decodeOptions = Schema.decodeUnknownSync(Schema.fromJsonString(SpeechTranscriptionOptions));
 const encodeOptions = Schema.encodeSync(Schema.fromJsonString(SpeechTranscriptionOptions));

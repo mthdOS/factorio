@@ -4,7 +4,7 @@ import type {
 } from "@t3tools/contracts/orchestration/v2";
 import { use } from "react";
 
-import ChatMarkdown from "../components/chat/markdown";
+import ChatMarkdown from "../components/chat/markdown/index";
 import { TimelineRowCtx } from "../components/chat/timeline/row/context";
 import { MESSAGE_HEADING_LEVEL } from "../components/chat/timeline/row/parts";
 import { WEB_PRODUCT } from "./entry";

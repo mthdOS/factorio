@@ -21,9 +21,9 @@ import {
 } from "../../../../apps/server/src/extension-api.ts";
 import { TaskAgentService } from "../agents/task/service.ts";
 import { BotService } from "../bots/service.ts";
-import { InboxProject } from "../inbox/project.ts";
+import { InboxProject } from "../inbox-project.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../persistence/migrations/index.ts";
-import { TaskPromptSettingsStore } from "../persistence/task/prompt/settings-store.ts";
+import { TaskPromptSettingsStore } from "../persistence/task/prompt-settings.ts";
 import { TaskRepositoryLive } from "../persistence/task/repository/live.ts";
 import { TaskScheduleService } from "../schedule/task/service.ts";
 import { TASK_RPC_CONTRIBUTIONS } from "./contributions.ts";

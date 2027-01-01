@@ -5,9 +5,9 @@ import { type ReactNode, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { isProductFeatureShown } from "../../../product/flags";
-import { MobileClientsUserProfilePage } from "../mobile-clients/user/profile-page";
-import { T3ChatUserProfilePage } from "../t3-chat/user/profile-page";
-import { T3ConnectUserProfilePage } from "./user/profile-page";
+import { MobileClientsUserProfilePage } from "../mobile-clients";
+import { T3ChatUserProfilePage } from "../t3-chat/user-profile";
+import { T3ConnectUserProfilePage } from "./user-profile";
 
 const ACCOUNT_PAGES = [
   {

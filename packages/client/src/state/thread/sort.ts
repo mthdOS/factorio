@@ -4,10 +4,10 @@ import {
   generateSpreadPinOrderKeys,
   LEADING_ORDER_TIER,
   pinOrderKeyBetween,
-} from "@t3tools/shared/pin/order-key";
+} from "@t3tools/shared/pin-order";
 import type { EnvironmentThreadShell } from "../models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@t3tools/shared/pin/order-key";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@t3tools/shared/pin-order";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

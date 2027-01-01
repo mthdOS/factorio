@@ -4,7 +4,7 @@ import {
   environmentAccessLists,
   isTailscaleHttpsEndpoint,
   selectPairingEndpoint,
-} from "@t3tools/client/environment-access";
+} from "@t3tools/client/environment/access";
 import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { SessionPermissions } from "./session-permissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
@@ -34,7 +34,7 @@ import {
 } from "@t3tools/client/state/runtime";
 import * as Cause from "effect/Cause";
 
-import { isPinnedSectionBoundary } from "../../hooks/environment/use-pin";
+import { isPinnedSectionBoundary } from "../../hooks/environment/pin";
 import { isLocalEnvironmentDisabled } from "../../local/environment";
 import {
   applyWslEnableSelection,
@@ -47,19 +47,19 @@ import {
 import { useAccessEnvironment } from "./access/use-environment";
 import { SettingsPageContainer, SettingsRow, SettingsSection } from "./layout";
 import { ManagedByOrganization } from "../managed-policy";
-import { LocalEnvironmentSetting } from "./local/environment-setting";
-import { useSearchableSetting } from "./search";
-import { ConnectDeviceApprovalSettings } from "./connect-device/approval-settings";
+import { LocalEnvironmentSetting } from "./local-environment";
+import { useSearchableSetting } from "./search/index";
+import { ConnectDeviceApprovalSettings } from "./connect-approval";
 import { EnvironmentIconMenu } from "./environment/icon-picker";
-import { RenameEnvironmentDialog } from "./rename/environment-dialog";
-import { EnvironmentsMap } from "./environments-map/index";
-import { LinkedEnvironmentsSettings } from "./linked/environments-settings";
-import { type AddEnvironmentPrefill, addEnvironmentPrefillAtom } from "~/state/linked/thread-view";
+import { RenameEnvironmentDialog } from "./rename-environment";
+import { EnvironmentsMap } from "./environment/map/index";
+import { LinkedEnvironmentsSettings } from "./linked-environments";
+import { type AddEnvironmentPrefill, addEnvironmentPrefillAtom } from "~/state/thread/linked-view";
 import { Toggle, ToggleGroup } from "../ui/toggle/group";
-import { useMediaQuery } from "~/hooks/media/use-query";
+import { useMediaQuery } from "~/hooks/media-query";
 import { usePeerLinkHosts } from "~/state/peer/links";
-import { LoadBalancingSettings } from "./load/balancing-settings";
-import { PullRequestRoutingSettings } from "./pull-request/routing-settings";
+import { LoadBalancingSettings } from "./load-balancing";
+import { PullRequestRoutingSettings } from "./pr-routing";
 import { Input } from "../ui/input/index";
 import {
   Dialog,
@@ -97,7 +97,7 @@ import {
   supportsDesktopAppUpdate,
 } from "~/version-skew";
 import { hasCloudPublicConfig } from "~/cloud/public-config";
-import { RemoveT3ConnectEnvironmentDialog } from "../clerk/remove-t3/connect/environment-dialog";
+import { RemoveT3ConnectEnvironmentDialog } from "../clerk/t3-connect/remove-environment";
 import { authEnvironment } from "~/state/auth";
 import { environmentCatalog } from "~/connection/catalog";
 import {
@@ -121,24 +121,24 @@ import {
   useEnvironment,
   useEnvironments,
   usePrimaryEnvironment,
-} from "~/state/environments";
+} from "~/state/environment/index";
 import { requestConfirmDialog } from "~/confirm-dialog";
-import { useSetEnvironmentPinned } from "~/hooks/environment/use-pin";
-import { useUpdateEnvironmentSettings } from "~/hooks/use-settings";
+import { useSetEnvironmentPinned } from "~/hooks/environment/pin";
+import { useUpdateEnvironmentSettings } from "~/hooks/settings";
 import { useAtomCommand } from "../../state/atom/use-command";
-import { environmentIdsKey } from "~/state/environment/atom-list";
+import { environmentIdsKey } from "~/state/environment/atoms";
 import { environmentUpdateStatesAtom, serverEnvironment } from "~/state/server/index";
 import {
   ServerUpdateAction,
   ServerUpdateProgress,
   ServerUpdatesAction,
   type ServerUpdateTarget,
-} from "../server/update-action";
+} from "../update-action";
 import {
   AdvertisedEndpointListRow,
   CreatePairingLink,
   NetworkAccessDescription,
-} from "./authorized/clients-settings";
+} from "./authorized-clients";
 import { useSettingsScope } from "./scope/context";
 import { ACCESS_SETTINGS_SECTION_ID, AccessSettingsSection } from "./access/section";
 import {
@@ -151,10 +151,10 @@ import {
   CloudRemoteEnvironmentRows,
   LocalEnvironmentMcpUrlRow,
   SavedBackendListRow,
-} from "./saved/environment-rows";
+} from "./saved-environments";
 import { AddEnvironmentDialog } from "./add/environment-dialog";
 import { isProductFeatureShown } from "../../product/flags";
-import { useIsServerStillUpToDate } from "../../server-up-to-date/index";
+import { useIsServerStillUpToDate } from "../../server-current";
 
 const DEFAULT_TAILSCALE_SERVE_PORT = 443;
 const EMPTY_ADVERTISED_ENDPOINTS: ReadonlyArray<AdvertisedEndpoint> = [];

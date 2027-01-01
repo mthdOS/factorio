@@ -69,7 +69,7 @@ vi.mock("expo-sharing", () => ({
 }));
 
 vi.mock("../uuid", () => ({ uuidv4: mocks.uuid }));
-vi.mock("../share-file/from-source", () => ({ shareFileFromSource: mocks.shareFromSource }));
+vi.mock("../share-file", () => ({ shareFileFromSource: mocks.shareFromSource }));
 
 import {
   downloadAndShareAttachment,

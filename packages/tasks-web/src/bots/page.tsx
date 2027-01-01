@@ -34,8 +34,8 @@ import {
   useConnectedEnvironmentIds,
   useEnvironmentProviders,
   usePrimaryEnvironmentId,
-} from "../../../../apps/web/src/state/environments.ts";
-import { usePrimarySettings } from "../../../../apps/web/src/hooks/use-settings.ts";
+} from "../../../../apps/web/src/state/environment/index.ts";
+import { usePrimarySettings } from "../../../../apps/web/src/hooks/settings.ts";
 import {
   deriveProviderInstanceEntries,
   getDefaultProviderInstanceModel,
@@ -47,7 +47,7 @@ import { TraitsPicker } from "../../../../apps/web/src/components/chat/traits/pi
 import {
   runtimeModeConfig,
   runtimeModeOptions,
-} from "../../../../apps/web/src/components/chat/runtime/mode-config.ts";
+} from "../../../../apps/web/src/components/chat/runtime-mode.ts";
 import { ProjectFavicon } from "../../../../apps/web/src/components/project/favicon.tsx";
 import { WorkspacePageContainer } from "../../../../apps/web/src/components/workspace/page/container.tsx";
 import {
@@ -57,7 +57,7 @@ import {
 import {
   ErrorDetails,
   errorToastDescription,
-} from "../../../../apps/web/src/components/errors/details.tsx";
+} from "../../../../apps/web/src/components/error/details.tsx";
 import {
   AlertDialog,
   AlertDialogClose,

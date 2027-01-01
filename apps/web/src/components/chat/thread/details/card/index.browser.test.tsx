@@ -16,7 +16,7 @@ vi.mock(import("~/state/query"), async (original) => ({
 }));
 
 // Upstream's card opens wherever it fits; Up.computer's starts closed.
-vi.mock(import("../../../../../thread-details-card/index"), () => ({
+vi.mock(import("../../../../../thread/details/card"), () => ({
   threadDetailsCardOpenByDefault: () => true,
 }));
 

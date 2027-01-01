@@ -53,7 +53,7 @@ import {
 import { runStagedServicePreflight } from "../../cloud/service/preflight.ts";
 import * as ManagedPolicy from "../../policy/managed/policy.ts";
 import { managedUpdateMirror, managedUpdateRefusal } from "../../policy/managed/updates.ts";
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "../../runtime/state.ts";
 import { projectLocationFlags, resolveCliAuthConfig } from "../config.ts";
 import { hostShellWord } from "../invocation.ts";

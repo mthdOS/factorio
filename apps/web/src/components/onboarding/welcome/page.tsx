@@ -1,4 +1,4 @@
-import { providerStatusText } from "@t3tools/client/provider-status-text";
+import { providerStatusText } from "@t3tools/client/provider/status/text";
 import { useAuth } from "@clerk/react";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -27,9 +27,9 @@ import {
 } from "@t3tools/contracts/provider/instance";
 import type { ServerConfig, ServerProvider } from "@t3tools/contracts/server";
 import { resolveProviderSignInCommand } from "@t3tools/shared/provider/sign-in";
-import { vendorCliInstallCommand } from "@t3tools/shared/vendor/cli-install";
+import { vendorCliInstallCommand } from "@t3tools/shared/cli/vendor-install";
 import { scopeProjectRef } from "@t3tools/client/environment";
-import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName as agentName } from "@t3tools/client/state/instance-display";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import { Link, useBlocker } from "@tanstack/react-router";
 import * as Option from "effect/Option";
@@ -52,15 +52,15 @@ import { isProductFeatureShown } from "../../../product/flags";
 import {
   useWelcomePageViewed,
   useWelcomeTelemetry,
-} from "../../../onboarding-surface/welcome-telemetry";
+} from "../../../onboarding/surface/welcome-telemetry";
 import { isElectron } from "../../../env";
-import { useLocalStorage } from "../../../hooks/local/use-storage";
-import { usePersistEnvironmentProviderInstanceMutation } from "../../../hooks/use-settings";
+import { useLocalStorage } from "../../../hooks/local-storage";
+import { usePersistEnvironmentProviderInstanceMutation } from "../../../hooks/settings";
 import { useCloudLinkState } from "../../../cloud/link/state";
 import { hasCloudPublicConfig } from "../../../cloud/public-config";
 import { workspaceAreaProps } from "../../../lib/workspace-focus";
 import { retryClerkLoad, useClerkLoadFailed } from "../../clerk/load-failure";
-import { useT3ConnectAuthPrompt } from "../../clerk/t3-connect/auth/use-prompt";
+import { useT3ConnectAuthPrompt } from "../../clerk/t3-connect/auth-prompt";
 import { openCommandPalette } from "../../../command-palette/bus";
 import { completeOnboarding } from "../../../onboarding/first-run";
 import {
@@ -72,7 +72,7 @@ import {
   resolveOnboardingProjectId,
   type OnboardingProjectGroup,
   splitOnboardingProjectPath,
-} from "../../../onboarding/project-import.logic";
+} from "../../../onboarding/project/import.logic";
 import {
   groupWelcomeAgents,
   isBrokenVersion,
@@ -93,16 +93,19 @@ import {
 import { newProjectId, randomUUID } from "../../../lib/utils";
 import { agentSessionImport } from "../../../state/agent-sessions";
 import { readProjects, useProjects, waitForProject } from "../../../state/entities";
-import { useEnvironmentIdentities, usePrimaryEnvironmentId } from "../../../state/environments";
+import {
+  useEnvironmentIdentities,
+  usePrimaryEnvironmentId,
+} from "../../../state/environment/index";
 import { useManagedPolicy } from "../../../state/managed-policy";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import {
   FreeAgentInstallButton,
   offersFreeAgentInstall,
-} from "../../../onboarding-surface/free/agent-install";
-import { TelemetryNotice } from "../../../onboarding-surface/telemetry-notice";
+} from "../../../onboarding/surface/free-agent";
+import { TelemetryNotice } from "../../../onboarding/surface/telemetry-notice";
 import { useProjectScans } from "../../../onboarding/project/use-scans";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import {
   environmentProvidersIgnoringCheckedAtAtom,
   serverEnvironment,
@@ -118,10 +121,10 @@ import { useAtomCommand } from "../../../state/atom/use-command";
 import {
   managedInstanceLocks,
   withProviderEnabled,
-} from "@t3tools/client/provider-instance-settings";
-import { getProviderSummary } from "@t3tools/client/provider-status";
+} from "@t3tools/client/provider/instance/settings";
+import { getProviderSummary } from "@t3tools/client/provider/status";
 import { AddProviderInstanceDialog } from "../../settings/add/provider-instance/dialog";
-import { useDesktopCliCommand } from "../../settings/cli-command/settings-row";
+import { useDesktopCliCommand } from "../../settings/cli-command";
 import { SetupTerminal } from "../setup-terminal";
 import { ProviderInstanceIcon } from "../../chat/provider/instance-icon";
 import { AgentRowLayout, ReadyMark, RowIcon, SetupAgentRow, useWelcomeSetup } from "./agent-setup";

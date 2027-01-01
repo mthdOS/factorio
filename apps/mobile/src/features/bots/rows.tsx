@@ -12,9 +12,9 @@ import Reanimated, {
   withTiming,
 } from "react-native-reanimated";
 
-import { isListScrolling } from "../../lib/list/scroll-activity";
+import { isListScrolling } from "../../lib/scroll-activity";
 import { useScreenReaderEnabled } from "../../lib/screen-reader";
-import { useHoldToDrag } from "../../lib/hold-to/use-drag";
+import { useHoldToDrag } from "../../lib/hold-drag";
 import { ListRowDragContext } from "../home/list/row-drag";
 import { THREAD_LIST_ROW_LAYOUT } from "../threads/list/animations";
 import type { ShownBot } from "./state";

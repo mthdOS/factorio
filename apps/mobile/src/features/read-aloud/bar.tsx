@@ -23,7 +23,7 @@ import { useFormattingLocale } from "../../i18n/formatting-locale";
 import { saveMobilePreferences } from "../../state/preferences";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { alertReadAloudError } from "./button";
-import { useReadAloudSettings } from "./read-aloud/use-settings";
+import { useReadAloudSettings } from "./use-settings";
 import { readAloudController } from "./playback";
 import { getReadAloudAway, scrollToReadAloud, subscribeReadAloudAway } from "./follow";
 

@@ -1,4 +1,4 @@
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import type { QuiescenceTracker } from "@t3tools/shared/quiescence";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

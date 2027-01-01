@@ -3,7 +3,7 @@ import { useGT } from "gt-react-native";
 
 import { useDeadlinePassed } from "../../../lib/clock";
 import type { WorkspaceState } from "../../../state/workspace/model";
-import { useRetryEnvironment } from "../../connection/retry/use-environment";
+import { useRetryEnvironment } from "../../connection/use-retry";
 import type { WorkspaceConnectionStatusPresentation } from "../workspace-connection/status";
 
 /** How long the workspace waits for its computer before it says the computer is offline. */

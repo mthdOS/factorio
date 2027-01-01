@@ -24,7 +24,7 @@ import {
   type AcpSessionMode,
   type AcpSessionModeState,
   type AcpSessionSetupResponse,
-} from "./session-config.ts";
+} from "./session/config.ts";
 export { parseSessionModeState, type AcpSessionMode, type AcpSessionModeState };
 
 export interface AcpToolCallState {

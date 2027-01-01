@@ -51,10 +51,7 @@ import {
   hasMacPasskeySigningConfiguration,
   usesLocalMacSigning,
 } from "./desktop-artifact.ts";
-import {
-  ReleasePackageManifestError,
-  releasePackageFiles,
-} from "../update-release/package-versions.ts";
+import { ReleasePackageManifestError, releasePackageFiles } from "../package-versions.ts";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 
@@ -1042,7 +1039,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
         undefined,
         undefined,
       )).mac as Record<string, unknown>;
-      assert.match(String(release.sign), /[\\/]scripts[\\/]sign-macos\.ts$/);
+      assert.match(String(release.sign), /[\\/]scripts[\\/]macos[\\/]sign\.ts$/);
       assert.notProperty(release, "identity");
       assert.notProperty(release, "notarize");
 
@@ -1060,7 +1057,7 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
       );
       const localTestMac = localTest.mac as Record<string, unknown>;
       assert.equal(localTest.appId, "computer.up.upcomputer.localtest");
-      assert.match(String(localTestMac.sign), /[\\/]scripts[\\/]sign-macos\.ts$/);
+      assert.match(String(localTestMac.sign), /[\\/]scripts[\\/]macos[\\/]sign\.ts$/);
       assert.equal(localTestMac.identity, "Example Dev (ABCDE12345)");
       assert.isFalse(localTestMac.notarize);
       assert.notProperty(localTestMac, "entitlements");

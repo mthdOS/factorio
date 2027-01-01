@@ -15,7 +15,7 @@ import * as Statement from "effect/sql/Statement";
 import * as ServerConfig from "../config.ts";
 import * as ResourceAttribution from "../resource-telemetry/resource/attribution.ts";
 import * as ServerLogger from "../logger.ts";
-import * as BrowserTraceCollector from "./browser/trace-collector.ts";
+import * as BrowserTraceCollector from "./browser-traces.ts";
 import * as HeapAttribution from "./heap/attribution.ts";
 import * as OtlpExportFailures from "./otlp/export-failures.ts";
 

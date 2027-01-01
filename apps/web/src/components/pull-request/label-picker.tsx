@@ -5,7 +5,7 @@ import { CheckIcon, TagIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import {
@@ -15,7 +15,7 @@ import {
   matchingPullRequestLabels,
   selectionChanges,
   toggleSelection,
-} from "@t3tools/client/pull-request-selection";
+} from "@t3tools/client/pull-request/selection";
 
 import { textDirection } from "~/text/direction";
 import { toastManager } from "../ui/toast/index";

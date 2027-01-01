@@ -4,7 +4,7 @@ import { ProviderDriverKind } from "@t3tools/contracts/provider/instance";
 import { makeProviderSettingsSchema } from "@t3tools/contracts/settings";
 import { SettingsSecretValue } from "@t3tools/contracts/settings/secret-value";
 import * as Schema from "effect/Schema";
-import { sourceControlClients } from "../source/control-clients.ts";
+import { sourceControlClients } from "../source-clients.ts";
 
 import { providerClients } from "./clients.ts";
 import {

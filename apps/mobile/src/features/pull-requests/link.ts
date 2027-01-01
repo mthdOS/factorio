@@ -1,6 +1,6 @@
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { Platform, Share } from "react-native";
-import { copyTextWithHaptic } from "../../lib/copy/text/with-haptic";
+import { copyTextWithHaptic } from "../../lib/copy/text-haptic";
 
 interface PullRequestLink {
   readonly url: string;

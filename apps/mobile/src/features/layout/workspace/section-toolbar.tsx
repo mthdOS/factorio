@@ -1,7 +1,7 @@
 import { useGT, useMessages } from "gt-react-native";
-import { useActiveNewTask } from "../../../state/active/new-task";
-import { selectedNavigationTab, visibleNavigationTabs } from "./navigation/tab-order";
-import { Toolbar } from "../../../components/ui/toolbar";
+import { useActiveNewTask } from "../../../state/new/active-task";
+import { selectedNavigationTab, visibleNavigationTabs } from "./navigation/order";
+import { Toolbar } from "../../../components/ui/toolbar/index";
 import { useControlTheme } from "../../../components/ui/control/use-theme";
 import {
   NAVIGATION_TAB_ICONS,
@@ -9,10 +9,10 @@ import {
   useNavigationTabOrder,
   useHiddenNavigationTabs,
 } from "./navigation/tabs";
-import { useWorkspaceTabs } from "./tabs/context";
+import { useWorkspaceTabs } from "./tab/context";
 import { useSelectWorkspaceTab } from "./select-workspace/use-tab";
-import { useFloatingWorkspaceTabs, useSidebarWorkspaceTabs } from "./system-workspace/tab/use-bar";
-import { useWorkspaceCompose } from "./workspace/use-compose";
+import { useFloatingWorkspaceTabs, useSidebarWorkspaceTabs } from "./tab/bar";
+import { useWorkspaceCompose } from "./use-compose";
 
 const PULL_REQUEST_ICON = require("../../../../assets/icons/pull-request.png");
 const ISSUE_ICON = require("../../../../assets/icons/issue.png");

@@ -1,5 +1,5 @@
 import { APP_DISPLAY_NAME } from "~/branding";
-import { useBroadcastModeEnabled } from "~/hooks/broadcast/use-mode";
+import { useBroadcastModeEnabled } from "~/hooks/broadcast-mode";
 import { GuestMessageId } from "@t3tools/contracts/base-schemas";
 import {
   GUEST_MESSAGE_MAX_LENGTH,
@@ -18,11 +18,11 @@ import {
 } from "@t3tools/contracts/orchestration/v2";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import {
   EMPTY_EARLIER_HISTORY_CONTINUATION_BUDGET,
   nextEarlierHistoryContinuationBudget,
-} from "@t3tools/client/state/thread-history-merge";
+} from "@t3tools/client/state/thread/history/merge";
 import { useFormattingLocale } from "~/i18n/provider";
 import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react";
 import {
@@ -36,20 +36,20 @@ import {
 } from "react";
 import { getMessages, msg, T, useGT, useMessages, type Msg } from "gt-react";
 
-import { useDeadlinePassed } from "~/hooks/use-deadline";
-import { useNowMinute } from "~/hooks/now/use-minute";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { useTheme } from "~/hooks/use-theme";
+import { useDeadlinePassed } from "~/hooks/deadline";
+import { useNowMinute } from "~/hooks/now/minute";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { useTheme } from "~/hooks/theme";
 import { cn } from "~/lib/utils";
 import { markdownProseDirection, textDirection } from "~/text/direction";
-import { ComposerControl, ComposerControlIcon } from "../chat/composer/control";
+import { ComposerControl, ComposerControlIcon } from "../chat/composer/controls/base";
 import type { ExpandedImagePreview } from "../chat/expanded-image/preview";
 import { GuestMessageAttachments } from "../chat/guest/message/attachments";
-import { HostImageUrlContext } from "../chat/host/image-url";
-import { PierreEntryIcon } from "../chat/pierre/entry-icon";
+import { HostImageUrlContext } from "../chat/image/host-url";
+import { PierreEntryIcon } from "../chat/entry-icon";
 import { GuestMessageName, guestBubbleClassName } from "../chat/guest/message/style";
-import type { MessagesTimelineHistoryControls } from "../chat/messages-timeline";
-import { ReadOnlyThreadTimeline } from "../chat/read/only/thread-timeline";
+import type { MessagesTimelineHistoryControls } from "../chat/timeline/index";
+import { ReadOnlyThreadTimeline } from "../chat/read-only/thread-timeline";
 import { OwnerMessageAuthorContext } from "../chat/timeline/row/parts";
 import { ProviderInstanceIcon } from "../chat/provider/instance-icon";
 import { getDisplayModelName, getTriggerDisplayModelName } from "../chat/provider/icon-utils";
@@ -70,7 +70,7 @@ import {
   parseGuestStreamEvent,
   unplacedGuestMessages,
 } from "./stream.logic";
-import { guestTurnItemSource } from "./turn/item-source";
+import { guestTurnItemSource } from "./item-source";
 
 interface GuestEntry {
   /** Unspent invite from the URL hash, if this load came from a link. */

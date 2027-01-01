@@ -1,5 +1,5 @@
 import { workspaceAreaProps } from "../lib/workspace-focus";
-import { readNewThreadProjectRef } from "../lib/new/thread-project";
+import { readNewThreadProjectRef } from "../lib/thread/new-project";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { deadlineAfter } from "@t3tools/client/clock";
 import { scopeProjectRef } from "@t3tools/client/environment";
@@ -8,21 +8,21 @@ import { T, useGT } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { isElectron } from "../env";
-import { BlankWorkspacePage } from "../components/blank/workspace-page";
-import { HostedEmptyState } from "../components/hosted/empty-state";
-import { NoProjectsHero } from "../components/no/projects-hero";
+import { BlankWorkspacePage } from "../components/blank-workspace";
+import { HostedEmptyState } from "../components/hosted-empty";
+import { NoProjectsHero } from "../components/project/empty-hero";
 import { describeWorkspaceWaiting } from "../components/sidebar/index.logic";
 import { Button } from "../components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../components/ui/empty";
 import { SidebarInset } from "../components/ui/sidebar/index";
 import { WorkspacePageHeader } from "../components/workspace/page/header";
-import { pickHomeProject } from "../home-draft";
-import { useDeadlinePassed } from "../hooks/use-deadline";
-import { useNewThreadHandler } from "../hooks/handle-new/use-thread";
-import { useScratchProject } from "../hooks/scratch/use-project";
-import { useClientSettings } from "../hooks/use-settings";
-import { openScratchHomeDraft, resolveHomeWithoutDraft } from "../scratch/home-draft";
-import { newThreadStartsWithoutProject } from "../sidebar-projects/sidebar/threads-section";
+import { pickHomeProject } from "../home-draft/index";
+import { useDeadlinePassed } from "../hooks/deadline";
+import { useNewThreadHandler } from "../hooks/thread/handle-new";
+import { useScratchProject } from "../hooks/project/scratch";
+import { useClientSettings } from "../hooks/settings";
+import { openScratchHomeDraft, resolveHomeWithoutDraft } from "../home-draft/scratch";
+import { newThreadStartsWithoutProject } from "../sidebar/projects/thread/section";
 import {
   readProject,
   useAllEnvironmentShellsBootstrapped,
@@ -38,7 +38,7 @@ import {
   useEnvironments,
   usePrimaryEnvironment,
   usePrimaryEnvironmentId,
-} from "../state/environments";
+} from "../state/environment/index";
 import { expectsPrimaryEnvironment, useEnvironmentShellHasSnapshot } from "../state/shell";
 
 const PRIMARY_STARTUP_TIMEOUT_MS = 5_000;

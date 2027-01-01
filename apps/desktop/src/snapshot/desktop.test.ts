@@ -1,4 +1,4 @@
-import * as MacPermissions from "../permissions/mac/permissions.ts";
+import * as MacPermissions from "../mac-permissions/index.ts";
 import { assert, it } from "@effect/vitest";
 import { DesktopPendingSnapShot, type DesktopSnapShotEvent } from "@t3tools/contracts/ipc";
 import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@t3tools/contracts/settings";
@@ -14,7 +14,7 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 import type * as Electron from "electron";
-import type { PortalShortcutState } from "./portal/capture-shortcut.ts";
+import type { PortalShortcutState } from "./portal-shortcut.ts";
 import { beforeEach, vi } from "vite-plus/test";
 
 beforeEach(() => {
@@ -181,7 +181,7 @@ vi.mock("./region-snapshot/index.ts", async (original) => ({
     capture: regionCaptureMock,
   }),
 }));
-vi.mock("./windows/capture-feedback.ts", () => ({
+vi.mock("./windows-feedback.ts", () => ({
   showWindowsCaptureOverlay: (window: Electron.BaseWindow) => window.showInactive(),
 }));
 vi.mock("./mac/snapshot.ts", () => ({ captureMacWindowSnapshot: macCaptureMock }));
@@ -196,8 +196,8 @@ vi.mock("./niri/capture-shortcut.ts", async (original) => ({
   ...(await original<typeof import("./niri/capture-shortcut.ts")>()),
   startNiriCaptureShortcut: niriShortcutMock,
 }));
-vi.mock("./portal/capture-shortcut.ts", async (original) => ({
-  ...(await original<typeof import("./portal/capture-shortcut.ts")>()),
+vi.mock("./portal-shortcut.ts", async (original) => ({
+  ...(await original<typeof import("./portal-shortcut.ts")>()),
   PortalCaptureShortcut: class {
     state: PortalShortcutState = nextPortalState.value ?? {
       shortcutRegistered: true,

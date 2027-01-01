@@ -12,7 +12,7 @@ import {
   type ServerProviderWorkspaceSnapshot,
 } from "@t3tools/contracts/server";
 import { SERVER_SETTINGS_DEFAULTS_DIGEST } from "@t3tools/contracts/settings";
-import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybindings";
+import { KEYBINDINGS_DEFAULTS_DIGEST } from "@t3tools/shared/keybinding";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

@@ -19,7 +19,7 @@ import {
   useScopedSettingsMixed,
   useUpdateScopedSettings,
 } from "../scoped/use-settings";
-import { useScopedModelDisabledReason } from "../scoped-model/use-availability";
+import { useScopedModelDisabledReason } from "../scoped/model-availability";
 import { useSettingsScope } from "../scope/context";
 import { providerInstanceEntriesFor } from "../../../provider/instances";
 import { useTextGenerationTargets } from "../../../text/generators";
@@ -28,7 +28,7 @@ import {
   resolveAppModelSelectionState,
   selectsPlanAgent,
 } from "../../../model/selection";
-import { useEnvironmentProvidersIgnoringCheckedAt } from "../../../state/environments";
+import { useEnvironmentProvidersIgnoringCheckedAt } from "../../../state/environment/index";
 import { EMPTY_SERVER_PROVIDERS } from "../../../state/server/index";
 import { ProviderModelPicker } from "../../chat/provider/model-picker";
 import { TraitsPicker } from "../../chat/traits/picker";
@@ -44,7 +44,7 @@ import {
   SettingsSection,
 } from "../layout";
 import { AdvancedSettings } from "../advanced-settings";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import { areReviewGuidesShown } from "../../../product/flags";
 
 const MODE_OPTIONS: Record<SourceControlWritingStyleMode, { label: string; description: string }> =

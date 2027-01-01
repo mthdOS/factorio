@@ -17,7 +17,7 @@ import {
   type SettingsSecretValue,
   isSecretReference,
 } from "@t3tools/contracts/settings/secret-value";
-import type { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import type { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import * as Predicate from "effect/Predicate";
 import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
 import { cursorClient } from "@t3tools/provider-cursor/client";

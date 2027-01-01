@@ -29,15 +29,15 @@ import {
   DEFAULT_HANDOFF_TOKEN_CAP,
   handoffBudget,
 } from "@t3tools/provider-core/server/handoff-budget";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import { CursorDriver } from "./driver.ts";
-import * as CursorAgentSdk from "./cursor/agent-sdk/index.ts";
-import * as CursorSdk from "./cursor/sdk/index.ts";
+import * as CursorAgentSdk from "./agent-sdk/index.ts";
+import * as CursorSdk from "./sdk/index.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import { loadCursorSdk } from "./sdk/index.ts";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import { loadCursorSdk } from "./sdk/loader.ts";
 
 const { Cursor } = loadCursorSdk();
 

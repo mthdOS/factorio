@@ -1,5 +1,5 @@
 import { ARTIFACT_TAB_FAMILY } from "@t3tools/tasks-client/artifacts/keys";
-import type { SavedTab } from "./saved-side/panel-tabs";
+import type { SavedTab } from "./saved-tabs";
 
 /** The views the desktop's right panel offers beside a chat that the phone opens in a tab. */
 const SIDE_PANEL_SURFACES = [

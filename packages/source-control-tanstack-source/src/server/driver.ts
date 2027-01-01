@@ -7,12 +7,12 @@ import * as Layer from "effect/Layer";
 
 import { definition } from "../shared/definition.ts";
 
-import * as TanStackSourceApi from "./tan-stack/source/api.ts";
-import * as TanStackSourceCredentials from "./tan-stack/source/credentials.ts";
-import * as TanStackSourceIssueTracker from "./tan-stack/source/issue-tracker.ts";
-import * as TanStackSourceMediaFetch from "./tan-stack/source/media-fetch.ts";
-import * as TanStackSourcePullRequestProvider from "./tan-stack/source/pull/request-provider.ts";
-import * as TanStackSourceSourceControlProvider from "./tan-stack/source/control-provider.ts";
+import * as TanStackSourceApi from "./api.ts";
+import * as TanStackSourceCredentials from "./credentials.ts";
+import * as TanStackSourceIssueTracker from "./issue-tracker.ts";
+import * as TanStackSourceMediaFetch from "./media-fetch.ts";
+import * as TanStackSourcePullRequestProvider from "./pull-request.ts";
+import * as TanStackSourceSourceControlProvider from "./provider.ts";
 
 const services = TanStackSourceApi.layer.pipe(Layer.provideMerge(TanStackSourceCredentials.layer));
 

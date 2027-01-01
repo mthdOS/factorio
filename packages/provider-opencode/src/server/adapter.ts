@@ -11,7 +11,7 @@ import type {
   ToolPart,
 } from "@opencode-ai/sdk/v2";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { getModelSelectionStringOptionValue, trimMessageText } from "@t3tools/shared/model";
 import { causeErrorTag } from "@t3tools/shared/observability";
 import { mcpServerVariableRecord } from "@t3tools/contracts/agent/tools";
@@ -66,24 +66,24 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
 import { brokenVersionDetail } from "@t3tools/provider-core/server/compatibility";
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import { mcpToolPresentation } from "@t3tools/provider-core/server/mcp/tool-presentation";
 import { resolveOpenCodeServedModel, type ServedModelCache } from "./automatic-models.ts";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import * as McpProviderSession from "@t3tools/provider-core/server/mcp/session";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@t3tools/provider-core/server/native/protocol-logging";
+} from "@t3tools/provider-core/server/protocol-logging";
 import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instance/environment";
 import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestration-instructions";
-import { currentFreeAgentSetupBlock } from "@t3tools/provider-core/server/free/agent-setup";
+import { currentFreeAgentSetupBlock } from "@t3tools/provider-core/server/free-agent";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import { readableProviderErrorMessage } from "./provider/error-message.ts";
+import * as OpenCodeRuntime from "./runtime.ts";
+import { readableProviderErrorMessage } from "./error-message.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import {
   makeNativeProviderFailure,
   makeProviderCrashFailure,
@@ -93,19 +93,19 @@ import {
 } from "@t3tools/provider-core/server/failure";
 import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selection-transition";
 import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachment-prompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapter-driver";
+} from "@t3tools/provider-core/server/adapter/driver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
 } from "@t3tools/provider-core/server/subagent-projection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./tool-items.ts";
 import { openCodePermissionPrompt } from "./permission-prompt.ts";
-import { failSilentOpenCodeEvents, openCodeEventStreamLossReason } from "./silent/event-stream.ts";
+import { failSilentOpenCodeEvents, openCodeEventStreamLossReason } from "./silent-stream.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");
 export const OPENCODE_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(OPENCODE_PROVIDER);

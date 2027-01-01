@@ -1,28 +1,28 @@
-import "../../adaptive-sidebar/adaptiveSidebar.css";
+import "../../adaptive-sidebar/index.css";
 
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { DesktopUpdateState } from "@t3tools/contracts/ipc";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { BackgroundNotice, ServerProvider } from "@t3tools/contracts/server";
 import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
-import * as ThreadUndo from "@t3tools/client/state/thread-undo";
+import * as ThreadUndo from "@t3tools/client/state/thread/undo";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { vi } from "vite-plus/test";
 import { create } from "zustand";
 
-import { SIDEBAR_COMPACT_WIDTH } from "../../adaptive-sidebar/sidebar/width-mode";
+import { SIDEBAR_COMPACT_WIDTH } from "../../adaptive-sidebar/width-mode";
 import { SidebarChromeFooter } from "../../components/sidebar/chrome/index";
 import type { UpdateEverythingRun } from "../../components/sidebar/update/everything/index.logic";
 import { setUpdateEverythingRun } from "../../components/sidebar/update/everything/run";
 import { SidebarProvider } from "../../components/ui/sidebar/index";
 import { isElectron } from "../../env";
-import { showThreadUndoNotice, undoLatestThreadAction } from "../../hooks/show-thread/undo-notice";
+import { showThreadUndoNotice, undoLatestThreadAction } from "../../hooks/thread/undo/notice";
 import {
   __resetClientSettingsPersistenceForTests,
   __setClientSettingsForTests,
-} from "../../hooks/use-settings";
+} from "../../hooks/settings";
 import { cn } from "../../lib/utils";
-import { AppAtomRegistryProvider } from "../../rpc/atom-registry";
+import { AppAtomRegistryProvider } from "../../atom-registry";
 import { act } from "../../../test/render";
 import { footerSource as source } from "./footer.source";
 import type { UiState } from "../sheet";
@@ -30,7 +30,7 @@ import type { UiState } from "../sheet";
 /*
  * The sidebar footer's states, shared by its ui-states sheet and by the browser test that
  * checks the utility row in each of them: Settings, Bots, Usage and the bell, no text.
- * Both mock the same data sources to return `footerSource` (sidebarFooter.source.ts).
+ * Both mock the same data sources to return `footerSource` (footer.source.ts).
  */
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-ui-states");

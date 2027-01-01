@@ -20,12 +20,12 @@ const harness = vi.hoisted(() => ({
   presentationFinished: false,
 }));
 
-vi.mock("../../../state/assets", () => ({
+vi.mock("../../../state/assets/index", () => ({
   refreshAssetUrl: harness.refreshAssetUrl,
   useRefreshAssetUrl: (environmentId: string, resource: { url: string }) => () =>
     harness.refreshAssetUrl(environmentId, resource),
 }));
-vi.mock("../../../lib/local/attachment-preview", () => ({ loadLocalAttachmentPreview: vi.fn() }));
+vi.mock("../../../lib/attachment/local-preview", () => ({ loadLocalAttachmentPreview: vi.fn() }));
 vi.mock("../../../lib/attachment/download", () => ({
   downloadAndShareAttachment: harness.share,
   downloadAttachmentForPreview: harness.download,
@@ -43,12 +43,12 @@ vi.mock("../../../features/files/preview-feedback", () => ({
   FilePreviewLoading: ({ message }: { message: string }) => <p>{message}</p>,
   FilePreviewNotice: ({ title }: { title: string }) => <p>{title}</p>,
 }));
-vi.mock("../control-pill", () => ({
+vi.mock("../control/pill", () => ({
   ControlPill: ({ label, onPress }: { label: string; onPress: () => void }) => (
     <button onClick={onPress}>{label}</button>
   ),
 }));
-vi.mock("../../../lib/open/external-url", () => ({ tryOpenExternalUrl: vi.fn() }));
+vi.mock("../../../lib/external-url", () => ({ tryOpenExternalUrl: vi.fn() }));
 vi.mock("react-native-pdf-jsi", () => ({
   default: () => <p>Project manual</p>,
 }));
@@ -83,7 +83,7 @@ const grant = { authenticated: true, scopes: [AuthFilesystemReadScope] };
 vi.mock("../../../state/query/index", () => ({
   useEnvironmentQuery: () => ({ data: grant, error: null }),
 }));
-vi.mock("../../../state/atom-registry", () => ({
+vi.mock("../../../state/atom/registry", () => ({
   appAtomRegistry: { get: () => AsyncResult.success(grant) },
 }));
 vi.mock("expo", () => ({ requireNativeModule: vi.fn() }));

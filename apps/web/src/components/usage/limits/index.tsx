@@ -9,7 +9,7 @@ import {
 import { ServerProvider } from "@t3tools/contracts/server";
 import { UsageProviderKind } from "@t3tools/contracts/usage";
 import { useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
 import { resetCreditFailureText } from "@t3tools/client/state/usage";
 import {
   type LimitPace,
@@ -23,7 +23,7 @@ import { GaugeIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { Fragment, useLayoutEffect, useState } from "react";
 
-import { useClientSettings, usePrimarySettings } from "../../../hooks/use-settings";
+import { useClientSettings, usePrimarySettings } from "../../../hooks/settings";
 import { observeResize } from "../../../lib/observe/resize";
 import { environmentPresentations } from "../../../state/presentation";
 import { useEnvironmentScope, readEnvironmentScope } from "../../../state/session";
@@ -42,7 +42,7 @@ import {
 import { Button } from "../../ui/button";
 import { UsageLimitsPooled } from "./pooled";
 import { formatResetsIn, resetCreditChoices } from "@t3tools/shared/usage/limits/copy";
-import { PROVIDER_PRESENTATION } from "../providers";
+import { PROVIDER_PRESENTATION } from "../provider/index";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 const PACE: Record<LimitPace, { readonly label: string; readonly icon: typeof GaugeIcon }> = {

@@ -222,7 +222,7 @@ jobs:
       - id: previous_tag
         name: Resolve previous release tag
         run: |
-          node scripts/resolve/previous/release-tag.ts \
+          node scripts/resolve/previous-tag.ts \
             --channel "${{ steps.release_meta.outputs.release_channel }}" \
             --current-tag "${{ steps.release_meta.outputs.tag }}" \
             --github-output
@@ -451,7 +451,7 @@ jobs:
           cat "$config_path" >> "$GITHUB_ENV"
 
       - name: Align package versions to release version
-        run: node scripts/update-release/package-versions.ts "${{ needs.preflight.outputs.version }}"
+        run: node scripts/package-versions.ts "${{ needs.preflight.outputs.version }}"
 
       - name: Install Spectre-mitigated MSVC libs
         if: matrix.platform == 'win' && steps.resource_monitor_cache.outputs.cache-hit != 'true'
@@ -955,7 +955,7 @@ jobs:
           cat "$config_path" >> "$GITHUB_ENV"
 
       - name: Align package versions to release version
-        run: node scripts/update-release/package-versions.ts "${{ needs.preflight.outputs.version }}"
+        run: node scripts/package-versions.ts "${{ needs.preflight.outputs.version }}"
 
       - name: Refresh release lockfile
         run: vp install --lockfile-only --ignore-scripts
@@ -1089,7 +1089,7 @@ jobs:
         name: Update version strings
         env:
           RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
-        run: node .github/scripts/set-release-version.cjs "$RELEASE_VERSION"
+        run: node .github/scripts/release-version.cjs "$RELEASE_VERSION"
 
       - name: Commit and push version bump
         if: steps.update_versions.outputs.changed == 'true'
@@ -1167,7 +1167,7 @@ jobs:
           DISCORD_MENTION_ROLE_ID: ${{ secrets.DISCORD_RELEASE_NIGHTLY_ROLE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
         run: |
-          node scripts/notify/discord-release.ts prerelease \
+          node scripts/discord-release.ts prerelease \
             --role-id "$DISCORD_MENTION_ROLE_ID" \
             --release-name "${{ needs.preflight.outputs.release_name }}" \
             --release-version "${{ needs.preflight.outputs.version }}" \
@@ -1182,7 +1182,7 @@ jobs:
           DISCORD_MENTION_ROLE_ID: ${{ secrets.DISCORD_RELEASE_LATEST_ROLE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
         run: |
-          node scripts/notify/discord-release.ts latest \
+          node scripts/discord-release.ts latest \
             --role-id "$DISCORD_MENTION_ROLE_ID" \
             --release-name "${{ needs.preflight.outputs.release_name }}" \
             --release-version "${{ needs.preflight.outputs.version }}" \

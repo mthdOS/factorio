@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { createPendingThreadOrderHold } from "@t3tools/client/state/thread-order-hold";
+import { createPendingThreadOrderHold } from "@t3tools/client/state/thread/order/hold";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import { environmentServerConfigsAtom } from "../server";
-import { steadyNavigationThreadShellsAtom } from "../threads";
+import { steadyNavigationThreadShellsAtom } from "./index";
 import { queuedThreadKeysAtom } from "./use-outbox";
 
 export const threadArrangementOpenAtom = Atom.make(false).pipe(Atom.keepAlive);

@@ -1,4 +1,4 @@
-import type { ShortcutKeyboardLayoutMap } from "./keybindings.ts";
+import type { ShortcutKeyboardLayoutMap } from "./keybinding/index.ts";
 
 interface KeyboardLayoutSource extends Partial<
   Pick<EventTarget, "addEventListener" | "removeEventListener">

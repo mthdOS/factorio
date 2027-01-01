@@ -1,5 +1,5 @@
-import { listenForImages } from "./open-image.js";
-import { containedScrollIntoView } from "./scroll/into-view.js";
+import { listenForImages } from "./open/image.js";
+import { containedScrollIntoView } from "./scroll-view.js";
 import { listenForShortcuts } from "./shortcuts.js";
 import {
   CONTAIN_SCROLL_FRAGMENT_KEY,

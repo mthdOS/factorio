@@ -5,7 +5,7 @@ import {
   normalizeComputerUseBackendArgs as normalize,
 } from "./backend-args.ts";
 import { COMPUTER_USE_TOOLS } from "./tool-definitions.ts";
-import { COMPUTER_USE_SIDECAR_VERSION } from "./managed/sidecar.ts";
+import { COMPUTER_USE_SIDECAR_VERSION } from "./managed-sidecar.ts";
 
 const app = "com.github.cirruslabs.tart";
 

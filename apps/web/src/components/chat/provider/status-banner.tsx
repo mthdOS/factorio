@@ -1,5 +1,5 @@
-import { isProviderCheckPending } from "@t3tools/client/state/provider-instance-display";
-import { providerStatusText } from "@t3tools/client/provider-status-text";
+import { isProviderCheckPending } from "@t3tools/client/state/instance-display";
+import { providerStatusText } from "@t3tools/client/provider/status/text";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { isManagedDriverAllowed } from "@t3tools/contracts/managed-policy";
@@ -15,8 +15,8 @@ import { Button, InlineButton } from "../../ui/button";
 import type { MessageResolver } from "../../../i18n/messages";
 import { welcomeGuidesInstance } from "../../../onboarding/welcome/page.logic";
 import { formatProviderDriverKindLabel } from "../../../provider/models";
-import { appAtomRegistry } from "../../../rpc/atom-registry";
-import { useEnvironments } from "../../../state/environments";
+import { appAtomRegistry } from "../../../atom-registry";
+import { useEnvironments } from "../../../state/environment/index";
 import { serverEnvironment } from "../../../state/server/index";
 import { useEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";

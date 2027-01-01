@@ -4,7 +4,7 @@ import { msg } from "gt-react";
 
 import { statusGroupKey } from "@t3tools/tasks-client/task/status/groups";
 
-import { useLocalStorage } from "../../../../apps/web/src/hooks/local/use-storage.ts";
+import { useLocalStorage } from "../../../../apps/web/src/hooks/local-storage.ts";
 import {
   ALL_CHOICE,
   choiceShows,

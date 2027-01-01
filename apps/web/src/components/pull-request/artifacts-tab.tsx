@@ -18,7 +18,7 @@ import { Button } from "~/components/ui/button";
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "~/components/ui/empty";
 import { Spinner } from "~/components/ui/spinner";
 import { Toggle, ToggleGroup } from "~/components/ui/toggle/group";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useEnvironmentQuery } from "~/state/query";
 import { PullRequestMarkdown } from "./markdown/index";
 import { PullRequestsUnavailableState } from "./unavailable-state";

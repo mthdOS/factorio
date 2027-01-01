@@ -44,14 +44,14 @@ import * as Electron from "electron";
 import * as DesktopEnvironment from "../app/environment.ts";
 import * as DesktopClientSettings from "../settings/client-settings.ts";
 import * as DesktopWindow from "../window/index.ts";
-import { startGlobalShiftShortcutProcess } from "./global-shift/shortcut/process.ts";
-import { startMacModifierPairShortcutProcess } from "./mac/modifier-pair/shortcut-process.ts";
+import { startGlobalShiftShortcutProcess } from "./global-shortcut/process.ts";
+import { startMacModifierPairShortcutProcess } from "./mac/modifier-pair.ts";
 import { activeWindow, type ActiveWindow } from "./active-window.ts";
 import { captureMacWindowSnapshot, type MacSnapShotSource } from "./mac/snapshot.ts";
 import type { LinuxCaptureFeedback, LinuxWindowMetadata } from "./linux/snapshot.ts";
 import { niriSocketPath } from "./niri/snapshot.ts";
 import { CaptureShortcutConfig, niriCaptureConfigPath } from "./capture/shortcut-config.ts";
-import type { PortalCaptureShortcut } from "./portal/capture-shortcut.ts";
+import type { PortalCaptureShortcut } from "./portal-shortcut.ts";
 import {
   CaptureSetupRequiredError,
   isGnomeCaptureSession,
@@ -82,9 +82,9 @@ import {
   type AccessibilityProcessPool,
   makeSnapShotAccessibilityProcessPool,
 } from "./accessibility/process.ts";
-import * as MacPermissions from "../permissions/mac/permissions.ts";
-import { MAC_PERMISSION_SETTINGS_URLS } from "../permissions/mac/permission.ts";
-import { showWindowsCaptureOverlay } from "./windows/capture-feedback.ts";
+import * as MacPermissions from "../mac-permissions/index.ts";
+import { MAC_PERMISSION_SETTINGS_URLS } from "../mac-permissions/catalog.ts";
+import { showWindowsCaptureOverlay } from "./windows-feedback.ts";
 
 import {
   boundedSnapShotString,
@@ -93,7 +93,7 @@ import {
   toElectronAccelerator,
   snapShotShortcutRegistrationFailureMessage,
   snapShotShortcutSystemConflict,
-} from "./snapshot.ts";
+} from "./index.ts";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { readImageDimensions } from "@t3tools/shared/image/dimensions";
 
@@ -1281,7 +1281,7 @@ export const make = Effect.gen(function* () {
       });
       yield* Effect.tryPromise({
         try: async () => {
-          const { PortalCaptureShortcut } = await import("./portal/capture-shortcut.ts");
+          const { PortalCaptureShortcut } = await import("./portal-shortcut.ts");
           return new PortalCaptureShortcut(
             linuxAppId,
             isModifierPairShortcut(shortcut)

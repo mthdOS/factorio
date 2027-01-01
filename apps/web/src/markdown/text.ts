@@ -9,7 +9,7 @@ import {
 } from "@t3tools/shared/codex/file-citations";
 import { isWindowsAbsolutePath } from "@t3tools/shared/path";
 
-import { codexDirectiveSources, type CodexDirectiveSource } from "./words-hast";
+import { codexDirectiveSources, type CodexDirectiveSource } from "./words/hast";
 
 const CODEX_DIRECTIVE = /:codex-file-citation|:codex-followup|::artifact-template/;
 

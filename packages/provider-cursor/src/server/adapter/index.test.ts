@@ -25,11 +25,11 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { RuntimeMode } from "@t3tools/contracts/provider/policy";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import { spawnAndCollect } from "@t3tools/provider-core/server/snapshot/probe";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
 import { toolOutputImages } from "@t3tools/shared/tool/output";
@@ -54,12 +54,12 @@ import {
   makeCursorAdapter,
   makeCursorAgentOptions,
 } from "./index.ts";
-import * as CursorAgentSdk from "../cursor/agent-sdk/index.ts";
-import * as CursorSdk from "../cursor/sdk/index.ts";
-import { loadCursorSdk } from "../sdk/index.ts";
-import { CURSOR_TEST_LAYER, cursorRunResult, openCursorHarness } from "../fake/cursor-runner.ts";
-import { loadCursorSqlite } from "../sdk/index.ts";
-import { cursorWorkspaceMcpServers } from "../workspace/mcp-servers.ts";
+import * as CursorAgentSdk from "../agent-sdk/index.ts";
+import * as CursorSdk from "../sdk/index.ts";
+import { loadCursorSdk } from "../sdk/loader.ts";
+import { CURSOR_TEST_LAYER, cursorRunResult, openCursorHarness } from "../fake-runner.ts";
+import { loadCursorSqlite } from "../sdk/loader.ts";
+import { cursorWorkspaceMcpServers } from "../mcp-servers.ts";
 
 // The SDK reads CURSOR_BACKEND_URL once when it loads, before any test body runs. The server
 // stays bound for the whole file: a released port can be taken by another test process.
@@ -356,7 +356,7 @@ describe("CursorAdapter", () => {
         { type: "text-delta", text: "Working." },
       ] satisfies ReadonlyArray<InteractionUpdate>,
       runError: { message: "Connection failed repeatedly" },
-      // UpComputer: runFailure.ts turns Cursor's error into a plain sentence.
+      // UpComputer: server/run-failure.ts turns Cursor's error into a plain sentence.
       failure: {
         class: "provider_error",
         message:
@@ -371,7 +371,7 @@ describe("CursorAdapter", () => {
         { type: "step-started", stepId: 2 },
       ] satisfies ReadonlyArray<InteractionUpdate>,
       runError: { message: "Connection failed repeatedly" },
-      // UpComputer: runFailure.ts turns Cursor's error into a plain sentence.
+      // UpComputer: server/run-failure.ts turns Cursor's error into a plain sentence.
       failure: {
         class: "provider_error",
         message:

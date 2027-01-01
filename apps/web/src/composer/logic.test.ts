@@ -5,7 +5,7 @@ import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -17,7 +17,7 @@ import {
   detectComposerTrigger,
   expandCollapsedComposerCursor,
 } from "./logic";
-import { carryDisplacedCustomAnswerIntoPrompt } from "../pending/user-input";
+import { carryDisplacedCustomAnswerIntoPrompt } from "../pending-input";
 import { formatTerminalContextReference } from "../lib/terminal/context";
 
 const terminalReference = formatTerminalContextReference({

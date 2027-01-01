@@ -6,7 +6,7 @@ import {
 } from "../../../../../apps/web/src/components/ui/toggle/group.tsx";
 import type { TableSection } from "../../planner/data/preferences.ts";
 import { useGT } from "gt-react";
-import { HeaderSwitchLabel } from "../../planner/ui/header/switch-label.tsx";
+import { HeaderSwitchLabel } from "../../planner/ui/switch-label.tsx";
 
 /**
  * Tasks / Automations: what the Tasks page lists. Automations are the agents' routines: each creates agent tasks on

@@ -25,7 +25,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@t3tools/provider-core/server/provider/host";
+import * as ProviderHost from "@t3tools/provider-core/server/host";
 import {
   makeLazyProviderAdapter,
   makeLazyProviderTextGeneration,
@@ -58,15 +58,15 @@ import type {
   AcpRegistryModelDiscovery,
 } from "./probe.ts";
 import { makeAcpRegistrySessionPages } from "./session-pages.ts";
-import * as AcpRegistrySupport from "./acp-registry/support.ts";
-import * as AcpRegistryRuntimeCoordinator from "./acp-registry/runtime-coordinator.ts";
+import * as AcpRegistrySupport from "./support.ts";
+import * as AcpRegistryRuntimeCoordinator from "./runtime-coordinator.ts";
 import * as AcpRegistryAuthenticationState from "./authentication-state.ts";
 import {
   acpRegistryCurrentModelOptions,
   acpRegistryModelsToDiscover,
   makeAcpRegistryLearnedModelOptionsStore,
   withAcpRegistryLearnedModelOptions,
-} from "./learned/model-options.ts";
+} from "./model-options.ts";
 
 const DRIVER_KIND = ProviderDriverKind.make("acpRegistry");
 const decodeSettings = Schema.decodeSync(AcpRegistrySettings);

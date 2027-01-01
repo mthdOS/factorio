@@ -11,7 +11,7 @@ import {
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

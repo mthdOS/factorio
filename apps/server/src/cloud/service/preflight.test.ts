@@ -19,9 +19,9 @@ import {
   BUILD_MIGRATION_HEAD,
   LATEST_DEADLINE_BREAKING_MIGRATION_ID,
   migrationManifest,
-} from "../../persistence/migrations.ts";
+} from "../../persistence/migrations/index.ts";
 
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { runServicePreflight, runStagedServicePreflight } from "./preflight.ts";
 import { SERVICE_LAUNCHER_PROTOCOL } from "./protocol.ts";
 

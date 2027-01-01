@@ -1,5 +1,5 @@
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
-import * as SourceControlHost from "@t3tools/source-control-core/server/source-control/host";
+import * as SourceControlHost from "@t3tools/source-control-core/server/host";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

@@ -14,18 +14,18 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { useClosedViewStore } from "../closed/view-store";
+import { useClosedViewStore } from "../closed-view/store";
 import { resolveStorage } from "../lib/storage";
 import type { LinkedThreadTarget } from "@t3tools/client/linked-thread";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import {
   decodeLinkedThreadSurface,
   linkedThreadSurface,
   type LinkedThreadSurface,
-} from "../linked/thread-surface";
+} from "../thread/linked-surface";
 import type { ThreadPanelPresentation } from "./layout";
 import { carryRightPanelVisits, showPreviousRightPanelTab } from "./visits";
-import { threadDetailsCardOpenByDefault } from "../thread-details-card/index";
+import { threadDetailsCardOpenByDefault } from "../thread/details/card";
 import type { ChatFileAttachment } from "../types";
 
 const RIGHT_PANEL_KINDS = [

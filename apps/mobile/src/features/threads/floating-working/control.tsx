@@ -1,4 +1,4 @@
-import type { SubagentPillSegment } from "@t3tools/client/state/thread-subagents";
+import type { SubagentPillSegment } from "@t3tools/client/state/thread/subagents";
 import { GlassContainer, GlassView } from "expo-glass-effect";
 import { useGT, plural, part } from "gt-react-native";
 import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
@@ -19,7 +19,7 @@ import { withUniwind } from "uniwind";
 import { AppActivityIndicator } from "../../../components/ui/app/activity-indicator";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
-import { ControlPill } from "../../../components/ui/control-pill";
+import { ControlPill } from "../../../components/ui/control/pill";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../../native/glass/index";
 import { useBotChatFloatingControls } from "../../bots/chat/panel/context";
 import { useBotChatRaisedStyle } from "../../bots/chat/surface";

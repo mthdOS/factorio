@@ -2,7 +2,7 @@ import type { EnvironmentContextRecord } from "@t3tools/contracts/composer-conte
 
 import { useGT } from "gt-react";
 
-import { useEnvironmentLabel, useEnvironmentMachine } from "~/state/environments";
+import { useEnvironmentLabel, useEnvironmentMachine } from "~/state/environment/index";
 import { ContextChip, ContextChipLabel } from "../context/chip/index";
 import { EnvironmentMachineIcon } from "./machine-icon";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

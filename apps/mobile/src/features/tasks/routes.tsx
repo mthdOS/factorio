@@ -11,8 +11,8 @@ import { AutomationRouteScreen } from "./automations/route-screen";
 import { TaskCreateScreen } from "./create-screen";
 import { TaskFiltersScreen } from "./filters-screen";
 import { TaskRouteScreen } from "./route-screen";
-import { TaskRunMessageScreen } from "./run/message-screen";
-import { TaskTagsScreen } from "./tags-screen";
+import { TaskRunMessageScreen } from "./run/message";
+import { TaskTagsScreen } from "./tag/screen";
 import { WorkersScreen } from "../workers/screen";
 
 /** Up.computer's task, artifact and bot pages on the root stack, beside the workspace's other detail pages. */

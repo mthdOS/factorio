@@ -1,7 +1,7 @@
 import { errorDisplayMessage } from "@t3tools/client/errors";
-import { hasManagedProgram, providerProgram } from "@t3tools/client/provider-install";
-import { providerVersionRow } from "@t3tools/client/provider-page-text";
-import { providerVersionState } from "@t3tools/client/provider-update";
+import { hasManagedProgram, providerProgram } from "@t3tools/client/provider/install";
+import { providerVersionRow } from "@t3tools/client/provider/page-text";
+import { providerVersionState } from "@t3tools/client/provider/update";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
@@ -16,7 +16,7 @@ import { ListActionRow } from "../../../components/ui/list/action-row";
 import { ListRowLayout } from "../../../components/ui/list/row/layout";
 import { Progress } from "../../../components/ui/progress";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
-import { tryCopyTextWithHaptic } from "../../../lib/copy/text/with-haptic";
+import { tryCopyTextWithHaptic } from "../../../lib/copy/text-haptic";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { serverEnvironment } from "../../../state/server";
 import { useAtomCommand } from "../../../state/atom/use-command";

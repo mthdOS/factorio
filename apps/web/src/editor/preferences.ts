@@ -15,11 +15,7 @@ import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useMessages, msg } from "gt-react";
-import {
-  getLocalStorageItem,
-  setLocalStorageItem,
-  useLocalStorage,
-} from "../hooks/local/use-storage";
+import { getLocalStorageItem, setLocalStorageItem, useLocalStorage } from "../hooks/local-storage";
 import { markedTextEnglish, type MarkedText } from "@t3tools/client/errors";
 import { shellEnvironment } from "../state/shell";
 import { useAtomCommand } from "../state/atom/use-command";

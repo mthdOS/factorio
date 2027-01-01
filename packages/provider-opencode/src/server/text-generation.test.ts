@@ -16,9 +16,9 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 import * as NetService from "@t3tools/shared/net";
 import { beforeEach, expect } from "vite-plus/test";
-import * as TestProviderHost from "@t3tools/provider-testing/test/provider-host";
-import * as OpenCodeRuntime from "./opencode/runtime.ts";
-import * as OpenCodeServerOwner from "./opencode/owner.ts";
+import * as TestProviderHost from "@t3tools/provider-testing/provider-host";
+import * as OpenCodeRuntime from "./runtime.ts";
+import * as OpenCodeServerOwner from "./owner.ts";
 import * as OpenCodeTextGeneration from "./text-generation.ts";
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/text-generation";
 

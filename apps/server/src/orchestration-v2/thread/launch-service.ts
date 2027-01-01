@@ -1,6 +1,6 @@
 import type { ResolvedTarget } from "../../pull-request/target.ts";
 import * as WorktreeSetupTracker from "../../project/worktree/setup-tracker.ts";
-import * as ProjectCloneTracker from "../../project/clone-tracker.ts";
+import * as ProjectCloneTracker from "../../project/clone/tracker.ts";
 import * as TerminalManager from "../../terminal/manager.ts";
 import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import type { ThreadToolOverrides } from "@t3tools/contracts/agent/tools";
@@ -63,10 +63,10 @@ import {
 import * as CheckpointStore from "../../checkpointing/checkpoint/store.ts";
 import * as GitWorkflow from "../../git/workflow-service.ts";
 import type * as GitVcsDriver from "../../vcs/git/driver/index.ts";
-import { parseGitCloneProgressLine } from "../../project/git/clone-progress.ts";
+import { parseGitCloneProgressLine } from "../../project/clone/progress.ts";
 import * as ProjectService from "../../project/service.ts";
-import * as ProjectSetupScriptRunner from "../../project/setup/script-runner.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ProjectSetupScriptRunner from "../../project/setup-script.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ProviderRegistry from "../../provider/registry.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as TextGeneration from "../../text-generation/index.ts";
@@ -77,10 +77,10 @@ import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
 import * as Orchestrator from "../orchestrator.ts";
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import { randomUuidV4 } from "@t3tools/provider-core/server/random-uuid";
-import { DispatchModeLimit } from "../dispatch/mode-limit.ts";
+import { DispatchModeLimit } from "../mode-limit.ts";
 import * as ThreadManagement from "./management-service.ts";
 import { isWithinRoot } from "../../workspace/known-workspaces.ts";
-import * as TaskFolders from "../../workspace/task/folders.ts";
+import * as TaskFolders from "../../workspace/task-folders/index.ts";
 import { withWorkspaceLease } from "../../workspace/lease.ts";
 
 // The agent waits for its branch name; a rate-limited provider would hold it for minutes.

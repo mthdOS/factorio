@@ -5,7 +5,7 @@ import type { DesktopBridge } from "@t3tools/contracts/ipc";
 import { defaultInclude, defineConfig } from "vite-plus";
 import { Rolldown } from "vite-plus/pack";
 
-import { isDesktopRuntimeExternalDependency } from "../../scripts/lib/desktop/external-packages.ts";
+import { isDesktopRuntimeExternalDependency } from "../../scripts/lib/external-packages.ts";
 import { loadRepoEnv } from "../../scripts/lib/public-config.ts";
 
 const repoEnv = loadRepoEnv();
@@ -72,25 +72,25 @@ export default defineConfig({
     tasks: {
       build: {
         command:
-          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && vp pack",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/annotation-css.mjs && vp pack",
         dependsOn: ["t3#build"],
         cache: false,
       },
       // CI bundle jobs skip the Linux browser secret helper; packaging stages one per arch.
       "build:bundle": {
-        command: "node scripts/build/preview/annotation-css.mjs && vp pack",
+        command: "node scripts/build/annotation-css.mjs && vp pack",
         dependsOn: ["t3#build"],
         cache: false,
       },
       dev: {
         command:
-          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && cross-env T3CODE_DESKTOP_DEV=1 vp pack --watch",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/annotation-css.mjs && cross-env T3CODE_DESKTOP_DEV=1 vp pack --watch",
         dependsOn: ["t3#build"],
         cache: false,
       },
       "dev:bundle": {
         command:
-          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/preview/annotation-css.mjs && vp pack --watch",
+          "node scripts/build/browser-secret.mjs && node scripts/build/apple-speech.mjs && node scripts/build/annotation-css.mjs && vp pack --watch",
         cache: false,
       },
       "dev:electron": {
@@ -148,10 +148,10 @@ export default defineConfig({
       outExtensions: () => ({ js: ".cjs" }),
       define: publicConfigDefine,
       entry: {
-        "app/DesktopWaylandOutputWorker": "src/app/wayland/output-worker.ts",
+        "app/DesktopWaylandOutputWorker": "src/app/wayland-output.ts",
         "backend/DesktopBackendRecoveryWorker": "src/backend/recovery/worker.ts",
         "electron/WindowsForegroundFocusWorker": "src/electron/windows-foreground/focus/worker.ts",
-        "snapShot/GlobalShiftShortcutWorker": "src/snapshot/global-shift/shortcut/worker.ts",
+        "snapShot/GlobalShiftShortcutWorker": "src/snapshot/global-shortcut/worker.ts",
         "snapShot/RegionSnapShotWorker": "src/snapshot/region-snapshot/worker.ts",
         "snapShot/SnapShotAccessibilityWorker": "src/snapshot/accessibility/worker.ts",
       },
@@ -172,7 +172,7 @@ export default defineConfig({
       entry: {
         boot: "src/boot.ts",
         compileCache: "src/compile-cache.ts",
-        serverCompileCache: "src/server/compile-cache.ts",
+        serverCompileCache: "src/server-cache.ts",
       },
       clean: false,
       deps: {
@@ -198,10 +198,10 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: { "preview-pick-preload": "src/preview/pick-preload.ts" },
+      entry: { "preview-pick-preload": "src/preview/pick/entry.ts" },
       plugins: [pageWorldFunction()],
       deps: {
-        alwaysBundle: (id) => id === "@t3tools/shared/keybinding-matching",
+        alwaysBundle: (id) => id === "@t3tools/shared/keybinding/matching",
       },
     },
     {
@@ -210,7 +210,7 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: { "preview-pip-preload": "src/preview/pip-preload.ts" },
+      entry: { "preview-pip-preload": "src/preview/pip/preload.ts" },
     },
     {
       // Sandboxed preloads must be self-contained, without shared runtime chunks.
@@ -219,7 +219,7 @@ export default defineConfig({
       dts: false,
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
-      entry: { "mac-permission-preload": "src/mac/permission-preload.ts" },
+      entry: { "mac-permission-preload": "src/mac-permissions/preload.ts" },
     },
   ],
   test: {
@@ -228,7 +228,7 @@ export default defineConfig({
     testTimeout: 15_000,
     // `require("electron")` downloads a missing binary, so concurrent workers race to
     // extract it into the same dist/. Install it once before any worker starts.
-    globalSetup: ["./scripts/ensure/electron-runtime.mjs"],
+    globalSetup: ["./scripts/electron/runtime.mjs"],
     projects: [
       {
         extends: true,
@@ -237,7 +237,7 @@ export default defineConfig({
           include: [...defaultInclude, "../../native/kde-snap-shot/src/*.test.ts"],
           exclude: ["**/node_modules/**", ...domTests],
           setupFiles: [
-            "../../packages/shared/src/testing/long/temp-dir.ts",
+            "../../packages/shared/src/testing/temp-dir.ts",
             "../../packages/shared/src/testing/provider-env.ts",
             "../../packages/shared/src/testing/git/env.ts",
           ],

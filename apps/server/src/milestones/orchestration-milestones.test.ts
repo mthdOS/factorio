@@ -21,9 +21,9 @@ import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Layer from "effect/Layer";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as EffectOutbox from "../orchestration-v2/effect/outbox.ts";
 import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";

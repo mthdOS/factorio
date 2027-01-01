@@ -20,7 +20,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import {
   applyShellStreamWireOptions,
   bufferShellLiveStream,

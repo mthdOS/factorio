@@ -4,7 +4,7 @@ import { Platform, Pressable, useWindowDimensions, type PressableProps } from "r
 import { AppText as Text } from "../../components/ui/app/text";
 import { UpIcon, type UpIconName } from "../../components/up-icons/index";
 import { cn } from "../../lib/cn";
-import { useScaledTextRole } from "../settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../settings/appearance/text-role";
 
 /** A row holds several controls, so their labels stop growing where the row would run out. */
 const LABEL_MAX_FONT_SCALE = 1.5;

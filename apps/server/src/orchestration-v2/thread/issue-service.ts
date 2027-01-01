@@ -3,7 +3,7 @@
  * through. A link records how the tracker named the issue when it was made; nothing refreshes
  * it, and opening the issue reads its live state.
  *
- * @module orchestration-v2/ThreadIssueService
+ * @module orchestration-v2/thread/issue-service
  */
 import { CommandId, type ThreadId } from "@t3tools/contracts/base-schemas";
 import {

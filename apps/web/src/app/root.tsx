@@ -5,19 +5,19 @@ import { useMessages } from "gt-react";
 import { useEffect } from "react";
 
 import { startBackgroundThreadAnnouncements } from "../components/background-thread/announcer";
-import { startHostFreezeToasts } from "../components/host-freeze/toast-coordinator";
-import { startLegacyThreadMigrationToast } from "../components/legacy-thread/migration-toast";
-import { startPermissionUpdateNotices } from "../components/permission/update-notice";
-import { startGuideRunNotifications } from "../components/pull-request/guide/pull-request/guide/run-coordinator";
-import { installChatRouteCommands } from "../shortcuts/chat/route-commands";
-import { installCommandPaletteCommands } from "../shortcuts/command/palette-commands";
-import { useStableCallback } from "../hooks/stable/use-callback";
-import { appAtomRegistry } from "../rpc/atom-registry";
+import { startHostFreezeToasts } from "../components/freeze-toast";
+import { startLegacyThreadMigrationToast } from "../components/migration-toast";
+import { startPermissionUpdateNotices } from "../components/permissions/update-notice";
+import { startGuideRunNotifications } from "../components/pull-request/guide/run/coordinator";
+import { installChatRouteCommands } from "../shortcuts/chat-commands";
+import { installCommandPaletteCommands } from "../shortcuts/palette-commands";
+import { useStableCallback } from "../hooks/stable-callback";
+import { appAtomRegistry } from "../atom-registry";
 
-import { ElectronBrowserHost } from "../browser/electron/browser-host";
-import { QuitHoldOverlay } from "../components/quit/hold-overlay";
+import { ElectronBrowserHost } from "../browser/electron-host";
+import { QuitHoldOverlay } from "../components/quit-hold";
 import { I18nProvider } from "../i18n/provider";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
+import { AppAtomRegistryProvider } from "../atom-registry";
 import type { AppRouter } from "../router";
 
 function AppNotifications({ router }: { readonly router: AppRouter }) {

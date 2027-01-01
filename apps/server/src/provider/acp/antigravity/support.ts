@@ -30,7 +30,7 @@ import {
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
 } from "../../antigravity/auth/support.ts";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 import {
   acpPermissionDisposition,
   unknownRecord,

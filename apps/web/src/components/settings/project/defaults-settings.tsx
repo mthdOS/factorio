@@ -7,7 +7,7 @@ import { resolveProjectSettings } from "@t3tools/shared/project/settings";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import {
   defaultModelSelectionsAreMixed,
   getCustomModelOptionsByInstance,
@@ -16,12 +16,12 @@ import { providerInstanceEntriesFor } from "../../../provider/instances";
 import {
   useEnvironmentProvidersIgnoringCheckedAt,
   useEnvironments,
-} from "../../../state/environments";
+} from "../../../state/environment/index";
 import { firstManagedDenial } from "../../../state/managed-policy";
 import { EMPTY_SERVER_PROVIDERS } from "../../../state/server/index";
 import { resolveEnvModeLabel, WORKTREE_SUBMODULES_LABELS } from "../../branch/toolbar/index.logic";
 import { ProviderModelPicker } from "../../chat/provider/model-picker";
-import { runtimeModeConfig, runtimeModeOptions } from "../../chat/runtime/mode-config";
+import { runtimeModeConfig, runtimeModeOptions } from "../../chat/runtime-mode";
 import { PULL_REQUEST_MERGE_METHOD_LABELS } from "../../pull-request/detail/index.logic";
 import { TraitsPicker } from "../../chat/traits/picker";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../../ui/select";
@@ -30,7 +30,7 @@ import { Switch } from "../../ui/switch";
 import { resolveDefaultModelSettingsPresentation } from "./defaults-settings.logic";
 import type { ProjectSettingsCategory } from "./panel";
 import { ProjectSourceControlAccountRow } from "../source-control/account-settings";
-import { useSearchableSetting } from "../search";
+import { useSearchableSetting } from "../search/index";
 import { useSettingsScope } from "../scope/context";
 import {
   SETTINGS_PICKER_TRIGGER_CLASSNAME,
@@ -38,7 +38,7 @@ import {
   SettingsRow,
   SettingsSection,
 } from "../layout";
-import { useScopedModelDisabledReason } from "../scoped-model/use-availability";
+import { useScopedModelDisabledReason } from "../scoped/model-availability";
 import {
   useScopedSettings,
   useScopedSettingsMixed,

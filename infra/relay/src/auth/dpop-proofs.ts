@@ -11,7 +11,7 @@ import {
   verifyDpopProof,
 } from "@t3tools/shared/dpop";
 import * as RelayDb from "../db/index.ts";
-import { relayDpopProofs } from "../persistence/schema.ts";
+import { relayDpopProofs } from "../schema.ts";
 
 export class DpopProofReplayPersistenceError extends Schema.TaggedError<DpopProofReplayPersistenceError>()(
   "DpopProofReplayPersistenceError",

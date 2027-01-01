@@ -29,7 +29,7 @@ import * as DesktopManagedPolicy from "../app/managed-policy.ts";
 import * as DesktopAppSettings from "../settings/app-settings.ts";
 import * as DesktopConfig from "../app/config.ts";
 import * as DesktopNetworkInterfaces from "./network-interfaces.ts";
-import { resolveTailscaleAdvertisedEndpoints } from "./tailscale/endpoint-provider.ts";
+import { resolveTailscaleAdvertisedEndpoints } from "./tailscale-endpoints.ts";
 
 const TAILSCALE_STATUS_CACHE_TTL = Duration.seconds(60);
 

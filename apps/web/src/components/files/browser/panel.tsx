@@ -1,4 +1,4 @@
-import { projectEntryPath, projectPanelPath } from "@t3tools/client/project-entry-path";
+import { projectEntryPath, projectPanelPath } from "@t3tools/client/project/entry-path";
 import { contextMenuSourceOf } from "../../../context-menu/source";
 
 import { RefreshIcon } from "~/components/ui/refresh-icon";
@@ -12,22 +12,22 @@ import type { ProjectEntry } from "@t3tools/contracts/project";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
 import { settlePromise } from "@t3tools/client/state/runtime";
 import { serializeComposerFileLink } from "@t3tools/shared/composer/trigger";
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronsDownUpIcon, ChevronsUpDownIcon } from "lucide-react";
 import { type Ref, useEffect, useEffectEvent, useRef, useState } from "react";
 
-import { dismissChatOverlaysIn } from "~/components/chat/dismiss-chat/overlays-in";
+import { dismissChatOverlaysIn } from "~/components/chat/dismiss-overlays";
 import { Button } from "~/components/ui/button";
 import { InputGroup, InputGroupInput } from "~/components/ui/input/group";
 import { toastManager } from "~/components/ui/toast/index";
 import { useComposerHandleContext } from "~/composer/handle-context";
-import { writeTextToClipboard } from "~/hooks/copy-to/use-clipboard";
-import { useStableCallback } from "~/hooks/stable/use-callback";
-import { useTheme } from "~/hooks/use-theme";
-import { useWorkspaceMutationRefresh } from "~/hooks/workspace-mutation/use-refresh";
+import { writeTextToClipboard } from "~/hooks/clipboard";
+import { useStableCallback } from "~/hooks/stable-callback";
+import { useTheme } from "~/hooks/theme";
+import { useWorkspaceMutationRefresh } from "~/hooks/workspace/mutation-refresh";
 import { useFileContextMenu, type FileContextMenuAction } from "~/file/context-menu";
 import { readLocalApi } from "~/local/api";
 import { T3_PIERRE_ICONS } from "~/pierre/icons";
@@ -49,12 +49,12 @@ import {
   writeExpandedDirectories,
 } from "../tree/expansion";
 import { buildFileTreePathUpdates, shouldRebuildFileTree } from "../tree/path-reconciliation";
-import { loadFileAncestors } from "../load/file-ancestors";
-import { useDirectoryEntries } from "../directory/use-entries";
-import { useFileCopy } from "../file/use-copy";
-import { useFileDownload } from "../file/use-download";
+import { loadFileAncestors } from "../load-ancestors";
+import { useDirectoryEntries } from "../directory-entries";
+import { useFileCopy } from "../use-copy";
+import { useFileDownload } from "../use-download";
 import { useProjectPathSearch } from "~/state/queries";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import type { FileTabMode } from "~/right-panel/store";
 import { isMacPlatform } from "~/lib/utils";
 import { useOwnerWindow } from "~/lib/owner-window";

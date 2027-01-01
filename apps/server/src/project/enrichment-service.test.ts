@@ -10,7 +10,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import * as ProjectEnrichment from "./enrichment-service.ts";
 import * as ProjectFaviconResolver from "./favicon-resolver.ts";
-import * as RepositoryIdentityResolver from "./repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "./repository-identity.ts";
 
 const identity = (workspaceRoot: string, version = 1): RepositoryIdentity => ({
   canonicalKey: `example.test/v${version}${workspaceRoot}`,

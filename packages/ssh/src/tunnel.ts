@@ -13,9 +13,9 @@ import {
   DATABASE_MIGRATION_PROGRESS_MESSAGE,
   DATABASE_MIGRATIONS_FINISHED_MESSAGE,
   DATABASE_MIGRATIONS_STARTED_MESSAGE,
-} from "@t3tools/shared/database/migration-log";
+} from "@t3tools/shared/migration-log";
 import { redactConfiguredUrl } from "@t3tools/shared/http/observability";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import * as NetService from "@t3tools/shared/net";
 import { extractJsonObject, fromLenientJson } from "@t3tools/shared/schema/json";
 import { satisfiesSemverRange } from "@t3tools/shared/semver";
@@ -812,7 +812,7 @@ const REMOTE_ENSURE_T3_HOME_SCRIPT = `if [ -L "$HOME/.upcomputer" ] && [ ! -e "$
   (cd "$HOME" && mkdir -p "$(readlink .upcomputer)")
 fi`;
 
-// The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (DesktopHomeOwner.ts).
+// The desktop app on the host also takes .launch.lock while it takes the home back from a managed server (backend/home-owner.ts).
 const REMOTE_LAUNCH_SCRIPT = `set -eu
 # sh -s executes complete commands as they arrive. Parse the entire launch before
 # taking the lock, then exit without waiting for SSH to deliver EOF.
@@ -971,7 +971,7 @@ process.exitCode =
 NODE
 }
 # A home shared between machines has one owner lock for all of them. The server
-# also locks a file named <boot and PID namespace>@<hostname> (serverOwnerMachine.ts),
+# also locks a file named <boot and PID namespace>@<hostname> (owner-machine.ts),
 # so one held under another machine's name is a server that no PID or loopback
 # port here reaches. Prints that hostname. Linux only.
 owner_elsewhere() {

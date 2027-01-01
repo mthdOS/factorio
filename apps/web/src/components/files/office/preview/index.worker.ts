@@ -5,7 +5,7 @@ import { boundedArchive, prepareOffice } from "../archive";
 import { PREVIEW_PAGE_ROWS } from "../../large/text/protocol";
 import type { OfficeWorkerRequest, OfficeWorkerResult } from "./protocol";
 import type { openEpub } from "../../epub/preview";
-import type { ParsedOdsWorkbook } from "../../extended/document-preview";
+import type { ParsedOdsWorkbook } from "../../document/extended-preview";
 import { PreviewError, previewFailure } from "../../preview/failure/index";
 
 let epub: Awaited<ReturnType<typeof openEpub>> | undefined;
@@ -90,13 +90,13 @@ async function handle(input: Exclude<OfficeWorkerRequest, { type: "unlock" }>, p
     reply({ type: "epub", ...book });
     return;
   }
-  const { openDocument, openNotebook, openRtf } = await import("../../extended/document-preview");
+  const { openDocument, openNotebook, openRtf } = await import("../../document/extended-preview");
   if (input.kind === "ipynb" || input.kind === "rtf") {
     reply(input.kind === "ipynb" ? openNotebook(input.bytes) : openRtf(input.bytes));
     return;
   }
   const { archive } = await boundedArchive(input, password);
-  const { unlockOpenDocument } = await import("../../open/document-encryption");
+  const { unlockOpenDocument } = await import("../odf-encryption");
   await unlockOpenDocument(archive, password);
   const result = await openDocument(archive, input.kind);
   if (result.type === "ods") {

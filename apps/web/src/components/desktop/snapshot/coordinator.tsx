@@ -23,17 +23,17 @@ import {
   lastUsedProjectKeySchema,
   readLastUsedProjectKey,
   useHandleNewThread,
-} from "../../../hooks/handle-new/use-thread";
+} from "../../../hooks/thread/handle-new";
 import { scopedProjectKey } from "@t3tools/client/environment";
-import { writeLocalStorageValue } from "../../../hooks/local/use-storage";
-import { useThreadRouteTarget } from "../../../hooks/thread-route/use-target";
+import { writeLocalStorageValue } from "../../../hooks/local-storage";
+import { useThreadRouteTarget } from "../../../hooks/thread/route-target";
 import type { ThreadRouteTarget } from "../../../thread/routes";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
-import { readResizeImageAttachments } from "../../../hooks/resize-image/use-attachments";
-import { getClientSettings, useClientSettings } from "../../../hooks/use-settings";
+import { useStableCallback } from "../../../hooks/stable-callback";
+import { readResizeImageAttachments } from "../../../hooks/image-resize";
+import { getClientSettings, useClientSettings } from "../../../hooks/settings";
 import { readThreadShell, useThreadWorkspace } from "../../../state/entities";
-import { resolveThreadActionProjectRef } from "../../../lib/chat/thread-actions";
-import { readNewThreadProjectRef } from "../../../lib/new/thread-project";
+import { resolveThreadActionProjectRef } from "../../../lib/thread/chat-actions";
+import { readNewThreadProjectRef } from "../../../lib/thread/new-project";
 import {
   beginSnapShotAnimation,
   dismissAllSnapShotAnimations,

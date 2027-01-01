@@ -2,7 +2,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import {
   resolveWorktreeRepositorySelection,
   type WorktreeRepositoryChoice,
-} from "@t3tools/client/state/thread-repositories";
+} from "@t3tools/client/state/thread/repositories";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { trimAsciiWhitespace } from "@t3tools/contracts/base-schemas";
 import { foldSearchText } from "@t3tools/shared/path";
@@ -11,17 +11,17 @@ import { T, useGT, useMessages } from "gt-react";
 import { Fragment, memo, useEffect, useEffectEvent, useState } from "react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "../../composer/draft-store";
-import { useWorktreeRepositoryChoices } from "../../hooks/worktree-repository/use-choices";
+import { useWorktreeRepositoryChoices } from "../../hooks/repository-choices";
 import {
   rememberWorktreeRepositories,
   setWorktreeBaseBranch,
   useRememberedWorktreeRepositories,
   useWorktreeBaseBranch,
-} from "../../worktree/repository/choice-store";
+} from "../../worktree/repository-choice";
 import { textDirection } from "../../text/direction";
 import { cn } from "../../lib/utils";
 import { ComposerContextLabel } from "../composer/context/label";
-import { ComposerControl } from "../chat/composer/control";
+import { ComposerControl } from "../chat/composer/controls/base";
 import { useComposerMenuProps } from "../chat/composer/event-scope";
 import {
   Menu,

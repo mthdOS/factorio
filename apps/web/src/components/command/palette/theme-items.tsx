@@ -3,10 +3,10 @@ import { msg, T, useGT, useMessages } from "gt-react";
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
 
 import type { MessageResolver } from "../../../i18n/messages";
-import { useCustomThemes } from "../../../hooks/custom/use-themes";
-import { useEnvironmentThemeDefinitions } from "../../../hooks/environment/use-theme";
-import { useTheme } from "../../../hooks/use-theme";
-import { leaveNewYearTheme } from "../../../new-year-theme/index";
+import { useCustomThemes } from "../../../hooks/custom-themes";
+import { useEnvironmentThemeDefinitions } from "../../../hooks/environment/theme";
+import { useTheme } from "../../../hooks/theme";
+import { leaveNewYearTheme } from "../../../new-year/index";
 import { getThemeDefinition } from "../../../theme/palette";
 import {
   ADDON_ICON_CLASS,

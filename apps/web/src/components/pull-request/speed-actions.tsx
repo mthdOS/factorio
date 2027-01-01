@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { type EnvironmentPullRequestEntry } from "@t3tools/client/pull-request-list-merge";
-import { allowedPullRequestMergeMethods } from "@t3tools/client/pull-request-actions";
+import { type EnvironmentPullRequestEntry } from "@t3tools/client/pull-request/list/merge";
+import { allowedPullRequestMergeMethods } from "@t3tools/client/pull-request/actions";
 import type { PullRequestAction, PullRequestSummary } from "@t3tools/contracts/pull-request";
 import { msg, useGT, useMessages, select } from "gt-react";
 import { createContext, use, type ReactNode } from "react";
-import type { ChangeRequestTerminology } from "@t3tools/client/source-control-clients";
+import type { ChangeRequestTerminology } from "@t3tools/client/source-clients";
 
-import { useShortcutModifierState } from "~/shortcut/modifier-state";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { useShortcutModifierState } from "~/shortcuts/modifier-state";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useUiStateStore } from "~/ui/state-store";
 import { Button } from "../ui/button";
 import { Spinner } from "../ui/spinner";
@@ -17,7 +17,7 @@ import { pullRequestQuickActions } from "./list/index.logic";
 import {
   usePullRequestActionRunner,
   usePullRequestDefaultMergeMethodResolver,
-} from "./pull-request/use-actions";
+} from "./use-actions";
 
 import { changeRequestTermKind } from "./change/request-term";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";

@@ -15,9 +15,9 @@ import type {
 } from "../components/sidebar/update/everything/index.logic";
 import { setUpdateEverythingRun } from "../components/sidebar/update/everything/run";
 import { SidebarMenu, SidebarProvider } from "../components/ui/sidebar/index";
-import { AppAtomRegistryProvider } from "../rpc/atom-registry";
-import { type ClientNoticeInput, holdClientNotice } from "../sidebar-notifications/client-notices";
-import { SidebarNotifications } from "../sidebar-notifications/index";
+import { AppAtomRegistryProvider } from "../atom-registry";
+import { type ClientNoticeInput, holdClientNotice } from "../sidebar/notifications/client-notices";
+import { SidebarNotifications } from "../sidebar/notifications/index";
 import { captureUiStateSheet, type UiState } from "./sheet";
 
 /*
@@ -51,7 +51,7 @@ vi.mock("../state/entities", async (importOriginal) => ({
       ["environment-studio", { environment: { serverVersion: "0.9.1" } }],
     ]),
 }));
-vi.mock("../state/environments", async (importOriginal) => ({
+vi.mock("../state/environment/index", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   useEnvironments: () => ({
     environments: [
@@ -75,7 +75,7 @@ vi.mock("../state/environments", async (importOriginal) => ({
   useEnvironmentProviders: () => new Map([["environment-ui-states", source.providers]]),
 }));
 // The connection clock: which computers stay unreachable past the grace.
-vi.mock("../sidebar-notifications/computer-outages", () => ({
+vi.mock("../sidebar/notifications/computer-outages", () => ({
   useComputerOutages: () => ({
     unreachable: new Map(source.outages.map((outage) => [outage.environmentId, outage.since])),
     shown: source.outages,

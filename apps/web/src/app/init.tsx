@@ -3,28 +3,28 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ClientSettings } from "@t3tools/contracts/settings";
 import { createBrowserHistory, createHashHistory } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
-import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-project-title";
+import { scratchProjectDefaultLabel } from "@t3tools/client/state/scratch-title";
 import { getMessages, msg, onLocaleChange } from "gt-react";
 
 import { applyAppearanceContrast } from "../appearance/contrast";
 import { applyAppearanceFontVariables, TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../appearance/fonts";
-import { startElectronBrowserHost } from "../browser/electron/browser-host";
+import { startElectronBrowserHost } from "../browser/electron-host";
 import { startBrowserProfileReporting } from "../browser/profile-reporter";
 import { startPreviewTitleRecording } from "../browser/history-store";
 import { setServerRelayTelemetry } from "../cloud/public-config";
-import { startClientErrorReporting } from "../lib/client/error-reporting";
+import { startClientErrorReporting } from "../lib/error-reporting";
 import { startTelemetry } from "../lib/telemetry-fleet";
 import {
   dismissChatOverlays,
   retainThreadOverlaysForThread,
 } from "../components/chat/thread/overlay-retention";
 import { resolveWindowTitleThreadStatus } from "../components/sidebar/index.logic";
-import { startSshPasswordPromptQueue } from "../components/desktop/ssh-password/prompt-dialog";
+import { startSshPasswordPromptQueue } from "../components/desktop/ssh-password";
 import { startKeybindingsUpdateToasts } from "../components/keybindings/update-toast";
 import { startThreadNotifications } from "../components/thread/notification-coordinator";
-import { startGitHubStarPromptSync } from "../components/github/star-prompt";
+import { startGitHubStarPromptSync } from "../components/star-prompt";
 import { startAgentOpenedPreviews } from "../components/preview/agent/opened-previews";
-import { startMainAppLocationTracking } from "../components/sidebar/main/app-location";
+import { startMainAppLocationTracking } from "../components/sidebar/app-location";
 import { APP_BASE_NAME, APP_DISPLAY_NAME, APP_STAGE_LABEL } from "../branding";
 import { resolveServerBackedAppDisplayName, resolveWindowTitle } from "../branding.logic";
 import { isElectron } from "../env";
@@ -35,11 +35,11 @@ import {
   useComposerDraftStore,
 } from "../composer/draft-store";
 import { environmentCatalog } from "../connection/catalog";
-import { startDefaultThemeAdoption } from "../hooks/default/use-theme";
-import { startEnvironmentThemeRepaint } from "../hooks/environment/use-theme";
-import { startNewYearTheme } from "../new-year-theme/index";
+import { startDefaultThemeAdoption } from "../hooks/default-theme";
+import { startEnvironmentThemeRepaint } from "../hooks/environment/theme";
+import { startNewYearTheme } from "../new-year/index";
 import { startThemeBackground } from "../theme/background";
-import { readLocalStorageValue, subscribeLocalStorageKey } from "../hooks/local/use-storage";
+import { readLocalStorageValue, subscribeLocalStorageKey } from "../hooks/local-storage";
 import { startHostEnvironmentLookup } from "../state/primary-environment";
 import {
   ensureClientSettingsHydrated,
@@ -48,34 +48,34 @@ import {
   subscribeClientSettingsHydration,
   startModelPreferencesMigration,
   subscribeClientSettings,
-} from "../hooks/use-settings";
-import { syncBrowserChromeTheme } from "../hooks/use-theme";
-import { startThreadVisitedMigration } from "../hooks/thread-visited/use-migration";
-import { installDesktopPasteAsText } from "../lib/desktop/paste/as-text";
+} from "../hooks/settings";
+import { syncBrowserChromeTheme } from "../hooks/theme";
+import { startThreadVisitedMigration } from "../hooks/thread/visited-migration";
+import { installDesktopPasteAsText } from "../lib/desktop/paste-text";
 import { syncDocumentPinchZoomAttribute } from "../lib/pinch-zoom";
 import {
   syncDocumentElectronPlatformClasses,
   syncDocumentWindowControlsOverlayClass,
-} from "../lib/window/controls-overlay";
+} from "../lib/window-controls";
 import { isLocalEnvironmentDisabled } from "../local/environment";
-import { syncDocumentSidebarVibrancy } from "../sidebar-vibrancy/index";
+import { syncDocumentSidebarVibrancy } from "../sidebar/vibrancy/index";
 import { startProviderAuthDelivery } from "../provider/auth-delivery";
 import { getRouter, type AppRouter } from "../router";
 import { useThreadPopoutStore } from "../thread/popout/store";
-import { appAtomRegistry } from "../rpc/atom-registry";
-import { environmentProjects } from "../state/projects";
+import { appAtomRegistry } from "../atom-registry";
+import { environmentProjects } from "../state/project/index";
 import { primaryRelayTracingAllowedAtom, primaryServerConfigAtom } from "../state/server/index";
 import { environmentShell } from "../state/shell";
 import { startWorkspaceFocus } from "../lib/workspace-focus";
 import { startI18n, whenLocaleReady } from "../i18n/runtime";
-import { startPullRequestsOptIn } from "../pull-requests-setting/start-pull/requests/opt-in";
-import { guardDomAgainstPageTranslation } from "../lib/page/translation-guard";
-import { registerOpenFavoriteEditorCommand } from "../components/chat/open-in/picker/shortcut";
+import { startPullRequestsOptIn } from "../pr-setting/opt-in/start";
+import { guardDomAgainstPageTranslation } from "../lib/translation-guard";
+import { registerOpenFavoriteEditorCommand } from "../components/chat/open-picker/shortcut";
 import {
   environmentThreadShells,
   installIdleThreadPages,
   threadEnvironment,
-} from "../state/threads";
+} from "../state/thread/index";
 import { resolveActiveThreadRouteRef, resolveThreadRouteTarget } from "../thread/routes";
 
 /** Writes appearance settings onto the document, touching only the groups that changed. */

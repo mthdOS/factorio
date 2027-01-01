@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@t3tools/client/errors";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { type MessageResolver } from "../../../i18n/messages";
 import { ThreadContextDragGhost } from "../../chat/thread/context/drag/ghost";
-import { threadPullRequestLinkMode } from "@t3tools/client/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@t3tools/client/thread/pull-requests/compatibility";
 import { visibleThreadPullRequests } from "@t3tools/shared/thread/pull-requests";
 
 import { scopedThreadKey, scopeProjectRef, scopeThreadRef } from "@t3tools/client/environment";
@@ -28,7 +28,7 @@ import {
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
 } from "@t3tools/client/operations/projects";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { connectionStatusText } from "@t3tools/client/connection";
 import {
   canPreloadBrowsePath,
@@ -106,16 +106,16 @@ import { useStore } from "zustand";
 
 import { type DraftId, useComposerDraftStore } from "../../../composer/draft-store";
 import { isDesktopLocalConnectionTarget } from "../../../connection/desktop-local";
-import { useDesktopLocalBootstraps } from "../../../connection/desktop-local/use-bootstraps";
-import { useHandleNewThread } from "../../../hooks/handle-new/use-thread";
-import { useActiveCopyReferenceTarget } from "../../../hooks/active-copy/reference/use-target";
+import { useDesktopLocalBootstraps } from "../../../connection/local-bootstraps";
+import { useHandleNewThread } from "../../../hooks/thread/handle-new";
+import { useActiveCopyReferenceTarget } from "../../../hooks/copy-target";
 import { areIssuesShown } from "../../../issues-setting/issues-shown";
 import { areSubagentsShown } from "../../../subagents-setting/subagents/shown";
 import {
   copyActiveReference,
   resolveActiveReferenceCopyTarget,
-} from "../../../lib/copy/thread-reference";
-import { moveDraftToProject } from "../../../lib/move-draft/to-project";
+} from "../../../lib/thread/copy-reference";
+import { moveDraftToProject } from "../../../lib/draft/move-project";
 import {
   queueWorkspaceFocusFromPalette,
   restoreWorkspaceFocusFromPalette,
@@ -124,41 +124,41 @@ import {
   composerPromptLink,
   copyPromptLink,
   promptLinkRepositoryOf,
-} from "../../prompt-links/copy/prompt-link";
-import { updateClientSettings, useClientSettings } from "../../../hooks/use-settings";
-import { useStableCallback } from "../../../hooks/stable/use-callback";
+} from "../../prompt-links/copy-link";
+import { updateClientSettings, useClientSettings } from "../../../hooks/settings";
+import { useStableCallback } from "../../../hooks/stable-callback";
 import {
   claimDraftMoveForAddedProject,
   disarmDraftMoveIntoAddedProject,
-} from "../../../composer-context-row/draft/into/added-project";
-import { selectAddedProjectInSidebar } from "../../../sidebar-projects/scope";
+} from "../../../composer/context-row/draft/added-project";
+import { selectAddedProjectInSidebar } from "../../../sidebar/projects/scope";
 import { readLocalApi } from "../../../local/api";
-import { threadLinkOrigin } from "../../../thread-links/origin";
+import { threadLinkOrigin } from "../../../thread/link-origin";
 import { desktopLocalBackendId } from "../../../connection/desktop-local";
 import { filesystemEnvironment, useFilesystemReadAccess } from "../../../state/filesystem";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server/index";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { sourceControlEnvironment } from "../../../state/source-control/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { useOrchestrationCommand } from "../../../state/orchestration/use-command";
-import { useAtomQueryRunner } from "../../../state/atom-query/use-runner";
-import { useScratchProject } from "../../../hooks/scratch/use-project";
-import { useWorkflowEnvironmentIds } from "../../workflows/workflow-environment/use-ids";
-import { useStartTriage } from "../../../hooks/start/use-triage";
+import { useAtomQueryRunner } from "../../../state/atom/query-runner";
+import { useScratchProject } from "../../../hooks/project/scratch";
+import { useWorkflowEnvironmentIds } from "../../workflows/environment-ids";
+import { useStartTriage } from "../../../hooks/start-triage";
 import { pickTriageEnvironment } from "@t3tools/client/state/triage-target";
-import { useNewProject } from "../../../hooks/new/use-project";
-import { useSetEnvironmentPinned } from "../../../hooks/environment/use-pin";
-import { useOrderWhileOpen } from "../../../hooks/order-while/use-open";
-import { reportProjectFailure, useProjectPin } from "../../../hooks/project-group/use-update";
+import { useNewProject } from "../../../hooks/project/create";
+import { useSetEnvironmentPinned } from "../../../hooks/environment/pin";
+import { useOrderWhileOpen } from "../../../hooks/order-hold";
+import { reportProjectFailure, useProjectPin } from "../../../hooks/project/group-update";
 import {
   readEnvironmentProviders,
   useEnvironmentProviders,
   useEnvironments,
   usePrimaryEnvironmentId,
-} from "../../../state/environments";
+} from "../../../state/environment/index";
 import {
   readVisibleThreadShells,
   useAnyEnvironmentHiding,
@@ -169,14 +169,14 @@ import {
   useThreadHasSubagents,
   waitForProject,
 } from "../../../state/entities";
-import { visibleLinkedThreads } from "@t3tools/client/state/threads";
-import { filterSearchableThreads } from "@t3tools/client/state/thread-search";
+import { visibleLinkedThreads } from "@t3tools/client/state/thread";
+import { filterSearchableThreads } from "@t3tools/client/state/thread/search";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
   threadHasStarted,
-} from "../../../lib/chat/thread-actions";
-import { readNewThreadProjectRef } from "../../../lib/new/thread-project";
+} from "../../../lib/thread/chat-actions";
+import { readNewThreadProjectRef } from "../../../lib/thread/new-project";
 import {
   appendBrowsePathSegment,
   findProjectByPath,
@@ -189,7 +189,7 @@ import {
   isUnrepresentablePickedProjectPath,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@t3tools/client/state/projects";
+} from "@t3tools/client/state/project";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import {
   dispatchCommandPalette,
@@ -205,11 +205,11 @@ import {
   useRightPanelStore,
 } from "../../../right-panel/store";
 import { isProductFeatureShown } from "../../../product/flags";
-import { useSendFeedbackPaletteItem } from "../../../send-feedback/send-feedback/palette/use-item";
-import { useProductPanelSurfacePaletteItems } from "../../../product/product-panel/surface-palette/use-items";
-import { useThreadProjectMovePaletteItem } from "../../../thread-project-move/thread-project/move-palette/use-item";
-import { getLatestThreadForProject, sortThreads } from "@t3tools/client/state/thread-sort";
-import { effectiveSnoozed } from "@t3tools/client/state/thread-settled";
+import { useSendFeedbackPaletteItem } from "../../../send-feedback/palette-item";
+import { useProductPanelSurfacePaletteItems } from "../../../product/palette-items";
+import { useThreadProjectMovePaletteItem } from "../../../thread/project-move/palette-item";
+import { getLatestThreadForProject, sortThreads } from "@t3tools/client/state/thread/sort";
+import { effectiveSnoozed } from "@t3tools/client/state/thread/settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -281,7 +281,7 @@ import { useCommandPaletteThreadActions } from "./thread/actions";
 import { CommandPaletteThreadQueryContext, useCommandPaletteThreadItems } from "./thread/items";
 import { useCommandPaletteSettingsItems } from "./settings-items";
 import { useCommandPaletteThemeItems } from "./theme-items";
-import { PORT_FORWARD_GROUP_PREFIX, useCommandPalettePortForwardItem } from "./port/forward-items";
+import { PORT_FORWARD_GROUP_PREFIX, useCommandPalettePortForwardItem } from "./port-forwards";
 import {
   CommandPaletteVirtualizedResults,
   createPaletteHighlight,
@@ -290,11 +290,11 @@ import {
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { Checkbox } from "../../ui/checkbox";
 import { ProjectFilePicker } from "../../files/project/picker";
-import { openLinkPullRequestDialog } from "../../pull-request/link/pull/request-dialog";
+import { openLinkPullRequestDialog } from "../../pull-request/link/dialog";
 import { canShareWithGuestAtom } from "../../chat/guest/share/availability";
 import { openGuestShareDialog } from "../../chat/guest/share/dialog-state";
-import { openUseInAnotherApp } from "../../mcp/in-another/app-dialog/use-store";
-import { ProjectContentSearchDialog } from "../../search/project-content/search-dialog";
+import { openUseInAnotherApp } from "../../mcp/another-app/store";
+import { ProjectContentSearchDialog } from "../../search/content-dialog";
 import { primaryServerKeybindingsAtom } from "../../../state/server/index";
 import { resolveShortcutCommand, threadJumpIndexFromCommand } from "../../../keybindings/index";
 import { CommandDialog, CommandDialogPopup, CommandFooterAction } from "../../ui/command";
@@ -303,16 +303,16 @@ import { stackedThreadToast, toastManager } from "../../ui/toast/index";
 import { suggestAppAccessForRemote } from "../../source-control/app-access/toast";
 import { ComposerHandleContext, useComposerHandleContext } from "../../../composer/handle-context";
 import type { ChatComposerHandle } from "../../chat/composer/index";
-import { pickableProjectGroups } from "@t3tools/client/state/project-grouping";
-import { projectHasReadyProvider } from "@t3tools/client/state/new-thread-project";
-import { buildSidebarProjectPickerEntries } from "../../../sidebar/project-grouping";
+import { pickableProjectGroups } from "@t3tools/client/state/project/grouping";
+import { projectHasReadyProvider } from "@t3tools/client/state/thread/new-project";
+import { buildSidebarProjectPickerEntries } from "../../../sidebar/projects/grouping";
 import { PullRequestGlyph } from "~/components/pull-request/icons";
 import { readPullRequestListPreferences } from "~/components/pull-request/list/preferences";
 import { readIssueListPreferences } from "~/components/issue/list/preferences";
 import { IssueGlyph } from "~/components/issue/presentation";
-import { useThreadRouteTarget } from "../../../hooks/thread-route/use-target";
+import { useThreadRouteTarget } from "../../../hooks/thread/route-target";
 import { threadRecentUse } from "@t3tools/shared/palette-search";
-import { errorToastDescription } from "~/components/errors/details";
+import { errorToastDescription } from "~/components/error/details";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];

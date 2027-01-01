@@ -66,7 +66,7 @@ import {
 } from "../lib/context/chip-accents";
 
 import { markedTextEnglish, translatableError, type MarkedText } from "@t3tools/client/errors";
-import { appAtomRegistry, subscribeAtomChanges } from "../rpc/atom-registry";
+import { appAtomRegistry, subscribeAtomChanges } from "../atom-registry";
 import { applyThemeBackground } from "./background";
 import { applyThemeCss } from "./css/index";
 import { themeServerEnvironmentThemesAtom } from "../state/server/index";

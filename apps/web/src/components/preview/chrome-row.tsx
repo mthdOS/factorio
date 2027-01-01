@@ -21,7 +21,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "~/components/ui/in
 import { Tooltip, TooltipTrigger } from "~/components/ui/tooltip";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 import { cn } from "~/lib/utils";
-import { preloadThreadPreviewMiniPlayer } from "./thread-preview/mini-player/host";
+import { preloadThreadPreviewMiniPlayer } from "./mini-player/host";
 
 interface Props {
   url: string;

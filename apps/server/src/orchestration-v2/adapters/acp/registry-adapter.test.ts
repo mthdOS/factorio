@@ -3,8 +3,8 @@ import { EnvironmentId, ProviderSessionId, ThreadId } from "@t3tools/contracts/b
 import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ProviderUserInputAnswers, RuntimeMode } from "@t3tools/contracts/provider/policy";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/acp-registry/runtime-coordinator";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/acp-registry/support";
+import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/runtime-coordinator";
+import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/support";
 import { AcpRegistryAdapterDriver } from "@t3tools/provider-acp-registry/server";
 import { AcpRegistryDriver } from "@t3tools/provider-acp-registry/server/driver";
 import {
@@ -12,7 +12,7 @@ import {
   makeAcpRegistryAdapter,
   type AcpRegistryLiveConfiguration,
 } from "@t3tools/provider-acp-registry/testing";
-import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/session-config";
+import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/session/config";
 import {
   acpRequestError,
   acpTransportError,
@@ -25,13 +25,13 @@ import {
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
 import { t3AcpPromptWithInstructions } from "@t3tools/provider-core/server/orchestration-instructions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type { ProviderContinuationRequest } from "@t3tools/provider-core/server/provider/continuation-requests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type { ProviderContinuationRequest } from "@t3tools/provider-core/server/continuation-requests";
+import * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtime-instructions";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import { resolveSelfInvocation, selfInvocationArgs } from "@t3tools/shared/node/runtime";
-import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestration/v2/background-work";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

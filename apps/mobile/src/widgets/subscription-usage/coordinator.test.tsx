@@ -64,7 +64,7 @@ vi.mock("../../state/presentation", async () => {
   };
 });
 
-vi.mock("../publish/agent/activity-widget", () => ({
+vi.mock("../publish/agent-activity", () => ({
   republishAgentActivityWidget: async () => {
     harness.republishedActivity += 1;
   },

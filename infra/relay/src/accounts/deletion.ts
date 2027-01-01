@@ -34,8 +34,8 @@ import {
   relayManagedEndpointAllocations,
   relayManagedTunnelLimits,
   relayMobileDevices,
-} from "../persistence/schema.ts";
-import * as T3ChatAccounts from "../t3chat/t3/chat-accounts.ts";
+} from "../schema.ts";
+import * as T3ChatAccounts from "../t3chat-accounts.ts";
 
 export class AccountDeletionFailed extends Schema.TaggedError<AccountDeletionFailed>()(
   "AccountDeletionFailed",

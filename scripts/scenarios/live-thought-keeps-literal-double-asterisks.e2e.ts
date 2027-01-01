@@ -61,12 +61,12 @@ test(
   WEB,
   async ({ t3, app, screen }) => {
     const replayAgent = await NodeFSP.readFile(
-      new URL("../../apps/server/scripts/dev/replay-agent.ts", import.meta.url),
+      new URL("../../apps/server/scripts/dev/replay/agent.ts", import.meta.url),
       "utf8",
     );
     const project = await t3.project("stars", {
-      "replay/dev-replay-agent.ts": replayAgent,
-      "replay/dev-replay/showcase_transcript.ndjson": recording,
+      "replay/agent.ts": replayAgent,
+      "replay/showcase_transcript.ndjson": recording,
     });
     const instanceId = ProviderInstanceId.make("scenario-stars-agent");
     await runPromise(
@@ -84,7 +84,7 @@ test(
               config: {
                 source: "local",
                 commandPath: process.execPath,
-                commandArgs: [NodePath.join(project, "replay/dev-replay-agent.ts")],
+                commandArgs: [NodePath.join(project, "replay/agent.ts")],
               },
             },
           },

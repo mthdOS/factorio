@@ -8,11 +8,7 @@ import { expect, it } from "vite-plus/test";
 it("runs the server's shutdown finalizers when the desktop asks it to stop", async () => {
   const child = NodeChildProcess.spawn(
     process.execPath,
-    [
-      NodeURL.fileURLToPath(
-        new URL("../testing/desktop/shutdown-request.fixture.ts", import.meta.url),
-      ),
-    ],
+    [NodeURL.fileURLToPath(new URL("../shutdown-request.fixture.ts", import.meta.url))],
     { stdio: ["ignore", "pipe", "pipe", "pipe", "pipe"] },
   );
   // oxlint-disable-next-line effecttsgo/global-timers -- Bounds the native subprocess on failure; success waits for process exit.

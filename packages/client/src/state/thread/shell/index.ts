@@ -10,7 +10,7 @@ import {
   isProviderNativeSubagentThread,
 } from "@t3tools/contracts/orchestration/v2";
 import { requestOutlivesRun } from "@t3tools/shared/agent/awareness";
-import { backgroundWorkNeedsUserAction } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { backgroundWorkNeedsUserAction } from "@t3tools/shared/orchestration/v2/background-work";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as AsyncResult from "effect/reactivity/AsyncResult";

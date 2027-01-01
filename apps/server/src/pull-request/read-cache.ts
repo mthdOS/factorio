@@ -25,7 +25,7 @@ import * as Persistable from "effect/persistence/Persistable";
 import * as PersistedCache from "effect/persistence/PersistedCache";
 import * as Persistence from "effect/persistence/Persistence";
 import * as ServerConfig from "../config.ts";
-import { detachStackFrame } from "../git/detach/stack-frame.ts";
+import { detachStackFrame } from "../git/detach-frame.ts";
 import { forkParked } from "../activation.ts";
 
 const CONCURRENT_READS = 512;

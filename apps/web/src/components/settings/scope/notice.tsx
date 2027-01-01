@@ -6,8 +6,8 @@ import { ChevronRightIcon, LayersIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "../../../lib/utils";
-import type { SidebarProjectSnapshot } from "../../../sidebar/project-grouping";
-import { useEnvironments, type EnvironmentPresentation } from "../../../state/environments";
+import type { SidebarProjectSnapshot } from "../../../sidebar/projects/grouping";
+import { useEnvironments, type EnvironmentPresentation } from "../../../state/environment/index";
 import { textDirection } from "../../../text/direction";
 import { EnvironmentMachineIcon } from "../../environment/machine-icon";
 import { ProjectFavicon } from "../../project/favicon";
@@ -24,7 +24,7 @@ import {
   settingsScopeEnvironmentLabels,
   settingsScopeProjectMachines,
 } from "./axis";
-import { useRenderedSettingsPathname } from "../rendered-settings/use-pathname";
+import { useRenderedSettingsPathname } from "../rendered-pathname";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 interface ScopeChoice {

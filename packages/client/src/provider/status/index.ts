@@ -2,7 +2,7 @@ import { isProviderAvailable, type ServerProvider } from "@t3tools/contracts/ser
 import { mSource, msg, type M } from "gt-i18n";
 
 import { providerStatusText } from "./text.ts";
-import { isProviderCheckPending } from "../../state/provider/instance-display.ts";
+import { isProviderCheckPending } from "../../state/instance-display.ts";
 
 /** Up.computer adds "checking" (no check has reported yet) and "notInstalled" (a normal state). */
 export type ProviderStatusKey =

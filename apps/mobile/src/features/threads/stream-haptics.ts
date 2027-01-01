@@ -6,7 +6,7 @@ import * as Atom from "effect/reactivity/Atom";
 import * as Haptics from "expo-haptics";
 
 import { mobilePreferencesAtom } from "../../state/preferences";
-import { environmentThreadDetails } from "../../state/threads";
+import { environmentThreadDetails } from "../../state/thread/index";
 
 export interface StreamingMessageMark {
   readonly id: string;

@@ -5,13 +5,13 @@ import {
   type PendingSubagentRequest,
   presentThreadShell,
 } from "@t3tools/client/state/models";
-import { resolveThreadAlertKinds } from "@t3tools/client/state/thread-alert-kinds";
-import { isShownUnderParent } from "@t3tools/client/state/threads";
+import { resolveThreadAlertKinds } from "@t3tools/client/state/thread/alert-kinds";
+import { isShownUnderParent } from "@t3tools/client/state/thread";
 import type { AnyRouter } from "@tanstack/react-router";
 import { parseThreadKey, threadKey } from "@t3tools/client/state/entities";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2ThreadShell } from "@t3tools/contracts/orchestration/v2";
-import { monitorHoldsWakeCompletion } from "@t3tools/shared/orchestration/v2/pending/background-work";
+import { monitorHoldsWakeCompletion } from "@t3tools/shared/orchestration/v2/background-work";
 import type { ClientSettings } from "@t3tools/contracts/settings";
 import * as Option from "effect/Option";
 import type * as AtomRegistry from "effect/reactivity/AtomRegistry";
@@ -23,13 +23,13 @@ import {
 } from "lucide-react";
 
 import { listenForWebPushNavigation } from "../../cloud/push";
-import { getClientSettings, subscribeClientSettings } from "../../hooks/use-settings";
-import { resolveThreadOpenRoute } from "../../lib/side/chat-pane";
+import { getClientSettings, subscribeClientSettings } from "../../hooks/settings";
+import { resolveThreadOpenRoute } from "../../lib/side-chat";
 import { isWindowsPlatform } from "../../lib/utils";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../../right-panel/store";
 import { environmentSummaries } from "../../state/presentation";
 import { environmentShell } from "../../state/shell";
-import { environmentThreadShells } from "../../state/threads";
+import { environmentThreadShells } from "../../state/thread/index";
 import {
   hasDesktopNotifications,
   hasNotificationSound,
@@ -42,7 +42,7 @@ import { resolveBackgroundThreadRequest } from "../background-thread/announcemen
 import {
   resolveThreadListStatus,
   type ThreadListStatus,
-} from "@t3tools/client/state/thread-status";
+} from "@t3tools/client/state/thread/status";
 import {
   createThreadNotificationGate,
   isSnoozedForNotification,
@@ -55,13 +55,13 @@ import {
   revealThreadPopout,
 } from "../../thread/popout/store";
 import { toastManager } from "../ui/toast/index";
-import { selectProjectGroupingSettings } from "@t3tools/client/state/project-grouping";
+import { selectProjectGroupingSettings } from "@t3tools/client/state/project/grouping";
 import {
   buildSidebarProjectSnapshots,
   resolveSidebarProjectScope,
-} from "../../sidebar/project-grouping";
+} from "../../sidebar/projects/grouping";
 import { useUiStateStore } from "../../ui/state-store";
-import { environmentProjects } from "../../state/projects";
+import { environmentProjects } from "../../state/project/index";
 import { primaryEnvironmentIdAtom } from "../../state/primary-environment";
 
 interface NotificationState extends ThreadNotificationObservation {

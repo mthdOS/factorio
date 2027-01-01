@@ -37,7 +37,7 @@ import {
   type ServiceLauncherParentMessage,
   type SupportedLauncherProtocol,
 } from "./protocol.ts";
-import { RESTORE_OOMD_WATCH_SCRIPT } from "../user/manager-oom.ts";
+import { RESTORE_OOMD_WATCH_SCRIPT } from "../manager-oom.ts";
 
 export class ServiceLauncherClientError extends Schema.TaggedError<ServiceLauncherClientError>()(
   "ServiceLauncherClientError",

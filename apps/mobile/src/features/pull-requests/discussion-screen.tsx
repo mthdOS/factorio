@@ -25,17 +25,17 @@ import { Button } from "../../components/ui/button";
 import { GlassSurface } from "../../components/ui/glass/surface";
 import { formatCompactRelativeTime } from "@t3tools/client/relative-time";
 import { compareTimestamps } from "../../lib/time";
-import { composerPullRequests } from "../../state/pull/requests";
+import { composerPullRequests } from "../../state/pull-requests/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { useEnvironmentQuery } from "../../state/query/index";
 import { PullRequestMarkdown, PullRequestMarkdownRepository } from "./markdown";
 import { PullRequestAvatar } from "./presentation";
 import { PullRequestCommentFooter } from "./reactions";
-import { pullRequestTarget, type PullRequestParams } from "./pull-request/use-diff";
-import { usePullRequestPermissions } from "./pull-request/use-permissions";
-import { pullRequestReviewKey } from "@t3tools/client/pull-request-review-drafts";
+import { pullRequestTarget, type PullRequestParams } from "./hooks/diff";
+import { usePullRequestPermissions } from "./hooks/permissions";
+import { pullRequestReviewKey } from "@t3tools/client/pull-request/review-drafts";
 import { PullRequestCompletionSuggestions } from "./completion-suggestions";
-import { usePullRequestCompletions } from "./pull-request/use-completions";
+import { usePullRequestCompletions } from "./hooks/completions";
 
 export function PullRequestDiscussionScreen({
   route,

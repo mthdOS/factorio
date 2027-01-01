@@ -2,7 +2,7 @@ import type { TerminalGridSize } from "@t3tools/client/state/terminal";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
-import { appAtomRegistry } from "../../rpc/atom-registry";
+import { appAtomRegistry } from "../../atom-registry";
 
 /**
  * Up.computer: a shell draws its first prompt at the PTY's starting grid. Starting

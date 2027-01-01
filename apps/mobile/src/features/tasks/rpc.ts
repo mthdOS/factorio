@@ -21,7 +21,7 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import { useSyncExternalStore } from "react";
 
 import { connectionAtomRuntime } from "../../connection/runtime";
-import { appAtomRegistry } from "../../state/atom-registry";
+import { appAtomRegistry } from "../../state/atom/registry";
 
 /** Carries a Tasks RPC failure through the environment command. */
 class TasksRpcFailure extends Schema.TaggedError<TasksRpcFailure>()("TasksRpcFailure", {

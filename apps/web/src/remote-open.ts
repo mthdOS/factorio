@@ -16,8 +16,8 @@ import { useAtomValue } from "@effect/atom-react";
 
 import { browserClientOs, type BrowserIdentity } from "~/connection/client-metadata";
 import { isDesktopLocalConnectionTarget } from "~/connection/desktop-local";
-import { isLoopbackHostname } from "~/environments/primary/target";
-import { useLocalStorage } from "~/hooks/local/use-storage";
+import { isLoopbackHostname } from "~/environments/target";
+import { useLocalStorage } from "~/hooks/local-storage";
 import { environmentPresentations } from "~/state/presentation";
 import { hostEnvironmentIdAtom } from "~/state/primary-environment";
 

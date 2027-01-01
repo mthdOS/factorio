@@ -22,7 +22,7 @@ import {
 } from "@t3tools/contracts/orchestration/v2";
 import type { OrchestratorMcpThreadListResult } from "@t3tools/contracts/orchestrator-mcp";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { makeSubagentChildThread } from "@t3tools/provider-core/server/subagent-projection";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -35,7 +35,7 @@ import * as Layer from "effect/Layer";
 import * as McpSchema from "effect/ai/McpSchema";
 import * as McpServer from "effect/ai/McpServer";
 
-import * as McpToolkitSupport from "../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../testkit/provider/replay/harness.ts";
 import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
@@ -51,10 +51,10 @@ import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-r
 import * as ThreadForkService from "../orchestration-v2/thread/fork-service.ts";
 import * as ThreadLaunch from "../orchestration-v2/thread/launch-service.ts";
 import * as ThreadManagement from "../orchestration-v2/thread/management-service.ts";
-import * as PeerLinks from "../peer/links.ts";
-import { descriptorOf } from "../peer/links.testkit.ts";
+import * as PeerLinks from "../peer/link/index.ts";
+import { descriptorOf } from "../peer/link/index.testkit.ts";
 import * as PeerMcpClient from "../peer/mcp-client.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as DocumentText from "../provider/document-text.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as McpHttpServer from "./http-server.ts";

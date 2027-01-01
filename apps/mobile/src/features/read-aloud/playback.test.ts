@@ -46,7 +46,7 @@ vi.mock("expo-file-system", () => ({
   }),
 }));
 vi.mock("expo-crypto", () => ({ randomUUID: () => "uuid" }));
-vi.mock("../../state/atom-registry", async () => {
+vi.mock("../../state/atom/registry", async () => {
   const Option = await import("effect/Option");
   return { appAtomRegistry: { get: () => Option.some({ environmentId: "host" }) } };
 });

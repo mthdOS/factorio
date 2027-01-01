@@ -1,4 +1,4 @@
-import { leadingBoundary } from "@t3tools/client/composer-editor/inline-context-references";
+import { leadingBoundary } from "@t3tools/client/composer/editor/context-references";
 import { withoutVoiceReferences } from "@t3tools/client/user-message";
 import { useAtomValue } from "@effect/atom-react";
 import { getMessages, msg } from "gt-react-native";
@@ -54,7 +54,7 @@ import {
   createComposerContextHistory,
   referencedComposerContext,
 } from "../../lib/composer/context/index";
-import { isQueuedEditDraftKey } from "../queued/edit/draft-key";
+import { isQueuedEditDraftKey } from "../queued/draft-key";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
@@ -76,18 +76,14 @@ import {
 import type {
   DraftComposerAttachment,
   FileBackedComposerAttachment,
-} from "../../lib/composer/images";
-import { SerializedAsyncQueue } from "../../lib/serialized/async-queue";
-import { appAtomRegistry } from "../atom-registry";
+} from "../../lib/composer/image/index";
+import { SerializedAsyncQueue } from "../../lib/serialized-queue";
+import { appAtomRegistry } from "../atom/registry";
 import {
   abortComposerDraftOperations,
   abortComposerDraftOperationsWhere,
 } from "./draft-operations";
-import {
-  isNewTaskDraftKey,
-  newTaskDraftKey,
-  parseLegacyNewTaskDraftKey,
-} from "../new/task/draft-key";
+import { isNewTaskDraftKey, newTaskDraftKey, parseLegacyNewTaskDraftKey } from "../new/task-key";
 import {
   decodeQueuedThreadMessage,
   encodeQueuedThreadMessage,
@@ -859,7 +855,7 @@ function withComposerDraft(
   return { ...current, [draftKey]: draft };
 }
 
-export { isNewTaskDraftKey, newTaskDraftKey } from "../new/task/draft-key";
+export { isNewTaskDraftKey, newTaskDraftKey } from "../new/task-key";
 
 function newDraftId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
@@ -1245,8 +1241,7 @@ export async function releaseUnusedComposerAttachmentFiles(
 
   let incomingShareFileUris: ReadonlySet<string>;
   try {
-    const { loadIncomingShareDrafts } =
-      await import("../../features/sharing/incoming-share/storage");
+    const { loadIncomingShareDrafts } = await import("../../features/sharing/storage");
     const incomingShares = await loadIncomingShareDrafts({ strict: true });
     incomingShareFileUris = new Set(
       incomingShares.flatMap((share) =>
@@ -1262,7 +1257,7 @@ export async function releaseUnusedComposerAttachmentFiles(
     return;
   }
 
-  const { removePersistedComposerAttachmentFile } = await import("../../lib/composer/images");
+  const { removePersistedComposerAttachmentFile } = await import("../../lib/composer/image/index");
   for (const fileUri of candidates) {
     // Re-check immediately before deletion; restores or edits can acquire ownership after scanning.
     if (

@@ -1,15 +1,15 @@
 import type { EnvironmentThreadShell } from "@t3tools/client/state/shell";
 import type { LocalThreadMessage } from "@t3tools/client/work-log/thread-feed";
 import { threadKey } from "@t3tools/client/state/entities";
-import { asLaunchingThread } from "@t3tools/client/state/thread-inbox";
-import { pendingThreadCreationShell as sharedPendingThreadCreationShell } from "@t3tools/client/state/thread-outbox";
+import { asLaunchingThread } from "@t3tools/client/state/thread/inbox";
+import { pendingThreadCreationShell as sharedPendingThreadCreationShell } from "@t3tools/client/state/thread/outbox";
 import * as Atom from "effect/reactivity/Atom";
 
 import { mSource } from "gt-react-native";
 import type { MessageResolver } from "../../i18n/messages";
-import { deriveUnsentThreadTitle } from "../../lib/project/thread/start-turn";
+import { deriveUnsentThreadTitle } from "../../lib/project/start-turn";
 import { scopedThreadKey } from "../../lib/scoped-entities";
-import { appAtomRegistry } from "../atom-registry";
+import { appAtomRegistry } from "../atom/registry";
 import type { QueuedThreadMessage } from "../thread/outbox/model";
 
 export type PendingThreadCreationOutcome =

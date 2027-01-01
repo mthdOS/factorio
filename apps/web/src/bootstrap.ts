@@ -1,5 +1,5 @@
 import { showBootError } from "./lib/boot-error";
-import { chunkLoadState, handleChunkLoadErrors } from "./lib/chunk/reload-guard";
+import { chunkLoadState, handleChunkLoadErrors } from "./lib/chunk-reload";
 
 handleChunkLoadErrors();
 

@@ -36,7 +36,7 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
 import * as ServerConfig from "./config.ts";
-import { watchDirectoryReplacements } from "./watch/directory-replacements.ts";
+import { watchDirectoryReplacements } from "./directory-watch.ts";
 import { writeFileStringAtomically } from "@t3tools/shared/atomic-write";
 import { resolveSymlinkTarget } from "@t3tools/shared/symlink";
 import { fromJsonStringPretty, fromLenientJson } from "@t3tools/shared/schema/json";
@@ -47,7 +47,7 @@ import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
-} from "@t3tools/shared/keybindings";
+} from "@t3tools/shared/keybinding";
 
 export const ResolvedKeybindingFromConfig = KeybindingRule.pipe(
   Schema.decodeTo(

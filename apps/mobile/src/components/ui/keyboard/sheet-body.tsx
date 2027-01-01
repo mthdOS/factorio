@@ -3,7 +3,7 @@ import { KeyboardAvoidingView, useKeyboardState } from "react-native-keyboard-co
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { KeyboardSheetBodyProps } from "./sheet-body.types";
-import { useBarOverlap } from "../bar/use-inset";
+import { useBarOverlap } from "../bar-inset";
 export type { KeyboardSheetBodyProps } from "./sheet-body.types";
 
 /** A sheet's body that stays above the keyboard, with its toolbar between the two. */

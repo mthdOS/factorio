@@ -556,7 +556,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   }
   for (const test of docReaderTests(files)) tests.add(test);
   // It reads files other than the ones beside it, so no changed file selects it.
-  if (affected.includes("t3")) tests.add("apps/server/src/provider/agent/context-budget.test.ts");
+  if (affected.includes("t3")) tests.add("apps/server/src/provider/context-budget.test.ts");
   const { vitestTests: allVitestTests, nodeTests } = splitTests(tests, platform);
   const mobileInstalled = mobileDepsInstalled(root);
   const vitest = withoutMobile(allVitestTests, mobileInstalled, (file) => file);
@@ -568,7 +568,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   // runs its coverage file unfiltered. File filters mirror each coverage test.
   const allCompilerApps = [
     {
-      test: "apps/web/src/react/compiler-coverage.test.ts",
+      test: "apps/web/src/compiler-coverage.test.ts",
       root: "apps/web/src/",
       // Test names keep the repo-relative path.
       name: (file: string) => file,
@@ -578,7 +578,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
       always: [],
     },
     {
-      test: "apps/mobile/src/react/compiler-coverage.test.ts",
+      test: "apps/mobile/src/compiler-coverage.test.ts",
       root: "apps/mobile/src/",
       name: (file: string) => file.slice("apps/mobile/".length),
       compiled: (file: string) => /\.tsx?$/.test(file) && !/\.(test\.tsx?|d\.ts)$/.test(file),

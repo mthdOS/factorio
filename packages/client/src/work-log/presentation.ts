@@ -20,8 +20,8 @@ import {
 } from "@t3tools/shared/t3-mcp/tool-presentation";
 import { classifyMarkdownImageSource } from "@t3tools/client/markdown-images";
 import { formatConjunctionList } from "@t3tools/client/list-format";
-import { resolveMediaSource } from "@t3tools/client/media-source";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { resolveMediaSource } from "@t3tools/client/media/source";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { viewedImageMarkdownSource } from "@t3tools/shared/markdown/links";
 import { viewedImagePreviewPath } from "@t3tools/shared/media-preview";
 import { formatTokens } from "@t3tools/shared/usage/format";
@@ -38,9 +38,9 @@ import {
   t3ToolOutcomeLabel,
   t3ToolResultIndicatesFailure,
   type T3ToolSummaryCall,
-} from "@t3tools/client/t3/tool-summary";
+} from "@t3tools/client/tools/summary";
 import { mSource, msg, plural, part } from "gt-i18n";
-import { t3ToolSentence } from "./t3/tool-sentences.ts";
+import { t3ToolSentence } from "./tool/sentences.ts";
 import type { M } from "gt-i18n";
 
 export type WorkLogToolLifecycleStatus = RuntimeItemStatus | "stopped" | "idle";
@@ -276,7 +276,7 @@ function resolveT3McpToolPresentation(
       : null;
   const sentence = t3ToolSentence(definition.labels);
   const statusKey = t3ToolStatusKey(status);
-  // A tool added to the shared table after `t3/tool-sentences.ts` was generated.
+  // A tool added to the shared table after `tool/sentences.ts` was generated.
   const [action, running, completed] = definition.labels;
   const fallbackVerb =
     status === "inProgress"

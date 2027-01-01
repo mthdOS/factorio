@@ -20,7 +20,7 @@ import type { OrchestrationV2ServerCommand } from "@t3tools/contracts/orchestrat
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { SecretProviderId } from "@t3tools/contracts/secret/reference";
 import { SecretProviderKind } from "@t3tools/contracts/settings";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { defineSecretProviderDriver } from "@t3tools/secret-provider-core/server/driver";
 import * as SecretResolver from "@t3tools/secret-provider-core/server/secret-resolver";
 import { defineSecretProvider } from "@t3tools/secret-provider-core/shared/definition";
@@ -40,12 +40,12 @@ import * as ServerSecretStore from "../auth/secret-store.ts";
 import * as ServerConfig from "../config.ts";
 import { CodexProviderCapabilities } from "../orchestration-v2/adapters/codex/support.ts";
 import * as CommandReceiptStore from "../orchestration-v2/command/receipt-store.ts";
-import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/thread-importer.ts";
 import * as Orchestrator from "../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/provider/adapter-registry.ts";
 import * as ThreadManagementService from "../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as SecretRequests from "./requests.ts";
 

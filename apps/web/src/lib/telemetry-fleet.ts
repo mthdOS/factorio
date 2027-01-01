@@ -15,8 +15,8 @@ import {
   persistClientSettingsUpdate,
   subscribeClientSettings,
   subscribeClientSettingsHydration,
-} from "~/hooks/use-settings";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+} from "~/hooks/settings";
+import { appAtomRegistry } from "~/atom-registry";
 import { environmentPresentations } from "~/state/presentation";
 import { primaryEnvironmentIdAtom } from "~/state/primary-environment";
 import { serverEnvironment } from "~/state/server/index";

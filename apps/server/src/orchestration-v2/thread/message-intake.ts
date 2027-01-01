@@ -1,4 +1,4 @@
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { remapComposerContextAttachments } from "@t3tools/shared/composer/context/references";
 import { appendUserInputAttachmentPaths } from "../../provider/user/input-attachments.ts";
 import { AuthProvidersManageScope } from "@t3tools/contracts/auth";

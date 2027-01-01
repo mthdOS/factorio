@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deriveReportedModelSelection } from "@t3tools/client/state/thread-execution";
+import { deriveReportedModelSelection } from "@t3tools/client/state/thread/execution";
 
-import { appAtomRegistry } from "./atom-registry";
+import { appAtomRegistry } from "./atom/registry";
 import type {
   EnvironmentProject,
   EnvironmentThread,
@@ -12,7 +12,7 @@ import type { ScopedProjectRef, ScopedThreadRef } from "@t3tools/contracts/envir
 import { allowsPreviewTunnel } from "@t3tools/contracts/managed-policy";
 import type { ServerConfig } from "@t3tools/contracts/server";
 import { scopeThreadRef } from "@t3tools/client/environment";
-import { quietThreadShellList } from "@t3tools/client/state/threads";
+import { quietThreadShellList } from "@t3tools/client/state/thread";
 import {
   guessThreadLinkRef,
   hasThreadLinks,
@@ -27,9 +27,9 @@ import * as Atom from "effect/reactivity/Atom";
 import { msg, useGT, useMessages } from "gt-react-native";
 
 import { orchestrationEnvironment } from "./orchestration";
-import { environmentProjects } from "./projects";
+import { environmentProjects } from "./project/index";
 import { environmentServerConfigsAtom, serverEnvironment } from "./server";
-import { environmentThreadDetails, environmentThreadShells } from "./threads";
+import { environmentThreadDetails, environmentThreadShells } from "./thread/index";
 
 const EMPTY_PROJECT_ATOM = Atom.make<EnvironmentProject | null>(null).pipe(
   Atom.withLabel("mobile-project:empty"),

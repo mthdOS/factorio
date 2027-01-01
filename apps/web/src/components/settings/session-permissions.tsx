@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@t3tools/shared/auth/scope-options";
+} from "@t3tools/shared/auth-scopes";
 import { T, useGT, useMessages } from "gt-react";
 import { useEnvironmentSessionState } from "~/state/session";
 

@@ -6,9 +6,9 @@ import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProcessRunner from "../../process-runner.ts";
+import * as ProcessRunner from "../../process/runner.ts";
 import { BOOT_SERVICE_UNIT_FILE } from "../boot-service.ts";
-import { RESTORE_OOMD_WATCH_SCRIPT } from "../user/manager-oom.ts";
+import { RESTORE_OOMD_WATCH_SCRIPT } from "../manager-oom.ts";
 
 const PROTECT_DROP_IN = "90-t3code-protect.conf";
 const SYSTEM_UNIT_DIR = "/etc/systemd/system";

@@ -5,7 +5,7 @@ import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import { setProjectUserInstructions } from "@t3tools/provider-core/server/user-instructions";
 import * as Effect from "effect/Effect";
 
-import { makeFakeMuse, MUSE_TEST_LAYER, openMuseHarness } from "../fake/muse-host.ts";
+import { makeFakeMuse, MUSE_TEST_LAYER, openMuseHarness } from "../fake-host.ts";
 
 it.effect("sends the thread's project its own All chats instructions", () =>
   Effect.gen(function* () {

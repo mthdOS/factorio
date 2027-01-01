@@ -27,7 +27,7 @@ import * as Schema from "effect/Schema";
 
 import { readAppleSpeechLocales, resolveAppleSpeechLocale } from "../apple-speech";
 import { createBrowserPcmCapture } from "./pcm-capture";
-import { runEnvironmentSpeech } from "../run/environment-speech";
+import { runEnvironmentSpeech } from "../run-speech";
 import { msg } from "gt-react";
 import { messageFromError, translatableMessage } from "@t3tools/client/errors";
 

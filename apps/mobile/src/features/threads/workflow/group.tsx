@@ -1,13 +1,13 @@
 import { scopeThreadRef } from "@t3tools/client/environment";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/provider-instance-display";
+import { resolveProviderInstanceDisplayName } from "@t3tools/client/state/instance-display";
 import {
   isActiveSubagentStatus,
   workflowMemberCachedLabel,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
 } from "@t3tools/client/state/subagent/runtime";
-import type { ThreadSubagentOverviewRow } from "@t3tools/client/state/thread-subagents";
+import type { ThreadSubagentOverviewRow } from "@t3tools/client/state/thread/subagents";
 import { ThreadId, type EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { OrchestrationV2Subagent } from "@t3tools/contracts/orchestration/v2";
 import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestration/timing";
@@ -38,7 +38,7 @@ import {
   workflowRail,
   type WorkflowRailTone,
 } from "../agents/presentation";
-import { useVisibleElapsedClock } from "../visible-second/use-clock";
+import { useVisibleElapsedClock } from "../visible-clock";
 import { useSubagentStop } from "../subagent/use-stop";
 
 const RAIL_ICON = {

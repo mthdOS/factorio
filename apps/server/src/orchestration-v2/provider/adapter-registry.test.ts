@@ -11,7 +11,7 @@ import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as ModelManifest from "../../provider/model-manifest.ts";
 import * as ProviderInstanceRegistry from "../../provider/instance-registry/index.ts";
 import * as ProviderAdapterRegistry from "./adapter-registry.ts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 
 const driver = ProviderDriverKind.make("codex");
 const personalId = ProviderInstanceId.make("codex_personal");

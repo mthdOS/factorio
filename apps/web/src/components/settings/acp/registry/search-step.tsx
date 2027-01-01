@@ -15,12 +15,12 @@ import {
   acpRegistrySearchInput,
   isConfiguredAcpRegistryAgent,
   isFirstClassAcpAgent,
-} from "@t3tools/client/acp-agents";
+} from "@t3tools/client/acp/agents";
 import { ExternalLinkIcon, SearchIcon } from "lucide-react";
 import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, useState } from "react";
 
-import { useDeadlinePassed } from "../../../../hooks/use-deadline";
+import { useDeadlinePassed } from "../../../../hooks/deadline";
 import { serverEnvironment } from "../../../../state/server/index";
 import { useEnvironmentQuery } from "../../../../state/query";
 import { useAtomCommand } from "../../../../state/atom/use-command";

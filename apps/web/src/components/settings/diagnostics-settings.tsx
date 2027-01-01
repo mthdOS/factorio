@@ -1,7 +1,7 @@
 import { thrownErrorMessage } from "@t3tools/client/errors";
 
-import { ProcessSignalActions } from "./process/signal-actions";
-import { resolveUsageAccess } from "@t3tools/client/state/usage-access";
+import { ProcessSignalActions } from "./process-signals";
+import { resolveUsageAccess } from "@t3tools/client/state/usage/access";
 import { environmentSession } from "../../state/session";
 import {
   AuthOrchestrationOperateScope,
@@ -34,10 +34,10 @@ import { formatBytes } from "../../lib/format-bytes";
 import { cn } from "../../lib/utils";
 import { ensureLocalApi } from "../../local/api";
 import { useOpenInPreferredEditor } from "../../editor/preferences";
-import { useRelativeTimeState } from "../../hooks/relative-time/use-state";
+import { useRelativeTimeState } from "../../hooks/relative-time";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server/index";
-import { useCopyToClipboard } from "../../hooks/copy-to/use-clipboard";
+import { useCopyToClipboard } from "../../hooks/clipboard";
 import { Button } from "../ui/button";
 import { ScrollArea } from "../ui/scroll-area";
 import { Toggle, ToggleGroup } from "../ui/toggle/group";
@@ -48,16 +48,16 @@ import {
   formatShortProcessName,
 } from "./diagnostics-settings.logic";
 import { ExpandableText } from "./expandable-text";
-import { ResourceTelemetryDiagnostics } from "./resource/telemetry-diagnostics";
+import { ResourceTelemetryDiagnostics } from "./resource-telemetry";
 import {
   formatCpuPercent,
   formatCpuTime,
   formatHistoryWindowLabel,
-} from "./resource/telemetry-diagnostics.logic";
+} from "./resource-telemetry.logic";
 import { SettingsLoadingNotice, SettingsPageContainer, SettingsSection } from "./layout";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { useSettingsScope } from "./scope/context";
-import { InternalDeviceSetting } from "./internal/device-setting";
+import { InternalDeviceSetting } from "./internal-device";
 import { TelemetryExportSettings } from "./telemetry/export-settings";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 

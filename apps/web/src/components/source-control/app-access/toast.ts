@@ -1,9 +1,9 @@
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { appSignInTargetForRemote } from "@t3tools/client/source-control-clients";
+import { appSignInTargetForRemote } from "@t3tools/client/source-clients";
 import { runAtomCommand } from "@t3tools/client/state/runtime";
 import { getMessages, msg } from "gt-react";
 
-import { appAtomRegistry } from "../../../rpc/atom-registry";
+import { appAtomRegistry } from "../../../atom-registry";
 import { sourceControlEnvironment } from "../../../state/source-control/index";
 import { toastManager } from "../../ui/toast/index";
 

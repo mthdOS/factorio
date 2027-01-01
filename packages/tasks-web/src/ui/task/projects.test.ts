@@ -2,7 +2,7 @@ import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { SourceControlProviderKind } from "@t3tools/contracts/source-control";
 import { describe, expect, it } from "vite-plus/test";
 
-import { buildSidebarProjectSnapshots } from "../../../../../apps/web/src/sidebar/project-grouping.ts";
+import { buildSidebarProjectSnapshots } from "../../../../../apps/web/src/sidebar/projects/grouping.ts";
 import type { Project } from "../../../../../apps/web/src/types.ts";
 import { pickerProjectFor, pickerProjects, sameProjectGroup, taskProjectsOf } from "./projects.ts";
 

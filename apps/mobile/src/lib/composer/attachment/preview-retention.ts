@@ -1,4 +1,4 @@
-import type { FileBackedComposerAttachment } from "../images";
+import type { FileBackedComposerAttachment } from "../image/index";
 import { retainComposerAttachmentFile } from "./files";
 
 /** State owns files but cannot be imported here; it registers cleanup when draft owners load. */

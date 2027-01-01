@@ -27,7 +27,7 @@ import { createAdvertisedEndpoint } from "@t3tools/shared/advertised-endpoint";
 import { isLocalLoopbackHost, isWildcardHost } from "@t3tools/shared/host/classification";
 import { setPairingTokenOnUrl } from "@t3tools/shared/remote";
 import { parseUrl } from "@t3tools/shared/url";
-import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/auth/scope-options";
+import { sessionPermissionsUnavailableMessage } from "@t3tools/shared/auth-scopes";
 import * as DateTime from "effect/DateTime";
 import { mSource, msg, part as gtPart, plural, type M } from "gt-i18n";
 

@@ -10,8 +10,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import * as ProcessRunner from "../process-runner.ts";
-import DEVICE_TOOL_VERSIONS from "./deviceToolVersions.json" with { type: "json" };
+import * as ProcessRunner from "../process/runner.ts";
+import DEVICE_TOOL_VERSIONS from "./tool/versions.json" with { type: "json" };
 
 const DEVICE_HUB_PACKAGE = "expo-device-hub";
 export const DEVICE_HUB_VERSION = DEVICE_TOOL_VERSIONS[DEVICE_HUB_PACKAGE];

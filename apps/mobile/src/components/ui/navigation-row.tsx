@@ -5,7 +5,7 @@ import { useAppearancePreferences } from "../../features/settings/appearance/pre
 import { cn } from "../../lib/cn";
 import { AppText } from "./app/text";
 import { SymbolView } from "./app/symbol";
-import { useAndroidControlSizing } from "./android-control/use-sizing";
+import { useAndroidControlSizing } from "./android/control-sizing";
 
 export function NavigationRow({
   title,

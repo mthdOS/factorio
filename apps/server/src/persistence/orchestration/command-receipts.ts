@@ -17,7 +17,7 @@ import * as Schema from "effect/Schema";
 import {
   toPersistenceSqlError,
   type OrchestrationCommandReceiptRepositoryError,
-} from "../errors.ts";
+} from "../error/index.ts";
 
 export const OrchestrationCommandReceipt = Schema.Struct({
   commandId: CommandId,

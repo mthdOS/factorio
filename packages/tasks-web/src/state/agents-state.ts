@@ -8,7 +8,7 @@ import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 
 import type { TasksWebAccess, TasksWebRpcClient } from "@t3tools/tasks-client/rpc";
 import { reuseRows, sameEnvironmentStatuses } from "@t3tools/tasks-client/state/recent";
-import { isDisconnectError } from "@t3tools/tasks-client/state/task/page-loader";
+import { isDisconnectError } from "@t3tools/tasks-client/state/task/page/loader";
 
 export type ScopedTaskAgent = TaskAgent & {
   readonly environmentId: EnvironmentId;

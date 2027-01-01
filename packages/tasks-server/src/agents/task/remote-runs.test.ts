@@ -35,7 +35,7 @@ import {
   runExperimentalFeatureMigrations,
   ThreadManagementService,
 } from "../../../../../apps/server/src/extension-api.ts";
-import { TaskPromptSettingsStore } from "../../persistence/task/prompt/settings-store.ts";
+import { TaskPromptSettingsStore } from "../../persistence/task/prompt-settings.ts";
 import {
   TaskRepository,
   type TaskRepositoryShape,
@@ -47,7 +47,7 @@ import {
   RemoteTaskAgentRuns,
   type RemoteRunReply,
   type RemoteRunState,
-} from "../remote-task/agent-runs.ts";
+} from "../remote-runs.ts";
 import {
   type MessageRunResult,
   TaskAgentRunWaits,

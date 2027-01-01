@@ -33,12 +33,12 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../settings/index.ts";
-import { watchDirectoryPath } from "../watch/directory-replacements.ts";
-import { engineTag, text, type WorkflowDefinition } from "./workflow.ts";
+import { watchDirectoryPath } from "../directory-watch.ts";
+import { engineTag, text, type WorkflowDefinition } from "./run/context.ts";
 import type * as WorkflowEngine from "./engine.ts";
 import * as WorkflowAgentThreads from "./agent/threads.ts";
 import * as WorkflowForge from "./forge/index.ts";
-import * as Workflows from "./workflows.ts";
+import * as Workflows from "./service.ts";
 
 /** A folder of definition files, or one file, in place of the folder in the T3 home. */
 const definitionsOverride = Config.String("T3CODE_WORKFLOWS").pipe(Config.option);

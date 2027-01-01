@@ -2,19 +2,19 @@ import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { markdownImageSourceFragment } from "@t3tools/client/markdown-images";
-import { makePullRequestMediaKindAtom } from "@t3tools/client/pull-request-markdown";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { makePullRequestMediaKindAtom } from "@t3tools/client/pull-request/markdown";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { SOURCE_CONTROL_MEDIA_ASSET, type AssetResource } from "@t3tools/contracts/assets";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { MarkdownExtensions } from "~/markdown/words-hast";
+import type { MarkdownExtensions } from "~/markdown/words/hast";
 
-import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/urls";
+import { useAssetUrlRefresh, useAssetUrlState } from "~/assets/url/index";
 import { cn } from "~/lib/utils";
 import { PULL_REQUESTS_PANEL_REF } from "~/right-panel/store";
 
-import ChatMarkdown from "../../chat/markdown";
+import ChatMarkdown from "../../chat/markdown/index";
 import { markdownImageSource } from "../../chat/markdown/media";
 import { MediaVideoPlayer } from "../../media/video-player";
 import {

@@ -9,7 +9,7 @@ import * as Tracer from "effect/Tracer";
 
 import * as WorkspacePaths from "../workspace/paths.ts";
 import * as ProjectFaviconResolver from "./favicon-resolver.ts";
-import * as T3ProjectFileLoader from "./t3-project/file-loader.ts";
+import * as T3ProjectFileLoader from "./file-loader.ts";
 
 const layerTest = Layer.empty.pipe(
   Layer.provideMerge(

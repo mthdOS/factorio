@@ -13,10 +13,10 @@ import { useState } from "react";
 import { newMessageId } from "~/lib/utils";
 import type { ComposerHandleRef } from "../../../composer/handle-context";
 import { DEFAULT_INTERACTION_MODE } from "../../../types";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { useOrchestrationCommand } from "../../../state/orchestration/use-command";
 import type { makeThreadErrorSetter } from "../view.logic";
-import { draftSendState } from "../view-send";
+import { draftSendState } from "../send";
 import type { useTimelineFollow } from "../timeline/use-follow";
 import type { useUsageLimitsPanel } from "../usage-limits/use-panel";
 

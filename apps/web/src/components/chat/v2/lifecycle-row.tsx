@@ -1,30 +1,27 @@
 import { T, Var, msg, useGT, useMessages, type Msg } from "gt-react";
 import { textDirection } from "~/text/direction";
-import { ThreadHoverCardPopup } from "../../thread/hover-card";
+import { ThreadHoverCardPopup } from "../../thread/hover-card/index";
 import { AgentElapsed } from "../agent-elapsed";
 import { projectedSubagentsToRuntime } from "@t3tools/client/state/subagent/runtime";
 import { use, type ReactNode } from "react";
 import { useThreadShell, useProject } from "../../../state/entities";
 import type { SideThreadOpenIntent } from "@t3tools/client/side-thread";
-import {
-  SideThreadsOpenContext,
-  useSideThreadTrigger,
-} from "../../../hooks/side-thread/use-trigger";
-import { useLinkedThreadOpener } from "../../../state/linked/thread-view";
+import { SideThreadsOpenContext, useSideThreadTrigger } from "../../../hooks/thread/side-trigger";
+import { useLinkedThreadOpener } from "../../../state/thread/linked-view";
 import { ThreadDetailsControl } from "../thread/details/control";
 import { BACKGROUND_WORK_TOOLTIP } from "../thread/details/panel/styles";
-import { SubagentTooltipContent } from "../subagent/tooltip-content";
+import { SubagentTooltipContent } from "../subagent-tooltip";
 import { useAtomValue } from "@effect/atom-react";
 import * as Atom from "effect/reactivity/Atom";
 import { scopeThreadRef, scopeProjectRef } from "@t3tools/client/environment";
-import { environmentThreadDetails } from "../../../state/threads";
+import { environmentThreadDetails } from "../../../state/thread/index";
 import {
   EMPTY_SERVER_PROVIDERS,
   providersIgnoringCheckedAtAtom,
   serverEnvironment,
 } from "../../../state/server/index";
 import { MiddleTruncate } from "../../ui/middle-truncate";
-import ChatMarkdown from "../markdown";
+import ChatMarkdown from "../markdown/index";
 import { sliceThoughtPreviewSource } from "../timeline/work/entry-row.logic";
 import * as DateTime from "effect/DateTime";
 import { TimelineRowCtx } from "../timeline/row/context";
@@ -38,7 +35,7 @@ import {
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@t3tools/client/state/subagent-display";
+} from "@t3tools/client/state/subagent/display";
 import type { ThreadId, EnvironmentId, NodeId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type {
@@ -81,7 +78,7 @@ import { ProviderInstanceIcon, providerTextColor } from "../provider/instance-ic
 import { cn } from "~/lib/utils";
 import { ThreadNameLink } from "../thread/name-link";
 import { TimelineSystemDivider } from "../timeline/system-divider";
-import { RunInterruptResultDivider } from "../run-interrupt/result-divider";
+import { RunInterruptResultDivider } from "../interrupt-divider";
 import { subagentResumedSince } from "./lifecycle-row.logic";
 import { Button, InlineButton } from "../../ui/button";
 import { PullRequestGlyph } from "../../pull-request/icons";

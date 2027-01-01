@@ -7,7 +7,7 @@ import type { EnvironmentMachineKind, ScopedProjectRef } from "@t3tools/contract
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import { resolveEnvironmentMachineKind } from "@t3tools/contracts/server";
 import { scopedProjectKey, scopeProjectRef } from "@t3tools/client/environment";
-import { isScratchProject } from "@t3tools/client/state/projects";
+import { isScratchProject } from "@t3tools/client/state/project";
 import { T, useGT, Var } from "gt-react";
 import { FolderPlusIcon, ListTreeIcon, MessageSquareDashedIcon } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
@@ -16,14 +16,14 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { openCommandPalette } from "~/command-palette/bus";
 import { shortcutLabelForCommand } from "~/keybindings/index";
 import { primaryServerKeybindingsAtom } from "~/state/server/index";
-import { useNewThreadHandler } from "~/hooks/handle-new/use-thread";
-import { useOrderWhileOpen } from "~/hooks/order-while/use-open";
-import { moveDraftToProject } from "~/lib/move-draft/to-project";
-import { readNewThreadProject } from "~/lib/new/thread-project";
-import { useProjectPin } from "~/hooks/project-group/use-update";
-import { useScratchProject } from "~/hooks/scratch/use-project";
+import { useNewThreadHandler } from "~/hooks/thread/handle-new";
+import { useOrderWhileOpen } from "~/hooks/order-hold";
+import { moveDraftToProject } from "~/lib/draft/move-project";
+import { readNewThreadProject } from "~/lib/thread/new-project";
+import { useProjectPin } from "~/hooks/project/group-update";
+import { useScratchProject } from "~/hooks/project/scratch";
 import { textDirection } from "~/text/direction";
-import { useClientSettings } from "~/hooks/use-settings";
+import { useClientSettings } from "~/hooks/settings";
 import { isTriagePrompt } from "@t3tools/shared/triage-prompt";
 import {
   groupIconFallbacks,
@@ -31,23 +31,20 @@ import {
   pickableProjectGroups,
   resolveProjectDisplayTitle,
   selectProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
+} from "@t3tools/client/state/project/grouping";
 import {
   buildSidebarProjectPickerEntries,
   projectGroupsSpanEnvironments,
   type SidebarProjectPickerEntry,
   type SidebarProjectSnapshot,
-} from "~/sidebar/project-grouping";
+} from "~/sidebar/projects/grouping";
 import { useProjects } from "~/state/entities";
-import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environments";
+import { useEnvironments, usePrimaryEnvironmentId } from "~/state/environment/index";
 import { ProjectEnvironmentBadge } from "../../../project/environment-badge";
 import { ProjectFavicon } from "../../../project/favicon";
 import { isProjectPinShortcut, ProjectPinButton } from "../../../project/pin-button";
 import { useSortedProjectGroups } from "../../../command/palette/lookups";
-import {
-  useVirtualizedCombobox,
-  VirtualizedComboboxList,
-} from "../../../virtualized/combobox-list";
+import { useVirtualizedCombobox, VirtualizedComboboxList } from "../../../combobox-list";
 import {
   Combobox,
   ComboboxEmpty,
@@ -66,15 +63,15 @@ import { SharedTooltipTrigger } from "../../../ui/shared-tooltip";
 import { InlineButton } from "../../../ui/button";
 import { DraftProjectName } from "../project-name";
 import { DraftHeroProjectHeading } from "./project-heading";
-import { TriageDraftHero } from "../../triage/draft-hero";
+import { TriageDraftHero } from "./triage";
 import {
   showsDraftHeroNoProjectItem,
   showsDraftHeroNoProjectPicker,
-} from "~/composer-context-row/surface";
+} from "~/composer/context-row/surface";
 import {
   cancelMoveDraftIntoAddedProject,
   moveDraftIntoNextAddedProject,
-} from "~/composer-context-row/draft/into/added-project";
+} from "~/composer/context-row/draft/added-project";
 import { projectIconColorClassName } from "~/project/icon/colors";
 
 const ADD_PROJECT_VALUE = "add-project";

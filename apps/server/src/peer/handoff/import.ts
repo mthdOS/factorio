@@ -13,14 +13,14 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 
 import { deletePendingAttachment } from "../../assets/attachment-upload.ts";
-import * as PendingUploadOwners from "../../assets/pending/upload-owners.ts";
+import * as PendingUploadOwners from "../../assets/upload-owners.ts";
 import {
   parseThreadSegmentFromAttachmentId,
   resolveAttachmentPathById,
 } from "../../attachment/store.ts";
 import * as ServerConfig from "../../config.ts";
 import type * as ThreadImportService from "../../orchestration-v2/thread/import-service.ts";
-import * as ManagedProjectFolders from "../../project/managed/project-folders.ts";
+import * as ManagedProjectFolders from "../../project/managed-folders.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import { resolveWorktreesDirectory } from "../../worktrees-directory.ts";
 import * as HandoffGit from "./git.ts";

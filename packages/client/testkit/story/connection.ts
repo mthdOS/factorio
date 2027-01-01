@@ -33,7 +33,7 @@ import {
 import {
   PullRequestRoutingPermissions,
   type PullRequestRoutingPermission,
-} from "../../src/connection/pull-request/routing-permissions.ts";
+} from "../../src/connection/pr-routing.ts";
 import type { EnvironmentNotRegisteredError } from "../../src/connection/registry.ts";
 import { connectionRouteId, connectionRoutes } from "../../src/connection/routes.ts";
 import * as EnvironmentSupervisor from "../../src/connection/supervisor.ts";

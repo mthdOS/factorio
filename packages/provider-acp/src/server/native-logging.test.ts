@@ -9,7 +9,7 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as AcpErrors from "effect-acp/errors";
 
-import type * as ProviderEventLoggers from "@t3tools/provider-core/server/provider/event-loggers";
+import type * as ProviderEventLoggers from "@t3tools/provider-core/server/event-loggers";
 import { makeAcpNativeLoggerFactory } from "./native-logging.ts";
 
 const nodeServicesIt = it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer));

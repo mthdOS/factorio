@@ -23,21 +23,21 @@ import { OrchestrationEffectRequestV2 } from "../orchestration-v2/effect/outbox.
 import * as EventSink from "../orchestration-v2/event/sink.ts";
 import * as EventStore from "../orchestration-v2/event/store.ts";
 import * as IdAllocator from "@t3tools/provider-core/server/id-allocator";
-import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/v1/thread-importer.ts";
+import * as LegacyV1ThreadImporter from "../orchestration-v2/legacy/thread-importer.ts";
 import * as ProjectionReplay from "../../testkit/projection-replay.ts";
 import { makeThread, threadCreatedEvent } from "../../testkit/persistence/fixtures.ts";
 import * as ProjectionStore from "../orchestration-v2/projection/store.ts";
 import * as ProjectStore from "../orchestration-v2/project/store.ts";
 import * as ThreadCommandExecutor from "../orchestration-v2/thread/command-executor.ts";
 import { planThreadDeletion } from "../orchestration-v2/thread/deletion.ts";
-import * as SqlitePersistence from "../persistence/sqlite.ts";
-import * as ProjectSettingsOverrideSweep from "../provider/project-settings/override-sweep.ts";
+import * as SqlitePersistence from "../persistence/sqlite/index.ts";
+import * as ProjectSettingsOverrideSweep from "../provider/override-sweep.ts";
 import * as ServerSettings from "../settings/index.ts";
 import * as WorkspacePaths from "../workspace/paths.ts";
 import * as ProjectEnrichmentService from "./enrichment-service.ts";
 import * as ProjectFaviconResolver from "./favicon-resolver.ts";
 import * as ProjectService from "./service.ts";
-import * as RepositoryIdentityResolver from "./repository/identity-resolver.ts";
+import * as RepositoryIdentityResolver from "./repository-identity.ts";
 
 const layerEventPersistence = EventSink.layer.pipe(
   Layer.provideMerge(

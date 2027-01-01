@@ -4,7 +4,7 @@ import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import { useState, type ReactNode } from "react";
 import { textDirection } from "../../../text/direction";
-import { InlineCodeText } from "../../inline/code-text";
+import { InlineCodeText } from "../../inline-code";
 import type {
   SourceControlDiscoveryResult,
   SourceControlProviderAuth,
@@ -14,7 +14,7 @@ import type {
 import type { VcsDriverKind } from "@t3tools/contracts/vcs";
 import { useSettingsScope } from "../scope/context";
 import { ProjectDefaultsSettings } from "../project/defaults-settings";
-import { useLiveRefresh } from "../../../hooks/live/use-refresh";
+import { useLiveRefresh } from "../../../hooks/live/refresh";
 import { cn } from "../../../lib/utils";
 import { useEnvironmentQuery } from "../../../state/query";
 import { serverEnvironment } from "../../../state/server/index";
@@ -37,12 +37,12 @@ import { mSource, msg, T, useGT, useMessages, Var } from "gt-react";
 import type { MessageResolver } from "../../../i18n/messages";
 
 import { GitIcon, JujutsuIcon, type Icon } from "../../icons";
-import { IssueTrackerSettings } from "../issue/tracker-settings";
+import { IssueTrackerSettings } from "../issue-tracker";
 import { SourceControlHostSettings } from "./host-settings";
 import { SourceControlAccountSettings } from "./account-settings";
-import { SourceControlAppSignInSettings } from "./app-sign/in-settings";
+import { SourceControlAppSignInSettings } from "./app-auth";
 import { SourceControlTokenSettings } from "./token-settings";
-import { RedactedSensitiveText } from "../redacted/sensitive-text";
+import { RedactedSensitiveText } from "../redacted-text";
 import { SourceControlWritingSettingsSection } from "./writing-settings";
 import {
   SettingsPageContainer,
@@ -50,12 +50,12 @@ import {
   SettingsSection,
   useSettingsSearchTargetId,
 } from "../layout";
-import { useSearchableSetting, sourceControlHostSettingsSearchId } from "../search";
+import { useSearchableSetting, sourceControlHostSettingsSearchId } from "../search/index";
 import { PullRequestGlyph } from "~/components/pull-request/icons";
 import { sourceControlInstallHintText } from "@t3tools/client/contract-labels";
 import { isSourceControlProviderOffered } from "@t3tools/client/operations/projects";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { sourceControlIcon } from "~/source/control-presentation";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { sourceControlIcon } from "~/source-presentation";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 
 const EMPTY_DISCOVERY_RESULT: SourceControlDiscoveryResult = {

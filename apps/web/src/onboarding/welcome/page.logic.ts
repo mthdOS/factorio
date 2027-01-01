@@ -20,7 +20,7 @@ type FoundState = keyof typeof FOUND_ORDER;
 const isFoundState = (state: string): state is FoundState => state in FOUND_ORDER;
 
 const ACP_REGISTRY_DRIVER = ProviderDriverKind.make("acpRegistry");
-// Dev servers register this free agent (see ProviderInstanceRegistryHydration.ts). It is always
+// Dev servers register this free agent (see provider/instance-registry/hydration.ts). It is always
 // ready, so it would tell a new machine it is set up; it waits under More agents instead.
 const DEV_REPLAY_INSTANCE_ID = ProviderInstanceId.make("devReplay");
 

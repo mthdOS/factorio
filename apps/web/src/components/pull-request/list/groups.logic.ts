@@ -6,7 +6,7 @@ import type {
 import {
   sortPullRequestsByRecency,
   type EnvironmentPullRequestEntry,
-} from "@t3tools/client/pull-request-list-merge";
+} from "@t3tools/client/pull-request/list/merge";
 import { matchesPullRequestQuery } from "@t3tools/shared/pull-request/composer-trigger";
 
 import type { PullRequestTabStatusSeed } from "~/components/right-panel/tabs";

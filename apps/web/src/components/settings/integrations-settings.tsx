@@ -1,6 +1,6 @@
 import { managedCapabilityDenial } from "@t3tools/client/contract-labels";
 import { DeviceHostUpdates } from "../device/host/updates";
-import { DeviceToolVersions } from "../device/tool-versions";
+import { DeviceToolVersions } from "../device/tool/versions";
 import { useScopedSettings, useUpdateScopedSettings } from "./scoped/use-settings";
 import { ScopedSwitch } from "./scoped/switch";
 import { DeviceSourcesSettings } from "./device/sources-settings";
@@ -51,11 +51,11 @@ import { useRef, useState } from "react";
 import { getMessages, msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { type MessageResolver } from "../../i18n/messages";
 
-import { ScreenRotationIcon } from "~/browser/screen/rotation-icon";
+import { ScreenRotationIcon } from "~/browser/rotation-icon";
 import { resolveEnvironmentOptionLabel } from "~/components/branch/toolbar/index.logic";
 import { previewBridge } from "~/components/preview/bridge";
 import { cn, randomUUID } from "~/lib/utils";
-import { useEnvironments, usePrimaryEnvironment } from "~/state/environments";
+import { useEnvironments, usePrimaryEnvironment } from "~/state/environment/index";
 import { deviceEnvironment, useDeviceState } from "~/state/device";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
 import { useAtomCommand } from "~/state/atom/use-command";
@@ -111,7 +111,7 @@ import {
   useClientSettings,
   useClientSettingsHydrated,
   useUpdatePrimarySettings,
-} from "~/hooks/use-settings";
+} from "~/hooks/settings";
 
 import {
   SettingsUnavailableGroup,
@@ -120,12 +120,12 @@ import {
   SettingsRow,
   SettingsSection,
 } from "./layout";
-import { useSearchableSetting } from "./search";
+import { useSearchableSetting } from "./search/index";
 import { AdvancedSettings } from "./advanced-settings";
-import { commitNumberFieldOnEnter } from "./commit-number/field/on-enter";
+import { commitNumberFieldOnEnter } from "./number-commit";
 import { useSettingsScope } from "./scope/context";
-import { BrowserImportWizard, type WizardTarget } from "./browser/import-wizard";
-import type { ImportOutcome } from "./browser/import-wizard.logic";
+import { BrowserImportWizard, type WizardTarget } from "./browser-import";
+import type { ImportOutcome } from "./browser-import.logic";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 const FILL_VALUE = "fill";

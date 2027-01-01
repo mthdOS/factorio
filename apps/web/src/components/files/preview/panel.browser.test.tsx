@@ -19,9 +19,9 @@ const state = vi.hoisted(() => ({
   optimistic: null as ProjectReadFileResult | null,
   optimisticListeners: new Set<() => void>(),
   writeFile: vi.fn(),
-  assetUrl: { _tag: "Loading" } as import("~/assets/urls").AssetUrlState,
+  assetUrl: { _tag: "Loading" } as import("~/assets/url/index").AssetUrlState,
   assetUrlForRevision: null as
-    | ((revision: string | null | undefined) => import("~/assets/urls").AssetUrlState)
+    | ((revision: string | null | undefined) => import("~/assets/url/index").AssetUrlState)
     | null,
   assetResources: [] as Array<import("@t3tools/contracts/assets").AssetResource>,
   mintUrl: vi.fn<() => Promise<string | null>>(),
@@ -62,15 +62,15 @@ vi.mock(import("~/remote-open"), async (original) => ({
   useRemoteOpenState: () => ({ mode: "local-exec" }) as never,
   useRemoteOpenResolution: () => ({ state: { mode: "local-exec" }, isResolved: true }) as never,
 }));
-vi.mock(import("~/hooks/use-theme"), async (original) => ({
+vi.mock(import("~/hooks/theme"), async (original) => ({
   ...(await original()),
   useTheme: () => ({ resolvedTheme: "dark" }) as never,
   useRenderedAppearance: () => "dark",
 }));
-vi.mock(import("~/hooks/workspace-mutation/use-refresh"), () => ({
+vi.mock(import("~/hooks/workspace/mutation-refresh"), () => ({
   useWorkspaceMutationRefresh: vi.fn(),
 }));
-vi.mock(import("~/assets/urls"), async (original) => ({
+vi.mock(import("~/assets/url/index"), async (original) => ({
   ...(await original()),
   useAssetUrlRefresh: () => state.mintUrl,
   useAssetUrlState: (
@@ -86,7 +86,7 @@ vi.mock(import("~/browser/preview/runtime/index"), async (original) => ({
   ...(await original()),
   usePreviewAvailable: () => true,
 }));
-vi.mock(import("~/state/environments"), async (original) => ({
+vi.mock(import("~/state/environment/index"), async (original) => ({
   ...(await original()),
   useEnvironmentHttpBaseUrl: () => "http://environment.test",
 }));
@@ -112,7 +112,7 @@ vi.mock(import("~/state/assets"), async (original) => {
     },
   };
 });
-vi.mock(import("~/browser/open-file/in-preview"), async (original) => {
+vi.mock(import("~/browser/open/file"), async (original) => {
   const actual = await original();
   return {
     ...actual,
@@ -154,7 +154,7 @@ vi.mock(import("../browser/panel"), () => ({
     </div>
   ),
 }));
-vi.mock(import("../../diff/worker/pool-provider"), () => ({
+vi.mock(import("../../diff/worker-pool"), () => ({
   // Like the real provider, a pool that is still starting unmounts the viewer it wraps.
   DiffWorkerPoolProvider: ({ children }: { children?: ReactNode }) => (
     <>{state.diffWorkersReady ? children : null}</>
@@ -203,9 +203,9 @@ vi.mock(import("../project/query-state"), async (original) => ({
   confirmProjectFileQueryData: () => true,
 }));
 
-import { __resetClientSettingsPersistenceForTests } from "~/hooks/use-settings";
+import { __resetClientSettingsPersistenceForTests } from "~/hooks/settings";
 import { useComposerDraftStore } from "~/composer/draft-store";
-import { buildFileReviewComment } from "~/review/comment-context";
+import { buildFileReviewComment } from "~/review-comments";
 import { shouldTypeToFocusComposer } from "~/components/chat/composer/focus-redirect";
 import FilePreviewPanel from "./panel";
 

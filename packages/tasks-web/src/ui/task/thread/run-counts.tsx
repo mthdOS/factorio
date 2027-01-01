@@ -40,7 +40,7 @@ import type { TasksWebRpcClient } from "@t3tools/tasks-client/rpc";
 import {
   threadRunCountsStore,
   type ThreadRunCountsStore,
-} from "@t3tools/tasks-client/state/thread/run-counts";
+} from "@t3tools/tasks-client/state/run-counts";
 import { taskKey } from "../../shared.ts";
 import {
   onLightRunCountGroup,
@@ -48,7 +48,7 @@ import {
   RUN_COUNT_PILL_SURFACE,
   RunCountNumbers,
   runCountSummary,
-} from "../../../../../../apps/web/src/sidebar-thread-row/run/count-badge.tsx";
+} from "../../../../../../apps/web/src/sidebar/thread-row/run-badge.tsx";
 import { attentionRunCountGroups, groupTaskRunCounts } from "../run/presentation.ts";
 
 const THREAD_TASKS_LIMIT = 50;

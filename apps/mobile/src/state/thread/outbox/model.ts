@@ -2,7 +2,7 @@ import { type M, msg } from "gt-react-native";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@t3tools/client/state/attachments";
+} from "@t3tools/client/state/attachment";
 import {
   CommandId,
   EnvironmentId,
@@ -28,7 +28,7 @@ import type { ServerProvider, ServerProviderModel } from "@t3tools/contracts/ser
 import {
   shouldRetryThreadOutboxDelivery,
   type ThreadOutboxDeliveryAction,
-} from "@t3tools/client/state/thread-outbox";
+} from "@t3tools/client/state/thread/outbox";
 import * as Schema from "effect/Schema";
 import { normalizeQueuedCodexEffort } from "@t3tools/shared/model";
 
@@ -37,12 +37,12 @@ export {
   shouldRetryThreadOutboxDelivery,
   threadOutboxRetryDelayMs,
   type ThreadOutboxDeliveryAction,
-} from "@t3tools/client/state/thread-outbox";
+} from "@t3tools/client/state/thread/outbox";
 
 import { DraftComposerAttachmentSchema } from "../../../lib/composer/image/schema";
 import { withImplicitFastModeSelection } from "../../../lib/provider-options";
-import type { ComposerDispatchMode } from "@t3tools/client/state/composer-dispatch";
-import type { DraftComposerAttachment } from "../../../lib/composer/images";
+import type { ComposerDispatchMode } from "@t3tools/client/state/composer/dispatch";
+import type { DraftComposerAttachment } from "../../../lib/composer/image/index";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
 
 // v4 file-backed writes require native baselines with embedded readers and storage guards.

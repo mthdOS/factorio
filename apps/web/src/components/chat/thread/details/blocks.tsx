@@ -16,7 +16,7 @@ import { memo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { usePortalContainer } from "../../../ui/portal-container";
 
-import { updateClientSettings } from "../../../../hooks/use-settings";
+import { updateClientSettings } from "../../../../hooks/settings";
 import { cn } from "../../../../lib/utils";
 import { ThreadDetailsSection } from "./section";
 import { THREAD_DETAILS_PANEL_LOCKED_ROW_CLASS } from "./panel/styles";

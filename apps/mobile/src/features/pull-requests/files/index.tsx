@@ -1,5 +1,5 @@
 import { NativeScrollView } from "../../../native/scroll/view-marker";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import type { PullRequestChangeBreakdown } from "@t3tools/contracts/pull-request";
@@ -7,7 +7,7 @@ import { msg, T, useGT, useMessages, Var, plural, part, type Msg } from "gt-reac
 import { memo, useState } from "react";
 import { View } from "react-native";
 import Animated from "react-native-reanimated";
-import { PierreEntryIcon } from "../../../components/pierre/entry-icon";
+import { PierreEntryIcon } from "../../../components/entry-icon";
 import { AppText as Text } from "../../../components/ui/app/text";
 import { SymbolView } from "../../../components/ui/app/symbol";
 import { Button } from "../../../components/ui/button";
@@ -17,7 +17,7 @@ import { Menu } from "../../../components/ui/menu/index";
 import { RowPressable } from "../../../components/ui/row-pressable";
 import { ScreenContent } from "../../../components/ui/screen/content";
 import { SheetHeader } from "../../../components/ui/sheet/header";
-import { composerPullRequests } from "../../../state/pull/requests";
+import { composerPullRequests } from "../../../state/pull-requests/index";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import type { ReviewParsedDiff, ReviewRenderableFile } from "../../review/model";
 import { PR_ROW_ENTER, PR_ROW_EXIT, PR_ROW_LAYOUT } from "../animations";
@@ -28,12 +28,12 @@ import {
   usePullRequestDiff,
   type PullRequestDiffParams,
   type PullRequestParams,
-} from "../pull-request/use-diff";
-import { usePullRequestFileFilter } from "../pull-request/file/use-filter";
-import { usePullRequestFilesViewed } from "../pull-request/files/use-viewed";
-import { usePullRequestReviewDraft } from "../pull-request/review/use-draft";
-import { requestPullRequestFileJump } from "../file/jump";
-import { fileDirectory, groupByDirectory } from "../file/sections";
+} from "../hooks/diff";
+import { usePullRequestFileFilter } from "../hooks/files/filter";
+import { usePullRequestFilesViewed } from "../hooks/files/viewed";
+import { usePullRequestReviewDraft } from "../hooks/review-draft";
+import { requestPullRequestFileJump } from "./jump";
+import { fileDirectory, groupByDirectory } from "./sections";
 import type { MessageResolver } from "../../../i18n/messages";
 
 const BREAKDOWN_LABELS = {

@@ -6,7 +6,7 @@ import {
   pullRequestAgentPrompt,
   pullRequestAgentThread,
 } from "./agent-tasks.ts";
-import { sourceControlClients } from "../source/control-clients.ts";
+import { sourceControlClients } from "../source-clients.ts";
 
 const GITHUB = sourceControlClients.get("github").changeRequest;
 

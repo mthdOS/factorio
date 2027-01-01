@@ -33,7 +33,7 @@ import { requireOptionalNativeModule } from "expo";
 import { File } from "expo-file-system";
 import { fetch as expoFetch } from "expo/fetch";
 
-import { appAtomRegistry } from "../../../state/atom-registry";
+import { appAtomRegistry } from "../../../state/atom/registry";
 import { environmentPresentations } from "../../../state/presentation";
 import { environmentSession, sessionHasScope } from "../../../state/session";
 import { connectionAtomRuntime } from "../../../connection/runtime";

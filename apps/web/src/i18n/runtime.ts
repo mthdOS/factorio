@@ -1,6 +1,6 @@
 import { onLocaleChange, setLocale } from "gt-react";
 
-import { getClientSettings, subscribeClientSettings } from "../hooks/use-settings";
+import { getClientSettings, subscribeClientSettings } from "../hooks/settings";
 import { DEFAULT_LOCALE, resolveWebLocaleSelection } from "./locales";
 
 const listeners = new Set<() => void>();

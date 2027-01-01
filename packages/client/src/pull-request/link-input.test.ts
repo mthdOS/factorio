@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { sourceControlClients } from "../source/control-clients.ts";
+import { sourceControlClients } from "../source-clients.ts";
 
 import { parsePullRequestReference, resolveLinkPullRequestInput } from "./link-input.ts";
 

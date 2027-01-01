@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle } from "react-native-reanimated";
 import { SmokePuff } from "./smoke-puff";
 import { BOT_CHAT_CONTROL_HEIGHT } from "./chrome/index";
 import { useBotChatSurface } from "./surface";
-import type { BotChatTabDrag } from "./bot-chat/tab/use-drag";
+import type { BotChatTabDrag } from "./tab/use-drag";
 
 /**
  * The tab a finger holds, over the row, the composer and the chat, and the smoke it goes in. Drawn

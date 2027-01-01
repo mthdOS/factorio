@@ -23,7 +23,7 @@ import * as HttpServer from "effect/http/HttpServer";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HostProcess from "@t3tools/shared/host/process";
 
-import { eventStreamResponse } from "../event/stream-response.ts";
+import { eventStreamResponse } from "../event-stream.ts";
 import * as ServerHttp from "./index.ts";
 
 class HttpCompressionTestError extends Schema.TaggedError<HttpCompressionTestError>()(

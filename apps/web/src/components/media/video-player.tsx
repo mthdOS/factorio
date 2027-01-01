@@ -7,9 +7,9 @@ import { useState, type CSSProperties } from "react";
 import { useUnmountSignal } from "../../assets/src-recovery";
 import { observeIntersection } from "../../lib/observe/intersection";
 import { cn } from "../../lib/utils";
-import { prepareVideoFirstFrame } from "../../lib/video/first-frame";
+import { prepareVideoFirstFrame } from "../../lib/video-frame";
 import { Button } from "../ui/button";
-import { OpenMediaLink } from "./open/media-link";
+import { OpenMediaLink } from "./link";
 import { MediaActions, type MediaActionSource } from "./actions";
 
 interface MediaVideoPlayerProps {

@@ -1,5 +1,5 @@
 import type { PullRequestContextMetadata } from "@t3tools/contracts/composer-context";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { useGT, useMessages, select } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

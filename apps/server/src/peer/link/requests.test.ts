@@ -33,7 +33,7 @@ import * as McpServer from "effect/ai/McpServer";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";
 
-import * as McpToolkitSupport from "../../../testkit/mcp/toolkit-support.ts";
+import * as McpToolkitSupport from "../../../testkit/toolkit-support.ts";
 import * as ProviderReplayHarness from "../../../testkit/provider/replay/harness.ts";
 import * as ServerConfig from "../../config.ts";
 import * as McpHttpServer from "../../mcp/http-server.ts";
@@ -44,21 +44,21 @@ import * as CommandReceiptStore from "../../orchestration-v2/command/receipt-sto
 import * as EventSink from "../../orchestration-v2/event/sink.ts";
 import * as Orchestrator from "../../orchestration-v2/orchestrator.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import * as ProviderAdapterRegistry from "../../orchestration-v2/provider/adapter-registry.ts";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import * as ThreadManagement from "../../orchestration-v2/thread/management-service.ts";
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import * as ServerSettings from "../../settings/index.ts";
 import * as PeerLinkRequests from "./requests.ts";
-import * as PeerLinks from "../links.ts";
+import * as PeerLinks from "./index.ts";
 import {
   descriptorOf,
   layerLinkingEnvironment,
   linkTo,
   servePeer,
   type ServedPeer,
-} from "../links.testkit.ts";
+} from "./index.testkit.ts";
 
 // The laptop's agent asks the user to link the box. The laptop is its real
 // orchestrator and toolkit; the box is its real descriptor and MCP OAuth on a

@@ -9,7 +9,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 import * as EventStore from "../../orchestration-v2/event/store.ts";
 import * as ProjectionReplay from "../../../testkit/projection-replay.ts";
 import * as ProjectionStore from "../../orchestration-v2/projection/store.ts";
-import { runMigrations } from "../migrations.ts";
+import { runMigrations } from "./index.ts";
 import Migration0066 from "./066_RepairClientSettlementTimestamps.ts";
 
 const layer = it.layer(NodeSqliteClient.layer({ filename: ":memory:" }));

@@ -7,7 +7,7 @@ import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "../provider/instance-display.ts";
+} from "../instance-display.ts";
 import type { ThreadListProvider } from "./list/environments.ts";
 
 /** The provider instance a thread row shows: its driver, custom name, accent and icon. */

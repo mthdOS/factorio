@@ -15,8 +15,8 @@ import { MUSE_DEFAULT_MODEL } from "@t3tools/contracts/model";
 import type { OrchestrationV2ProviderThread } from "@t3tools/contracts/orchestration/v2";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import * as McpProviderSessions from "@t3tools/provider-core/server/mcp/provider-sessions";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/provider/continuation-requests";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
+import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/continuation-requests";
 import type { ProviderUsageLimitsReport } from "@t3tools/provider-core/server/snapshot";
 import * as AdapterHarness from "@t3tools/provider-testing/adapter/harness";
 import { AgentScope } from "@t3tools/shared/agent/scope";
@@ -40,7 +40,7 @@ import {
   openMuseHarness,
   pendingPromise,
   type FakeMuse,
-} from "../fake/muse-host.ts";
+} from "../fake-host.ts";
 import type { MuseItem, MuseSubscriptionUsage } from "../protocol.ts";
 import { museWorkspaceRoot } from "../sdk.ts";
 

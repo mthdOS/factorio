@@ -1,4 +1,4 @@
-import type { ProjectGroupingSettings } from "@t3tools/client/state/project-grouping";
+import type { ProjectGroupingSettings } from "@t3tools/client/state/project/grouping";
 import type { SidebarProjectGroupingMode } from "@t3tools/contracts/settings";
 
 import type { Preferences } from "../../persistence/preferences";

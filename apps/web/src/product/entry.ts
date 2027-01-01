@@ -1,5 +1,5 @@
 import { COMPUTER_USE_WEB_FEATURE } from "@t3tools/computer-use-web/feature";
-import { ARTIFACTS_WEB_FEATURE } from "@t3tools/tasks-web/artifacts";
+import { ARTIFACTS_WEB_FEATURE } from "@t3tools/tasks-web/artifacts/feature";
 import { TASKS_WEB_FEATURE } from "@t3tools/tasks-web/feature";
 import {
   UPCOMPUTER_PRODUCT_FLAGS,
@@ -8,7 +8,7 @@ import {
 
 import { COMPUTER_PAGE_WEB_FEATURE } from "../computer-page/feature";
 import { LINKED_PROJECTS_WEB_FEATURE } from "../linked-projects/feature";
-import { T3_CODE_IMPORT_WEB_FEATURE } from "../t3-code-import/feature";
+import { T3_CODE_IMPORT_WEB_FEATURE } from "../t3-import/feature";
 import { USER_SURVEYS_WEB_FEATURE } from "../user-survey/feature";
 import { composeExperimentalWebFeatures } from "./index";
 

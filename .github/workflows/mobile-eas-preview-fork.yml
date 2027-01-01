@@ -256,7 +256,7 @@ jobs:
           tag="mobile-ios-preview-build/$hash"
           link=""
           if git fetch --quiet origin "refs/tags/$tag:refs/tags/$tag" 2>/dev/null; then
-            link="$(git tag -l --format='%(contents)' "$tag" | node "$GITHUB_WORKSPACE/.trusted/.github/scripts/mobile-ios-preview-record.cjs" read)"
+            link="$(git tag -l --format='%(contents)' "$tag" | node "$GITHUB_WORKSPACE/.trusted/.github/scripts/mobile/preview/record.cjs" read)"
           fi
           if [ -z "$link" ]; then
             link="$(eas build:list --platform ios --build-profile preview:dev --runtime-version "$hash" --status finished --limit 5 --json --non-interactive \
@@ -502,4 +502,4 @@ jobs:
           IOS_FINGERPRINT: ${{ needs.preview.outputs.ios_fingerprint }}
           IOS_GROUP: ${{ needs.preview.outputs.ios_group }}
           IOS_CLIENT: ${{ needs.ios-build.outputs.client || needs.preview.outputs.ios_client }}
-        run: node .github/scripts/mobile-preview-comment.cjs
+        run: node .github/scripts/mobile/preview/comment.cjs

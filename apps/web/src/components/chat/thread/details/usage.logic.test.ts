@@ -4,7 +4,7 @@ import type {
   UsageLimitSourceSnapshot,
 } from "@t3tools/contracts/provider/usage-limits";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit/source-id";
+import { UsageLimitSourceId } from "@t3tools/contracts/usage/limit-source";
 import { describe, expect, it } from "vite-plus/test";
 
 import { poolSources, resolveThreadDetailsLimits } from "./usage.logic";

@@ -6,11 +6,11 @@ import { use } from "react";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
 import { uuidv4 } from "../../../lib/uuid";
 import { NativeWorkspaceTabActivityContext } from "../../../native/v5/workspace-context";
-import { usePendingTaskListActions } from "../../home/pending-task/list/use-actions";
+import { usePendingTaskListActions } from "../../home/pending-actions";
 import { useAdaptiveWorkspaceLayout, useWorkspacePaneState } from "../adaptive-workspace/context";
 import { openSettings } from "../../settings/navigation/index";
 import { ThreadNavigationSidebar } from "../../threads/navigation-sidebar";
-import { useOpenThreadPullRequests } from "../../threads/open-thread/pull/use-requests";
+import { useOpenThreadPullRequests } from "../../threads/open-thread/use-requests";
 import { useSelectWorkspaceDetail } from "./select-workspace/use-detail";
 import { readNewThreadProject } from "../../../state/new/thread-project";
 

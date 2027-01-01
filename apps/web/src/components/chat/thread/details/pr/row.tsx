@@ -1,6 +1,6 @@
-import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-requests";
-import { resolvePullRequestDetailChecks } from "@t3tools/client/pull-request-checks";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { pullRequestInMergeQueue } from "@t3tools/client/state/pull-request";
+import { resolvePullRequestDetailChecks } from "@t3tools/client/pull-request/checks";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { changeRequestTermKind } from "../../../../pull-request/change/request-term";
 import { T, useGT, useMessages, Var, select, plural, part as gtPart } from "gt-react";
 import { useFormattingLocale } from "~/i18n/provider";
@@ -24,12 +24,12 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState, type MouseEvent as ReactMouseEvent } from "react";
 
 import type { ComposerThreadTarget } from "~/composer/draft-store";
-import { useLiveRefresh } from "~/hooks/live/use-refresh";
+import { useLiveRefresh } from "~/hooks/live/refresh";
 import { usePullRequestsShown } from "~/product/flags";
-import { usePullRequestChecksRefresh } from "~/hooks/pull-request/checks/use-refresh";
+import { usePullRequestChecksRefresh } from "~/hooks/pull-request/checks-refresh";
 import { cn } from "~/lib/utils";
 import { useServerConfigs } from "~/state/entities";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { useUiStateStore } from "~/ui/state-store";
 import {
   useEnvironmentQueryIsNewer,
@@ -46,7 +46,7 @@ import {
   resolvePullRequestMergeMethod,
   resolveThreadPanelPullRequestAction,
 } from "../../../../pull-request/detail/index.logic";
-import { allowedPullRequestMergeMethods } from "@t3tools/client/pull-request-actions";
+import { allowedPullRequestMergeMethods } from "@t3tools/client/pull-request/actions";
 import { PullRequestChecksPopover } from "../../../../pull-request/checks-popover";
 import {
   pullRequestChecksState,
@@ -60,7 +60,7 @@ import {
   usePullRequestHandoffs,
   writeHandoffToComposer,
   type PullRequestThreadTask,
-} from "../../../../pull-request/pull-request/use-actions";
+} from "../../../../pull-request/use-actions";
 import {
   ChangeRequestStatusIcon,
   type PrStatusIndicator,

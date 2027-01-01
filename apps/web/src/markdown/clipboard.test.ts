@@ -9,7 +9,7 @@ import {
 } from "@t3tools/shared/markdown/clipboard";
 import type { Element as HastElement, ElementContent, Root } from "hast";
 
-import { markdownTree } from "./words-hast";
+import { markdownTree } from "./words/hast";
 
 // Copied Markdown read back as the chat reads it, to check it says what was copied.
 const elementsOf = (node: Root | HastElement) =>

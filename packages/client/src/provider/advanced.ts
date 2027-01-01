@@ -11,12 +11,12 @@ import {
 import {
   getBackgroundActivityBaseProfile,
   resolveServerBackgroundActivitySettings,
-} from "@t3tools/shared/background/activity-settings";
+} from "@t3tools/shared/background-activity";
 import * as Duration from "effect/Duration";
 import { type M, mSource, msg, type Msg, part, plural } from "gt-i18n";
 
 import { idleCompactionModeLabel } from "../contract-labels.ts";
-import type { ProvidersEnvironment } from "../providers-matrix.ts";
+import type { ProvidersEnvironment } from "./matrix.ts";
 import type { ChoiceTarget } from "../scoped/choice.ts";
 import type { SwitchTarget } from "../scoped/switch.ts";
 

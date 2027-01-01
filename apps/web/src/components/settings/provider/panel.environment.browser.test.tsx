@@ -94,7 +94,7 @@ vi.mock(import("../../../state/query"), async (original) => ({
     refresh: vi.fn(),
   })) as never,
 }));
-vi.mock(import("../../../hooks/use-settings"), async (original) => ({
+vi.mock(import("../../../hooks/settings"), async (original) => ({
   ...(await original()),
   useEnvironmentSettings: ((environmentId: string) => {
     state.readEnvironmentIds.push(environmentId);
@@ -165,7 +165,7 @@ vi.mock(import("../../provider/updates-action"), async (original) => ({
   ProviderUpdatesAction: (() => null) as never,
 }));
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { providerManualRefreshStampAtom } from "../../../state/server/index";
 import { EnvironmentProviderSettings } from "./panel";
 

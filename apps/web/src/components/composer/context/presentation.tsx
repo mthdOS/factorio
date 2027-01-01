@@ -1,12 +1,12 @@
-import ChatMarkdown from "../../chat/markdown";
-import type { MarkdownExtensions } from "~/markdown/words-hast";
+import ChatMarkdown from "../../chat/markdown/index";
+import type { MarkdownExtensions } from "~/markdown/words/hast";
 import {
   isFileQuoteReviewComment,
   isFileReviewSectionId,
   isUserAuthoredReviewComment,
   resolveReviewCommentSectionTitle,
-} from "@t3tools/shared/review/comment-format";
-import { ReadOnlySourcePreview } from "../../files/attachment/file-preview";
+} from "@t3tools/shared/comment-format";
+import { ReadOnlySourcePreview } from "../../files/attachment-preview";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import type { ChatAttachment } from "@t3tools/contracts/chat-attachment";
 import type {
@@ -15,11 +15,11 @@ import type {
   ThreadContextRecord,
 } from "@t3tools/contracts/composer-context";
 import type { PreviewAnnotationPayload } from "@t3tools/contracts/ipc";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "~/i18n/provider";
 import { videoMimeType } from "@t3tools/shared/video";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { InlineAudioPreview } from "../../files/inline/audio-preview";
+import { InlineAudioPreview } from "../../files/audio-preview/inline";
 import { MessageCircleIcon, MousePointerClickIcon, QuoteIcon } from "lucide-react";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 import { msg, T, useGT, useMessages, plural, part } from "gt-react";
@@ -32,7 +32,7 @@ import {
   attachmentUploadFailureText,
   type AttachmentUploadState,
 } from "~/lib/attachment-upload/state";
-import { useAttachmentUploadProgress } from "~/hooks/attachment-upload/use-progress";
+import { useAttachmentUploadProgress } from "~/hooks/upload-progress";
 import { PullRequestGlyph } from "~/components/pull-request/icons";
 import {
   fileContextReference,
@@ -50,7 +50,7 @@ import {
   uploadedAttachmentContextRecord,
 } from "~/lib/composer/context-records";
 import type { TerminalContextDraft } from "~/lib/terminal/context";
-import type { ReviewCommentContext } from "~/review/comment-context";
+import type { ReviewCommentContext } from "~/review-comments";
 import { isQueuedFileAttachment, isQueuedImageAttachment } from "../../chat/queued/message-edit";
 import { ComposerPendingTerminalContextChip } from "../../chat/composer/pending/terminal-contexts";
 import { EnvironmentContextChip } from "../../environment/context-chip";

@@ -2,7 +2,7 @@
 
 import type { QuitShortcutHintEvent } from "@t3tools/contracts/ipc";
 import type { QuitConfirmationMode } from "@t3tools/contracts/settings";
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 
 export const QUIT_HOLD_DURATION_MS = 1200;
 export const QUIT_DOUBLE_PRESS_MS = 500;

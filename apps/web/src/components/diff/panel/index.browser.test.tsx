@@ -92,17 +92,17 @@ vi.mock("~/state/filesystem", () => ({
   useFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false, error: null }),
   filesystemEnvironment: { taskFolder: () => state.taskFolder },
 }));
-vi.mock("~/hooks/thread-route/use-target", () => ({
+vi.mock("~/hooks/thread/route-target", () => ({
   useThreadRouteRef: () => state.threadRef,
   // Up.computer's DiffPanel toasts editor failures, and the toast module reads the route.
   useThreadRouteTarget: () => null,
 }));
-vi.mock("~/hooks/use-settings", () => ({
+vi.mock("~/hooks/settings", () => ({
   useClientSettings: (select: (settings: ClientSettings) => unknown) =>
     select({ ...DEFAULT_CLIENT_SETTINGS, diffFilesCollapsed: state.diffFilesCollapsed }),
   updateClientSettings: async () => {},
 }));
-vi.mock("~/hooks/use-theme", () => ({
+vi.mock("~/hooks/theme", () => ({
   useRenderedAppearance: () => "dark",
   getRenderedAppearance: () => "dark",
   subscribeRenderedAppearance: () => () => {},
@@ -131,7 +131,7 @@ vi.mock("~/editor/preferences", () => ({
 }));
 vi.mock("~/file/context-menu", () => ({ useFileContextMenuHandler: () => () => {} }));
 vi.mock("~/browser/open/use-link", () => ({ useOpenLink: () => async () => {} }));
-vi.mock("../../diffs/comment/annotation", () => ({
+vi.mock("../comment/annotation", () => ({
   DiffCommentAnnotation: ({
     kind,
     text,
@@ -149,7 +149,7 @@ vi.mock("../../diffs/comment/annotation", () => ({
       />
     ) : null,
 }));
-vi.mock(import("~/assets/urls"), async (original) => ({
+vi.mock(import("~/assets/url/index"), async (original) => ({
   ...(await original()),
   useAssetUrlState: (
     environmentId: EnvironmentId | null,
@@ -175,8 +175,8 @@ vi.mock(import("~/assets/urls"), async (original) => ({
     };
   },
 }));
-vi.mock("../../diffs/file/tree", () => ({ DiffFileTree: () => null }));
-vi.mock("../file-path/copy-button", () => ({ DiffFilePathCopyButton: () => null }));
+vi.mock("../file/tree", () => ({ DiffFileTree: () => null }));
+vi.mock("../path-copy", () => ({ DiffFilePathCopyButton: () => null }));
 
 import DiffPanel from "./index";
 import { useComposerDraftStore } from "~/composer/draft-store";

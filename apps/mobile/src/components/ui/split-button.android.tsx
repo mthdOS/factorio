@@ -20,13 +20,13 @@ import {
 import { useState } from "react";
 import { Pressable } from "react-native";
 
-import { useScaledTextRole } from "../../features/settings/appearance/scaled-text/use-role";
+import { useScaledTextRole } from "../../features/settings/appearance/text-role";
 import { SymbolView } from "./app/symbol";
 import { Button } from "./button";
 import { MenuPopupItems } from "./menu/popup/index.android";
 import { NativeThemeHost } from "./native/theme-host.android";
 import type { SplitButtonProps } from "./split-button.types";
-import { useAndroidControlSizing } from "./android-control/use-sizing";
+import { useAndroidControlSizing } from "./android/control-sizing";
 import { useControlTheme } from "./control/use-theme";
 
 export function SplitButton(props: SplitButtonProps) {

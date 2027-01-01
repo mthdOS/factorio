@@ -18,8 +18,8 @@ import type { ProviderApprovalDecision } from "@t3tools/contracts/provider/polic
 import type { WorktreeSetupSnapshot } from "@t3tools/contracts/worktree/setup";
 import type * as AsyncResult from "effect/reactivity/AsyncResult";
 import type * as Atom from "effect/reactivity/Atom";
-import type { CommandOutputView } from "@t3tools/client/state/command-output";
-import type { ProviderFailureAction } from "@t3tools/client/state/turn-item-presentation";
+import type { CommandOutputView } from "@t3tools/client/state/command/output";
+import type { ProviderFailureAction } from "@t3tools/client/state/item/presentation";
 import type { WorkflowOpening } from "@t3tools/client/state/subagent/runtime";
 import { createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
@@ -28,10 +28,7 @@ import type { PendingApproval } from "../../../../session-logic";
 import { type ChatFileAttachment } from "../../../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "../../expanded-image/preview";
 import { type AssistantCitationTarget } from "../../assistant/citation/source";
-import {
-  type MessagesTimelineRow,
-  type WorkGroupScrollAnchor,
-} from "../../messages-timeline.logic";
+import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "../index.logic";
 import { type TimestampFormat } from "@t3tools/contracts/settings";
 import type { TurnItemDetailSource } from "../../../../state/queries";
 import { type HandoffTimelineRun } from "../../v2/lifecycle-row";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import { RunId } from "@t3tools/contracts/base-schemas";
 import { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import { THREAD_STATUS_LABELS } from "../../../../apps/web/src/sidebar-thread-row/thread/status-label.tsx";
+import { THREAD_STATUS_LABELS } from "../../../../apps/web/src/sidebar/thread-row/status-label.tsx";
 import {
   botChatStatus,
   botStatus,

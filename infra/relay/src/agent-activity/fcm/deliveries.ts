@@ -16,7 +16,7 @@ import * as Schema from "effect/Schema";
 
 import * as RelayConfiguration from "../../config.ts";
 import * as RelayDb from "../../db/index.ts";
-import { relayMobileDevices } from "../../persistence/schema.ts";
+import { relayMobileDevices } from "../../schema.ts";
 import * as EnvironmentLinks from "../../environments/links.ts";
 import * as AgentActivityRows from "../rows.ts";
 import * as LiveActivities from "../live-activities.ts";

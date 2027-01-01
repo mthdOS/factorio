@@ -8,7 +8,7 @@ import {
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@t3tools/client/state/thread-search";
+} from "@t3tools/client/state/thread/search";
 import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@t3tools/contracts/keybindings";
 import {
   foldSearchQuery,
@@ -21,7 +21,7 @@ import {
   threadRecentUse,
 } from "@t3tools/shared/palette-search";
 import { searchMatchHintLabel } from "@t3tools/shared/palette-search/copy";
-import { POP_DIRECTIONAL_ISOLATE, textDirectionIsolate } from "@t3tools/shared/text-direction";
+import { POP_DIRECTIONAL_ISOLATE, textDirectionIsolate } from "@t3tools/shared/text/direction";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -59,35 +59,35 @@ import { environmentPresentations } from "../../../state/presentation";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../../state/preferences";
 import { useThreadSearch } from "../../../state/queries";
 import { requestThreadMessageJump } from "../../threads/message/jump";
-import { useCanShareWithGuest } from "../../threads/can-share/with/use-guest";
+import { useCanShareWithGuest } from "../../threads/guest/use-sharing";
 import { useCanMoveThreads } from "../../../state/thread/handoff";
-import { useCanMoveThreadWorkspace } from "../../threads/thread/use-workspace";
+import { useCanMoveThreadWorkspace } from "../../threads/use-workspace";
 import { threadCanChangeProject, threadCanStartHandoff } from "@t3tools/client/state/peer/links";
 import { threadRuntimeCanArchive } from "@t3tools/client/state/models";
 import { pickTriageEnvironment } from "@t3tools/client/state/triage-target";
-import { threadEnvironment } from "../../../state/threads";
+import { threadEnvironment } from "../../../state/thread/index";
 import { useAtomCommand } from "../../../state/atom/use-command";
 import { serverEnvironment } from "../../../state/server";
 import { useWorkspaceEnvironments } from "../../../state/workspace/index";
-import { useSavedRemoteConnections } from "../../../state/remote-environment/use-registry";
+import { useSavedRemoteConnections } from "../../../state/remote/use-registry";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import { ThreadSearchMatchExcerpt } from "../../threads/search-match";
-import { useStartTriage } from "../../triage/start/use-triage";
-import { useActiveNewTaskEnvironmentId } from "../../../state/active/new-task";
+import { useStartTriage } from "../../triage/use-start";
+import { useActiveNewTaskEnvironmentId } from "../../../state/new/active-task";
 import {
   filterCommandPaletteItems,
   nextPaletteIndex,
   type CommandPaletteItem,
   type CommandPaletteResult,
 } from "./items";
-import { parseActiveThreadPath, type HardwareKeyboardCommand } from "../hardware-keyboard/commands";
+import { parseActiveThreadPath, type HardwareKeyboardCommand } from "../hardware-commands/index";
 import { threadJumpIndex } from "../thread/shortcuts";
 import { PullRequestGlyph } from "../../pull-requests/glyphs";
 import { openSettings } from "../../settings/navigation/index";
 import { useSelectWorkspaceTab } from "../../layout/workspace/select-workspace/use-tab";
 import { useSelectWorkspaceDetail } from "../../layout/workspace/select-workspace/use-detail";
-import { useSubagentsShown } from "../../threads/subagents/shown";
-import { useProjectsInSidebarOrder } from "../../home/projects-in/sidebar-order";
+import { useSubagentsShown } from "../../threads/subagent/shown";
+import { useProjectsInSidebarOrder } from "../../home/project-order";
 import { threadOpens } from "../../../state/thread/opens";
 
 const PALETTE_COMMANDS: ReadonlyArray<HardwareKeyboardCommand> = [

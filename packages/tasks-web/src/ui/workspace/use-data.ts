@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { msg } from "gt-react";
-import { sameTaskTargets } from "@t3tools/tasks-client/state/task/pages";
+import { sameTaskTargets } from "@t3tools/tasks-client/state/task/page";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 
 import {
@@ -27,27 +27,27 @@ import { useProjects, useServerConfigs } from "../../../../../apps/web/src/state
 import {
   useEnvironments,
   usePrimaryEnvironmentId,
-} from "../../../../../apps/web/src/state/environments.ts";
+} from "../../../../../apps/web/src/state/environment/index.ts";
 import { useUiStateStore } from "../../../../../apps/web/src/ui/state-store.ts";
 import {
   useSidebarComputerProjects,
   useSidebarComputerScope,
-} from "../../../../../apps/web/src/sidebar-computers/selection.ts";
-import { filterIdsToComputerScope } from "../../../../../apps/web/src/sidebar-computers/index.logic.ts";
-import { usePrimarySettings } from "../../../../../apps/web/src/hooks/use-settings.ts";
-import { useHeldClientNotices } from "../../../../../apps/web/src/sidebar-notifications/client-notices.ts";
+} from "../../../../../apps/web/src/sidebar/computers/selection.ts";
+import { filterIdsToComputerScope } from "../../../../../apps/web/src/sidebar/computers/index.logic.ts";
+import { usePrimarySettings } from "../../../../../apps/web/src/hooks/settings.ts";
+import { useHeldClientNotices } from "../../../../../apps/web/src/sidebar/notifications/client-notices.ts";
 import {
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@t3tools/client/state/project-grouping";
-import { buildSidebarProjectSnapshots } from "../../../../../apps/web/src/sidebar/project-grouping.ts";
+} from "@t3tools/client/state/project/grouping";
+import { buildSidebarProjectSnapshots } from "../../../../../apps/web/src/sidebar/projects/grouping.ts";
 import { orderItemsByPreferredIds } from "../../../../../apps/web/src/components/sidebar/index.logic.ts";
 
 import {
   resolveEnvironmentsViewStatus,
   useTasksInitialWaitOver,
-} from "../../planner/ui/tasks/view-gate.ts";
-import type { AgentProject } from "../agents/view.tsx";
+} from "../../planner/ui/view/gate.ts";
+import type { AgentProject } from "../agent/view.tsx";
 import { tasksEnvironmentIds, type TasksWebProject } from "../shared.ts";
 import { taskProjectsOf } from "../task/projects.ts";
 

@@ -1,4 +1,4 @@
-import { createAttachmentEnvironmentAtoms } from "@t3tools/client/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@t3tools/client/state/attachment";
 import type { AtomCommand } from "@t3tools/client/state/runtime";
 import {
   AuthOrchestrationOperateScope,

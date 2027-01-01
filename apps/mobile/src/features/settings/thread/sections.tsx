@@ -6,7 +6,7 @@ import { AuthSettingsWriteScope } from "@t3tools/contracts/auth";
 import { isManagedSettingPath } from "@t3tools/contracts/managed-policy";
 import { type ServerSettingsPatch, DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
 import { useEnvironmentsWithScope } from "../../../state/session";
-import { AutoSettleDaysField } from "../components/auto-settle/days-field";
+import { AutoSettleDaysField } from "../components/settle-days";
 import { ScreenScrollView as ScrollView } from "../../../components/ui/screen/scroll-view";
 import { useAtomValue } from "@effect/atom-react";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -14,17 +14,17 @@ import type { ComponentProps } from "react";
 import { Platform, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { supportsSharedSettingsSync } from "@t3tools/client/state/shared-settings";
+import { supportsSharedSettingsSync } from "@t3tools/client/state/shared/settings";
 import { AppText as Text } from "../../../components/ui/app/text";
-import { useEnvironments } from "../../../state/environments";
+import { useEnvironments } from "../../../state/environment/index";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../../state/preferences";
 import { serverEnvironment } from "../../../state/server";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { useUpstreamThreadRows } from "../../home/sidebar/upstream-thread/use-rows";
+import { useUpstreamThreadRows } from "../../home/sidebar/upstream-rows";
 import { SettingsSection } from "../components/section";
 import { SettingsSwitchRow } from "../components/switch-row";
 import { SettingsScreen } from "../components/screen";
-import { planAutoSettleSettingsSync, type AutoSettleSettings } from "../auto-settle/settings-sync";
+import { planAutoSettleSettingsSync, type AutoSettleSettings } from "../settle-sync";
 import { useSettingsEnvironmentFilter } from "../environment/filter";
 import {
   managedSettingReason,

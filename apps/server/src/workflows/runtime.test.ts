@@ -27,10 +27,10 @@ import WorkflowOpenedRunReceiptsMigration from "../persistence/migrations/122_Wo
 import WorkflowRunTagIndexMigration from "../persistence/migrations/123_WorkflowRunTagIndex.ts";
 import WorkflowRunResultPreviewsMigration from "../persistence/migrations/131_WorkflowRunResultPreviews.ts";
 import WorkflowStepMessageMigration from "../persistence/migrations/182_WorkflowStepMessage.ts";
-import { type AgentResult, WorkflowAgents } from "./agents.ts";
+import { type AgentResult, WorkflowAgents } from "./agent/service.ts";
 import * as WorkflowEngine from "./engine.ts";
 import * as WorkflowRuntime from "./runtime.ts";
-import * as Workflows from "./workflows.ts";
+import * as Workflows from "./service.ts";
 import * as WorkflowStore from "./store.ts";
 
 /** Waits to be let go. */

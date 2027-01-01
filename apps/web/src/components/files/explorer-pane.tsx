@@ -1,8 +1,8 @@
 import { useGT } from "gt-react";
 import { type CSSProperties, type ReactNode, useState } from "react";
 
-import { RightPanelResizeHandle } from "~/components/preview/right-panel/resize-handle";
-import { RESIZABLE_WIDTH_PROPERTY, useResizableWidth } from "~/hooks/resizable/use-width";
+import { RightPanelResizeHandle } from "~/components/preview/resize-handle";
+import { RESIZABLE_WIDTH_PROPERTY, useResizableWidth } from "~/hooks/resize/width";
 import { observeResize } from "~/lib/observe/resize";
 import { cn } from "~/lib/utils";
 

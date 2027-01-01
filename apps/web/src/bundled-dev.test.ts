@@ -29,7 +29,7 @@ it("initializes React refresh before a shared UI chunk runs in bundled dev", asy
       "index.html",
       "src/bootstrap.ts",
       "src/lib/boot-error.ts",
-      "src/lib/chunk/reload-guard.ts",
+      "src/lib/chunk-reload.ts",
     ]) {
       await NodeFSP.mkdir(NodePath.dirname(NodePath.join(root, file)), { recursive: true });
       await NodeFSP.copyFile(new URL(`../${file}`, import.meta.url), NodePath.join(root, file));

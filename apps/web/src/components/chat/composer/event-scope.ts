@@ -1,5 +1,5 @@
 import { useComposerHandleContext } from "../../../composer/handle-context";
-import { useMediaQuery } from "../../../hooks/media/use-query";
+import { useMediaQuery } from "../../../hooks/media-query";
 import { useOwnerWindow } from "../../../lib/owner-window";
 
 const COMPOSER_FLOATING_LAYER_SELECTOR = [

@@ -22,7 +22,7 @@ interface ListInternals {
   ) => (() => void) | undefined;
 }
 
-// Like legendListAtEnd.test.ts, but as the bundle runs on the given platform.
+// Like at-end.test.ts, but as the bundle runs on the given platform.
 function loadPatchedListInternals(os: "android" | "ios"): ListInternals {
   const webBundlePath = require.resolve("@legendapp/list/react-native");
   const bundlePath = NodePath.join(NodePath.dirname(webBundlePath), "react-native.js");

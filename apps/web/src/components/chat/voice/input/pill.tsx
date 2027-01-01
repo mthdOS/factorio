@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef, type ReactNode } from "react";
-import { useMediaQuery } from "~/hooks/media/use-query";
+import { useMediaQuery } from "~/hooks/media-query";
 import { cn } from "~/lib/utils";
 
 const WAVEFORM_BAR_COUNT = 24;

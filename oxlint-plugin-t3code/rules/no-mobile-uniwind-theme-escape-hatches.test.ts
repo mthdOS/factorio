@@ -28,8 +28,8 @@ describe("t3code/no-mobile-uniwind-theme-escape-hatches", () => {
     `
       import type { useCSSVariable } from "uniwind";
       import { type useCSSVariable as CSSVariableHook } from "uniwind";
-      import type { useThemeColor } from "../../../hooks/useThemeColor";
-      import type { useUniwindTheme } from "../../../lib/useUniwindTheme";
+      import type { useThemeColor } from "../../../hooks/theme-color";
+      import type { useUniwindTheme } from "../../../lib/uniwind-theme";
 
       export type ThemeHooks = [
         typeof useCSSVariable,
@@ -52,7 +52,7 @@ describe("t3code/no-mobile-uniwind-theme-escape-hatches", () => {
   reviewedInteropFile.valid(
     "allows reviewed native interop boundaries",
     `
-      import { useUniwindTheme } from "../../lib/useUniwindTheme";
+      import { useUniwindTheme } from "../../lib/uniwind-theme";
 
       export const foreground = useUniwindTheme().colors.foreground;
     `,
@@ -78,7 +78,7 @@ describe("t3code/no-mobile-uniwind-theme-escape-hatches", () => {
   guardedMobileFile.invalid(
     "reports the retired theme color hook",
     `
-      import { useThemeColor } from "../../../hooks/useThemeColor";
+      import { useThemeColor } from "../../../hooks/theme-color";
 
       export const foreground = useThemeColor({}, "foreground");
     `,
@@ -90,7 +90,7 @@ describe("t3code/no-mobile-uniwind-theme-escape-hatches", () => {
   guardedMobileFile.invalid(
     "reports unreviewed native interop subscriptions",
     `
-      import { useUniwindTheme } from "../../../lib/useUniwindTheme";
+      import { useUniwindTheme } from "../../../lib/uniwind-theme";
 
       export const foreground = useUniwindTheme().colors.foreground;
     `,

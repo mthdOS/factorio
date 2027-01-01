@@ -13,7 +13,7 @@ import {
 } from "../voice/input/pill";
 import type { MessageResolver } from "~/i18n/messages";
 import { cn } from "~/lib/utils";
-import { useVoiceTranscriptionDestination } from "~/speech/environment-speech/use-input";
+import { useVoiceTranscriptionDestination } from "~/speech/environment-input";
 import {
   IDLE_VOICE_STATE,
   SILENT_LEVEL_HISTORY,

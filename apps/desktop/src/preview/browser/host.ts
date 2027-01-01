@@ -17,7 +17,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as HostProcess from "@t3tools/shared/host/process";
 
-import { keepDrivenGuestPainting } from "../background/throttling-holds.ts";
+import { keepDrivenGuestPainting } from "../throttling-holds.ts";
 import { createCdpRelayConnection, type CdpRelayConnection } from "../cdp-relay.ts";
 import {
   type FrameDetachWatch,

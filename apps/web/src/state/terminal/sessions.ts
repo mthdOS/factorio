@@ -20,7 +20,7 @@ import { isProductFeatureShown } from "../../product/flags";
 import { formatEnvironmentQueryError } from "../query";
 import { terminalEnvironment } from "./index";
 import { terminalAttachReadyAtom } from "./spawn-gate.upcomputer";
-import { environmentAtomList, environmentIdsKey } from "../environment/atom-list";
+import { environmentAtomList, environmentIdsKey } from "../environment/atoms";
 import {
   environmentSession,
   sessionHasScope,

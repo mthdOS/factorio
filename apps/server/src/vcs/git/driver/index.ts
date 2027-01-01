@@ -60,7 +60,7 @@ import {
   splitNullSeparatedGitStdoutPaths,
 } from "./core.ts";
 import * as CheckoutCloner from "../../checkout-cloner.ts";
-import * as CheckpointCaptureIndex from "../../checkpoint/capture-index.ts";
+import * as CheckpointCaptureIndex from "../../capture-index.ts";
 import {
   IN_PROCESS_INDEX_DIFF_MAX_BYTES,
   IN_PROCESS_INDEX_MAX_BYTES,

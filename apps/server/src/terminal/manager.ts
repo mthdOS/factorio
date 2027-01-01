@@ -44,13 +44,13 @@ import {
   type TerminalWriteInput,
 } from "@t3tools/contracts/terminal";
 import { makeKeyedCoalescingWorker } from "@t3tools/shared/worker";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { AgentScope } from "@t3tools/shared/agent/scope";
-import { stripAppImageRuntimeEnv } from "@t3tools/shared/app/image/runtime-env";
+import { stripAppImageRuntimeEnv } from "@t3tools/shared/appimage-env";
 import * as HostProcess from "@t3tools/shared/host/process";
 import { SpawnExecutableResolution, mergePathEntries } from "@t3tools/shared/shell";
 
-import { acpRegistryManagedBinaryDirectories } from "@t3tools/provider-acp-registry/server/acp-registry/support";
+import { acpRegistryManagedBinaryDirectories } from "@t3tools/provider-acp-registry/server/support";
 import { getTerminalLabel } from "@t3tools/shared/terminal/labels";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -92,12 +92,12 @@ import type { deriveProviderInstanceConfigMap } from "../provider/instance-regis
 import * as ServerSettings from "../settings/index.ts";
 import { increment, terminalSessionsTotal } from "../observability/metrics.ts";
 import { expandHomeVariable } from "@t3tools/provider-core/server/path-expansion";
-import * as ProcessRunner from "../process-runner.ts";
+import * as ProcessRunner from "../process/runner.ts";
 import * as WindowsProcessTable from "../process/windows/table.ts";
 import * as PortScanner from "../preview/port-scanner.ts";
-import * as NativeTelemetryClient from "../resource-telemetry/native/telemetry-client.ts";
+import * as NativeTelemetryClient from "../resource-telemetry/native-client.ts";
 import { terminalOutputStream } from "./output-protocol.ts";
-import { makeZshPromptMarks } from "./zsh/prompt-marks.ts";
+import { makeZshPromptMarks } from "./prompt-marks.ts";
 import * as PtyAdapter from "@t3tools/shared/pty-adapter";
 
 export {

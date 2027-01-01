@@ -1,6 +1,6 @@
 import { getMessages, msg } from "gt-react";
 
-import { appAtomRegistry, subscribeAtomChanges } from "../../rpc/atom-registry";
+import { appAtomRegistry, subscribeAtomChanges } from "../../atom-registry";
 import { primaryEnvironmentIdAtom } from "../../state/primary-environment";
 import { primaryServerConfigAtom, primaryServerConfigEventAtom } from "../../state/server/index";
 import { KeybindingsConfigWarning } from "./config-warning";

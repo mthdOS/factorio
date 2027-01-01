@@ -2,7 +2,7 @@ import { T, useGT, useMessages, Var, select } from "gt-react-native";
 
 import { Button } from "../../ui/button";
 import * as Dialog from "../../ui/dialog";
-import { useOpenPullRequest } from "../../../native/open-pull/use-request";
+import { useOpenPullRequest } from "../../../native/open-pr";
 import { SourceFileSurface } from "../../../features/files/source/surface";
 import { filePreviewKind } from "@t3tools/shared/file/preview";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
@@ -11,24 +11,24 @@ import type {
   ElementContextSource,
 } from "@t3tools/contracts/composer-context";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
 import { useFormattingLocale } from "../../../i18n/formatting-locale";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { changeRequestTermKind } from "../../../lib/change/request-term";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { changeRequestTermKind } from "../../../lib/request-term";
 import { videoMimeType } from "@t3tools/shared/video";
 import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ReviewCommentCard, useReviewCommentColors } from "../../../features/review/comment/card";
-import { reviewCommentRangeText } from "../../../features/review/comment/selection";
+import { reviewCommentRangeText } from "../../../features/review/comment/selection/index";
 import {
   composerAttachmentInlineUri,
   isFileBackedComposerAttachment,
   type DraftComposerAttachment,
-} from "../../../lib/composer/images";
+} from "../../../lib/composer/image/index";
 import { contextImageGallery } from "../../../lib/context/image-gallery";
 import { FilePreviewModal, type FilePreviewSource } from "../../ui/file-preview/modal";
-import { VideoPreviewModal } from "../../ui/video/preview-modal";
+import { VideoPreviewModal } from "../../ui/video-modal";
 import { ComposerContextAttachment } from "./attachment";
 import { AppText as Text } from "../../ui/app/text";
 import { Sheet } from "../../ui/sheet/index";

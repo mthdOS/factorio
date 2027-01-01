@@ -28,7 +28,7 @@ vi.mock(import("../state/session"), async (original) => ({
   ...(await original()),
   useEnvironmentScope: () => true,
 }));
-vi.mock("../components/files/file/use-copy", () => ({ useFileCopy: () => null }));
+vi.mock("../components/files/use-copy", () => ({ useFileCopy: () => null }));
 vi.mock("../editor/menu-icons", () => ({ useEditorMenuIcons: () => new Map() }));
 vi.mock("../state/atom/use-command", () => ({ useAtomCommand: () => state.openInEditor }));
 vi.mock(import("../remote-open"), async (original) => ({

@@ -101,11 +101,11 @@ vi.mock("react-native-safe-area-context", () => ({
 }));
 vi.mock("../../../components/ui/app/symbol", () => ({ SymbolView: "SymbolView" }));
 vi.mock("../../../components/ui/app/text", () => ({ AppText: "Text", AppTextInput: "TextInput" }));
-vi.mock("../../../components/environment/machine-symbol", () => ({
+vi.mock("../../../components/machine-symbol", () => ({
   EnvironmentMachineSymbol: "EnvironmentMachineSymbol",
 }));
 vi.mock("../../../components/ui/error-banner", () => ({ ErrorBanner: "ErrorBanner" }));
-vi.mock("../source/control-icon", () => ({ SourceControlIcon: "SourceControlIcon" }));
+vi.mock("../source-icon", () => ({ SourceControlIcon: "SourceControlIcon" }));
 vi.mock("../../../lib/uuid", () => ({ uuidv4: () => "project" }));
 vi.mock("../../../state/session", () => ({
   useEnvironmentScope: (_environmentId: string, scope: string) => state.scopes.has(scope),
@@ -126,7 +126,7 @@ vi.mock("../../../state/entities", () => ({
       ],
     ]),
 }));
-vi.mock("../../../state/remote-environment/use-registry", () => ({
+vi.mock("../../../state/remote/use-registry", () => ({
   useRemoteEnvironmentRuntime: () => ({ connectionState: "connected" }),
   useRemoteConnectionStatus: () => ({
     connectedEnvironments: state.environments.map((environment) => ({
@@ -147,7 +147,7 @@ vi.mock("../../../state/project/clones", () => ({ waitForHandoffClone: vi.fn() }
 vi.mock("../../../state/thread/handoff", () => ({ threadHandoffEnvironment: { start: vi.fn() } }));
 vi.mock("../../../state/thread/use-outbox", () => ({ threadHasQueuedMessages: () => false }));
 // Only filesystem.browse of `~` answers, with the host's home as its parentPath.
-vi.mock("../../../state/atom-query/use-runner", () => ({
+vi.mock("../../../state/atom/query-runner", () => ({
   useAtomQueryRunner:
     () =>
     ({ input }: { input?: { partialPath?: string; repository?: string } }) =>
@@ -175,7 +175,7 @@ vi.mock("../../../state/source-control", () => ({
     },
   },
 }));
-vi.mock("../../../state/projects", () => ({
+vi.mock("../../../state/project/index", () => ({
   projectEnvironment: {
     createNew: () => state.createNewResult,
     create: ({ input }: { input: { workspaceRoot: string } }) => {

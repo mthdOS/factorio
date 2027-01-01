@@ -9,9 +9,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type { ProviderTextGeneration } from "@t3tools/provider-core/server/text-generation";
 import * as TextGenerationOperations from "@t3tools/provider-core/server/text-generation/operations";
 import { findModelConfigOption } from "@t3tools/provider-acp/server/runtime-model";
-import { flattenSelectChoices } from "@t3tools/provider-acp/server/session-config";
+import { flattenSelectChoices } from "@t3tools/provider-acp/server/session/config";
 
-import * as AcpRegistrySupport from "./acp-registry/support.ts";
+import * as AcpRegistrySupport from "./support.ts";
 import {
   makeAcpRegistryManagementRuntime,
   type AcpRegistryConfigurationProbeInput,

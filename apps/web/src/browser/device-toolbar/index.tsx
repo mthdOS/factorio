@@ -24,7 +24,7 @@ import { cn } from "~/lib/utils";
 
 import { BROWSER_DEVICE_TOOLBAR_HEIGHT, resizeFreeformViewport } from "../viewport/layout";
 import { commitViewportAndAspectRatio } from "./state";
-import { ScreenRotationIcon } from "../screen/rotation-icon";
+import { ScreenRotationIcon } from "../rotation-icon";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
 
 const RESPONSIVE_VALUE = "responsive";

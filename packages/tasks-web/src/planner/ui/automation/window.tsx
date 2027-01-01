@@ -35,13 +35,13 @@ import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
 import {
   TaskPageLoader,
   type TaskPageLoadState,
-} from "@t3tools/tasks-client/state/task/page-loader";
+} from "@t3tools/tasks-client/state/task/page/loader";
 import {
   WEEKDAYS,
   calendarScheduleToCron,
   describeCalendarSchedule,
   type CalendarScheduleMode,
-} from "../../../ui/automation/calendar-schedule.ts";
+} from "../../../ui/automations/calendar-schedule.ts";
 import { TablePill } from "../../../ui/table/pill.tsx";
 import { useAutomations } from "../../data/hooks.ts";
 import {

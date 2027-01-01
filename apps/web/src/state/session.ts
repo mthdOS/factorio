@@ -12,8 +12,8 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Atom from "effect/reactivity/Atom";
 
 import { connectionAtomRuntime } from "../connection/runtime";
-import { appAtomRegistry } from "../rpc/atom-registry";
-import { environmentAtomList, environmentIdsKey } from "./environment/atom-list";
+import { appAtomRegistry } from "../atom-registry";
+import { environmentAtomList, environmentIdsKey } from "./environment/atoms";
 
 export const environmentSession = createEnvironmentSessionAtoms(connectionAtomRuntime);
 export const environmentSessionStatesAtom = environmentAtomList(

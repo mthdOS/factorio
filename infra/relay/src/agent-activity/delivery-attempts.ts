@@ -9,7 +9,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Schema from "effect/Schema";
 
 import * as RelayDb from "../db/index.ts";
-import { relayDeliveryAttempts } from "../persistence/schema.ts";
+import { relayDeliveryAttempts } from "../schema.ts";
 
 export class DeliveryAttemptRecordPersistenceError extends Schema.TaggedError<DeliveryAttemptRecordPersistenceError>()(
   "DeliveryAttemptRecordPersistenceError",

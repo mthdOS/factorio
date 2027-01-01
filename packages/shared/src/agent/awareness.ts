@@ -11,7 +11,7 @@ import {
   backgroundWorkHoldsCompletion,
   backgroundWorkNeedsUserAction,
   monitorHoldsWakeCompletion,
-} from "../orchestration/v2/pending/background-work.ts";
+} from "../orchestration/v2/background-work.ts";
 
 export type AgentAwarenessPhase =
   | "starting"

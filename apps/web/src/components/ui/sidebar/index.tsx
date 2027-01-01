@@ -1,7 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
-import { useStableCallback } from "~/hooks/stable/use-callback";
+import { useStableCallback } from "~/hooks/stable-callback";
 import { type M, T, useGT, useMessages } from "gt-react";
 import { PanelLeftCloseIcon, PanelLeftIcon } from "lucide-react";
 import * as React from "react";
@@ -18,14 +18,14 @@ import {
 } from "~/components/ui/sheet";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";
-import { useResizeDrag } from "~/hooks/resize/use-drag";
-import { useMediaQuery } from "~/hooks/media/use-query";
-import { useClientSettings } from "~/hooks/use-settings";
+import { useResizeDrag } from "~/hooks/resize/drag";
+import { useMediaQuery } from "~/hooks/media-query";
+import { useClientSettings } from "~/hooks/settings";
 import {
   getLocalStorageItem,
   setLocalStorageItem,
   writeLocalStorageValue,
-} from "~/hooks/local/use-storage";
+} from "~/hooks/local-storage";
 import { resolveSidebarState, type ResponsiveSidebarState } from "./state";
 import * as Schema from "effect/Schema";
 import { announceSidebarVisibility } from "~/lib/accessibility-announcements";

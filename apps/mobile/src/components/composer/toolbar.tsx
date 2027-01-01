@@ -19,7 +19,7 @@ import { cn } from "../../lib/cn";
 import { trackedPress } from "../../features/observability/ui-analytics/index";
 import { AppText as Text } from "../ui/app/text";
 import { SymbolView } from "../ui/app/symbol";
-import { useAndroidControlSizing } from "../ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../ui/android/control-sizing";
 
 const COMPOSER_TOOLBAR_GAP = 8;
 const COMPOSER_TOOLBAR_FADE_WIDTH = 18;

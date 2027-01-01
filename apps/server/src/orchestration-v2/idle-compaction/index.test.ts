@@ -29,7 +29,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import * as Tracer from "effect/Tracer";
 
-import * as SqlitePersistence from "../../persistence/sqlite.ts";
+import * as SqlitePersistence from "../../persistence/sqlite/index.ts";
 import { CodexProviderCapabilities } from "../adapters/codex/support.ts";
 import * as ScheduledTaskService from "../../scheduled-tasks/service.ts";
 import * as ServerSettings from "../../settings/index.ts";

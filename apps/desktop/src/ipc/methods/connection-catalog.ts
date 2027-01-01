@@ -3,10 +3,10 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Electron from "electron";
 
-import * as DesktopConnectionCatalogStore from "../../app/connection/catalog-store.ts";
+import * as DesktopConnectionCatalogStore from "../../app/connection-catalog.ts";
 import * as IpcChannels from "../channels.ts";
 import * as DesktopIpc from "../index.ts";
-import * as SshOnboardingClaims from "../ssh/onboarding-claims.ts";
+import * as SshOnboardingClaims from "../onboarding-claims.ts";
 
 export const getConnectionCatalog = DesktopIpc.makeIpcMethod({
   channel: IpcChannels.GET_CONNECTION_CATALOG_CHANNEL,

@@ -12,8 +12,8 @@ import * as Option from "effect/Option";
 import * as Electron from "electron";
 import * as HostProcess from "@t3tools/shared/host/process";
 
-import * as DesktopEarlyElectronStartup from "../early/electron-startup.ts";
-import type { DesktopWaylandOutputWorkerData } from "../wayland/output-worker.ts";
+import * as DesktopEarlyElectronStartup from "../early-startup.ts";
+import type { DesktopWaylandOutputWorkerData } from "../wayland-output.ts";
 import { trimmedString } from "../config.ts";
 import { resolveDesktopAppBranding } from "../environment.ts";
 import {
@@ -23,7 +23,7 @@ import {
   renderAppImageUrlHandler,
   renderUrlHandlerDesktopEntry,
   replacedVersionedAppImagePath,
-} from "../linux/url-handler.ts";
+} from "../url-handler.ts";
 import { enableLinuxAccessibilityForComputerUse } from "../upcomputer/linux-accessibility.ts";
 import { resolveWindowsDisableFeaturesSwitch } from "../upcomputer/windows-occlusion.ts";
 import * as ElectronProtocol from "../../electron/protocol.ts";

@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import type { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import * as Atom from "effect/reactivity/Atom";
 
-import { environmentThreadShells, olderSettledThreads } from "../threads";
+import { environmentThreadShells, olderSettledThreads } from "../thread/index";
 
 /**
  * Whether a project has any thread, loaded or only counted as older settled.

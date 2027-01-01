@@ -1,6 +1,6 @@
 import { Button } from "../../../components/ui/button";
 import type { PullRequestReviewGuide } from "@t3tools/contracts/pull-request/review-guide";
-import { stopFilePaths } from "@t3tools/client/review-guide-tour";
+import { stopFilePaths } from "@t3tools/client/review/guide-tour";
 import { useGT, plural, part } from "gt-react-native";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../../components/ui/app/text";

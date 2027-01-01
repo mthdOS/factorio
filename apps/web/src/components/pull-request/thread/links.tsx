@@ -2,7 +2,7 @@ import { thrownErrorMessage } from "@t3tools/client/errors";
 import { SharedTooltipTrigger } from "../../ui/shared-tooltip";
 import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client/environment";
-import { visibleLinkedThreads } from "@t3tools/client/state/threads";
+import { visibleLinkedThreads } from "@t3tools/client/state/thread";
 import { settlePromise, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentId, ThreadId } from "@t3tools/contracts/base-schemas";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
@@ -11,21 +11,21 @@ import { MessageSquareIcon } from "lucide-react";
 import { useMessages, Select, msg, T, useGT, select, plural, part } from "gt-react";
 import { useState } from "react";
 
-import { threadPullRequestLinkMode } from "@t3tools/client/thread-pull-request-compatibility";
-import { usePullRequestLinking } from "~/hooks/pull-request/use-linking";
+import { threadPullRequestLinkMode } from "@t3tools/client/thread/pull-requests/compatibility";
+import { usePullRequestLinking } from "~/hooks/pull-request/linking";
 
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@t3tools/client/thread-pull-requests";
+import { sourceControlClients } from "@t3tools/client/source-clients";
+import { normalizeThreadPullRequestKey } from "@t3tools/client/thread/pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,
   useQuietThreadShellSelector,
 } from "~/state/entities";
 import { environmentPresentations } from "~/state/presentation";
-import { pullRequestEnvironment } from "~/state/pull-requests";
-import { environmentThreadShells } from "~/state/threads";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
+import { environmentThreadShells } from "~/state/thread/index";
 import { useEnvironmentQuery } from "~/state/query";
-import { appAtomRegistry } from "~/rpc/atom-registry";
+import { appAtomRegistry } from "~/atom-registry";
 import { openCommandPalette } from "~/command-palette/bus";
 import { Button } from "../../ui/button";
 import { ThreadLinkPicker } from "../../thread/link-picker";

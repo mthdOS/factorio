@@ -11,7 +11,7 @@ const state = vi.hoisted(() => ({
   setTheme: vi.fn(() => true),
 }));
 
-vi.mock(import("../../hooks/use-theme"), async (original) => ({
+vi.mock(import("../../hooks/theme"), async (original) => ({
   ...(await original()),
   useTheme: () =>
     ({

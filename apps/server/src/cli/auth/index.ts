@@ -23,7 +23,7 @@ import {
   formatIssuedSession,
   formatPairingCredentialList,
   formatSessionList,
-} from "../auth-format.ts";
+} from "./format.ts";
 import * as ServerConfig from "../../config.ts";
 import { authScopesFlag } from "./scopes.ts";
 import {

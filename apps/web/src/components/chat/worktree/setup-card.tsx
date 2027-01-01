@@ -22,7 +22,7 @@ import { MiddleTruncate } from "../../ui/middle-truncate";
 import { observeVisibleAnimation } from "~/lib/visible/animation";
 import { cn } from "~/lib/utils";
 import { useFormattingLocale } from "~/i18n/provider";
-import { tickLiveDuration } from "~/lib/tick/text-content";
+import { tickLiveDuration } from "~/lib/tick-text";
 import { WorkLogRow } from "../work-log";
 
 interface WorktreeSetupCardProps {

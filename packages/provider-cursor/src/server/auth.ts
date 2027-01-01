@@ -15,7 +15,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
-import { isCursorSdkError, loadCursorSdk } from "./sdk/index.ts";
+import { isCursorSdkError, loadCursorSdk } from "./sdk/loader.ts";
 import type { ProviderAuthController } from "@t3tools/provider-core/server/auth";
 
 const AUTH_TIMEOUT_MS = 300_000;

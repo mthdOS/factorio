@@ -4,7 +4,7 @@ import {
   WINDOWS_POLICY_GROUPS,
   WINDOWS_POLICY_LISTS,
   WINDOWS_POLICY_VALUES,
-} from "@t3tools/shared/managed/policy-file";
+} from "@t3tools/shared/policy-file";
 
 import { knownDriverLabels } from "./managed/providers.ts";
 

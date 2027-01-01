@@ -9,11 +9,11 @@ import {
   TextFieldDictationCover,
   TextFieldSpeechControls,
   useTextFieldSpeech,
-} from "~/speech/text-field/use-speech";
-import { pullRequestEnvironment } from "~/state/pull-requests";
+} from "~/speech/field-speech";
+import { pullRequestEnvironment } from "~/state/pull-request/index";
 import { squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 
-import { isCommentSubmitShortcut } from "../../diffs/comment/submit-shortcut";
+import { isCommentSubmitShortcut } from "../../diff/comment/submit-shortcut";
 import { Button } from "../../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger } from "../../ui/select";
 import { toastManager } from "../../ui/toast/index";

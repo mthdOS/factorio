@@ -17,13 +17,13 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { AppText as Text } from "../../../components/ui/app/text";
-import { environmentThreadDetails } from "../../../state/threads";
+import { environmentThreadDetails } from "../../../state/thread/index";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
-import { useMarkdownCodeHighlight } from "../markdown/code/highlight-state";
+import { useMarkdownCodeHighlight } from "../markdown/highlight-state";
 import { SubagentRow } from "../subagent/row";
 import { WorkLogBlock } from "../work/log/layout";
-import { useOpenLinkedThread } from "../open-linked/use-thread";
-import { withTokenStarts } from "../../../lib/highlights";
+import { useOpenLinkedThread } from "../linked/use-open";
+import { withTokenStarts } from "../../../lib/highlight/grammars";
 
 const FOLDED_SCRIPT_LINES = 10;
 

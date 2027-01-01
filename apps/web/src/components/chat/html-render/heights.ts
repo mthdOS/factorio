@@ -3,7 +3,7 @@ import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { clampHtmlRenderFitHeight } from "@t3tools/shared/html-render";
 import * as Schema from "effect/Schema";
 
-import { readLocalStorageValue, writeLocalStorageValue } from "~/hooks/local/use-storage";
+import { readLocalStorageValue, writeLocalStorageValue } from "~/hooks/local-storage";
 
 const STORAGE_KEY = "t3code:html-render-heights:v1";
 const MAX_MEASUREMENTS = 200;

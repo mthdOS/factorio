@@ -3,12 +3,12 @@ import {
   environmentFormFixedNote,
   environmentFormProblem,
   type FormEnvironment,
-} from "@t3tools/client/environment-form";
-import type { MatrixEnvironment } from "@t3tools/client/environment-matrix";
+} from "@t3tools/client/environment/form";
+import type { MatrixEnvironment } from "@t3tools/client/environment/matrix";
 import type { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { type Msg, useGT, useMessages } from "gt-react-native";
 
-import { EnvironmentMachineSymbol } from "../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../components/machine-symbol";
 import { ListChoiceRow } from "../../components/ui/list/choice-row";
 import { ListSection } from "../../components/ui/list/section";
 

@@ -10,7 +10,7 @@ import * as Schema from "effect/Schema";
 import { and, desc, eq, isNull, lt, or, sql } from "drizzle-orm";
 
 import * as RelayDb from "../db/index.ts";
-import { relayAgentActivityRows, relayEnvironmentLinks } from "../persistence/schema.ts";
+import { relayAgentActivityRows, relayEnvironmentLinks } from "../schema.ts";
 import { MAX_AGENT_ACTIVITY_ROW_TTL_MS } from "./payloads.ts";
 
 export class AgentActivityRowUpsertPersistenceError extends Schema.TaggedError<AgentActivityRowUpsertPersistenceError>()(

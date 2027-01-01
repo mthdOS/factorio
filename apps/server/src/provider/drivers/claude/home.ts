@@ -14,7 +14,7 @@ import * as HostProcess from "@t3tools/shared/host/process";
 
 import { parseGitfileTarget } from "../../../project/worktree/container.ts";
 import { claudeArtifactToolEnvironment } from "./artifact-tool.ts";
-import { readClaudeSettingsEnv } from "./skills.ts";
+import { readClaudeSettingsEnv } from "./skill/index.ts";
 
 const quotePath = Schema.encodeSync(Schema.fromJsonString(Schema.String));
 

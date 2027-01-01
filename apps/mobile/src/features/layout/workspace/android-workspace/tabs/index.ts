@@ -6,7 +6,7 @@ import {
   settingsOpenIn,
 } from "../../../../settings/navigation/index";
 import { isMorePageTab } from "../../more/tab";
-import type { WorkspaceTab } from "../../tabs/state";
+import type { WorkspaceTab } from "../../tab/state";
 import { rememberedSettingsPage, workspaceSelectionsIn } from "../../tab/navigation";
 
 /** Tabs that are one page on Android, with no list beside them in a split window. */

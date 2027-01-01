@@ -10,7 +10,7 @@ import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
   type ResolvedBackgroundActivitySettings,
-} from "@t3tools/shared/background/activity-settings";
+} from "@t3tools/shared/background-activity";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -18,7 +18,7 @@ import * as Layer from "effect/Layer";
 import * as Ref from "effect/Ref";
 
 import * as ServerSettings from "../settings/index.ts";
-import * as HostPowerMonitor from "./host/power-monitor.ts";
+import * as HostPowerMonitor from "./power-monitor.ts";
 
 export class BackgroundPolicy extends Context.Service<
   BackgroundPolicy,

@@ -55,7 +55,7 @@ import type {
   TranscriptUsageFormat,
   UsageRecord,
 } from "@t3tools/provider-core/server/usage";
-import { grokUsageFormat } from "./grok/transcript-usage.ts";
+import { grokUsageFormat } from "./grok-transcript.ts";
 import {
   canonicalModelFilter,
   makeUsageDayFormatter,

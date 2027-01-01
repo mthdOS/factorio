@@ -2,9 +2,9 @@ import { useGT } from "gt-react-native";
 import { Platform, Pressable, View, type StyleProp, type ViewStyle } from "react-native";
 
 import { cn } from "../../lib/cn";
-import type { DraftComposerFileAttachment } from "../../lib/composer/images";
+import type { DraftComposerFileAttachment } from "../../lib/composer/image/index";
 import { useMediaActions } from "../../state/media-actions";
-import { type MediaActionsSource } from "../../lib/media-actions/source";
+import { type MediaActionsSource } from "../../lib/media/actions/source";
 import { SymbolView } from "../ui/app/symbol";
 import { AppText } from "../ui/app/text";
 import { MediaActionsMenu } from "../media/actions-menu";

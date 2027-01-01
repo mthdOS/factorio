@@ -1,6 +1,6 @@
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { type ComponentProps, useLayoutEffect } from "react";
-import { useIncrementalTimelineEntries } from "../../../hooks/incremental-timeline/use-entries";
+import { useIncrementalTimelineEntries } from "../../../hooks/timeline-entries";
 import type { TimelineEntriesInput, TimelineEntry } from "../../../session-logic";
 import { useThreadNodes, useTimelineVisibleTurnItems } from "../../../state/entities";
 import {
@@ -9,9 +9,9 @@ import {
   resolveThreadSwitchTimeline,
   timelineHasEphemeralPreviewUrls,
 } from "../view.logic";
-import { FileLinkOpenerContext } from "../../files/link-opener";
+import { FileLinkOpenerContext } from "../../files/link/opener";
 import { openFileLinkFromChat } from "../../files/preview/dialog";
-import { MessagesTimeline } from "../messages-timeline";
+import { MessagesTimeline } from "../timeline/index";
 
 /**
  * The timeline with the streamed text. ChatView reads the thread through its quiet

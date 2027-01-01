@@ -17,7 +17,7 @@ import type {
   OrchestrationV2TurnItem,
 } from "@t3tools/contracts/orchestration/v2";
 import { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/provider/instance";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/provider/adapter";
+import type * as ProviderAdapter from "@t3tools/provider-core/server/adapter";
 import { makeTurnUsageCheckpoints } from "../../turn/usage-checkpoints.ts";
 import * as DateTime from "effect/DateTime";
 

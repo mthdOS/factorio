@@ -14,7 +14,7 @@ import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 
 import { ThreadDetailsSection } from "./details/section";
-import { useClientSettings } from "../../../hooks/use-settings";
+import { useClientSettings } from "../../../hooks/settings";
 import { cn } from "../../../lib/utils";
 import { ScheduledRelativeLabel } from "../../settings/scheduled/relative-label";
 import { scheduleLabel } from "../../settings/scheduled/tasks-settings.logic";

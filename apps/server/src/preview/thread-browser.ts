@@ -1,10 +1,7 @@
 import type { ThreadId } from "@t3tools/contracts/base-schemas";
 import type { PreviewError } from "@t3tools/contracts/preview";
 import { type BrowserLinkTarget, DEFAULT_BROWSER_LINK_TARGET } from "@t3tools/contracts/settings";
-import {
-  CLIENT_SETTINGS_FILE_NAME,
-  decodeClientSettingsJson,
-} from "@t3tools/shared/client/settings-file";
+import { CLIENT_SETTINGS_FILE_NAME, decodeClientSettingsJson } from "@t3tools/shared/settings-file";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

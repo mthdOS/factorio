@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import "~/index.css";
 import { render } from "../../../../test/render";
-import { AppAtomRegistryProvider } from "../../../rpc/atom-registry";
+import { AppAtomRegistryProvider } from "../../../atom-registry";
 import { FileChip, ImageChipButton } from "./parts";
 
 describe("FileChip", () => {

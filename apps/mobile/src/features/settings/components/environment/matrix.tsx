@@ -8,12 +8,12 @@ import {
   type MatrixState,
   matrixState,
   matrixStateLabel,
-} from "@t3tools/client/environment-matrix";
+} from "@t3tools/client/environment/matrix";
 import { type Msg, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { useWindowDimensions, View } from "react-native";
 
-import { EnvironmentMachineSymbol } from "../../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../../components/machine-symbol";
 import { ProviderIcon } from "../../../../components/provider-icon";
 import { SymbolView } from "../../../../components/ui/app/symbol";
 import { AppText as Text } from "../../../../components/ui/app/text";

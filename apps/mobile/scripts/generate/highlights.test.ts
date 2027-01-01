@@ -5,7 +5,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   HIGHLIGHTS_LANGUAGE_IDS,
   HIGHLIGHTS_THEME_STYLES,
-} from "../../src/lib/highlights.generated";
+} from "../../src/lib/highlight/grammars.generated";
 import { computeHighlightsData } from "./highlights.mts";
 
 describe("generate highlights", () => {

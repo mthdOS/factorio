@@ -5,7 +5,7 @@ import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../../test/render";
-import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@t3tools/shared/keybinding";
 import * as atomCommands from "../../state/atom/use-command";
 
 // Upstream's cases use the terminal shortcuts, which the UpComputer product hides.

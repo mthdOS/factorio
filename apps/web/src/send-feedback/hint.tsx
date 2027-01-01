@@ -1,4 +1,4 @@
-import "./sendFeedbackHint.css";
+import "./hint.css";
 
 import { T } from "gt-react";
 import { BellIcon, ChartNoAxesColumnIcon, MessageSquareTextIcon } from "lucide-react";

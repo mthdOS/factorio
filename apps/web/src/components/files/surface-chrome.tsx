@@ -5,16 +5,16 @@ import {
   type ReactNode,
 } from "react";
 import { readFilePreviewSize } from "@t3tools/client/file-preview";
-import { formatAttachmentSize } from "@t3tools/client/state/attachments";
-import { resolveEventKeys } from "@t3tools/shared/keybinding-matching";
+import { formatAttachmentSize } from "@t3tools/client/state/attachment";
+import { resolveEventKeys } from "@t3tools/shared/keybinding/matching";
 
 import { T, useGT, useMessages } from "gt-react";
 import { useFormattingLocale } from "~/i18n/provider";
 import { Spinner } from "~/components/ui/spinner";
 import { Button } from "~/components/ui/button";
 import { Toggle } from "~/components/ui/toggle/index";
-import diffThemeCss from "~/lib/diffTheme.css?inline";
-import fileLinkRevealCss from "./fileLinkReveal.css?inline";
+import diffThemeCss from "~/lib/diff/theme.css?inline";
+import fileLinkRevealCss from "./link/reveal.css?inline";
 import { isElementOfAnyWindow } from "~/lib/owner-window";
 import { cn, isMacPlatform } from "~/lib/utils";
 import { SharedTooltipTrigger } from "~/components/ui/shared-tooltip";

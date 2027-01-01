@@ -18,7 +18,7 @@ import {
   extractPermissionFilePaths,
   type AcpPermissionRequest,
 } from "@t3tools/provider-acp/server/runtime-model";
-import * as AcpSessionRuntime from "@t3tools/provider-acp/server/acp/session-runtime";
+import * as AcpSessionRuntime from "@t3tools/provider-acp/server/session/runtime";
 
 /**
  * Kiro's default engine is a v2 server this driver does not speak, so V3 is

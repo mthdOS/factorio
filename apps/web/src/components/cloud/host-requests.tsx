@@ -18,11 +18,11 @@ import {
   useHostRequestNotice,
 } from "../../cloud/managed/relay/state";
 import { relayFailureReason } from "@t3tools/client/relay";
-import { useClientSettings, useClientSettingsHydrated } from "../../hooks/use-settings";
-import { useNowMinute } from "../../hooks/now/use-minute";
+import { useClientSettings, useClientSettingsHydrated } from "../../hooks/settings";
+import { useNowMinute } from "../../hooks/now/minute";
 import { useAtomCommand } from "../../state/atom/use-command";
 import { formatRelativeTimeLabel } from "@t3tools/client/relative-time";
-import { ClerkUserProfileRow } from "../clerk/user/profile-page";
+import { ClerkUserProfileRow } from "../clerk/user-profile";
 import { DialogWindow } from "../dialog-window";
 import {
   AlertDialog,

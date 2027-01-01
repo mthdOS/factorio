@@ -19,9 +19,9 @@ import {
   ThreadManagementService,
   ThreadWorkspaceService,
 } from "../../../../../apps/server/src/extension-api.ts";
-import { runMigrations } from "../../../../../apps/server/src/persistence/migrations.ts";
+import { runMigrations } from "../../../../../apps/server/src/persistence/migrations/index.ts";
 import * as ServerSettings from "../../../../../apps/server/src/settings/index.ts";
-import { RemoteTaskAgentRuns } from "../../agents/remote-task/agent-runs.ts";
+import { RemoteTaskAgentRuns } from "../../agents/remote-runs.ts";
 import {
   TaskAgentService,
   type TaskAgentServiceShape,
@@ -30,13 +30,13 @@ import {
 import {
   TaskToolContextResolver,
   type TaskToolContextResolverShape,
-} from "../../context/task-tool/context-resolver.ts";
+} from "../../context/tool-resolver.ts";
 import { layer as BotServiceLayer } from "../../bots/service.ts";
-import { InboxProject } from "../../inbox/project.ts";
-import { AllChatsInstructionsLive } from "../../persistence/all/chats-instructions.ts";
+import { InboxProject } from "../../inbox-project.ts";
+import { AllChatsInstructionsLive } from "../../persistence/chats-instructions.ts";
 import { TaskPersistenceSqlError } from "../../persistence/errors.ts";
 import { TASK_MIGRATION_CONTRIBUTION } from "../../persistence/migrations/index.ts";
-import { TaskPromptSettingsStoreLive } from "../../persistence/task/prompt/settings-store.ts";
+import { TaskPromptSettingsStoreLive } from "../../persistence/task/prompt-settings.ts";
 import {
   TaskRepository,
   type TaskRepositoryShape,

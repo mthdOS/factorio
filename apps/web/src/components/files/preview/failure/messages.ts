@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "@t3tools/client/errors";
 import { isZipError } from "@t3tools/client/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@t3tools/client/zip/error-messages";
+import { ZIP_ERROR_MESSAGES } from "@t3tools/client/zip/error/messages";
 import { type M, mSource, msg } from "gt-react";
 
 import type { MessageResolver } from "~/i18n/messages";

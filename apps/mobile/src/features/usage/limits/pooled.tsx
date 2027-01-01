@@ -2,8 +2,8 @@ import { usageLimitsShowUsedAtom } from "../../../state/preferences";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
-import { providerClients } from "@t3tools/client/provider-clients";
-import { normalizeProviderAccentColor } from "@t3tools/client/state/provider-instance-display";
+import { providerClients } from "@t3tools/client/provider/clients";
+import { normalizeProviderAccentColor } from "@t3tools/client/state/instance-display";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
@@ -24,7 +24,7 @@ import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react-native";
 import { type ReactNode, use, useId, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useNowMinuteMs } from "../../../lib/clock";
-import { tryOpenExternalUrl } from "../../../lib/open/external-url";
+import { tryOpenExternalUrl } from "../../../lib/external-url";
 import { ScreenScrollView as ScrollView } from "../../../components/ui/screen/scroll-view";
 import { Defs, Path, Pattern, Rect, Svg } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -38,7 +38,7 @@ import { environmentPresentations } from "../../../state/presentation";
 import { NativeWorkspaceTabActivityContext } from "../../../native/v5/workspace-context";
 import { useAtomValueWhileVisible } from "../../home/route/visibility";
 import { refillLabel, ResetCredits, resetLabels } from "./section";
-import { usageProviderKind, useProviderColors } from "../providers";
+import { usageProviderKind, useProviderColors } from "../provider/index";
 
 const PACE_LABEL = {
   ahead: msg("Ahead of pace"),

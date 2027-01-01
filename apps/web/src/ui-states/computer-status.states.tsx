@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { it } from "vite-plus/test";
 
-import { ComputerIcon } from "../sidebar-computers/section";
-import type { ComputerStatus, SidebarComputer } from "../sidebar-computers/sidebar/use-computers";
+import { ComputerIcon } from "../sidebar/computers/section";
+import type { ComputerStatus, SidebarComputer } from "../sidebar/computers/use-computers";
 import { captureUiStateSheet, type UiState } from "./sheet";
 
 // Only the fields the icon reads.

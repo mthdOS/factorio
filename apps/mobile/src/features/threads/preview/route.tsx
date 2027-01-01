@@ -22,7 +22,7 @@ import type {
 } from "@react-navigation/native-stack";
 import type { ReactNode } from "react";
 
-import { useMobileNavigationTheme } from "../../../lib/mobile-navigation/use-theme";
+import { useMobileNavigationTheme } from "../../../lib/navigation-theme";
 
 function ThreadPreviewNavigator({
   id,

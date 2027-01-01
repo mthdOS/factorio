@@ -49,7 +49,7 @@ import {
   inferProjectTitleFromPath,
   isExplicitRelativeProjectPath,
   isWindowsPlatform,
-} from "@t3tools/client/state/projects";
+} from "@t3tools/client/state/project";
 import { resolvePastedPath } from "@t3tools/shared/path";
 import {
   AuthOrchestrationOperateScope,
@@ -88,7 +88,7 @@ import { waitForHandoffClone } from "../../../state/project/clones";
 import { threadHandoffEnvironment } from "../../../state/thread/handoff";
 import { threadHasQueuedMessages } from "../../../state/thread/use-outbox";
 import { scopedThreadKey } from "../../../lib/scoped-entities";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import {
   environmentSession,
@@ -98,20 +98,20 @@ import {
 import { useEnvironmentConnection } from "../../../state/presentation";
 import { sourceControlEnvironment } from "../../../state/source-control";
 import { AppText as Text, AppTextInput as TextInput } from "../../../components/ui/app/text";
-import { EnvironmentMachineSymbol } from "../../../components/environment/machine-symbol";
+import { EnvironmentMachineSymbol } from "../../../components/machine-symbol";
 import { ErrorBanner } from "../../../components/ui/error-banner";
-import { SourceControlIcon } from "../source/control-icon";
-import { sourceControlClients } from "@t3tools/client/source-control-clients";
+import { SourceControlIcon } from "../source-icon";
+import { sourceControlClients } from "@t3tools/client/source-clients";
 import { ThemedSwitch } from "../../../components/ui/themed-switch";
 import { uuidv4 } from "../../../lib/uuid";
 import { useAtomCommand } from "../../../state/atom/use-command";
-import { suggestAppAccessForRemote } from "../suggest/app-access";
-import { useAtomQueryRunner } from "../../../state/atom-query/use-runner";
+import { suggestAppAccessForRemote } from "../app-access";
+import { useAtomQueryRunner } from "../../../state/atom/query-runner";
 import {
   useRemoteConnectionStatus,
   useRemoteEnvironmentRuntime,
   useSavedRemoteConnections,
-} from "../../../state/remote-environment/use-registry";
+} from "../../../state/remote/use-registry";
 import { chooserDraftKey } from "./screen.logic";
 import { readNewTaskFlowState } from "../../threads/new-task/flow/state";
 import {

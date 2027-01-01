@@ -11,17 +11,17 @@ import {
   type TaskAgentId,
 } from "@t3tools/tasks-contracts/v1";
 import { useThreadShell } from "../../../../apps/web/src/state/entities.ts";
-import { environmentThreadShells } from "../../../../apps/web/src/state/threads.ts";
-import { appAtomRegistry } from "../../../../apps/web/src/rpc/atom-registry.ts";
+import { environmentThreadShells } from "../../../../apps/web/src/state/thread/index.ts";
+import { appAtomRegistry } from "../../../../apps/web/src/atom-registry.ts";
 import { resolveThreadLastVisitedAt } from "../../../../apps/web/src/components/sidebar/index.logic.ts";
 import { useUiStateStore } from "../../../../apps/web/src/ui/state-store.ts";
-import { ConfigurableBotCharacter } from "../../../../apps/web/src/components/bot-character-configurable/configurable/bot-character.tsx";
-import { holdClientNotice } from "../../../../apps/web/src/sidebar-notifications/client-notices.ts";
+import { ConfigurableBotCharacter } from "../../../../apps/web/src/components/bot-character/index.tsx";
+import { holdClientNotice } from "../../../../apps/web/src/sidebar/notifications/client-notices.ts";
 import { allSidebarThreadsClaimKey } from "../../../../apps/web/src/product/sidebar/thread-claims.ts";
 import {
   readLocalStorageValue,
   writeLocalStorageValue,
-} from "../../../../apps/web/src/hooks/local/use-storage.ts";
+} from "../../../../apps/web/src/hooks/local-storage.ts";
 import {
   readTasksWebAccess,
   readTasksWebClient,
@@ -30,14 +30,14 @@ import {
 } from "../environment-api.ts";
 import { createBotLists, EMPTY_BOT_LIST } from "@t3tools/tasks-client/bots/list";
 import { isBotAgent } from "@t3tools/tasks-client/bots";
-import { useOmittedThreadShell } from "../ui/omitted-thread/use-shell.ts";
+import { useOmittedThreadShell } from "../ui/omitted-shell.ts";
 import { BOTS_ORDER_STORAGE_KEY, BotsOrder, carriedOverBotOrder } from "./order.ts";
 import {
   BOT_CHATS_STORAGE_KEY,
   BotChats,
   botChatKeys,
   readRememberedBotChats,
-} from "./remembered/bot-chats.ts";
+} from "./remembered-chats.ts";
 import {
   botChatStatus,
   botStatus,

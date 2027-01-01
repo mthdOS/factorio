@@ -4,7 +4,7 @@ import {
   isNativeReviewDiffDrawEvent,
   type NativeReviewDiffViewHandle,
   type NativeReviewDiffViewProps,
-} from "../../diffs/native-review/diff/surface";
+} from "../../diffs/surface";
 
 export function pullRequestDiffInitialPosition(
   targetFileId: string | undefined,

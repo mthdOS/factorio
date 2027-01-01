@@ -1,8 +1,8 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "vite-plus/test";
 
-import { appAtomRegistry } from "~/rpc/atom-registry";
-import type { ServerUpdateTarget } from "../../../server/update-action";
+import { appAtomRegistry } from "~/atom-registry";
+import type { ServerUpdateTarget } from "../../../update-action";
 import {
   type UpdateEverythingRun,
   type UpdateRunMachine,

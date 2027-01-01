@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { useEffect } from "react";
 
 import { composerAnalytics } from "../../composer/analytics";
-import { useConnectedEnvironmentIds } from "../../state/environments";
+import { useConnectedEnvironmentIds } from "../../state/environment/index";
 import { primaryUsageDataAllowedAtom, serverEnvironment } from "../../state/server/index";
 import { useAtomCommand } from "../../state/atom/use-command";
 

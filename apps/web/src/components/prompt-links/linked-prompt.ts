@@ -8,10 +8,10 @@ import {
   resolveComposerDraftKey,
   useComposerDraftStore,
 } from "~/composer/draft-store";
-import { discardComposerDraftContent } from "~/lib/discard/composer-draft";
+import { discardComposerDraftContent } from "~/lib/draft/discard";
 
 import { hasPendingKeys } from "../chat/pending/keys";
-import { countPreparingComposerImages } from "../chat/preparing/composer-images";
+import { countPreparingComposerImages } from "../chat/composer/image/preparing";
 import { toastManager } from "../ui/toast/index";
 
 export function warnAboutHiddenCharacters(prompt: LinkedPrompt, m: M): void {

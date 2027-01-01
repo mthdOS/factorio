@@ -88,7 +88,7 @@ import * as ManagedTunnelLimits from "../environments/managed/tunnel/limits.ts";
 import * as ManagedEndpointAllocations from "../environments/managed/endpoint/allocations.ts";
 import * as EnvironmentPublishSignatures from "../environments/publish-signatures.ts";
 import * as MobileRegistrations from "../agent-activity/mobile-registrations.ts";
-import * as T3ChatAccounts from "../t3chat/t3/chat-accounts.ts";
+import * as T3ChatAccounts from "../t3chat-accounts.ts";
 import { withSpanAttributes } from "../observability.ts";
 import { isRelayHookPath, redactRelayHookUrl } from "../hooks/forwarder.ts";
 import * as RelayDb from "../db/index.ts";

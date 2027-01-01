@@ -16,7 +16,7 @@ import type {
 import { expandHomePath } from "@t3tools/provider-core/server/path-expansion";
 import { fileContentRevision } from "@t3tools/shared/file/content-revision";
 import * as HostProcess from "@t3tools/shared/host/process";
-import * as KeyedLock from "@t3tools/shared/keyed/lock";
+import * as KeyedLock from "@t3tools/shared/keyed-lock";
 import { isNetworkPath } from "@t3tools/shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -33,8 +33,8 @@ import { makeIsServerInternalPath } from "../../auth/internal-paths.ts";
 import * as KnownWorkspaces from "../known-workspaces.ts";
 import * as WorkspaceEntries from "../entries.ts";
 import * as WorkspacePaths from "../paths.ts";
-import { fileHeaderMimeType } from "./header/mime-type.ts";
-import { toHostDrivePath } from "../host/drive-path.ts";
+import { fileHeaderMimeType } from "./header-mime.ts";
+import { toHostDrivePath } from "../drive/path.ts";
 
 const PROJECT_READ_FILE_MAX_BYTES = 1024 * 1024;
 // A file that was opened below the read limit can grow past it while somebody types.

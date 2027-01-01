@@ -10,7 +10,7 @@ import {
 } from "@t3tools/shared/assistant-citations";
 import { isTaskTitleCitation } from "@t3tools/shared/task/title-citation";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useOpenTask } from "@t3tools/tasks-web/openTask";
+import { useOpenTask } from "@t3tools/tasks-web/ui/open-task";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";
 import {

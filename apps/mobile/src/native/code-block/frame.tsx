@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { SymbolView, type AppSymbolName } from "../../components/ui/app/symbol";
 import { themeColorWithAlpha } from "../../lib/theme/index";
-import type { NativeMarkdownTextStyle } from "../selectable/markdown-text.types";
+import type { NativeMarkdownTextStyle } from "../selectable-markdown.types";
 
 /**
  * The native code block's border and header, for a fence drawn in React once it closes.

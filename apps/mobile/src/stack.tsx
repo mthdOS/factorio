@@ -1,9 +1,9 @@
 import { isDraftThreadRoute } from "./features/threads/route/state";
-import { ComponentCatalogScreen } from "./features/development/component/catalog-screen";
-import { PullRequestGuideStopScreen } from "./features/pull-requests/guide/pull-request/guide-screen";
-import { PullRequestInlineCommentScreen } from "./features/pull-requests/inline/comment-screen";
+import { ComponentCatalogScreen } from "./features/development/component-catalog";
+import { PullRequestGuideStopScreen } from "./features/pull-requests/guide/screen";
+import { PullRequestInlineCommentScreen } from "./features/pull-requests/comment-screen";
 import { PullRequestDiscussionScreen } from "./features/pull-requests/discussion-screen";
-import { createWorkspaceStackNavigator } from "./features/layout/workspace-stack/create-navigator";
+import { createWorkspaceStackNavigator } from "./features/layout/workspace/stack-navigator";
 import {
   createPathConfigForStaticNavigation,
   getPathFromState,
@@ -37,21 +37,21 @@ import {
 import { PullRequestFilesSheet } from "./features/pull-requests/files/index";
 import { PullRequestReviewSheet } from "./features/pull-requests/review-sheet";
 import { PullRequestReviewersScreen } from "./features/pull-requests/reviewers-screen";
-import { PullRequestLabelsScreen } from "./features/pull-requests/labels-screen";
+import { PullRequestLabelsScreen } from "./features/pull-requests/label/screen";
 import { PullRequestEditScreen } from "./features/pull-requests/edit-screen";
-import { PullRequestFilterSearchScreen } from "./features/pull-requests/filter/search-screen";
+import { PullRequestFilterSearchScreen } from "./features/pull-requests/filter-search";
 import { IssueAssigneesScreen } from "./features/issues/assignees-screen";
 import { IssueEditScreen } from "./features/issues/edit-screen";
 import { IssueLabelsScreen } from "./features/issues/labels-screen";
-import { IssueFilterSearchScreen } from "./features/issues/filter/search-screen";
+import { IssueFilterSearchScreen } from "./features/issues/filter-search";
 import { IssueRouteScreen } from "./features/issues/route-screen";
 import { TASK_SCREENS } from "./features/tasks/routes";
 import {
   RenderErrorBoundary,
   RenderFailureView,
   type RenderFailureProps,
-} from "./components/render/error-boundary";
-import { ArchivedThreadsRouteScreen } from "./features/archive/archived/threads/route-screen";
+} from "./components/error-boundary";
+import { ArchivedThreadsRouteScreen } from "./features/archive/route-screen";
 import { ConnectOnboardingRouteScreen } from "./features/cloud/connect-onboarding/route-screen";
 import { AttachmentFileScreen } from "./features/files/attachment/screen";
 import { ThreadFilesTreeScreen, ThreadFileScreen } from "./features/files/thread/route-screen";
@@ -59,32 +59,32 @@ import { AdaptiveWorkspaceLayout } from "./features/layout/adaptive-workspace/la
 import {
   HardwareKeyboardCommandOverlay,
   HardwareKeyboardCommandProvider,
-} from "./features/keyboard/hardware-keyboard/command-provider";
+} from "./features/keyboard/hardware-commands/provider";
 import { ReviewCommentComposerSheet } from "./features/review/comment/composer-sheet";
 import { ReviewSheet } from "./features/review/sheet";
-import { ThreadTerminalRouteScreen } from "./features/terminal/thread-terminal/route-screen";
+import { ThreadTerminalRouteScreen } from "./features/terminal/route-screen";
 import { DevicePreviewRouteScreen } from "./features/devices/preview/route-screen";
 import { BrowserPreviewRouteScreen } from "./features/browser/preview/route-screen";
-import { LocalPreviewRouteScreen } from "./features/browser/local-preview/route-screen";
+import { LocalPreviewRouteScreen } from "./features/browser/preview/screen";
 import { GitBranchesSheet } from "./features/threads/git/branches-sheet";
 import { GitCommitSheet } from "./features/threads/git/commit-sheet";
 import { GitConfirmSheet } from "./features/threads/git/confirm-sheet";
 import { AndroidUpdateSheet } from "./features/android-update/sheet";
 import { GitOverviewSheet } from "./features/threads/git/overview-sheet";
-import { ThreadPullRequestsSheet } from "./features/threads/pull/requests-sheet";
+import { ThreadPullRequestsSheet } from "./features/threads/pr-sheet";
 import { ThreadGroupEditSheet } from "./features/threads/group/edit-sheet";
 import { ThreadAgentsSheet } from "./features/threads/agents/sheet";
 import { LinkedThreadSheet } from "./features/threads/linked/sheet";
 import { ThreadGuestShareSheet } from "./features/threads/guest/share/sheet";
 import { ThreadWorkspaceSheet } from "./features/threads/workspace/sheet";
 import { ThreadHandoffSheet } from "./features/threads/handoff/sheet";
-import { ThreadBackgroundWorkSheet } from "./features/threads/background/work-sheet";
+import { ThreadBackgroundWorkSheet } from "./features/threads/background-work";
 import { ThreadQueueSheet } from "./features/threads/queue-control/index";
 import { FullscreenThreadRouteScreen, ThreadRouteScreen } from "./features/threads/route/screen";
 import { McpAppFullscreenScreen } from "./features/threads/mcp/app/fullscreen-screen";
 import { ConnectionsRouteScreen } from "./features/connection/route-screen";
-import { WelcomeRouteScreen } from "./features/connection/welcome/route-screen";
-import { ConnectionsNewRouteScreen } from "./features/connection/new/route-screen";
+import { WelcomeRouteScreen } from "./features/connection/welcome-screen";
+import { ConnectionsNewRouteScreen } from "./features/connection/new-screen";
 import { AddProjectDestinationRoute } from "./features/projects/add-project/destination-route";
 import {
   AddProjectLocalRoute,
@@ -106,15 +106,15 @@ import { NewTaskFlowProvider } from "./features/threads/new-task/flow/provider";
 import { newTaskFlowKey } from "./features/threads/new-task/flow/state";
 import { NewTaskRouteScreen } from "./features/threads/new-task/route-screen";
 import { SettingsNavigationRouteScreen } from "./features/settings/navigation/route-screen";
-import { SettingsThreadRowsRouteScreen } from "./features/settings/thread/rows/route-screen";
+import { SettingsThreadRowsRouteScreen } from "./features/settings/thread/row/screen";
 import { SettingsAppearanceRouteScreen } from "./features/settings/appearance/route-screen";
-import { SettingsClientStorageRouteScreen } from "./features/settings/client-storage/route-screen";
-import { SettingsDiagnosticsRouteScreen } from "./features/diagnostics/settings-diagnostics/route-screen";
-import { SettingsProviderEnvironmentsRouteScreen } from "./features/settings/provider/environments/route-screen";
-import { SettingsProviderAccountsRouteScreen } from "./features/settings/provider/accounts/route-screen";
+import { SettingsClientStorageRouteScreen } from "./features/settings/storage-screen";
+import { SettingsDiagnosticsRouteScreen } from "./features/diagnostics/route-screen";
+import { SettingsProviderEnvironmentsRouteScreen } from "./features/settings/provider/environments-screen";
+import { SettingsProviderAccountsRouteScreen } from "./features/settings/provider/account/screen";
 import { SettingsProviderModelsRouteScreen } from "./features/settings/provider/models/route-screen";
 import { SettingsProviderRouteScreen } from "./features/settings/provider/route-screen";
-import { SettingsProviderSessionsRouteScreen } from "./features/settings/provider/sessions/route-screen";
+import { SettingsProviderSessionsRouteScreen } from "./features/settings/provider/sessions-screen";
 import { AccountRouteScreen, AccountSheetHost } from "./features/layout/account-presentation";
 import { SettingsAccessClientRouteScreen } from "./features/settings/access/client/route-screen";
 import {
@@ -122,54 +122,54 @@ import {
   SettingsAccessRouteScreen,
 } from "./features/settings/access/route-screen";
 import { SettingsPairingLinkRouteScreen } from "./features/settings/access/pairing-link/route-screen";
-import { SettingsEnvironmentDetailRouteScreen } from "./features/settings/environment/detail/route-screen";
+import { SettingsEnvironmentDetailRouteScreen } from "./features/settings/environment/detail-screen";
 import {
   SettingsIssueTrackerRouteScreen,
   SettingsSourceControlProviderRouteScreen,
-} from "./features/settings/source-control/detail/route-screens";
-import { SettingsEnvironmentsRouteScreen } from "./features/settings/environments/route-screen";
-import { SettingsFollowUpRouteScreen } from "./features/settings/follow-up/route-screen";
-import { SettingsLanguageRouteScreen } from "./features/settings/language/route-screen";
+} from "./features/settings/source-control";
+import { SettingsEnvironmentsRouteScreen } from "./features/settings/environment/list-screen";
+import { SettingsFollowUpRouteScreen } from "./features/settings/followup-screen";
+import { SettingsLanguageRouteScreen } from "./features/settings/language-screen";
 import {
   SettingsEnvironmentMaintenanceRouteScreen,
   SettingsThreadsRouteScreen,
   SettingsWorktreesRouteScreen,
   SettingsEnvironmentSourceControlRouteScreen,
-} from "./features/settings/server-controls/route-screen";
+} from "./features/settings/server/controls";
 import {
   SettingsScheduledTasksRouteScreen,
   SettingsScheduledTaskNewRouteScreen,
   SettingsScheduledTaskEditRouteScreen,
-} from "./features/settings/scheduled/tasks/route-screen";
-import { SettingsTextGeneratorModelsRouteScreen } from "./features/settings/text/generator/models/route-screen";
-import { SettingsTextGeneratorRouteScreen } from "./features/settings/text/generator/route-screen";
-import { SettingsUsageSourceRouteScreen } from "./features/settings/usage/source/route-screen";
-import { SettingsToolsServerRouteScreen } from "./features/settings/tools/server/route-screen";
+} from "./features/settings/scheduled-tasks/list-screen";
+import { SettingsTextGeneratorModelsRouteScreen } from "./features/settings/text-generators/models-screen";
+import { SettingsTextGeneratorRouteScreen } from "./features/settings/text-generators/route-screen";
+import { SettingsUsageSourceRouteScreen } from "./features/settings/usage-sources/route-screen";
+import { SettingsToolsServerRouteScreen } from "./features/settings/tools/server-screen";
 import { SettingsToolsRouteScreen } from "./features/settings/tools/route-screen";
 import {
   ScheduledTaskModelPickerRouteScreen,
   ScheduledTaskBranchPickerRouteScreen,
   ScheduledTaskThreadPickerRouteScreen,
-} from "./features/settings/scheduled/task/picker-screens";
-import { SettingsKeyboardRouteScreen } from "./features/settings/keyboard/route-screen";
-import { SettingsLegalRouteScreen } from "./features/settings/legal/route-screen";
+} from "./features/settings/scheduled-tasks/picker-screens";
+import { SettingsKeyboardRouteScreen } from "./features/settings/keyboard-screen";
+import { SettingsLegalRouteScreen } from "./features/settings/legal/screen";
 import {
   SettingsVoiceAdvancedRouteScreen,
   SettingsVoiceRouteScreen,
 } from "./features/settings/voice/route-screen";
-import { SettingsVoiceModelsRouteScreen } from "./features/settings/voice/models/route-screen";
+import { SettingsVoiceModelsRouteScreen } from "./features/settings/voice/model/screen";
 import {
   SettingsOpenSourceLicenseRouteScreen,
   SettingsOpenSourceLicensesRouteScreen,
-} from "./features/settings/open/source-licenses/route-screen";
-import { SettingsProjectGroupingRouteScreen } from "./features/settings/project/grouping/route-screen";
-import { SettingsProjectOverviewRouteScreen } from "./features/settings/project/overview/route-screen";
+} from "./features/settings/licenses/screen";
+import { SettingsProjectGroupingRouteScreen } from "./features/settings/project/grouping-screen";
+import { SettingsProjectOverviewRouteScreen } from "./features/settings/project/overview-screen";
 import { UsageLimitAccountScreen } from "./features/usage/limits/pooled";
 import { UsageRouteScreen } from "./features/usage/route-screen";
-import { WorkflowRunRouteScreen } from "./features/workflows/run/route-screen";
+import { WorkflowRunRouteScreen } from "./features/workflows/run/screen";
 import { WorkflowStepSheet } from "./features/workflows/step/sheet";
-import { SettingsAboutRouteScreen } from "./features/settings/about/route-screen";
-import { SettingsNotificationsRouteScreen } from "./features/settings/notifications/route-screen";
+import { SettingsAboutRouteScreen } from "./features/settings/about-screen";
+import { SettingsNotificationsRouteScreen } from "./features/settings/notifications-screen";
 import { SettingsRouteScreen } from "./features/settings/route-screen";
 import { SettingsLabsRouteScreen } from "./features/settings/thread/sections";
 import { SettingsEnvironmentFilterProvider } from "./features/settings/environment/filter";

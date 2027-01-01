@@ -1,7 +1,7 @@
 import { EnvironmentId, ProjectId } from "@t3tools/contracts/base-schemas";
 import { describe, expect, it } from "vite-plus/test";
 
-import { appAtomRegistry } from "../../../../state/atom-registry";
+import { appAtomRegistry } from "../../../../state/atom/registry";
 import {
   INITIAL_NEW_TASK_FLOW_STATE,
   newTaskFlowKey,

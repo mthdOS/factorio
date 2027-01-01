@@ -1,4 +1,4 @@
-import { resolveThreadReferenceCopyTarget } from "@t3tools/client/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@t3tools/client/thread/reference";
 import {
   isProductKeybindingCommandShown,
   isProductRightPanelSurfaceShown,
@@ -11,11 +11,8 @@ import {
 
 import { useSyncExternalStore } from "react";
 
-import {
-  isPullRequestsOptedIn,
-  subscribePullRequestsOptIn,
-} from "../pull-requests-setting/pull-requests/opt-in";
-import { activeWebProduct } from "./active/web-product";
+import { isPullRequestsOptedIn, subscribePullRequestsOptIn } from "../pr-setting/opt-in/index";
+import { activeWebProduct } from "./active-product";
 
 /*
  * Hooks for upstream UI behind a product flag (`@t3tools/shared/product-flags`).

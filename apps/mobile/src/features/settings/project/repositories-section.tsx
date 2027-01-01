@@ -1,4 +1,4 @@
-import { appendTrackedFolders, suggestedTrackedFolders } from "@t3tools/client/state/projects";
+import { appendTrackedFolders, suggestedTrackedFolders } from "@t3tools/client/state/project";
 import { isAtomCommandInterrupted, squashAtomCommandFailure } from "@t3tools/client/state/runtime";
 import type { EnvironmentProject } from "@t3tools/client/state/shell";
 import { AuthFilesystemReadScope, AuthOrchestrationOperateScope } from "@t3tools/contracts/auth";
@@ -13,7 +13,7 @@ import * as Dialog from "../../../components/ui/dialog";
 import { ListActionRow } from "../../../components/ui/list/action-row";
 import { ListRowLayout } from "../../../components/ui/list/row/layout";
 import { filesystemEnvironment } from "../../../state/filesystem";
-import { projectEnvironment } from "../../../state/projects";
+import { projectEnvironment } from "../../../state/project/index";
 import { useEnvironmentQuery } from "../../../state/query/index";
 import { useEnvironmentScope } from "../../../state/session";
 import { useAtomCommand } from "../../../state/atom/use-command";

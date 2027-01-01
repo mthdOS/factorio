@@ -1,7 +1,7 @@
 import * as Effect from "effect/Effect";
 import * as Argument from "effect/cli/Argument";
 import * as Command from "effect/cli/Command";
-import { runLocalSynthesisWorker } from "../speech/local/synthesis/worker.ts";
+import { runLocalSynthesisWorker } from "../speech/synthesis/local/worker.ts";
 import { runNativeSpeechWorker } from "../speech/native/index.ts";
 
 export const speechWorkerCommand = Command.make("__speech-worker", {

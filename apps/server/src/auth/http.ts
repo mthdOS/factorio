@@ -45,7 +45,7 @@ import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 
 import * as EnvironmentAuth from "./environment-auth/index.ts";
 import * as SessionStore from "./session-store.ts";
-import { traceAuthenticatedRelayRequest, traceRelayRequest } from "../cloud/trace/relay-request.ts";
+import { traceAuthenticatedRelayRequest, traceRelayRequest } from "../cloud/relay/request-trace.ts";
 import { deriveAuthClientMetadata } from "./utils.ts";
 import { checkRequestDpopProof } from "./dpop.ts";
 import { requestUrl } from "../request-url.ts";

@@ -11,7 +11,7 @@ export const claudeHistoryCommand = Command.make("__claude-history", {
   Command.unlisted,
   Command.withHandler(({ method, sessionId, options }) =>
     // Two effects, so an interrupt during the import never starts the worker.
-    Effect.promise(() => import("../claude/history-worker.ts")).pipe(
+    Effect.promise(() => import("../claude/history/worker.ts")).pipe(
       Effect.flatMap(({ runClaudeHistoryWorker }) =>
         Effect.promise(() =>
           runClaudeHistoryWorker(

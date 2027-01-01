@@ -25,7 +25,7 @@ import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
 
 import { restoreSubagentBodies } from "@t3tools/shared/orchestration/v2/deduped-bodies";
-import { coalesceLiveUpdatedEvents } from "./thread/live/event-coalescer.ts";
+import { coalesceLiveUpdatedEvents } from "./thread/event-coalescer.ts";
 import {
   compactHistoryPageForWire,
   capProjectionCheckpointFilesForWire,

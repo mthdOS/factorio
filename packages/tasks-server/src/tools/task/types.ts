@@ -3,7 +3,7 @@ import type { ModelSelection } from "@t3tools/contracts/model/selection";
 import type { ProviderInstanceId } from "@t3tools/contracts/provider/instance";
 import type { ProviderInteractionMode, RuntimeMode } from "@t3tools/contracts/provider/policy";
 
-import type { ToolFailureCode } from "../../mcp/tool/failure-code.ts";
+import type { ToolFailureCode } from "../../mcp/failure-code.ts";
 
 /**
  * A task tool as the MCP server lists it. These replace the V1 fork's dynamic

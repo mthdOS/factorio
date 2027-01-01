@@ -3,18 +3,13 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { getDefaultConfig } = require("expo/metro-config");
 const { withUniwindConfig } = require("uniwind/metro");
-const extraThemes = require("./generated-uniwind-theme-names.json");
+const extraThemes = require("./uniwind/names.generated.json");
 
 /** @type {import("expo/metro-config").MetroConfig} */
 const config = getDefaultConfig(__dirname);
 const workspaceRoot = path.resolve(__dirname, "../..");
 const generatedLicenseModuleRoot = path.join(__dirname, ".generated", "third-party-licenses");
-const licenseGeneratorSource = path.join(
-  workspaceRoot,
-  "scripts",
-  "lib",
-  "third/party-licenses.ts",
-);
+const licenseGeneratorSource = path.join(workspaceRoot, "scripts", "lib", "licenses.ts");
 const escapedWorkspaceRoot = workspaceRoot.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const generatedDeviceStreamRoot = path.join(__dirname, ".generated", "device-stream");
 const generatedPreviewStreamRoot = path.join(__dirname, ".generated", "preview-stream");
@@ -54,7 +49,7 @@ async function generateMobileThirdPartyLicenses() {
     `${pathToFileURL(licenseGeneratorSource).href}?version=${String(generatorVersion)}`
   );
   const manifest = await generateThirdPartyLicenseManifest({
-    configFile: path.join(workspaceRoot, "third-party-licenses.config.json"),
+    configFile: path.join(workspaceRoot, "licenses.config.json"),
     packageManifests: [{ bundle: "mobile", path: path.join(__dirname, "package.json") }],
   });
 
@@ -88,7 +83,7 @@ async function prepareStreamScripts() {
       ],
       ["packages/client/src/device/stream", ["index.ts"], generateAll],
       ["packages/client/src/device", ["hub-access.ts"], generateAll],
-      ["packages/client/src/preview/server", ["browser-stream.ts"], generatePreviewStreamScript],
+      ["packages/client/src/preview", ["browser-stream.ts"], generatePreviewStreamScript],
     ]) {
       fs.watch(path.join(workspaceRoot, directory), { persistent: false }, (_event, filename) => {
         if (filename && !files.includes(String(filename))) return;

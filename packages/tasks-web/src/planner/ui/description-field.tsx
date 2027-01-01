@@ -1,7 +1,7 @@
 import { EnvironmentId } from "@t3tools/contracts/base-schemas";
 import { useGT } from "gt-react";
 
-import { LazyMarkdownEditor } from "../../markdown/lazy/markdown-editor.tsx";
+import { LazyMarkdownEditor } from "../../markdown/lazy-editor.tsx";
 import { usePlanner } from "./context.ts";
 
 /**

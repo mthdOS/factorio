@@ -10,9 +10,9 @@ import { useEffect, useRef, useState } from "react";
 import { Platform, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ControlPill } from "../../../components/ui/control-pill";
+import { ControlPill } from "../../../components/ui/control/pill";
 import { Menu } from "../../../components/ui/menu/index";
-import { useContentTopInset } from "../../../components/ui/bar/use-inset";
+import { useContentTopInset } from "../../../components/ui/bar-inset";
 
 import { useAppForeground } from "../../../lib/app/state";
 
@@ -20,8 +20,8 @@ import { useThreadServerBrowserTabs } from "../../../state/preview/index";
 import { usePreparedConnection } from "../../../state/session";
 import { useAppearancePreferences } from "../../settings/appearance/preferences-provider";
 import { BrowserChrome } from "../bar";
-import { BrowserTabMenu } from "../tab-menu";
-import { browserTabTitle, browserTabUrl, latestBrowserTab } from "../tabs";
+import { BrowserTabMenu } from "../tab/menu";
+import { browserTabTitle, browserTabUrl, latestBrowserTab } from "../tab/index";
 import {
   PreviewStreamWebView,
   type PreviewPictureInPictureState,

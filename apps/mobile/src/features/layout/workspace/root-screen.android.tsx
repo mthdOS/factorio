@@ -3,7 +3,7 @@ import { AndroidHomeFabLayout } from "../../home/android/fab";
 import { useAndroidFloatingTabs } from "../../settings/appearance/preferences-provider";
 import { WorkspaceNoTabs } from "./no-tabs";
 import { WORKSPACE_TAB_LABELS, useEnabledNavigationTabs } from "./navigation/tabs";
-import { NAVIGATION_TAB_ORDER } from "./navigation/tab-order";
+import { NAVIGATION_TAB_ORDER } from "./navigation/order";
 import { WorkspaceExtraTab } from "./extra-tab";
 import { useMemo, type ReactNode } from "react";
 import { View } from "react-native";
@@ -12,7 +12,7 @@ import { NativeStackScreenOptions } from "../../../native/stack-header";
 import { AppBar } from "../../../components/ui/app/bar/index";
 import { WorkspaceEmptyDetail } from "./empty-detail";
 import { ScreenContent } from "../../../components/ui/screen/content";
-import { useAndroidControlSizing } from "../../../components/ui/android-control/use-sizing";
+import { useAndroidControlSizing } from "../../../components/ui/android/control-sizing";
 import { HomeRouteScreen } from "../../home/route/screen";
 import { PullRequestsScreen } from "../../pull-requests/screen";
 import { ListSearchToolbar } from "./list/search-toolbar.android";
@@ -28,12 +28,12 @@ import {
   WorkspaceTabsContext,
   useWorkspaceTabControls,
   useWorkspaceTabsSelector,
-} from "./tabs/context";
+} from "./tab/context";
 import { WorkspaceTabPanes } from "./tab/panes";
-import { WorkspaceAppBarScope } from "../../../components/ui/workspace/app-bar.android";
+import { WorkspaceAppBarScope } from "../../../components/ui/app/bar/workspace.android";
 import { usePaneRole } from "../../../components/ui/pane/index";
 import { AndroidWorkspaceSidebar } from "./android-workspace/sidebar.android";
-import { workspaceUsesColumns, type WorkspaceTab } from "./tabs/state";
+import { workspaceUsesColumns, type WorkspaceTab } from "./tab/state";
 import { useSelectWorkspaceTab } from "./select-workspace/use-tab";
 import { useHardwareBack } from "../../../lib/back-handler";
 import { androidWorkspacePageTab } from "./android-workspace/tabs/index";

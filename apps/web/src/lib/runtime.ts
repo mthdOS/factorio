@@ -5,8 +5,8 @@ import * as Socket from "effect/socket/Socket";
 
 import { layerRemoteHttpClient } from "@t3tools/client/rpc";
 import * as RelayTracing from "@t3tools/shared/relay/tracing";
-import * as PrimaryEnvironmentHttpClient from "../environments/primary/http/client";
-import * as PrimaryEnvironmentHttpLayer from "../environments/primary/http/layer";
+import * as PrimaryEnvironmentHttpClient from "../environments/http/client";
+import * as PrimaryEnvironmentHttpLayer from "../environments/http/layer";
 
 import * as Dpop from "../cloud/dpop";
 import * as ManagedRelayLayer from "../cloud/managed/relay/layer";
