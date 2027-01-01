@@ -220,8 +220,7 @@ describe("check-branding strict scan", () => {
           "const home = env.T3CODE_HOME; // T3 owns it",
           "const id = resolveT3Home(T3_HOME);",
         ].join("\n"),
-        "packages/client/src/work-log/rows.ts":
-          'const key = "List\\nListed\\nT3 threads";\n',
+        "packages/client/src/work-log/rows.ts": 'const key = "List\\nListed\\nT3 threads";\n',
         "apps/server/src/workflows/WorkflowRuntime.ts":
           'const hint = "Call T3.workflow at the top of the file.";\n',
         "apps/web/src/lib/themes.ts": 'const example = "Sort by T3 score";\n',

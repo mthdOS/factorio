@@ -2,7 +2,7 @@
 /**
  * Fails when the Up.computer identity or copy regressed to upstream's T3 values, typically after a
  * merge from upstream. After every sync run `node scripts/apply-branding.ts`, then this check, and
- * fix what remains by hand or in scripts/lib/branding-exceptions.ts. See docs/branding.md.
+ * fix what remains by hand or in scripts/lib/branding-exceptions.ts.
  */
 import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
@@ -32,8 +32,6 @@ const REQUIRED_FILES = [
   "assets/prod/upcomputer-windows.ico",
   "assets/prod/upcomputer-universal-1024.png",
   "assets/dev/upcomputer-blueprint-macos-1024.png",
-  "docs/branding.md",
-  "docs/operations/upcomputer-connect-setup.md",
 ] as const;
 
 export function findBrandingProblems(
@@ -139,7 +137,7 @@ if (import.meta.main) {
   const repoRoot = NodePath.dirname(NodePath.dirname(NodeURL.fileURLToPath(import.meta.url)));
   const problems = findBrandingProblems(repoRoot);
   if (problems.length > 0) {
-    console.error(`check-branding: ${problems.length} problem(s). See docs/branding.md.`);
+    console.error(`check-branding: ${problems.length} problem(s). See scripts/lib/branding.ts.`);
     for (const problem of problems) console.error(`  ${problem}`);
     process.exitCode = 1;
   } else {

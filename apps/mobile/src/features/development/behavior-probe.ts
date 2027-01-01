@@ -1,4 +1,4 @@
-// Read by evals/mobile-behavior through the Hermes inspector; product modules load lazily so import order is unchanged.
+// Read by scripts/mobile-behavior through the Hermes inspector; product modules load lazily so import order is unchanged.
 
 interface Fiber {
   readonly tag: number;
@@ -153,10 +153,9 @@ function scanTree() {
         expanded?: boolean;
       }>;
       if (data.some((entry) => entry?.type?.startsWith("list-"))) {
-        const { resolveThreadListStatus } =
-          require("@t3tools/client/state/thread-list") as {
-            resolveThreadListStatus: (thread: unknown) => string;
-          };
+        const { resolveThreadListStatus } = require("@t3tools/client/state/thread-list") as {
+          resolveThreadListStatus: (thread: unknown) => string;
+        };
         homeList = data.map((entry) => ({
           type: String(entry.type),
           ...(entry.item?.thread?.id

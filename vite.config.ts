@@ -124,7 +124,6 @@ const DOM_TEST_ENVIRONMENT_ALLOWLIST: Array<string> = [...UPCOMPUTER_LEGACY_DOM_
 import legacyMockSoupAllowlist from "./oxlint-plugin-t3code/legacy-mock-soup-allowlist.json" with { type: "json" };
 
 const TEST_EXCLUDE = [
-  "**/.repos/**",
   "**/.t3/**",
   "**/node_modules/**",
   "**/dist/**",
@@ -137,7 +136,6 @@ const TEST_EXCLUDE = [
 const TEST_CONFIG_PACKAGES = [
   "apps/desktop",
   "apps/mobile",
-  "apps/mobile-nitro",
   "apps/server",
   "apps/web",
   "packages/client",
@@ -172,8 +170,7 @@ const RESTRICTED_IMPORT_PATHS = [
   },
   {
     name: "@t3tools/client",
-    message:
-      "Import from an explicit @t3tools/client/* subpath. The package has no root export.",
+    message: "Import from an explicit @t3tools/client/* subpath. The package has no root export.",
   },
   {
     name: "@t3tools/contracts",
@@ -398,8 +395,6 @@ const EFFECT_RULES = {
 } as const;
 
 export const lintIgnorePatterns = [
-  ".repos",
-  ".repos/**",
   "infra/task-cache/vendor/**",
   "dist",
   "dist-electron",
@@ -413,19 +408,12 @@ export const lintIgnorePatterns = [
   "apps/mobile/android/**",
   "apps/mobile/ios/**",
   "apps/mobile/uniwind-types.d.ts",
-  // These re-export nitrogen output, which exists only after a native prepare.
-  "apps/mobile-nitro/Modules/**/*.nitro.ts",
 ];
 
 // Registered always so a disable comment for intentional English counts as used.
 // `vp run i18n:untranslated` runs it alone through vite.i18n-audit.config.ts.
 export const untranslatedCopy = {
-  files: [
-    "apps/web/src/**",
-    "apps/mobile/src/**",
-    "apps/mobile-nitro/src/**",
-    "packages/client/src/**",
-  ],
+  files: ["apps/web/src/**", "apps/mobile/src/**", "packages/client/src/**"],
   excludeFiles: [
     "**/*.{test,spec,story,bench}.{ts,tsx}",
     "**/{test,testkit,testing,fixtures}/**",
@@ -523,7 +511,6 @@ export default defineConfig({
   },
   fmt: {
     ignorePatterns: [
-      ".repos/**",
       "infra/task-cache/vendor/**",
       // Macroscope requires one glob per line; Markdown formatting corrupts it.
       ".macroscope/ignore.md",
@@ -544,8 +531,6 @@ export default defineConfig({
       "apps/mobile/modules/t3-highlights/Vendor/**",
       "apps/mobile/modules/t3-highlights/cpp/generated/**",
       "apps/mobile/modules/t3-highlights/nitrogen/generated/**",
-      "apps/mobile-nitro/Modules/T3Highlights/lexer/Vendor/**",
-      "apps/mobile-nitro/Modules/T3Highlights/lexer/generated/**",
       "*.icon/**",
     ],
     sortPackageJson: {},
@@ -706,8 +691,8 @@ export default defineConfig({
         rules: { "effecttsgo/global-json-in-effect": "off" },
       },
       {
-        // Plain JavaScript and the two Astro/docs apps are outside the Effect tsconfig.
-        files: ["**/*.{js,cjs,mjs,jsx}", "apps/marketing/**", "apps/docs/**"],
+        // Plain JavaScript is outside the Effect tsconfig.
+        files: ["**/*.{js,cjs,mjs,jsx}"],
         rules: Object.fromEntries(Object.keys(EFFECT_RULES).map((rule) => [rule, "off" as const])),
       },
       {
@@ -715,7 +700,6 @@ export default defineConfig({
         files: [
           "apps/web/**",
           "apps/mobile/**",
-          "apps/mobile-nitro/**",
           // Up.computer's client packages, rendered inside apps/web and apps/mobile.
           "packages/tasks-web/**",
           "packages/tasks-client/**",
@@ -831,7 +815,6 @@ export default defineConfig({
           "apps/desktop/src/app/DesktopCliCommand.ts",
           "apps/desktop/src/app/DesktopV1Upgrade.ts",
           "apps/desktop/src/window/UpcomputerWindowVibrancy.ts",
-          "apps/marketing/src/scripts/story.ts",
           "apps/server/src/auth/RpcAuthorization.ts",
           "apps/server/src/cloud/RelayClock.ts",
           "apps/server/src/extensionApi.ts",
@@ -986,10 +969,7 @@ export default defineConfig({
         rules: { "t3code/no-rpc-permission-bypass": ["error", { allowRawClientAccess: false }] },
       },
       {
-        files: [
-          "packages/client/src/state/runtime.ts",
-          "packages/client/src/state/vcsAction.ts",
-        ],
+        files: ["packages/client/src/state/runtime.ts", "packages/client/src/state/vcsAction.ts"],
         rules: {
           "t3code/no-rpc-permission-bypass": [
             "error",
@@ -1180,8 +1160,6 @@ export default defineConfig({
           "**/*.{test,spec,story}.{ts,tsx,js,jsx,mts,cts,mjs,cjs}",
           "**/testkit/**",
           "**/_generated/**",
-          // Real user quotes stay verbatim.
-          "apps/marketing/src/lib/tweets.ts",
         ],
         rules: { "t3code/no-em-dash-copy": "error" },
       },

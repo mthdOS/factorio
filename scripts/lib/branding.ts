@@ -7,7 +7,6 @@ import { BRANDING_EXCEPTIONS, type BrandingException } from "./branding-exceptio
  * Up.computer's thin branding: user-visible copy says Up.computer, internal
  * names stay upstream's. `scripts/apply-branding.ts` rewrites the copy and
  * `scripts/check-branding.ts` fails when a merge brings T3 copy back.
- * See docs/branding.md.
  */
 
 export interface CopyRule {
@@ -193,8 +192,6 @@ const COPY_ROOTS = [
   "packages/",
   // The mobile app, iOS and Android.
   "apps/mobile/src/",
-  // Upstream's Nitro port shares the mobile catalogs, so its copy follows them.
-  "apps/mobile-nitro/src/",
   // Push notification and Live Activity text, and the account deletion email, from the
   // Connect relay. The rest of infra/relay runs as upstream ships it.
   ...RELAY_COPY_ROOTS,
@@ -493,8 +490,8 @@ export function listTrackedFiles(repoRoot: string): ReadonlyArray<string> {
 
 /**
  * Every place that sets the Up.computer identity, with the text that must be
- * there and the upstream text that must not come back. docs/branding.md
- * explains each entry; `scripts/check-branding.ts` enforces them.
+ * there and the upstream text that must not come back. `scripts/check-branding.ts`
+ * enforces them.
  */
 export interface BrandingRegistryEntry {
   readonly path: string;
@@ -793,7 +790,6 @@ export const BRANDING_REGISTRY: ReadonlyArray<BrandingRegistryEntry> = [
     path: "apps/desktop/src/updates/DesktopUpdates.ts",
     requires: ["`${feed.owner}/${feed.repo}` === UPCOMPUTER_UPDATE_REPOSITORY"],
   },
-  { path: "apps/docs/blume.config.ts", forbids: ["t3.codes"] },
   // The theme stored as `t3-chat` is shown as Berry; the id stays so saved choices survive.
   {
     path: "packages/shared/src/themePalettes.ts",
