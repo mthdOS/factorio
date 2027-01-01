@@ -150,8 +150,9 @@ jobs:
     name: Test Mobile ${{ matrix.shard }}
     needs: changes
     if: needs.changes.outputs.mobile == 'true' || needs.changes.outputs.client == 'true'
-    runs-on: avrea-ubuntu-24.04-4-vcpu
-    timeout-minutes: 4
+    # Shard 1 also runs the client's tests.
+    runs-on: avrea-ubuntu-24.04-${{ matrix.shard == 1 && 8 || 4 }}-vcpu
+    timeout-minutes: 3
     strategy:
       fail-fast: false
       matrix:
@@ -213,6 +214,9 @@ jobs:
             "Live agents, delegation and stops" "$LIVE -t '^(a dele|Stop a|a held|after )'" \
             "Live agents, everything else" "$LIVE -t '^(?!a wait|a turn|a release|a run |a dele|Stop a|a held|after )'"
 
+  # Vitest keeps every module that it transforms and every dependency that it bundles, under
+  # a hash of their contents. A run starts from the newest copy, so it repeats only the work
+  # for what changed.
   web:
     name: Test Web ${{ matrix.shard }}
     needs: changes
@@ -222,14 +226,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The Test step names the number of shards too.
+        # The cache keys and the Test step name the number of shards too.
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: ./.avrea/actions/setup
         with:
           chromium: "true"
-          install-args: --filter=@t3tools/web... --filter=@t3tools/monorepo --filter=@t3tools/scripts
+      - name: Restore transformed modules
+        uses: avrea-com/cache/restore@v1
+        with:
+          path: |
+            node_modules/.vitest-cache
+            apps/web/node_modules/.vite
+          key: web-modules-v1-${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: web-modules-v1-${{ matrix.shard }}of4-
       - name: Test
         env:
           # Chromium crbug.com/530892387 (Vitest #12024): on Linux, 304 module responses leak
@@ -237,6 +248,13 @@ jobs:
           # default. This threshold makes Vitest collect garbage after each file.
           VITEST_CHROMIUM_GC_DISK_THRESHOLD_GB: "100000"
         run: vp run --filter @t3tools/web test --shard ${{ matrix.shard }}/4
+      - name: Save transformed modules
+        uses: avrea-com/cache/save@v1
+        with:
+          path: |
+            node_modules/.vitest-cache
+            apps/web/node_modules/.vite
+          key: web-modules-v1-${{ matrix.shard }}of4-${{ github.run_id }}-${{ github.run_attempt }}
 
   # To cover another crate, add its directory to `crates`. This job waits for `checks`
   # because the jobs before it already fill the run's 10 places.
